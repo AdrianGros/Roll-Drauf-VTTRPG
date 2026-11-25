@@ -234,6 +234,31 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
         app.saveTimer = setTimeout(runSave, delay);
     }
 
+    // A save response must not rebuild the controls under a pressed pointer: the browser would
+    // deliver the click to a detached node and the choice would be lost (FV18). Such a render waits
+    // until the press has ended and its click was handled, and decides then what to rebuild.
+    let pointerPressed = false;
+    const deferredRenders = new Set();
+    function renderWhenIdle(render) { if (pointerPressed) deferredRenders.add(render); else render(); }
+    function releasePointer() {
+        setTimeout(() => {
+            pointerPressed = false;
+            const renders = [...deferredRenders];
+            deferredRenders.clear();
+            renders.forEach((render) => render());
+        }, 0);
+    }
+    document.addEventListener('pointerdown', () => { pointerPressed = true; }, true);
+    document.addEventListener('pointerup', releasePointer, true);
+    document.addEventListener('pointercancel', releasePointer, true);
+
+    function renderAfterSave() {
+        if (!app.draft) return;
+        const a = document.activeElement;
+        const typing = a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && ['text', 'search', 'number'].includes(a.type)));
+        if (!app.dirty && !typing && !app.finalizing && app.draft.status === 'draft') renderAll(); else renderChrome();
+    }
+
     async function runSave() {
         if (!app.draft || app.conflict) return;
         if (app.saving) { scheduleSave(300); return; }
@@ -246,9 +271,7 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
         if (res.ok) {
             applyView(res.data);
             setSaveText(app.dirty ? 'Ungespeichert …' : 'Gespeichert');
-            const a = document.activeElement;
-            const typing = a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && ['text', 'search', 'number'].includes(a.type)));
-            if (!app.dirty && !typing && !app.finalizing && app.draft.status === 'draft') renderAll(); else renderChrome();
+            renderWhenIdle(renderAfterSave);
             if (SC.onSaved) SC.onSaved();
         } else if (res.status === 409 && res.data.error === 'version_conflict') {
             app.dirty = true;
@@ -666,7 +689,7 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
         setSaveText('Gespeichert');
         syncUrl();
         renderAll();
-        loadExtras().then(() => renderChrome());
+        loadExtras().then(() => renderWhenIdle(renderChrome));
     }
 
     async function startNew(mode, randomLevel) {
