@@ -2,7 +2,7 @@
 
 pytest_plugins = ["tests.play_shared"]
 
-from tests.play_shared import add_map, add_member, create_campaign, create_session
+from tests.play_shared import add_map, add_member, create_campaign, create_session, enter_table
 
 
 class TestSessionStateMachine:
@@ -11,6 +11,7 @@ class TestSessionStateMachine:
         add_member(campaign, play_player_user, "Player")
         campaign_map = add_map(campaign, play_dm_user, "Flow Map")
         session = create_session(campaign, "Flow Session", status="scheduled", map_id=campaign_map.id)
+        enter_table(play_dm_client, campaign, session, "dm")
 
         init_response = play_dm_client.post(
             f"/api/play/campaigns/{campaign.id}/sessions/{session.id}/scene-stack/init",
@@ -57,6 +58,7 @@ class TestSessionStateMachine:
         campaign = create_campaign(play_dm_user, "Invalid Transition Campaign")
         campaign_map = add_map(campaign, play_dm_user, "Invalid Map")
         session = create_session(campaign, "Invalid Session", status="scheduled", map_id=campaign_map.id)
+        enter_table(play_dm_client, campaign, session, "dm")
 
         response = play_dm_client.post(
             f"/api/play/campaigns/{campaign.id}/sessions/{session.id}/transition",
@@ -70,6 +72,8 @@ class TestSessionStateMachine:
         add_member(campaign, play_player_user, "Player")
         campaign_map = add_map(campaign, play_dm_user, "Role Map")
         session = create_session(campaign, "Role Session", status="scheduled", map_id=campaign_map.id)
+        enter_table(play_codm_client, campaign, session, "dm")
+        enter_table(play_player_client, campaign, session)
 
         codm_ready = play_codm_client.post(
             f"/api/play/campaigns/{campaign.id}/sessions/{session.id}/transition",
@@ -82,3 +86,4 @@ class TestSessionStateMachine:
             json={"target_state": "ready"},
         )
         assert player_forbidden.status_code == 403
+        assert player_forbidden.get_json().get("error") != "table_context_required"

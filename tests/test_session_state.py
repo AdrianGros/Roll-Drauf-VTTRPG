@@ -17,6 +17,7 @@ from vtt.models import (
     SessionState,
     User,
 )
+from tests.play_shared import enter_table
 
 
 def _login(client, username, password="Password123!"):
@@ -147,6 +148,7 @@ class TestSessionState:
         session = GameSession(campaign_id=campaign.id, name="Session Bootstrap", status="scheduled")
         db.session.add(session)
         db.session.commit()
+        enter_table(player_client, campaign, session)
 
         response = player_client.get(f"/api/campaigns/{campaign.id}/sessions/{session.id}/state")
         assert response.status_code == 200
@@ -164,12 +166,15 @@ class TestSessionState:
         session = GameSession(campaign_id=campaign.id, name="Session Activate", status="scheduled")
         db.session.add(session)
         db.session.commit()
+        enter_table(dm_client, campaign, session, "dm")
+        enter_table(player_client, campaign, session)
 
         forbidden = player_client.post(
             f"/api/campaigns/{campaign.id}/sessions/{session.id}/maps/activate",
             json={"map_id": map_two.id},
         )
         assert forbidden.status_code == 403
+        assert forbidden.get_json().get("error") != "table_context_required"
 
         allowed = dm_client.post(
             f"/api/campaigns/{campaign.id}/sessions/{session.id}/maps/activate",
@@ -199,6 +204,7 @@ class TestSessionState:
         session = GameSession(campaign_id=campaign.id, name="Session Sync", status="scheduled")
         db.session.add(session)
         db.session.commit()
+        enter_table(dm_client, campaign, session, "dm")
 
         first = dm_client.post(
             f"/api/campaigns/{campaign.id}/sessions/{session.id}/maps/activate",
@@ -248,6 +254,7 @@ class TestSessionState:
         session = GameSession(campaign_id=campaign.id, name="Persist Session", status="scheduled")
         db.session.add(session)
         db.session.commit()
+        enter_table(dm_client, campaign, session, "dm")
 
         first = dm_client.get(f"/api/campaigns/{campaign.id}/sessions/{session.id}/state")
         second = dm_client.get(f"/api/campaigns/{campaign.id}/sessions/{session.id}/state")

@@ -3,7 +3,7 @@
 pytest_plugins = ["tests.play_shared"]
 
 from vtt.extensions import socketio
-from tests.play_shared import add_map, add_member, create_campaign, create_session
+from tests.play_shared import add_map, add_member, create_campaign, create_session, enter_table, table_join
 
 
 class TestPlayRejoinSocket:
@@ -16,7 +16,7 @@ class TestPlayRejoinSocket:
         player_socket = socketio.test_client(play_app, flask_test_client=play_player_client)
         assert player_socket.is_connected()
 
-        player_socket.emit("session:join", {"campaign_id": campaign.id, "session_id": session.id})
+        player_socket.emit("session:join", table_join(play_player_client, campaign, session, "player"))
         events = player_socket.get_received()
         mode_events = [event for event in events if event["name"] == "play:mode"]
         assert mode_events
@@ -33,24 +33,27 @@ class TestPlayRejoinSocket:
         add_member(campaign, play_player_user, "Player")
         campaign_map = add_map(campaign, play_dm_user, "Rejoin Map")
         session = create_session(campaign, "Rejoin Session", status="scheduled", map_id=campaign_map.id)
+        enter_table(play_dm_client, campaign, session, "dm")
 
         init_response = play_dm_client.post(
             f"/api/play/campaigns/{campaign.id}/sessions/{session.id}/scene-stack/init",
             json={},
         )
         assert init_response.status_code == 201
-        play_dm_client.post(
+        ready = play_dm_client.post(
             f"/api/play/campaigns/{campaign.id}/sessions/{session.id}/transition",
             json={"target_state": "ready"},
         )
-        play_dm_client.post(
+        assert ready.status_code == 200, ready.get_json()
+        live = play_dm_client.post(
             f"/api/play/campaigns/{campaign.id}/sessions/{session.id}/transition",
             json={"target_state": "in_progress", "ignore_warnings": True},
         )
+        assert live.status_code == 200, live.get_json()
 
         player_socket = socketio.test_client(play_app, flask_test_client=play_player_client)
         assert player_socket.is_connected()
-        player_socket.emit("session:join", {"campaign_id": campaign.id, "session_id": session.id})
+        player_socket.emit("session:join", table_join(play_player_client, campaign, session, "player"))
 
         events = player_socket.get_received()
         mode_events = [event for event in events if event["name"] == "play:mode"]

@@ -7,6 +7,7 @@ import pytest
 from vtt import create_app
 from vtt.extensions import db
 from vtt.models import Campaign, CampaignMember, Character, GameSession, Role, User
+from tests.play_shared import enter_table
 
 
 def _login(client, username, password="Password123!"):
@@ -153,6 +154,7 @@ def test_campaign_detail_exposes_campaign_characters_and_assignment_state(dm_cli
     game_session = GameSession(campaign_id=campaign.id, name="Session Prep", status="scheduled")
     db.session.add(game_session)
     db.session.commit()
+    enter_table(dm_client, campaign, game_session, "dm")
     character = _create_campaign_character(player_user, campaign, "Mira")
 
     assign_response = dm_client.post(
@@ -178,6 +180,7 @@ def test_dm_can_assign_and_remove_session_character(dm_client, dm_user, player_u
     game_session = GameSession(campaign_id=campaign.id, name="Rostered Session", status="scheduled")
     db.session.add(game_session)
     db.session.commit()
+    enter_table(dm_client, campaign, game_session, "dm")
     character = _create_campaign_character(player_user, campaign, "Thalia")
 
     assign_response = dm_client.post(
@@ -212,6 +215,7 @@ def test_player_can_assign_own_character_but_not_another_players_character(
     game_session = GameSession(campaign_id=campaign.id, name="Player Assignment", status="scheduled")
     db.session.add(game_session)
     db.session.commit()
+    enter_table(player_client, campaign, game_session)
     own_character = _create_campaign_character(player_user, campaign, "Kara")
     other_character = _create_campaign_character(other_player_user, campaign, "Dain")
 
@@ -226,6 +230,7 @@ def test_player_can_assign_own_character_but_not_another_players_character(
         json={"character_id": other_character.id},
     )
     assert forbidden_response.status_code == 403
+    assert forbidden_response.get_json().get("error") != "table_context_required"
 
 
 def test_live_session_rejects_assignment_changes(dm_client, dm_user, player_user):
@@ -234,6 +239,7 @@ def test_live_session_rejects_assignment_changes(dm_client, dm_user, player_user
     game_session = GameSession(campaign_id=campaign.id, name="Live Session", status="in_progress")
     db.session.add(game_session)
     db.session.commit()
+    enter_table(dm_client, campaign, game_session, "dm")
     character = _create_campaign_character(player_user, campaign, "Soren")
 
     response = dm_client.post(

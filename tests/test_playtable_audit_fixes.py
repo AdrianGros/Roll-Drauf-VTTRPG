@@ -30,6 +30,7 @@ from vtt.models import (
     User,
 )
 from vtt.play.service import ensure_session_state
+from tests.play_shared import enter_table, table_join
 
 
 def _login(client, username, password="Password123!"):
@@ -228,6 +229,7 @@ class TestSecretFilteringRest:
     def test_player_bootstrap_hides_dm_secrets(self, app, dm_user, player_user,
                                                player_client):
         campaign, session, *_ = _arrange_secrets(dm_user, player_user)
+        enter_table(player_client, campaign, session)
         response = player_client.get(
             f"/api/play/campaigns/{campaign.id}/sessions/{session.id}/bootstrap")
         assert response.status_code == 200
@@ -238,6 +240,7 @@ class TestSecretFilteringRest:
     def test_dm_bootstrap_keeps_everything(self, app, dm_user, player_user,
                                            dm_client):
         campaign, session, *_ = _arrange_secrets(dm_user, player_user)
+        enter_table(dm_client, campaign, session, "dm")
         response = dm_client.get(
             f"/api/play/campaigns/{campaign.id}/sessions/{session.id}/bootstrap")
         assert response.status_code == 200
@@ -257,6 +260,7 @@ class TestSecretFilteringRest:
         the same serialize_state_payload the bootstrap route already
         used correctly, so this pins the same filtering behavior here."""
         campaign, session, *_ = _arrange_secrets(dm_user, player_user)
+        enter_table(player_client, campaign, session)
         response = player_client.get(
             f"/api/campaigns/{campaign.id}/sessions/{session.id}/state")
         assert response.status_code == 200
@@ -267,6 +271,7 @@ class TestSecretFilteringRest:
         self, app, dm_user, player_user, dm_client
     ):
         campaign, session, *_ = _arrange_secrets(dm_user, player_user)
+        enter_table(dm_client, campaign, session, "dm")
         response = dm_client.get(
             f"/api/campaigns/{campaign.id}/sessions/{session.id}/state")
         assert response.status_code == 200
@@ -276,11 +281,10 @@ class TestSecretFilteringRest:
 
 
 class TestSecretFilteringSocket:
-    def _join(self, app, flask_client, campaign, session):
+    def _join(self, app, flask_client, campaign, session, mode="player"):
         socket = socketio.test_client(app, flask_test_client=flask_client)
         assert socket.is_connected()
-        socket.emit("session:join",
-                    {"campaign_id": campaign.id, "session_id": session.id})
+        socket.emit("session:join", table_join(flask_client, campaign, session, mode))
         return socket
 
     def _snapshot(self, events):
@@ -294,7 +298,7 @@ class TestSecretFilteringSocket:
         snapshot = self._snapshot(player_socket.get_received())
         assert {t["name"] for t in snapshot["tokens"]} == {"Wirt", "Eigener Marker"}
 
-        dm_socket = self._join(app, dm_client, campaign, session)
+        dm_socket = self._join(app, dm_client, campaign, session, "dm")
         snapshot = self._snapshot(dm_socket.get_received())
         assert {t["name"] for t in snapshot["tokens"]} == {
             "Wirt", "Versteckter Drache", "Eigener Marker", "Fremder Marker"}
@@ -304,7 +308,7 @@ class TestSecretFilteringSocket:
     def test_dm_only_token_events_are_scoped_and_translated(
             self, app, dm_user, player_user, dm_client, player_client):
         campaign, session, *_ = _arrange_secrets(dm_user, player_user)
-        dm_socket = self._join(app, dm_client, campaign, session)
+        dm_socket = self._join(app, dm_client, campaign, session, "dm")
         player_socket = self._join(app, player_client, campaign, session)
         dm_socket.get_received()
         player_socket.get_received()
@@ -377,6 +381,8 @@ class TestCombatSecretFiltering:
             self, app, dm_user, player_user, dm_client, player_client):
         campaign, session, state, tokens, *_ = _arrange_secrets(
             dm_user, player_user)
+        enter_table(dm_client, campaign, session, "dm")
+        enter_table(player_client, campaign, session)
         started = self._start_combat(dm_client, campaign, session, state)
         assert {t["name"] for t in started["participants"]} >= {
             "Versteckter Drache"}
@@ -401,10 +407,9 @@ class TestCombatSecretFiltering:
             dm_user, player_user)
         dm_socket = socketio.test_client(app, flask_test_client=dm_client)
         player_socket = socketio.test_client(app, flask_test_client=player_client)
-        for sock in (dm_socket, player_socket):
+        for sock, client, mode in ((dm_socket, dm_client, "dm"), (player_socket, player_client, "player")):
             assert sock.is_connected()
-            sock.emit("session:join",
-                      {"campaign_id": campaign.id, "session_id": session.id})
+            sock.emit("session:join", table_join(client, campaign, session, mode))
             sock.get_received()
 
         self._start_combat(dm_client, campaign, session, state)
@@ -435,8 +440,7 @@ class TestPresence:
         campaign, session, *_ = _arrange_secrets(dm_user, player_user)
         dm_socket = socketio.test_client(app, flask_test_client=dm_client)
         assert dm_socket.is_connected()
-        dm_socket.emit("session:join",
-                       {"campaign_id": campaign.id, "session_id": session.id})
+        dm_socket.emit("session:join", table_join(dm_client, campaign, session, "dm"))
         events = dm_socket.get_received()
         roster = [e for e in events if e["name"] == "presence:update"]
         assert roster, "join must broadcast a presence roster"
@@ -445,8 +449,7 @@ class TestPresence:
 
         player_socket = socketio.test_client(app, flask_test_client=player_client)
         assert player_socket.is_connected()
-        player_socket.emit("session:join",
-                           {"campaign_id": campaign.id, "session_id": session.id})
+        player_socket.emit("session:join", table_join(player_client, campaign, session))
         player_socket.get_received()
         dm_events = dm_socket.get_received()
         roster = [e for e in dm_events if e["name"] == "presence:update"]
@@ -469,8 +472,7 @@ class TestDicePersistence:
         campaign, session, *_ = _arrange_secrets(dm_user, player_user)
         socket = socketio.test_client(app, flask_test_client=dm_client)
         assert socket.is_connected()
-        socket.emit("session:join",
-                    {"campaign_id": campaign.id, "session_id": session.id})
+        socket.emit("session:join", table_join(dm_client, campaign, session, "dm"))
         socket.get_received()
 
         socket.emit("roll_dice", {

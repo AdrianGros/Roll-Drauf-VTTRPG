@@ -7,6 +7,7 @@ import pytest
 from vtt import create_app
 from vtt.extensions import db, socketio
 from vtt.models import Campaign, CampaignMap, CampaignMember, GameSession, Role, User
+from tests.play_shared import enter_table, table_join
 
 
 def _login(client, username, password="Password123!"):
@@ -162,8 +163,8 @@ class TestTokenRealtime:
         assert dm_socket.is_connected()
         assert player_socket.is_connected()
 
-        dm_socket.emit("session:join", {"campaign_id": campaign_one.id, "session_id": session_one.id})
-        player_socket.emit("session:join", {"campaign_id": campaign_two.id, "session_id": session_two.id})
+        dm_socket.emit("session:join", table_join(dm_client, campaign_one, session_one, "dm"))
+        player_socket.emit("session:join", table_join(player_client, campaign_two, session_two, "player"))
         dm_socket.get_received()
         player_socket.get_received()
 
@@ -192,14 +193,21 @@ class TestTokenRealtime:
 
         outsider_socket = socketio.test_client(app, flask_test_client=outsider_client)
         assert outsider_socket.is_connected()
+        entry = outsider_client.post(
+            f"/api/play/campaigns/{campaign.id}/sessions/{session.id}/contexts",
+            json={"mode": "player", "tab": "outsider-tab-000001"},
+        )
+        assert entry.status_code == 403
         outsider_socket.emit("session:join", {"campaign_id": campaign.id, "session_id": session.id})
         events = outsider_socket.get_received()
-        assert any(event["name"] == "state:error" for event in events)
+        assert any(event["name"] == "table:context_revoked" for event in events)
+        assert not any(event["name"] == "session:joined" for event in events)
         outsider_socket.disconnect()
 
     def test_token_update_conflict_emits_state_conflict(self, app, dm_client, dm_user):
         campaign = _create_campaign(dm_user, "Conflict Campaign")
         _, session = _add_map_and_session(campaign, dm_user, "Conflict Map", "Conflict Session")
+        enter_table(dm_client, campaign, session, "dm")
 
         create_response = dm_client.post(
             f"/api/campaigns/{campaign.id}/sessions/{session.id}/tokens",
@@ -210,7 +218,7 @@ class TestTokenRealtime:
 
         dm_socket = socketio.test_client(app, flask_test_client=dm_client)
         assert dm_socket.is_connected()
-        dm_socket.emit("session:join", {"campaign_id": campaign.id, "session_id": session.id})
+        dm_socket.emit("session:join", table_join(dm_client, campaign, session, "dm"))
         dm_socket.get_received()
 
         dm_socket.emit(
@@ -231,6 +239,7 @@ class TestTokenRealtime:
     def test_token_update_requires_base_version(self, app, dm_client, dm_user):
         campaign = _create_campaign(dm_user, "Base Version Required Campaign")
         _, session = _add_map_and_session(campaign, dm_user, "Base Version Map", "Base Version Session")
+        enter_table(dm_client, campaign, session, "dm")
 
         create_response = dm_client.post(
             f"/api/campaigns/{campaign.id}/sessions/{session.id}/tokens",
@@ -241,7 +250,7 @@ class TestTokenRealtime:
 
         dm_socket = socketio.test_client(app, flask_test_client=dm_client)
         assert dm_socket.is_connected()
-        dm_socket.emit("session:join", {"campaign_id": campaign.id, "session_id": session.id})
+        dm_socket.emit("session:join", table_join(dm_client, campaign, session, "dm"))
         dm_socket.get_received()
 
         dm_socket.emit(
@@ -263,6 +272,7 @@ class TestTokenRealtime:
     def test_duplicate_client_event_id_is_deduped(self, app, dm_client, dm_user):
         campaign = _create_campaign(dm_user, "Dedup Campaign")
         _, session = _add_map_and_session(campaign, dm_user, "Dedup Map", "Dedup Session")
+        enter_table(dm_client, campaign, session, "dm")
 
         create_response = dm_client.post(
             f"/api/campaigns/{campaign.id}/sessions/{session.id}/tokens",
@@ -275,7 +285,7 @@ class TestTokenRealtime:
 
         dm_socket = socketio.test_client(app, flask_test_client=dm_client)
         assert dm_socket.is_connected()
-        dm_socket.emit("session:join", {"campaign_id": campaign.id, "session_id": session.id})
+        dm_socket.emit("session:join", table_join(dm_client, campaign, session, "dm"))
         dm_socket.get_received()
 
         update_payload = {
@@ -311,22 +321,10 @@ class TestTokenRealtime:
         dm_socket = socketio.test_client(app, flask_test_client=dm_client)
         assert dm_socket.is_connected()
 
-        dm_socket.emit("session:join", {"campaign_id": campaign_one.id, "session_id": session_one.id})
+        dm_socket.emit("session:join", table_join(dm_client, campaign_one, session_one, "dm"))
         dm_socket.get_received()
-        dm_socket.emit("session:join", {"campaign_id": campaign_two.id, "session_id": session_two.id})
+        dm_socket.emit("session:join", table_join(dm_client, campaign_two, session_two, "dm"))
         dm_socket.get_received()
-
-        dm_socket.emit(
-            "token:create",
-            {
-                "campaign_id": campaign_one.id,
-                "session_id": session_one.id,
-                "client_event_id": "switch-room-create-1",
-                "token": {"name": "Old Room Token", "x": 1, "y": 1, "token_type": "player"},
-            },
-        )
-        old_room_events = dm_socket.get_received()
-        assert not any(event["name"] == "token:created" for event in old_room_events)
 
         dm_socket.emit(
             "token:create",
@@ -339,6 +337,21 @@ class TestTokenRealtime:
         )
         new_room_events = dm_socket.get_received()
         assert any(event["name"] == "token:created" for event in new_room_events)
+
+        # The socket's table context now belongs to session two; addressing the old
+        # room is refused at the boundary and creates nothing there.
+        dm_socket.emit(
+            "token:create",
+            {
+                "campaign_id": campaign_one.id,
+                "session_id": session_one.id,
+                "client_event_id": "switch-room-create-1",
+                "token": {"name": "Old Room Token", "x": 1, "y": 1, "token_type": "player"},
+            },
+        )
+        old_room_events = dm_socket.get_received()
+        assert not any(event["name"] == "token:created" for event in old_room_events)
+        assert any(event["name"] == "table:context_revoked" for event in old_room_events)
         dm_socket.disconnect()
 
     def test_api_token_update_requires_owner_or_dm(self, dm_user, player_user, outsider_user, dm_client, player_client, outsider_client):
@@ -346,6 +359,9 @@ class TestTokenRealtime:
         _add_member(campaign, player_user)
         _add_member(campaign, outsider_user)
         _, session = _add_map_and_session(campaign, dm_user, "Owner Map", "Owner Session")
+        enter_table(player_client, campaign, session)
+        enter_table(outsider_client, campaign, session)
+        enter_table(dm_client, campaign, session, "dm")
 
         create_response = player_client.post(
             f"/api/campaigns/{campaign.id}/sessions/{session.id}/tokens",
@@ -359,6 +375,7 @@ class TestTokenRealtime:
             json={"patch": {"x": 4}},
         )
         assert forbidden.status_code == 403
+        assert forbidden.get_json().get("error") != "table_context_required"
 
         allowed = dm_client.put(
             f"/api/campaigns/{campaign.id}/sessions/{session.id}/tokens/{token_id}",

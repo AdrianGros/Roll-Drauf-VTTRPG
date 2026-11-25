@@ -7,6 +7,7 @@ import pytest
 from vtt import create_app
 from vtt.extensions import db
 from vtt.models import Campaign, CampaignMap, CampaignMember, ChatMessage, GameSession, Role, User
+from tests.play_shared import enter_table
 
 
 def _login(client, username, password="Password123!"):
@@ -123,6 +124,7 @@ class TestChatApi:
     def test_member_can_post_and_list_messages(self, dm_user, player_user, player_client):
         campaign, game_session = _create_campaign_with_session(dm_user)
         _add_member(campaign, player_user)
+        enter_table(player_client, campaign, game_session)
 
         post_response = player_client.post(
             f"/api/campaigns/{campaign.id}/sessions/{game_session.id}/chat/messages",
@@ -143,6 +145,7 @@ class TestChatApi:
     def test_chat_post_is_idempotent_with_client_event_id(self, dm_user, player_user, player_client):
         campaign, game_session = _create_campaign_with_session(dm_user)
         _add_member(campaign, player_user)
+        enter_table(player_client, campaign, game_session)
 
         first = player_client.post(
             f"/api/campaigns/{campaign.id}/sessions/{game_session.id}/chat/messages",
@@ -166,16 +169,23 @@ class TestChatApi:
             json={"action_type": "mute", "subject_user_id": player_user.id, "duration_minutes": 15},
         )
         assert mute_response.status_code == 201
+        enter_table(player_client, campaign, game_session)
 
         blocked = player_client.post(
             f"/api/campaigns/{campaign.id}/sessions/{game_session.id}/chat/messages",
             json={"content": "am I muted?"},
         )
         assert blocked.status_code == 403
+        assert blocked.get_json()["error"] == "user is muted"
 
     def test_non_member_cannot_read_chat(self, dm_user, player_user, player_client):
         campaign, game_session = _create_campaign_with_session(dm_user)
 
+        entry = player_client.post(
+            f"/api/play/campaigns/{campaign.id}/sessions/{game_session.id}/contexts",
+            json={"mode": "player", "tab": "non-member-tab-0001"},
+        )
+        assert entry.status_code == 403
         response = player_client.get(
             f"/api/campaigns/{campaign.id}/sessions/{game_session.id}/chat/messages"
         )
@@ -205,6 +215,8 @@ class TestChatVisibilityLeak:
     def test_player_never_sees_a_gm_only_roll_in_history(self, dm_user, player_user, dm_client, player_client):
         campaign, game_session = _create_campaign_with_session(dm_user)
         _add_member(campaign, player_user)
+        enter_table(player_client, campaign, game_session)
+        enter_table(dm_client, campaign, game_session, "dm")
         self._post_secret_roll(campaign, game_session, dm_user, "gm_only")
 
         as_player = player_client.get(
@@ -224,6 +236,8 @@ class TestChatVisibilityLeak:
     def test_player_sees_a_redacted_placeholder_for_a_blind_roll(self, dm_user, player_user, dm_client, player_client):
         campaign, game_session = _create_campaign_with_session(dm_user)
         _add_member(campaign, player_user)
+        enter_table(player_client, campaign, game_session)
+        enter_table(dm_client, campaign, game_session, "dm")
         self._post_secret_roll(campaign, game_session, dm_user, "blind")
 
         as_player = player_client.get(
@@ -245,6 +259,7 @@ class TestChatVisibilityLeak:
     def test_public_rolls_are_unaffected(self, dm_user, player_user, player_client):
         campaign, game_session = _create_campaign_with_session(dm_user)
         _add_member(campaign, player_user)
+        enter_table(player_client, campaign, game_session)
         self._post_secret_roll(campaign, game_session, dm_user, "public")
 
         response = player_client.get(

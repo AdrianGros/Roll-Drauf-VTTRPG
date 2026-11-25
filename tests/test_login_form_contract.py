@@ -1,5 +1,6 @@
 """Regression contracts for the visible login form states."""
 
+import re
 import hashlib
 from pathlib import Path
 
@@ -20,8 +21,10 @@ def test_login_actions_are_compact_buttons_without_redundant_prompt():
     action_block = html.split('<div class="book-auth-actions">', 1)[1].split('</div>', 1)[0]
 
     assert 'id="passwordLoginSubmitBtn"' in action_block
-    assert 'class="btn btn-primary book-auth-action" href="/signup.html">Registrieren</a>' in action_block
-    assert 'class="btn btn-primary book-auth-action" href="/forgot-password.html">Passwort vergessen</a>' in action_block
+    # Labels are wrapped in a translation span since the DE/EN catalogue (2026-11-11).
+    label = r'(?:<span data-ui-key="u_[0-9a-f]+">)?{}(?:</span>)?</a>'
+    assert re.search(r'class="btn btn-primary book-auth-action" href="/signup.html">' + label.format("Registrieren"), action_block)
+    assert re.search(r'class="btn btn-primary book-auth-action" href="/forgot-password.html">' + label.format("Passwort vergessen"), action_block)
     assert action_block.count('class="btn') == 3
     assert "Noch kein Konto?" not in action_block
     assert "Jetzt registrieren" not in action_block

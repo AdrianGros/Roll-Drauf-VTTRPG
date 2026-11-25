@@ -21,6 +21,7 @@ import pytest
 from vtt import create_app
 from vtt.extensions import db, socketio
 from vtt.models import Campaign, CampaignMap, CampaignMember, ChatMessage, GameSession, Role, TokenState, User
+from tests.play_shared import enter_table, table_join
 
 
 def _login(client, username, password="Password123!"):
@@ -148,8 +149,8 @@ class TestTableChat:
 
         dm_socket = socketio.test_client(app, flask_test_client=dm_client)
         player_socket = socketio.test_client(app, flask_test_client=player_client)
-        dm_socket.emit("session:join", {"campaign_id": campaign.id, "session_id": session.id})
-        player_socket.emit("session:join", {"campaign_id": campaign.id, "session_id": session.id})
+        dm_socket.emit("session:join", table_join(dm_client, campaign, session, "dm"))
+        player_socket.emit("session:join", table_join(player_client, campaign, session, "player"))
         dm_socket.get_received()
         player_socket.get_received()
 
@@ -186,6 +187,11 @@ class TestTableChat:
         # player_user is deliberately NOT a member here.
         _, session = _add_map_and_session(campaign, dm_user)
 
+        entry = player_client.post(
+            f"/api/play/campaigns/{campaign.id}/sessions/{session.id}/contexts",
+            json={"mode": "player", "tab": "chat-outsider-tab-01"},
+        )
+        assert entry.status_code == 403, "a non-member must not obtain a table context"
         outsider_socket = socketio.test_client(app, flask_test_client=player_client)
         outsider_socket.get_received()
         outsider_socket.emit(
@@ -193,11 +199,12 @@ class TestTableChat:
             {"campaign_id": campaign.id, "session_id": session.id, "message": "sollte nicht ankommen"},
         )
         assert ChatMessage.query.filter_by(game_session_id=session.id).count() == 0
-        errors = [e for e in outsider_socket.get_received() if e["name"] == "state:error"]
-        assert errors, "non-member chat must be rejected with state:error"
+        # Since explicit table contexts the refusal happens at the table boundary.
+        refusals = [e for e in outsider_socket.get_received() if e["name"] == "table:context_revoked"]
+        assert refusals, "non-member chat must be refused at the table boundary"
 
         dm_socket = socketio.test_client(app, flask_test_client=dm_client)
-        dm_socket.emit("session:join", {"campaign_id": campaign.id, "session_id": session.id})
+        dm_socket.emit("session:join", table_join(dm_client, campaign, session, "dm"))
         dm_socket.get_received()
         dm_socket.emit(
             "chat:message_sent",
@@ -217,6 +224,7 @@ class TestTableChat:
             )
         )
         db.session.commit()
+        enter_table(dm_client, campaign, session, "dm")
 
         response = dm_client.get(f"/api/play/campaigns/{campaign.id}/sessions/{session.id}/bootstrap")
         assert response.status_code == 200
@@ -259,6 +267,8 @@ class TestTableChat:
             )
         )
         db.session.commit()
+        enter_table(player_client, campaign, session)
+        enter_table(dm_client, campaign, session, "dm")
 
         as_player = player_client.get(f"/api/play/campaigns/{campaign.id}/sessions/{session.id}/bootstrap")
         assert as_player.status_code == 200
@@ -286,7 +296,7 @@ class TestSocketReadOnlyGating:
         _, session = _add_map_and_session(campaign, dm_user, session_status="scheduled")
 
         player_socket = socketio.test_client(app, flask_test_client=player_client)
-        player_socket.emit("session:join", {"campaign_id": campaign.id, "session_id": session.id})
+        player_socket.emit("session:join", table_join(player_client, campaign, session, "player"))
         player_socket.get_received()
 
         player_socket.emit(
@@ -309,7 +319,7 @@ class TestSocketReadOnlyGating:
         _, session = _add_map_and_session(campaign, dm_user, session_status="scheduled")
 
         dm_socket = socketio.test_client(app, flask_test_client=dm_client)
-        dm_socket.emit("session:join", {"campaign_id": campaign.id, "session_id": session.id})
+        dm_socket.emit("session:join", table_join(dm_client, campaign, session, "dm"))
         dm_socket.get_received()
 
         dm_socket.emit(
@@ -330,7 +340,7 @@ class TestSocketReadOnlyGating:
         _, session = _add_map_and_session(campaign, dm_user, session_status="in_progress")
 
         player_socket = socketio.test_client(app, flask_test_client=player_client)
-        player_socket.emit("session:join", {"campaign_id": campaign.id, "session_id": session.id})
+        player_socket.emit("session:join", table_join(player_client, campaign, session, "player"))
         player_socket.get_received()
 
         player_socket.emit(
@@ -379,8 +389,8 @@ class TestRollVisibility:
 
         dm_socket = socketio.test_client(app, flask_test_client=dm_client)
         player_socket = socketio.test_client(app, flask_test_client=player_client)
-        dm_socket.emit("session:join", {"campaign_id": campaign.id, "session_id": session.id})
-        player_socket.emit("session:join", {"campaign_id": campaign.id, "session_id": session.id})
+        dm_socket.emit("session:join", table_join(dm_client, campaign, session, "dm"))
+        player_socket.emit("session:join", table_join(player_client, campaign, session, "player"))
         dm_socket.get_received()
         player_socket.get_received()
 
@@ -408,8 +418,8 @@ class TestRollVisibility:
 
         dm_socket = socketio.test_client(app, flask_test_client=dm_client)
         player_socket = socketio.test_client(app, flask_test_client=player_client)
-        dm_socket.emit("session:join", {"campaign_id": campaign.id, "session_id": session.id})
-        player_socket.emit("session:join", {"campaign_id": campaign.id, "session_id": session.id})
+        dm_socket.emit("session:join", table_join(dm_client, campaign, session, "dm"))
+        player_socket.emit("session:join", table_join(player_client, campaign, session, "player"))
         dm_socket.get_received()
         player_socket.get_received()
 
@@ -446,8 +456,8 @@ class TestRollVisibility:
 
         dm_socket = socketio.test_client(app, flask_test_client=dm_client)
         player_socket = socketio.test_client(app, flask_test_client=player_client)
-        dm_socket.emit("session:join", {"campaign_id": campaign.id, "session_id": session.id})
-        player_socket.emit("session:join", {"campaign_id": campaign.id, "session_id": session.id})
+        dm_socket.emit("session:join", table_join(dm_client, campaign, session, "dm"))
+        player_socket.emit("session:join", table_join(player_client, campaign, session, "player"))
         dm_socket.get_received()
         player_socket.get_received()
 
@@ -474,8 +484,8 @@ class TestRollVisibility:
 
         dm_socket = socketio.test_client(app, flask_test_client=dm_client)
         player_socket = socketio.test_client(app, flask_test_client=player_client)
-        dm_socket.emit("session:join", {"campaign_id": campaign.id, "session_id": session.id})
-        player_socket.emit("session:join", {"campaign_id": campaign.id, "session_id": session.id})
+        dm_socket.emit("session:join", table_join(dm_client, campaign, session, "dm"))
+        player_socket.emit("session:join", table_join(player_client, campaign, session, "player"))
         dm_socket.get_received()
         player_socket.get_received()
 
@@ -497,7 +507,7 @@ class TestRollVisibility:
         _, session = _add_map_and_session(campaign, dm_user)
 
         dm_socket = socketio.test_client(app, flask_test_client=dm_client)
-        dm_socket.emit("session:join", {"campaign_id": campaign.id, "session_id": session.id})
+        dm_socket.emit("session:join", table_join(dm_client, campaign, session, "dm"))
         dm_socket.get_received()
 
         acks = []
@@ -527,7 +537,7 @@ class TestRollVisibility:
         _, session = _add_map_and_session(campaign, dm_user)
 
         dm_socket = socketio.test_client(app, flask_test_client=dm_client)
-        dm_socket.emit("session:join", {"campaign_id": campaign.id, "session_id": session.id})
+        dm_socket.emit("session:join", table_join(dm_client, campaign, session, "dm"))
         dm_socket.get_received()
 
         ack = dm_socket.emit(

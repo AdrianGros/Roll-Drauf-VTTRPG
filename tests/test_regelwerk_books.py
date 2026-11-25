@@ -40,8 +40,9 @@ def test_the_checked_in_book_is_valid_and_its_artifacts_are_current():
 
 def test_book_list_names_the_srd_first_and_the_own_book(client):
     books = client.get("/api/rulesets").get_json()["rulesets"]
-    assert [book["rulesetId"] for book in books] == ["srd-5.2.1-de", BOOK]
-    own = books[1]
+    # The English SRD joined the shelf on 2026-11-17 (b078540e4); the German SRD still leads.
+    assert [book["rulesetId"] for book in books] == ["srd-5.2.1-de", "srd-5.2.1-en", BOOK]
+    own = books[2]
     assert own["kind"] == "original" and own["readerUrl"] == "/regelwerk/oglan" and own["status"] == "preview"
 
 
@@ -85,7 +86,7 @@ def test_switching_the_book_off_removes_it_everywhere(app, client):
         assert client.get(path).status_code == 404
     for path in ("manifest", f"documents/{FIRST['documentId']}", "search?q=zauber", "license"):
         assert client.get(f"/api/rulesets/{BOOK}/{path}").status_code == 404
-    assert [book["rulesetId"] for book in client.get("/api/rulesets").get_json()["rulesets"]] == ["srd-5.2.1-de"]
+    assert [book["rulesetId"] for book in client.get("/api/rulesets").get_json()["rulesets"]] == ["srd-5.2.1-de", "srd-5.2.1-en"]
     assert client.get("/regelwerk").status_code == 200
 
 

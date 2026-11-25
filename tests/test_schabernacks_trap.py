@@ -6,7 +6,7 @@ pytest_plugins = ["tests.play_shared"]
 
 from vtt.extensions import db, socketio
 from vtt.models import TokenState
-from tests.play_shared import add_map, add_member, create_campaign, create_session
+from tests.play_shared import add_map, add_member, create_campaign, create_session, enter_table, table_join
 
 
 def _create_token(client, campaign_id, session_id, payload):
@@ -26,6 +26,8 @@ class TestSchabernacksTrap:
         add_member(campaign, play_player_user, "Player")
         campaign_map = add_map(campaign, play_dm_user, "Brawl Map")
         session = create_session(campaign, "Goblin Brawl Session", status="in_progress", map_id=campaign_map.id)
+        enter_table(play_dm_client, campaign, session, "dm")
+        enter_table(play_player_client, campaign, session)
 
         trap = _create_token(
             play_dm_client,
@@ -119,6 +121,8 @@ class TestSchabernacksTrap:
         add_member(campaign, play_player_user, "Player")
         campaign_map = add_map(campaign, play_dm_user, "Brawl Socket Map")
         session = create_session(campaign, "Goblin Brawl Socket Session", status="in_progress", map_id=campaign_map.id)
+        enter_table(play_dm_client, campaign, session, "dm")
+        enter_table(play_player_client, campaign, session)
 
         trap = _create_token(
             play_dm_client,
@@ -143,7 +147,7 @@ class TestSchabernacksTrap:
         monkeypatch.setattr("vtt.dice.random.randint", lambda _minimum, _maximum: 1)
         player_socket = socketio.test_client(play_player_client.application, flask_test_client=play_player_client)
         assert player_socket.is_connected()
-        player_socket.emit("session:join", {"campaign_id": campaign.id, "session_id": session.id})
+        player_socket.emit("session:join", table_join(play_player_client, campaign, session, "player"))
         player_socket.get_received()
 
         player_socket.emit(

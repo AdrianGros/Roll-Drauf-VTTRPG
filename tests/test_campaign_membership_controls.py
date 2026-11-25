@@ -7,6 +7,8 @@ import pytest
 from vtt.extensions import db, socketio
 from vtt.models import Campaign, CampaignMap, CampaignMember, Character, GameSession, ModerationAction, User
 from test_character_campaign_feedback import feedback_app, feedback_site, activate, client_for
+from types import SimpleNamespace
+from tests.play_shared import table_join
 
 
 def test_leave_revokes_membership_and_preserves_characters_and_other_campaigns(feedback_app):
@@ -84,19 +86,27 @@ def test_leave_and_kick_disconnect_all_campaign_tabs_only(feedback_app,action):
     sockets=[socketio.test_client(app,flask_test_client=player) for _ in range(3)]
     owner_socket=socketio.test_client(app,flask_test_client=dm)
     try:
-        for s in sockets[:2]+[owner_socket]:
-            s.emit('session:join',{'campaign_id':cid,'session_id':sid});assert any(e['name']=='state:snapshot' for e in s.get_received())
-        sockets[2].emit('session:join',{'campaign_id':d['private_id'],'session_id':other_sid});sockets[2].get_received()
+        # Every tab enters the table explicitly as its own tab (one table context per socket since P1).
+        seats={}
+        for s,client,mode in [(sockets[0],player,'player'),(sockets[1],player,'player'),(owner_socket,dm,'dm')]:
+            seats[s]=table_join(client,SimpleNamespace(id=cid),SimpleNamespace(id=sid),mode,new_tab=True)
+            s.emit('session:join',seats[s]);assert any(e['name']=='state:snapshot' for e in s.get_received())
+        sockets[2].emit('session:join',table_join(player,SimpleNamespace(id=d['private_id']),SimpleNamespace(id=other_sid),new_tab=True));sockets[2].get_received()
+        for client in (player,dm):  # campaign pages carry no table context
+            client.environ_base.pop('HTTP_X_VTT_CONTEXT',None);client.environ_base.pop('HTTP_X_VTT_TAB',None)
         if action=='leave': response=player.post(f'/api/campaigns/{cid}/leave')
         else: response=dm.post(f'/api/campaigns/{cid}/moderation/actions',json={'action_type':'kick','subject_user_id':d['users']['player']})
         assert response.status_code in {200,201}
         assert all(not s.is_connected() for s in sockets[:2])
         assert sockets[2].is_connected() and owner_socket.is_connected()
+        # The former member can neither obtain a new table context nor reuse an old one.
+        assert player.post(f'/api/play/campaigns/{cid}/sessions/{sid}/contexts',
+                           json={'mode':'player','tab':'former-member-tab-01'}).status_code==403
         rejoin=socketio.test_client(app,flask_test_client=player);sockets.append(rejoin)
-        rejoin.emit('session:join',{'campaign_id':cid,'session_id':sid})
+        rejoin.emit('session:join',seats[sockets[0]])
         events=rejoin.get_received()
         assert not any(e['name']=='state:snapshot' for e in events)
-        assert any(e['name']=='state:error' and e['args'][0]['code']=='forbidden' for e in events)
+        assert any(e['name']=='table:context_revoked' for e in events)
     finally:
         for s in sockets+[owner_socket]:
             if s.is_connected():s.disconnect()

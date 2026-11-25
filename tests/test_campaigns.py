@@ -7,6 +7,7 @@ import pytest
 from vtt import create_app
 from vtt.extensions import db
 from vtt.models import Campaign, CampaignMember, GameSession, InviteToken, Role, User
+from tests.play_shared import enter_table
 
 
 def _login(client, username, password="Password123!"):
@@ -513,6 +514,7 @@ class TestGameSessions:
         session = GameSession(campaign_id=campaign.id, name="Session Start", status="scheduled")
         db.session.add(session)
         db.session.commit()
+        enter_table(dm_client, campaign, session, "dm")
 
         response = dm_client.post(f"/api/campaigns/{campaign.id}/sessions/{session.id}/start")
         assert response.status_code == 200
@@ -530,6 +532,7 @@ class TestGameSessions:
         )
         db.session.add(session)
         db.session.commit()
+        enter_table(dm_client, campaign, session, "dm")
 
         response = dm_client.post(f"/api/campaigns/{campaign.id}/sessions/{session.id}/end")
         assert response.status_code == 200
@@ -543,7 +546,9 @@ class TestGameSessions:
         db.session.add_all([session_one, session_two])
         db.session.commit()
 
+        enter_table(dm_client, campaign, session_one, "dm")
         first_start = dm_client.post(f"/api/campaigns/{campaign.id}/sessions/{session_one.id}/start")
+        enter_table(dm_client, campaign, session_two, "dm")
         second_start = dm_client.post(f"/api/campaigns/{campaign.id}/sessions/{session_two.id}/start")
 
         assert first_start.status_code == 200
@@ -554,6 +559,7 @@ class TestGameSessions:
         session = GameSession(campaign_id=campaign.id, name="Session Pending", status="scheduled")
         db.session.add(session)
         db.session.commit()
+        enter_table(dm_client, campaign, session, "dm")
 
         response = dm_client.post(f"/api/campaigns/{campaign.id}/sessions/{session.id}/end")
         assert response.status_code == 409

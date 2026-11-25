@@ -26,8 +26,11 @@ def pg_calendar(monkeypatch):
     if not url:
         pytest.skip('Disposable CALENDAR_REVIEW_TEST_DB required')
     parsed = urlparse(url)
-    assert (parsed.hostname, parsed.port, parsed.path, parsed.username) == (
-        '127.0.0.1', 5432, '/calendar_review_test', 'calendar_review_test')
+    # 55495 is the gauntlet's throwaway container (tools/gauntlet.py); 5432 is the shared
+    # host instance this test was first written against.
+    assert (parsed.hostname, parsed.path, parsed.username) == (
+        '127.0.0.1', '/calendar_review_test', 'calendar_review_test')
+    assert parsed.port in (5432, 55495)
     schema = 'calendar_review_' + uuid4().hex
     admin = create_engine(url)
     with admin.begin() as conn:

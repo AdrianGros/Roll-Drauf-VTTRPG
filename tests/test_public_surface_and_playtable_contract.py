@@ -1,5 +1,7 @@
 """Emergency public-surface and Playtable empty-state contracts."""
 
+import json
+import re
 from pathlib import Path
 
 import pytest
@@ -10,6 +12,7 @@ from vtt import create_app
 REPO_ROOT = Path(__file__).resolve().parents[1]
 PLAY_TEMPLATE = REPO_ROOT / "vtt" / "templates" / "play.html"
 PLAY_UI = REPO_ROOT / "vtt" / "static" / "js" / "play-ui.js"
+DM_SURFACE = REPO_ROOT / "vtt" / "play" / "surfaces" / "dm.json"
 
 
 @pytest.fixture
@@ -115,11 +118,16 @@ def test_playtable_add_page_offers_upload_or_copy_never_a_dead_end():
     """
     template = PLAY_TEMPLATE.read_text(encoding="utf-8")
     script = PLAY_UI.read_text(encoding="utf-8")
+    # Since the Player/DM composition split (ab4e5e074, 2026-11-11) the add
+    # controls are a DM-only server fragment and must not be in the public page.
+    dm_layer_add = json.loads(DM_SURFACE.read_text(encoding="utf-8"))["layer-add"]
 
     assert 'id="layerAddStatus"' in template
     assert 'role="status"' in template
-    assert 'id="layerAddUpload"' in template
-    assert 'id="layerAddCopy"' in template
+    assert 'id="layerAddUpload"' in dm_layer_add
+    assert 'id="layerAddCopy"' in dm_layer_add
+    assert 'id="layerAddUpload"' not in template
+    assert 'id="layerAddCopy"' not in template
     assert "Alle vorhandenen Kampagnenkarten sind bereits Seiten" not in script
     assert "wird kopiert" in script
 
@@ -199,7 +207,7 @@ def test_playtable_floating_widgets_are_draggable_by_their_header():
     assert '<h3 class="widget-toggle" data-widget="layersWidget"' in template
     assert '<h3 class="widget-toggle" data-widget="turnOrderWidget"' in template
     assert '<h3 class="widget-toggle" data-widget="tokenWidget"' in template
-    assert "<h3>Token platzieren</h3>" in template
+    assert re.search(r'<h3>(?:<span data-ui-key="u_[0-9a-f]+">)?Token platzieren(?:</span>)?</h3>', template)
 
     # One shared helper (mirroring _bindWidgetToggles' shape), not four
     # bespoke drag implementations -- applied uniformly to all four ids.
@@ -414,7 +422,7 @@ def test_playtable_conditions_picker_merges_metadata_instead_of_overwriting():
     assert len([line for line in script.splitlines() if '{ id: "' in line and 'label:' in line]) == 16
 
     # Clear-all names the token and states the count, not a bare "really?".
-    assert 'window.confirm(`Alle ${current.length} Zustände von "${token.name}" entfernen?`)' in script
+    assert 'window.confirm(globalThis.VTTUi("Alle {p0} Zustände von \\"{p1}\\" entfernen?",{p0:(current.length),p1:(token.name)}))' in script
 
     # Popover is non-modal (Apply decision) -- light-dismiss + Escape, same
     # pattern as the S02 app menu, not a native <dialog>.

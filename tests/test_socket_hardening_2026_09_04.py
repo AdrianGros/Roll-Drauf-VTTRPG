@@ -20,6 +20,7 @@ from vtt import create_app
 from vtt.extensions import db, socketio
 from vtt.models import Campaign, CampaignMap, CampaignMember, GameSession, Role, User
 from vtt.socket_handlers import _RATE_LIMITS, _room_matches_base
+from tests.play_shared import table_join
 
 
 def _login(client, username, password="Password123!"):
@@ -143,8 +144,9 @@ class TestSocketRateLimiting:
 
         socket = socketio.test_client(app, flask_test_client=dm_client)
         assert socket.is_connected()
-        socket.emit("session:join", {"campaign_id": campaign.id, "session_id": session.id})
-        socket.get_received()
+        socket.emit("session:join", table_join(dm_client, campaign, session, "dm"))
+        joined = socket.get_received()
+        assert any(event["name"] == "session:joined" for event in joined), "the DM must be seated before the limit is measured"
 
         limit = _RATE_LIMITS["token:update"]
         payload = {
@@ -171,8 +173,9 @@ class TestSocketRateLimiting:
         _, session = _add_map_and_session(campaign, dm_user)
 
         socket = socketio.test_client(app, flask_test_client=dm_client)
-        socket.emit("session:join", {"campaign_id": campaign.id, "session_id": session.id})
-        socket.get_received()
+        socket.emit("session:join", table_join(dm_client, campaign, session, "dm"))
+        joined = socket.get_received()
+        assert any(event["name"] == "session:joined" for event in joined), "the DM must be seated before the limit is measured"
 
         for _ in range(5):
             socket.emit("token:update", {
@@ -216,7 +219,7 @@ class TestKickForceDisconnects:
 
         player_socket = socketio.test_client(app, flask_test_client=player_client)
         assert player_socket.is_connected()
-        player_socket.emit("session:join", {"campaign_id": campaign.id, "session_id": session.id})
+        player_socket.emit("session:join", table_join(player_client, campaign, session, "player"))
         player_socket.get_received()
 
         response = dm_client.post(
@@ -235,7 +238,7 @@ class TestKickForceDisconnects:
         _, session = _add_map_and_session(campaign, dm_user)
 
         player_socket = socketio.test_client(app, flask_test_client=player_client)
-        player_socket.emit("session:join", {"campaign_id": campaign.id, "session_id": session.id})
+        player_socket.emit("session:join", table_join(player_client, campaign, session, "player"))
         player_socket.get_received()
 
         response = dm_client.post(

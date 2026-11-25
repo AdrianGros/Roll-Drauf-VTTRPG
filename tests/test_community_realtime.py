@@ -7,6 +7,7 @@ import pytest
 from vtt import create_app
 from vtt.extensions import db, socketio
 from vtt.models import Campaign, CampaignMap, CampaignMember, GameSession, Role, User
+from tests.play_shared import enter_table, table_join
 
 
 def _login(client, username, password="Password123!"):
@@ -132,8 +133,8 @@ class TestCommunityRealtime:
         assert dm_socket.is_connected()
         assert player_socket.is_connected()
 
-        dm_socket.emit("session:join", {"campaign_id": campaign_one.id, "session_id": session_one.id})
-        player_socket.emit("session:join", {"campaign_id": campaign_two.id, "session_id": session_two.id})
+        dm_socket.emit("session:join", table_join(dm_client, campaign_one, session_one, "dm"))
+        player_socket.emit("session:join", table_join(player_client, campaign_two, session_two, "player"))
         dm_socket.get_received()
         player_socket.get_received()
 
@@ -164,11 +165,13 @@ class TestCommunityRealtime:
         player_socket.emit("mod:join", {"campaign_id": campaign.id})
         dm_socket.get_received()
         player_socket.get_received()
+        enter_table(player_client, campaign, game_session)
 
         msg_response = player_client.post(
             f"/api/campaigns/{campaign.id}/sessions/{game_session.id}/chat/messages",
             json={"content": "please moderate this"},
         )
+        assert msg_response.status_code == 201
         message_id = msg_response.get_json()["message"]["id"]
 
         report_response = player_client.post(
@@ -196,8 +199,8 @@ class TestCommunityRealtime:
         assert dm_socket.is_connected()
         assert player_socket.is_connected()
 
-        dm_socket.emit("session:join", {"campaign_id": campaign_one.id, "session_id": session_one.id})
-        player_socket.emit("session:join", {"campaign_id": campaign_two.id, "session_id": session_two.id})
+        dm_socket.emit("session:join", table_join(dm_client, campaign_one, session_one, "dm"))
+        player_socket.emit("session:join", table_join(player_client, campaign_two, session_two, "player"))
         dm_socket.get_received()
         player_socket.get_received()
 

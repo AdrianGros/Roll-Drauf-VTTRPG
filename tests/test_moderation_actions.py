@@ -7,6 +7,7 @@ import pytest
 from vtt import create_app
 from vtt.extensions import db
 from vtt.models import Campaign, CampaignMap, CampaignMember, GameSession, Role, User
+from tests.play_shared import enter_table
 
 
 def _login(client, username, password="Password123!"):
@@ -186,6 +187,7 @@ class TestModerationActions:
     def test_delete_message_action_soft_deletes_chat_message(self, dm_user, player_user, dm_client, player_client):
         campaign, game_session = _create_campaign_with_session(dm_user)
         _add_member(campaign, player_user)
+        enter_table(player_client, campaign, game_session)
 
         message_response = player_client.post(
             f"/api/campaigns/{campaign.id}/sessions/{game_session.id}/chat/messages",

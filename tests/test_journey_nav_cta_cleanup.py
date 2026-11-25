@@ -48,7 +48,7 @@ def test_non_play_routes_share_primary_spellbook_nav(path, active_label, client)
         assert '<main>' not in html
         assert '<header>' not in html
         assert 'buildRibbon(routeKey)' in runtime
-        assert 'aria-label="Buchnavigation"' in runtime
+        assert 'aria-label="${globalThis.VTTUiHTML("Buchnavigation")}"' in runtime
         assert f"'{active_label}'" in runtime
         for route in ('/dashboard', '/campaigns', '/characters'):
             assert f"href: '{route}'" in runtime

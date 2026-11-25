@@ -85,9 +85,16 @@ def create_session(campaign, name="M10 Session", status="scheduled", map_id=None
     return session
 
 
-def enter_table(client, campaign, game_session, mode="player"):
-    """Explicit table entry for legacy regression scenarios after P1."""
+def enter_table(client, campaign, game_session, mode="player", new_tab=False):
+    """Explicit table entry for legacy regression scenarios after P1.
+
+    The request carries the client's current context, as a browser tab does when it changes
+    seat (the server then retires that context). ``new_tab`` enters like a separate tab instead.
+    """
     import secrets
+    if new_tab:
+        client.environ_base.pop("HTTP_X_VTT_CONTEXT", None)
+        client.environ_base.pop("HTTP_X_VTT_TAB", None)
     tab = secrets.token_urlsafe(24)
     response = client.post(f"/api/play/campaigns/{campaign.id}/sessions/{game_session.id}/contexts",
                            json={"mode": mode, "tab": tab})
@@ -95,6 +102,13 @@ def enter_table(client, campaign, game_session, mode="player"):
     client.environ_base["HTTP_X_VTT_CONTEXT"] = response.json["token"]
     client.environ_base["HTTP_X_VTT_TAB"] = tab
     return response.json
+
+
+def table_join(client, campaign, game_session, mode="player", new_tab=False):
+    """``session:join`` payload that carries an explicitly entered table context."""
+    entry = enter_table(client, campaign, game_session, mode, new_tab)
+    return {"campaign_id": campaign.id, "session_id": game_session.id,
+            "context_token": entry["token"], "tab_id": entry["tab"]}
 
 
 def create_token(campaign, session, state, owner_user_id, name="Hero", token_type="player", x=1, y=1):

@@ -11,6 +11,7 @@ import pytest
 from vtt import create_app
 from vtt.extensions import db
 from vtt.models import Campaign, CampaignMap, CampaignMember, GameSession, Role, User
+from tests.play_shared import enter_table
 
 
 def _login(client, username, password="Password123!"):
@@ -64,6 +65,7 @@ def dm_client(app):
 
     client = app.test_client()
     _login(client, "seiten_dm")
+    enter_table(client, campaign, session, "dm")
     client.ctx = {"campaign": campaign, "session": session,
                   "world": world, "spare": spare}
     return client

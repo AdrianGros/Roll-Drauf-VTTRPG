@@ -3,7 +3,9 @@ import json
 from pathlib import Path
 import subprocess
 import pytest
-NODE='/usr/local/lib/python3.12/site-packages/playwright/driver/node'
+import playwright
+# Playwright's bundled Node, wherever this interpreter installed it (was the test image's absolute path).
+NODE=str(Path(playwright.__file__).parent/'driver'/'node')
 ROOT=Path(__file__).resolve().parents[1]
 def node(code):
     result=subprocess.run([NODE,'--input-type=module','-e',code],cwd=ROOT,text=True,capture_output=True,timeout=20)

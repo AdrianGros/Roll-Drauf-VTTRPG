@@ -2,7 +2,7 @@
 
 pytest_plugins = ["tests.play_shared"]
 
-from tests.play_shared import add_map, add_member, create_campaign, create_session
+from tests.play_shared import add_map, add_member, create_campaign, create_session, enter_table
 
 
 class TestReadyCheck:
@@ -10,6 +10,7 @@ class TestReadyCheck:
         campaign = create_campaign(play_dm_user, "Ready Block Campaign")
         campaign_map = add_map(campaign, play_dm_user, "Ready Block Map")
         session = create_session(campaign, "Ready Block Session", status="ready", map_id=campaign_map.id)
+        enter_table(play_dm_client, campaign, session, "dm")
 
         response = play_dm_client.get(f"/api/play/campaigns/{campaign.id}/sessions/{session.id}/ready-check")
         assert response.status_code == 200
@@ -22,6 +23,7 @@ class TestReadyCheck:
         add_member(campaign, play_player_user, "Player")
         campaign_map = add_map(campaign, play_dm_user, "Ready Warn Map")
         session = create_session(campaign, "Ready Warn Session", status="ready", map_id=campaign_map.id)
+        enter_table(play_dm_client, campaign, session, "dm")
 
         init_response = play_dm_client.post(
             f"/api/play/campaigns/{campaign.id}/sessions/{session.id}/scene-stack/init",

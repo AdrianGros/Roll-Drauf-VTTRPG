@@ -7,6 +7,7 @@ import pytest
 from vtt import create_app
 from vtt.extensions import db, socketio
 from vtt.models import Campaign, CampaignMap, CampaignMember, GameSession, Role, User
+from tests.play_shared import enter_table, table_join
 
 
 def _login(client, username, password="Password123!"):
@@ -143,7 +144,9 @@ class TestCombatRealtime:
         _add_active_member(campaign_one, player_user, "Player", dm_user.id)
         _add_active_member(campaign_two, player_user, "Player", dm_user.id)
 
+        enter_table(dm_client, campaign_one, session_one, "dm")
         _seed_tokens(dm_client, campaign_one.id, session_one.id)
+        enter_table(dm_client, campaign_two, session_two, "dm")
         _seed_tokens(dm_client, campaign_two.id, session_two.id)
 
         dm_socket = socketio.test_client(dm_client.application, flask_test_client=dm_client)
@@ -151,8 +154,8 @@ class TestCombatRealtime:
         assert dm_socket.is_connected()
         assert player_socket.is_connected()
 
-        dm_socket.emit("session:join", {"campaign_id": campaign_one.id, "session_id": session_one.id})
-        player_socket.emit("session:join", {"campaign_id": campaign_two.id, "session_id": session_two.id})
+        dm_socket.emit("session:join", table_join(dm_client, campaign_one, session_one, "dm"))
+        player_socket.emit("session:join", table_join(player_client, campaign_two, session_two, "player"))
         dm_socket.get_received()
         player_socket.get_received()
 
@@ -173,6 +176,7 @@ class TestCombatRealtime:
     def test_combat_turn_event_reaches_same_room_members(self, dm_user, player_user, dm_client, player_client):
         campaign, game_session = _create_campaign_with_session(dm_user, "Realtime Turn")
         _add_active_member(campaign, player_user, "Player", dm_user.id)
+        enter_table(dm_client, campaign, game_session, "dm")
         _seed_tokens(dm_client, campaign.id, game_session.id)
 
         dm_socket = socketio.test_client(dm_client.application, flask_test_client=dm_client)
@@ -180,8 +184,8 @@ class TestCombatRealtime:
         assert dm_socket.is_connected()
         assert player_socket.is_connected()
 
-        dm_socket.emit("session:join", {"campaign_id": campaign.id, "session_id": game_session.id})
-        player_socket.emit("session:join", {"campaign_id": campaign.id, "session_id": game_session.id})
+        dm_socket.emit("session:join", table_join(dm_client, campaign, game_session, "dm"))
+        player_socket.emit("session:join", table_join(player_client, campaign, game_session, "player"))
         dm_socket.get_received()
         player_socket.get_received()
 

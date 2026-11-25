@@ -2,7 +2,7 @@
 
 pytest_plugins = ["tests.play_shared"]
 
-from tests.play_shared import add_map, add_member, create_campaign, create_session
+from tests.play_shared import add_map, add_member, create_campaign, create_session, enter_table
 
 
 class TestPlayPermissions:
@@ -11,6 +11,7 @@ class TestPlayPermissions:
         add_member(campaign, play_player_user, "Player")
         campaign_map = add_map(campaign, play_dm_user, "Waiting Map")
         session = create_session(campaign, "Waiting Session", status="scheduled", map_id=campaign_map.id)
+        enter_table(play_player_client, campaign, session)
 
         response = play_player_client.get(f"/api/play/campaigns/{campaign.id}/sessions/{session.id}/bootstrap")
         assert response.status_code == 200
@@ -23,6 +24,7 @@ class TestPlayPermissions:
         add_member(campaign, play_player_user, "Player")
         campaign_map = add_map(campaign, play_dm_user, "Live Map")
         session = create_session(campaign, "Live Session", status="in_progress", map_id=campaign_map.id)
+        enter_table(play_player_client, campaign, session)
 
         response = play_player_client.get(f"/api/play/campaigns/{campaign.id}/sessions/{session.id}/bootstrap")
         assert response.status_code == 200
@@ -35,6 +37,7 @@ class TestPlayPermissions:
         add_member(campaign, play_observer_user, "Observer")
         campaign_map = add_map(campaign, play_dm_user, "Observer Map")
         session = create_session(campaign, "Observer Session", status="in_progress", map_id=campaign_map.id)
+        enter_table(play_observer_client, campaign, session)
 
         response = play_observer_client.get(f"/api/play/campaigns/{campaign.id}/sessions/{session.id}/bootstrap")
         assert response.status_code == 200
@@ -47,9 +50,11 @@ class TestPlayPermissions:
         add_member(campaign, play_player_user, "Player")
         campaign_map = add_map(campaign, play_dm_user, "Forbidden Map")
         session = create_session(campaign, "Forbidden Session", status="scheduled", map_id=campaign_map.id)
+        enter_table(play_player_client, campaign, session)
 
         response = play_player_client.post(
             f"/api/play/campaigns/{campaign.id}/sessions/{session.id}/transition",
             json={"target_state": "ready"},
         )
         assert response.status_code == 403
+        assert response.get_json().get("error") != "table_context_required"
