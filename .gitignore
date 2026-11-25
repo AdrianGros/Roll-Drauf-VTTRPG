@@ -90,3 +90,6 @@ download_*_fonts.sh
 *_ASSETS_*.md
 OPTION_*.md
 SPELLBOOK_*.md
+
+# Test gauntlet verdicts (tools/gauntlet.py) -- local state, not source.
+.gauntlet/

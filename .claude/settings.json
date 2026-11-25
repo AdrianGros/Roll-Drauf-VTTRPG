@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/admin/.venvs/vtt-gauntlet/bin/python \"$CLAUDE_PROJECT_DIR/tools/gauntlet.py\" hook-stop",
+            "timeout": 900
+          }
+        ]
+      }
+    ]
+  }
+}

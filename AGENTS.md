@@ -154,6 +154,10 @@ Custom agents in this repo:
 
 - Run the smallest relevant verification for the change
 - If verification cannot run, say why and record the gap
+- The test gauntlet (`docs/GAUNTLET.md`, owner decision 2026-11-25) is the verdict, not the
+  implementing agent: `tools/gauntlet.py --quick` while working, the full gauntlet before a
+  commit is integrated, pushed or deployed. Red means not done. Known failures change only
+  with owner approval; a test is never weakened, skipped or deleted to get green
 - For OpenAI or Codex product behavior, verify against official OpenAI docs before changing repo guidance
 
 ## Working Constraints
@@ -220,5 +224,6 @@ A task is done only when:
 
 - the current phase output is complete
 - the requested repo changes are applied
+- the full test gauntlet is green, or its red result is reported as such
 - verification status is explicit
 - remaining risks or follow-ups are clearly named

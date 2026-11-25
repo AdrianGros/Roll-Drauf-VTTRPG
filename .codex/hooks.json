@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/admin/.venvs/vtt-gauntlet/bin/python \"$(git rev-parse --show-toplevel)/tools/gauntlet.py\" hook-stop",
+            "timeout": 900
+          }
+        ]
+      }
+    ]
+  }
+}
