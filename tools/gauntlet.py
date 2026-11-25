@@ -77,13 +77,13 @@ def changed_files(base):
 
 
 def fingerprint():
-    """Identity of the relevant working state: HEAD plus every uncommitted relevant byte."""
-    digest = hashlib.sha256(git("rev-parse", "HEAD").encode())
-    digest.update(git("diff", "HEAD", "--binary", "--", *RELEVANT).encode())
-    for name in sorted(git("ls-files", "--others", "--exclude-standard", "--", *RELEVANT).split()):
+    """Identity of the relevant file contents, so committing an already judged state keeps it."""
+    digest = hashlib.sha256()
+    names = git("ls-files", "--cached", "--others", "--exclude-standard", "--", *RELEVANT).split()
+    for name in sorted(set(names)):
         path = ROOT / name
         if path.is_file():
-            digest.update(name.encode() + b"\0" + path.read_bytes())
+            digest.update(name.encode() + b"\0" + hashlib.sha256(path.read_bytes()).digest())
     return digest.hexdigest()
 
 

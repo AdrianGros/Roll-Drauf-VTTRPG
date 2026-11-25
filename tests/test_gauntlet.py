@@ -102,3 +102,24 @@ def test_lint_ratchet_tolerates_old_findings_and_refuses_new_ones(tmp_path, monk
     assert gauntlet.lint_ratchet(base, ["vtt/mod.py"]) is True
     module.write_text("import os\nimport sys\n")  # a second unused import
     assert gauntlet.lint_ratchet(base, ["vtt/mod.py"]) is False
+
+
+def test_the_fingerprint_follows_content_not_commits(tmp_path, monkeypatch):
+    repo = tmp_path / "repo"
+    (repo / "vtt").mkdir(parents=True)
+    (repo / "vtt" / "a.py").write_text("x = 1\n")
+
+    def run(*args):
+        subprocess.run(["git", *args], cwd=repo, check=True, capture_output=True)
+
+    run("init", "-q")
+    monkeypatch.setattr(gauntlet, "ROOT", repo)
+    untracked = gauntlet.fingerprint()
+    run("add", "-A")
+    run("-c", "user.email=g@t", "-c", "user.name=g", "commit", "-qm", "judged state")
+    assert gauntlet.fingerprint() == untracked
+    (repo / "vtt" / "a.py").write_text("x = 2\n")
+    assert gauntlet.fingerprint() != untracked
+    (repo / "docs.md").write_text("notes do not change the verdict\n")
+    (repo / "vtt" / "a.py").write_text("x = 1\n")
+    assert gauntlet.fingerprint() == untracked
