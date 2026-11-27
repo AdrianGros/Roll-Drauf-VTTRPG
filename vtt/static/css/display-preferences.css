@@ -73,6 +73,30 @@ html[data-vtt-theme=night] .book-cover :is(.cover-title,.cover-kicker,.cover-act
 html[data-vtt-theme=night] .book-scene-backdrop {background:linear-gradient(160deg,var(--night-ink),var(--night-panel));}
 html[data-vtt-theme=night] :is(.book-pages,.book-shell-page-stack) {background:linear-gradient(90deg,var(--night-ink),var(--night-soft) 12%,var(--night-soft) 88%,var(--night-ink));border-color:var(--night-gray);}
 html[data-vtt-theme=night] .book-back {background:linear-gradient(135deg,var(--night-edo-deep),var(--night-ink));border-color:var(--night-gray);}
+/* Phones flatten the book onto #book (book-scene.css, max-width 767px): its page edges, spine and right
+   edge follow the night .book-pages and .book-cover above, with a silver line where paper has gold.
+   Owner, 27 November: night colors reach the book itself and the background, not only menus. */
+@media (max-width: 767px) {
+  html[data-vtt-theme=night] :is(body.book-login-open,body.is-book-scene-dashboard) #book {background:linear-gradient(90deg,var(--night-ink),var(--night-soft) 12%,var(--night-soft) 88%,var(--night-ink));box-shadow:inset 0 0 0 1px var(--night-soft),inset -8px 0 14px rgba(0,0,0,.35);}
+  html[data-vtt-theme=night] :is(body.book-login-open,body.is-book-scene-dashboard) #book::before {background:linear-gradient(90deg,var(--night-edo-deep) 0 8px,var(--night-gray) 8px 12px,var(--night-ink) 12px 14px);}
+  html[data-vtt-theme=night] :is(body.book-login-open,body.is-book-scene-dashboard) #book::after {background:var(--night-ink);}
+}
+/* Night surfaces that kept parchment fills: Sumi panels with Natural text and a Gray line. */
+html[data-vtt-theme=night] #login-content .login-book-paper::after {background:radial-gradient(circle at 22% 18%,rgba(171,159,187,.08),transparent 24%);}
+html[data-vtt-theme=night] #login-content .login-book-paper::before {border-color:rgba(138,138,138,.25);}
+html[data-vtt-theme=night] :is(.login-discord-community,.sheet-identity-card,.book-page-note,.book-password-item:not(.is-met),.sc-day:not(.is-selected)) {background:var(--ui-soft);background-image:none;border-color:var(--ui-line);box-shadow:none;color:var(--ui-ink);}
+html[data-vtt-theme=night] .book-password-item.is-met {background:var(--ui-soft);border-color:var(--ui-success);color:var(--ui-success);}
+html[data-vtt-theme=night] .sc-day.is-selected {background:var(--ui-action-bg);border-color:var(--ui-accent);color:var(--ui-action-text);}
+html[data-vtt-theme=night] .sc-day.is-today {outline-color:var(--ui-accent);}
+html[data-vtt-theme=night] #login-content :is(.login-discord-community-name,.login-discord-community-copy,.login-book-welcome-title) {color:var(--ui-ink);}
+html[data-vtt-theme=night] #login-content :is(.login-discord-community-mark,.login-discord-disclaimer,.login-book-welcome-kicker,.login-book-welcome-copy,.login-book-welcome-footer) {color:var(--ui-muted);}
+html[data-vtt-theme=night] :is(.book-ledger-value,.book-page-note a) {color:var(--ui-accent);}
+html[data-vtt-theme=night] .book-dashboard-widget-tag {color:var(--ui-muted);}
+html[data-vtt-theme=night] .login-discord-directory {color:var(--ui-accent);}
+html[data-vtt-theme=night] .login-discord-tag {background:var(--ui-panel);border-color:var(--ui-line);color:var(--ui-ink);}
+html[data-vtt-theme=night] .vtt-account-profile {background:var(--ui-soft);color:var(--ui-ink);border-color:var(--ui-line);}
+html[data-vtt-theme=night] .sf-portrait-empty {background:var(--ui-soft);color:var(--ui-muted);}
+html[data-vtt-theme=night] .bookmark {background:linear-gradient(90deg,var(--night-gray),var(--night-natural) 50%,var(--night-gray));}
 /* The editor shares the book's materials and type, while its canvas remains its own document. */
 html[data-vtt-theme] .mm-app {
   --parchment:var(--ui-paper);--parchment-panel:var(--ui-panel);--parchment-deep:var(--ui-soft);--parchment-soft:var(--ui-soft);
