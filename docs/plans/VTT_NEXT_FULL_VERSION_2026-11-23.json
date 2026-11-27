@@ -574,7 +574,8 @@
       "decisions_or_inputs": [],
       "completed_subscope": [
         "Five obsolete map test assertions reconciled with delivered FV04/FV05 contracts; all affected cases pass. Full integrated release and remaining baseline work stay open.",
-        "Creator autosave click loss fixed: post-save and extras chrome renders wait while a pointer is pressed (78f565bc1); 4 held-PUT browser cases fail before/pass after; live DM Chromium1440 and Player Firefox390 journeys pass with scoped QA cleanup."
+        "Creator autosave click loss fixed: post-save and extras chrome renders wait while a pointer is pressed (78f565bc1); 4 held-PUT browser cases fail before/pass after; live DM Chromium1440 and Player Firefox390 journeys pass with scoped QA cleanup.",
+        "Table seat outside /play no longer depends on call order: a write replaces a held Player seat with a granted DM seat, a refused DM seat falls back to Player once per page (4c70a0ee6); both cases fail before/pass after; live DM combat start/end after a read and Player assignment without a prior read pass with scoped QA cleanup."
       ],
       "remaining_observations": [
         "One creator DE-site/EN-rules home-startup test exceeded the5-second assertion and passed unchanged on retry; retain timing/stability follow-up before full release.",
@@ -583,7 +584,8 @@
       ],
       "timing_discovery": "docs/DADM_DISCOVER_FV18_INTERACTION_TIMING_2026-11-24.md",
       "timing_discovery_review": "docs/proofs/fv18-interaction-timing-2026-11-24/discovery.json",
-      "creator_click_timing_monitor": "docs/DADM_DEPLOY_MONITOR_FV18_CREATOR_CLICK_TIMING_2026-11-25.md"
+      "creator_click_timing_monitor": "docs/DADM_DEPLOY_MONITOR_FV18_CREATOR_CLICK_TIMING_2026-11-25.md",
+      "table_seat_order_monitor": "docs/DADM_DEPLOY_MONITOR_TABLE_SEAT_ORDER_2026-11-27.md"
     }
   ],
   "coverage": {
@@ -1142,11 +1144,11 @@
     "A new billing system or automatic quota increases"
   ],
   "artifacts_retention": "permanent repository planning artifacts",
-  "next_step": "FV15 delivered/cleaned. FV18 creator autosave click timing delivered and live verified (78f565bc1). Next: the table-seat call-order finding (auth.js ensureTableContext outside /play), then FV03. Remaining FV18 startup/nav timing observations, language/editor/navigation/grid/geometry/assets/terrain/world/homebrew/publication and integrated checks remain in scope.",
+  "next_step": "FV18 creator autosave click timing (78f565bc1) and table seat call order outside /play (4c70a0ee6) delivered and live verified. Next: FV03 reproduction (direct entry, internal navigation, Back/Forward, delayed loading; Atlas, conversations, character archive, campaigns header at 390/1440). Remaining FV18 startup/nav timing observations, language/editor/navigation/grid/geometry/assets/terrain/world/homebrew/publication and integrated checks remain in scope.",
   "current_delivery": {
-    "source": "78f565bc17775736736af9992f82ff42f3f0fa2d",
-    "image": "sha256:49ea282c33157ca9684c1226778577d22435ae209f05db8fd2479f54b547cb38",
-    "monitor": "docs/DADM_DEPLOY_MONITOR_FV18_CREATOR_CLICK_TIMING_2026-11-25.md"
+    "source": "4c70a0ee65db286153b95da0894de9ee087aaf68",
+    "image": "sha256:db1e9e59cde53871dcfc9b3536b312efb8531e78fcec4fd51c00bac3a469eed9",
+    "monitor": "docs/DADM_DEPLOY_MONITOR_TABLE_SEAT_ORDER_2026-11-27.md"
   },
   "last_updated": "2026-11-27",
   "delivery_history": [
@@ -1184,6 +1186,11 @@
       "source": "8395527e9d7314892c965a4a943ada39ab7c5121",
       "image": "sha256:287563aeb13e38f220b197e4b702d2ee2ad82d3b0089a8a5729467c59597a7bc",
       "monitor": "docs/DADM_DEPLOY_MONITOR_FV15_CAMPAIGN_QUOTA_2026-11-24.md"
+    },
+    {
+      "source": "78f565bc17775736736af9992f82ff42f3f0fa2d",
+      "image": "sha256:49ea282c33157ca9684c1226778577d22435ae209f05db8fd2479f54b547cb38",
+      "monitor": "docs/DADM_DEPLOY_MONITOR_FV18_CREATOR_CLICK_TIMING_2026-11-25.md"
     }
   ],
   "owner_decisions": [

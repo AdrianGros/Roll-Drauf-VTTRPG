@@ -1,0 +1,1 @@
+{"status": "pass", "scope": "only the two qa_feedback_seat_ users, their QA campaign and rows they own", "removed": {"session_states": 1, "play_table_contexts": 2, "game_sessions": 2, "characters": 1, "campaign_members": 2, "campaign_maps": 1, "sessions": 2, "campaigns": 1, "users": 2}, "container_credentials_removed": true}

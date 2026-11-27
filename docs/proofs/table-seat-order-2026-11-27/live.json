@@ -1,0 +1,62 @@
+{
+  "origin": "https://vtt.roll-drauf.de",
+  "journeys": [
+    {
+      "engine": "chromium",
+      "role": "dm",
+      "width": 1440,
+      "site_language": "de",
+      "steps": [
+        {
+          "step": "read combat state",
+          "method": "GET",
+          "ok": true,
+          "error": null
+        },
+        {
+          "step": "start combat (DM only)",
+          "method": "POST",
+          "ok": true,
+          "error": null
+        },
+        {
+          "step": "read combat state again",
+          "method": "GET",
+          "ok": true,
+          "error": null
+        },
+        {
+          "step": "end combat (DM only)",
+          "method": "POST",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "browser_errors": [],
+      "status": "pass"
+    },
+    {
+      "engine": "firefox",
+      "role": "player",
+      "width": 390,
+      "site_language": "en",
+      "steps": [
+        {
+          "step": "assign own character, no prior read",
+          "method": "POST",
+          "ok": true,
+          "error": null
+        },
+        {
+          "step": "remove the assignment",
+          "method": "DELETE",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "browser_errors": [],
+      "status": "pass"
+    }
+  ],
+  "status": "pass"
+}

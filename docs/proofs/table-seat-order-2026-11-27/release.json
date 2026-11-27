@@ -1,0 +1,39 @@
+{
+  "status": "live_verified",
+  "commit": "4c70a0ee65db286153b95da0894de9ee087aaf68",
+  "image": "roll-drauf-vtt-app:table-seat-order-20261127-4c70a0ee6",
+  "image_id": "sha256:db1e9e59cde53871dcfc9b3536b312efb8531e78fcec4fd51c00bac3a469eed9",
+  "prior_image": "roll-drauf-vtt-app:table-seat-order-rollback-49ea282c3315",
+  "deployed_at": "2026-11-27T17:28:21.405801779Z",
+  "health": {
+    "now": "2026-11-27T17:28:30.685867",
+    "service": "roll_drauf_vtt",
+    "started_at": "2026-11-27T17:28:27.194724",
+    "status": "ok"
+  },
+  "baseline_source_verification": {
+    "checked": 403,
+    "mismatches": []
+  },
+  "built_source_verification": {
+    "checked": 403,
+    "mismatches": []
+  },
+  "schema_migration": {
+    "status": "pass",
+    "tables": [],
+    "previously_present": [],
+    "columns_verified": true
+  },
+  "other_services_unchanged": true,
+  "rollback_syntax_checked": true,
+  "rollback_executed": false,
+  "database_backup": {
+    "bytes": 546411,
+    "archive_readable": true,
+    "restore_exercised": false
+  },
+  "overlay_files": [
+    "vtt/static/js/auth.js"
+  ]
+}

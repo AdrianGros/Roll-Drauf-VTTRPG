@@ -8,7 +8,7 @@ Complete, integrate, deploy and verify all retained outstanding packets below as
 
 All retained outstanding packets from the two 2026-11-23 reviews, the older explicitly open feedback items, and current release-quality findings. Formerly lower-priority terrain, radial palette and curved-text requests remain in this version goal.
 
-The goal baseline is `7e0a3c859`, with evidence `8a4dca5ed`. The current live application is `78f565bc1`, image `sha256:49ea282c33157ca9684c1226778577d22435ae209f05db8fd2479f54b547cb38`. The working release name is **next full version**; no version number or deadline has been assigned. Each functional slice is delivered separately; this register preserves the full release goal.
+The goal baseline is `7e0a3c859`, with evidence `8a4dca5ed`. The current live application is `4c70a0ee6`, image `sha256:db1e9e59cde53871dcfc9b3536b312efb8531e78fcec4fd51c00bac3a469eed9`. The working release name is **next full version**; no version number or deadline has been assigned. Each functional slice is delivered separately; this register preserves the full release goal.
 
 ## Current packet progress
 
@@ -59,7 +59,7 @@ All eighteen packets below belong to the next full version. FV04 is delivered; o
 | FV15 | Campaign quota extension request | P2 | Delivered and live verified |
 | FV16 | Content provenance and publication policy | P2 | Plan and inputs needed |
 | FV17 | Identify the deferred zero percent control | P2 | Closed by owner scope decision |
-| FV18 | Integrated verification and full version release | release gate | In progress; five obsolete map assertions reconciled; creator click timing live |
+| FV18 | Integrated verification and full version release | release gate | In progress; five obsolete map assertions reconciled; creator click timing and table seat order live |
 
 ### FV01 Character module language
 
@@ -340,6 +340,8 @@ Acceptance:
 Claude returned [bounded source discovery](../DADM_DISCOVER_FV18_INTERACTION_TIMING_2026-11-24.md), with [root qualifications](../proofs/fv18-interaction-timing-2026-11-24/discovery.json). Local instrumentation and later Apply remain required; no causal fix is claimed.
 
 Creator click timing, 25–27 November: the autosave response rebuilt the step body under a pressed pointer, so the click never landed. Renders now wait until the press and its click are done (`78f565bc1`); 4 held-autosave browser cases fail before and pass after, and live DM Chromium 1440 and Player Firefox 390 journeys pass with scoped QA cleanup. See the [delivery Monitor](../DADM_DEPLOY_MONITOR_FV18_CREATOR_CLICK_TIMING_2026-11-25.md).
+
+Table seat outside the table page, 27 November: the first table request on a page fixed the seat, so a DM's write after a read got 403 and a Player's first write ("Zuordnen") asked for the DM seat and failed. A write now takes the DM seat where granted, else the Player seat (`4c70a0ee6`); live DM and Player journeys pass with scoped QA cleanup. See the [delivery Monitor](../DADM_DEPLOY_MONITOR_TABLE_SEAT_ORDER_2026-11-27.md).
 
 FV18 timing follow-ups: one quota profile-entry/nav composition click exceeded8s after DOM replacement, then passed unchanged on retry. Retain these with the existing creator startup observation.
 

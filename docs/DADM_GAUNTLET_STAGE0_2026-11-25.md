@@ -128,8 +128,9 @@ One `<link rel="icon">` line each. This ships with the next app release.
      "Zuordnen" for one's own character fails.
    - **DM, after a read on the campaign page:** a DM write such as setting the session map may
      run with the stored Player context and be refused.
-   - Status: source analysis only. Reproduce both cases in a browser before fixing; this
-     belongs with FV18.
+   - Status (2026-11-27): reproduced in a browser, fixed in `4c70a0ee6` and live verified; see
+     [the Monitor](DADM_DEPLOY_MONITOR_TABLE_SEAT_ORDER_2026-11-27.md). The call-order dependence
+     predates `78133813e`, which kept the existing read/write rule.
 2. **The calendar PostgreSQL test was written against the host instance on 127.0.0.1:5432.**
    That instance also serves other services' data. The gauntlet no longer uses it.
 3. **Admin cannot run git in the VTT repository.** `/home/admin/projects/roll-drauf-vtt/.git`
