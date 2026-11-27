@@ -1,0 +1,32 @@
+{
+  "origin": "https://vtt.roll-drauf.de",
+  "journeys": [
+    {
+      "engine": "chromium",
+      "role": "dm",
+      "width": 1440,
+      "site_language": "de",
+      "rules_language": "de",
+      "rule_text_opened_during_save": true,
+      "card_selected_during_save": true,
+      "persisted_after_reload": true,
+      "draft_version": 8,
+      "browser_errors": [],
+      "status": "pass"
+    },
+    {
+      "engine": "firefox",
+      "role": "player",
+      "width": 390,
+      "site_language": "en",
+      "rules_language": "de",
+      "rule_text_opened_during_save": true,
+      "card_selected_during_save": true,
+      "persisted_after_reload": true,
+      "draft_version": 8,
+      "browser_errors": [],
+      "status": "pass"
+    }
+  ],
+  "status": "pass"
+}

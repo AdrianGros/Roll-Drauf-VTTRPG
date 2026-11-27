@@ -1,0 +1,49 @@
+{
+  "status": "live_verified",
+  "commit": "78f565bc17775736736af9992f82ff42f3f0fa2d",
+  "image": "roll-drauf-vtt-app:fv18-creator-click-timing-20261125-78f565bc1",
+  "image_id": "sha256:49ea282c33157ca9684c1226778577d22435ae209f05db8fd2479f54b547cb38",
+  "prior_image": "roll-drauf-vtt-app:fv18-creator-click-timing-rollback-287563aeb13e",
+  "deployed_at": "2026-11-25T14:27:33.993789437Z",
+  "health": {
+    "now": "2026-11-25T14:27:42.044461",
+    "service": "roll_drauf_vtt",
+    "started_at": "2026-11-25T14:27:39.477844",
+    "status": "ok"
+  },
+  "baseline_source_verification": {
+    "checked": 403,
+    "mismatches": []
+  },
+  "built_source_verification": {
+    "checked": 403,
+    "mismatches": []
+  },
+  "schema_migration": {
+    "status": "pass",
+    "tables": [],
+    "previously_present": [],
+    "columns_verified": true
+  },
+  "other_services_unchanged": true,
+  "rollback_syntax_checked": true,
+  "rollback_executed": false,
+  "database_backup": {
+    "bytes": 545774,
+    "archive_readable": true,
+    "restore_exercised": false
+  },
+  "overlay_files": [
+    "vtt/static/js/srd-creator.js",
+    "vtt/templates/atlas.html",
+    "vtt/templates/beyond20.html",
+    "vtt/templates/conversations.html",
+    "vtt/templates/mapmaker.html",
+    "vtt/templates/party.html",
+    "vtt/templates/regelwerk-compendium.html",
+    "vtt/templates/regelwerk-en.html",
+    "vtt/templates/regelwerk.html",
+    "vtt/templates/shared-sheet.html",
+    "vtt/templates/srd-creator.html"
+  ]
+}

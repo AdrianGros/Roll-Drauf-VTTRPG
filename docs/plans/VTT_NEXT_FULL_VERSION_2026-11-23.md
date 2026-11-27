@@ -8,7 +8,7 @@ Complete, integrate, deploy and verify all retained outstanding packets below as
 
 All retained outstanding packets from the two 2026-11-23 reviews, the older explicitly open feedback items, and current release-quality findings. Formerly lower-priority terrain, radial palette and curved-text requests remain in this version goal.
 
-The goal baseline is `7e0a3c859`, with evidence `8a4dca5ed`. The current live application is `8395527e9`, image `sha256:287563aeb13e38f220b197e4b702d2ee2ad82d3b0089a8a5729467c59597a7bc`. The working release name is **next full version**; no version number or deadline has been assigned. Each functional slice is delivered separately; this register preserves the full release goal.
+The goal baseline is `7e0a3c859`, with evidence `8a4dca5ed`. The current live application is `78f565bc1`, image `sha256:49ea282c33157ca9684c1226778577d22435ae209f05db8fd2479f54b547cb38`. The working release name is **next full version**; no version number or deadline has been assigned. Each functional slice is delivered separately; this register preserves the full release goal.
 
 ## Current packet progress
 
@@ -20,7 +20,7 @@ Owner content decision, 24 November: defer unavailable rules additions (includin
 
 Owner decisions, 24 November: public AI-generated images are allowed with a required AI label and the existing rights confirmation (FV16). The unidentified older 0% report is disregarded at the owner’s instruction; FV17 closes by scope decision, without claiming a technical fix.
 
-FV04 is [delivered and live verified](../DADM_MONITOR_FULL_VERSION_LAYERS_2026-11-23.md). FV05's occupied-grid safety/new-layer workflow and reference grid, plus FV06's File-menu Escape fix, are also live; the remaining features of both packets stay open. FV01 now has a [partly delivered creator interface](../DADM_MONITOR_FV01_CREATOR_LABELS_2026-11-24.md): cataloged labels follow the rules language, with safe live switching and unchanged canonical data. The [next content slice](../DADM_DEPLOY_MONITOR_FV01_CREATOR_CONTENT_2026-11-24.md) adds 663 reviewed core/spell names,52 terms and genuine English details, with stable spell checks and live DM/Player proof. The [equipment slice](../DADM_DEPLOY_MONITOR_FV01_CREATOR_EQUIPMENT_2026-11-24.md) adds 184 reviewed equipment identities and mastery/property/coin terms (847 names/74 terms total), with live canonical armor/mastery/settings/reload proof. The [species-label slice](../DADM_DEPLOY_MONITOR_FV01_SPECIES_LABELS_2026-11-24.md) adds73 source-backed traits/options/size/type/damage labels (147 terms total), with DM/Player settings/reload proof and scoped cleanup. Option descriptions, remaining labels, validation and editor coverage stay open. Rapid autosave/click timing remains an FV18 follow-up. Unused trinket data has no current UI consumer; this does not add a trinket feature. The earlier 339-spell facet inventory remains candidate-only; actual core/spell identities now have separate reviewed source pins. [Ducky source discovery](../DADM_DISCOVER_DUCKY_ASSETS_2026-11-24.md) preserves50 original graphics candidates without image processing or generative use. The overall goal remains active.
+FV04 is [delivered and live verified](../DADM_MONITOR_FULL_VERSION_LAYERS_2026-11-23.md). FV05's occupied-grid safety/new-layer workflow and reference grid, plus FV06's File-menu Escape fix, are also live; the remaining features of both packets stay open. FV01 now has a [partly delivered creator interface](../DADM_MONITOR_FV01_CREATOR_LABELS_2026-11-24.md): cataloged labels follow the rules language, with safe live switching and unchanged canonical data. The [next content slice](../DADM_DEPLOY_MONITOR_FV01_CREATOR_CONTENT_2026-11-24.md) adds 663 reviewed core/spell names,52 terms and genuine English details, with stable spell checks and live DM/Player proof. The [equipment slice](../DADM_DEPLOY_MONITOR_FV01_CREATOR_EQUIPMENT_2026-11-24.md) adds 184 reviewed equipment identities and mastery/property/coin terms (847 names/74 terms total), with live canonical armor/mastery/settings/reload proof. The [species-label slice](../DADM_DEPLOY_MONITOR_FV01_SPECIES_LABELS_2026-11-24.md) adds73 source-backed traits/options/size/type/damage labels (147 terms total), with DM/Player settings/reload proof and scoped cleanup. Option descriptions, remaining labels, validation and editor coverage stay open. Rapid autosave/click timing is [fixed and live verified](../DADM_DEPLOY_MONITOR_FV18_CREATOR_CLICK_TIMING_2026-11-25.md) under FV18. Unused trinket data has no current UI consumer; this does not add a trinket feature. The earlier 339-spell facet inventory remains candidate-only; actual core/spell identities now have separate reviewed source pins. [Ducky source discovery](../DADM_DISCOVER_DUCKY_ASSETS_2026-11-24.md) preserves50 original graphics candidates without image processing or generative use. The overall goal remains active.
 
 FV02 [creator view clarity is delivered](../DADM_DEPLOY_MONITOR_FV02_CREATOR_VIEWS_2026-11-24.md): both starting views, same-draft switching/reload and independent language settings pass normal DM/Player journeys. Controls fit at390px; unavailable additional rules/background content closes by owner deferral, not by invented content. FV18 retains the recorded startup-timing observation.
 
@@ -59,7 +59,7 @@ All eighteen packets below belong to the next full version. FV04 is delivered; o
 | FV15 | Campaign quota extension request | P2 | Delivered and live verified |
 | FV16 | Content provenance and publication policy | P2 | Plan and inputs needed |
 | FV17 | Identify the deferred zero percent control | P2 | Closed by owner scope decision |
-| FV18 | Integrated verification and full version release | release gate | In progress; five obsolete map assertions reconciled |
+| FV18 | Integrated verification and full version release | release gate | In progress; five obsolete map assertions reconciled; creator click timing live |
 
 ### FV01 Character module language
 
@@ -339,7 +339,9 @@ Acceptance:
 
 Claude returned [bounded source discovery](../DADM_DISCOVER_FV18_INTERACTION_TIMING_2026-11-24.md), with [root qualifications](../proofs/fv18-interaction-timing-2026-11-24/discovery.json). Local instrumentation and later Apply remain required; no causal fix is claimed.
 
-FV18 timing follow-ups: rapid Firefox390 creator autosave/card/source clicks sometimes did not apply; settled label journeys pass without a cause/fix claim. One quota profile-entry/nav composition click exceeded8s after DOM replacement, then passed unchanged on retry. Retain these with the existing creator startup observation.
+Creator click timing, 25–27 November: the autosave response rebuilt the step body under a pressed pointer, so the click never landed. Renders now wait until the press and its click are done (`78f565bc1`); 4 held-autosave browser cases fail before and pass after, and live DM Chromium 1440 and Player Firefox 390 journeys pass with scoped QA cleanup. See the [delivery Monitor](../DADM_DEPLOY_MONITOR_FV18_CREATOR_CLICK_TIMING_2026-11-25.md).
+
+FV18 timing follow-ups: one quota profile-entry/nav composition click exceeded8s after DOM replacement, then passed unchanged on retry. Retain these with the existing creator startup observation.
 
 Dependencies: FV01, FV02, FV03, FV04, FV05, FV06, FV07, FV08, FV09, FV10, FV11, FV12, FV13, FV14, FV15, FV16, FV17.
 

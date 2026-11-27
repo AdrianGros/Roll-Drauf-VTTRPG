@@ -573,16 +573,17 @@
       ],
       "decisions_or_inputs": [],
       "completed_subscope": [
-        "Five obsolete map test assertions reconciled with delivered FV04/FV05 contracts; all affected cases pass. Full integrated release and remaining baseline work stay open."
+        "Five obsolete map test assertions reconciled with delivered FV04/FV05 contracts; all affected cases pass. Full integrated release and remaining baseline work stay open.",
+        "Creator autosave click loss fixed: post-save and extras chrome renders wait while a pointer is pressed (78f565bc1); 4 held-PUT browser cases fail before/pass after; live DM Chromium1440 and Player Firefox390 journeys pass with scoped QA cleanup."
       ],
       "remaining_observations": [
         "One creator DE-site/EN-rules home-startup test exceeded the5-second assertion and passed unchanged on retry; retain timing/stability follow-up before full release.",
-        "Firefox390 live creator rapid mutations were followed by a source click with no modal and a card click with no selection. Settled native label acceptance passes; investigate autosave/full-render interaction timing before full release; cause/fix not claimed.",
         "Quota browser profile-entry click detached during initial dashboard/nav composition and exceeded8s; exact unchanged retry passed. Preserve startup/nav timing follow-up rather than calling this an app fix.",
         "FV15 review retained existing inconsistencies: new headmaster NULL quota, campaign creation routes lacking quota enforcement, and differing active-vs-profile count filters. Triage before full release; request/review feature does not silently alter these contracts."
       ],
       "timing_discovery": "docs/DADM_DISCOVER_FV18_INTERACTION_TIMING_2026-11-24.md",
-      "timing_discovery_review": "docs/proofs/fv18-interaction-timing-2026-11-24/discovery.json"
+      "timing_discovery_review": "docs/proofs/fv18-interaction-timing-2026-11-24/discovery.json",
+      "creator_click_timing_monitor": "docs/DADM_DEPLOY_MONITOR_FV18_CREATOR_CLICK_TIMING_2026-11-25.md"
     }
   ],
   "coverage": {
@@ -1141,13 +1142,13 @@
     "A new billing system or automatic quota increases"
   ],
   "artifacts_retention": "permanent repository planning artifacts",
-  "next_step": "FV15 delivered/cleaned. Continue retained technical packets. FV18 timing source discovery returned from Claude; run bounded local pointer/render and nav-composition traces before its Apply. Other outstanding language/editor/navigation/grid/geometry/assets/terrain/world/homebrew/publication and integrated checks remain in scope.",
+  "next_step": "FV15 delivered/cleaned. FV18 creator autosave click timing delivered and live verified (78f565bc1). Next: the table-seat call-order finding (auth.js ensureTableContext outside /play), then FV03. Remaining FV18 startup/nav timing observations, language/editor/navigation/grid/geometry/assets/terrain/world/homebrew/publication and integrated checks remain in scope.",
   "current_delivery": {
-    "source": "8395527e9d7314892c965a4a943ada39ab7c5121",
-    "image": "sha256:287563aeb13e38f220b197e4b702d2ee2ad82d3b0089a8a5729467c59597a7bc",
-    "monitor": "docs/DADM_DEPLOY_MONITOR_FV15_CAMPAIGN_QUOTA_2026-11-24.md"
+    "source": "78f565bc17775736736af9992f82ff42f3f0fa2d",
+    "image": "sha256:49ea282c33157ca9684c1226778577d22435ae209f05db8fd2479f54b547cb38",
+    "monitor": "docs/DADM_DEPLOY_MONITOR_FV18_CREATOR_CLICK_TIMING_2026-11-25.md"
   },
-  "last_updated": "2026-11-24",
+  "last_updated": "2026-11-27",
   "delivery_history": [
     {
       "source": "207c8e9fc8a465168c23d5528836ae3c95f3a619",
@@ -1178,6 +1179,11 @@
       "source": "39c333a690eeb4e79631109291ba39fbadb314d9",
       "image": "sha256:90f953f9556008454b12df3eb158fc09117f9e4106ad8dbd7130833a6aca125c",
       "monitor": "docs/DADM_DEPLOY_MONITOR_FV02_CREATOR_VIEWS_2026-11-24.md"
+    },
+    {
+      "source": "8395527e9d7314892c965a4a943ada39ab7c5121",
+      "image": "sha256:287563aeb13e38f220b197e4b702d2ee2ad82d3b0089a8a5729467c59597a7bc",
+      "monitor": "docs/DADM_DEPLOY_MONITOR_FV15_CAMPAIGN_QUOTA_2026-11-24.md"
     }
   ],
   "owner_decisions": [
