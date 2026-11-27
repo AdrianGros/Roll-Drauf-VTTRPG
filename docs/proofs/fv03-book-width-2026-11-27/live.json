@@ -1,0 +1,108 @@
+{
+  "origin": "https://vtt.roll-drauf.de",
+  "combos": [
+    {
+      "engine": "chromium",
+      "width": 320,
+      "language": "de",
+      "theme": "paper",
+      "pages": {
+        "/dashboard": 320,
+        "/characters": 320,
+        "/campaigns": 320,
+        "/login": 320,
+        "/register": 320,
+        "/signup": 320
+      },
+      "browser_errors": [],
+      "too_wide": {},
+      "status": "pass"
+    },
+    {
+      "engine": "firefox",
+      "width": 360,
+      "language": "de",
+      "theme": "night",
+      "pages": {
+        "/dashboard": 360,
+        "/characters": 360,
+        "/campaigns": 360,
+        "/login": 360,
+        "/register": 360,
+        "/signup": 360
+      },
+      "browser_errors": [],
+      "too_wide": {},
+      "status": "pass"
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "language": "en",
+      "theme": "night",
+      "pages": {
+        "/dashboard": 390,
+        "/characters": 390,
+        "/campaigns": 390,
+        "/login": 390,
+        "/register": 390,
+        "/signup": 390
+      },
+      "browser_errors": [],
+      "too_wide": {},
+      "status": "pass"
+    },
+    {
+      "engine": "firefox",
+      "width": 390,
+      "language": "de",
+      "theme": "paper",
+      "pages": {
+        "/dashboard": 390,
+        "/characters": 390,
+        "/campaigns": 390,
+        "/login": 390,
+        "/register": 390,
+        "/signup": 390
+      },
+      "browser_errors": [],
+      "too_wide": {},
+      "status": "pass"
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "language": "de",
+      "theme": "paper",
+      "pages": {
+        "/dashboard": 1440,
+        "/characters": 1440,
+        "/campaigns": 1440,
+        "/login": 1440,
+        "/register": 1440,
+        "/signup": 1440
+      },
+      "browser_errors": [],
+      "too_wide": {},
+      "status": "pass"
+    },
+    {
+      "engine": "firefox",
+      "width": 1440,
+      "language": "en",
+      "theme": "night",
+      "pages": {
+        "/dashboard": 1440,
+        "/characters": 1440,
+        "/campaigns": 1440,
+        "/login": 1440,
+        "/register": 1440,
+        "/signup": 1440
+      },
+      "browser_errors": [],
+      "too_wide": {},
+      "status": "pass"
+    }
+  ],
+  "status": "pass"
+}

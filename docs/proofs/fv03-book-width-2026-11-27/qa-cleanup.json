@@ -1,0 +1,1 @@
+{"status": "pass", "scope": "only the qa_feedback_fv03_ user and rows it owns", "removed": {"characters": 1, "sessions": 1, "users": 1}, "container_credentials_removed": true}

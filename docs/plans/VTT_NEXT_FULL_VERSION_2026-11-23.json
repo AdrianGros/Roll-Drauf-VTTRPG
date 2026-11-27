@@ -100,7 +100,7 @@
       "id": "FV03",
       "title": "Navigation and responsive page layouts",
       "priority": "P1",
-      "status": "planned",
+      "status": "partial_delivered_verified",
       "source_refs": [
         "T2 remaining",
         "2026-11-23:N19",
@@ -115,7 +115,23 @@
         "Controls and content remain reachable without accidental horizontal overflow or canvas displacement."
       ],
       "depends_on": [],
-      "decisions_or_inputs": []
+      "decisions_or_inputs": [],
+      "delivery": {
+        "source": "4736d3399d0edc97edc1efbee2ec5a1343eb528d",
+        "image": "sha256:d83512dbb3903c0c38a2a3a38b13c7830b7effecde4578696a7eecc7757b1179",
+        "monitor": "docs/DADM_DEPLOY_MONITOR_FV03_BOOK_WIDTH_2026-11-27.md"
+      },
+      "completed_subscope": [
+        "Book pages and the login fit 320-1440 px screens without horizontal scrolling (character archive, login, register, signup overflowed by 2-128 px); live verified in six browser/width/language/palette combinations.",
+        "N20 header doubling not reproduced: direct entry, slow API, navigation and Back/Forward never showed more than one header."
+      ],
+      "remaining": [
+        "N10 map editor long dropdowns (Brave): separate native popup width from page reflow",
+        "N19 conversations/Atlas layout and typography consistency",
+        "Header navigation strip shows about one entry at 390 px beside the account box and settings button",
+        "Firefox Back/Forward from Atlas and compendium: uncaught 'The operation was aborted.'",
+        "Night palette must also recolor the book frame, parchment edges and background image (owner, 2026-11-27); low-contrast night login text"
+      ]
     },
     {
       "id": "FV04",
@@ -1144,11 +1160,11 @@
     "A new billing system or automatic quota increases"
   ],
   "artifacts_retention": "permanent repository planning artifacts",
-  "next_step": "FV18 creator autosave click timing (78f565bc1) and table seat call order outside /play (4c70a0ee6) delivered and live verified. Next: FV03 reproduction (direct entry, internal navigation, Back/Forward, delayed loading; Atlas, conversations, character archive, campaigns header at 390/1440). Remaining FV18 startup/nav timing observations, language/editor/navigation/grid/geometry/assets/terrain/world/homebrew/publication and integrated checks remain in scope.",
+  "next_step": "FV18 click timing (78f565bc1), table seat order (4c70a0ee6) and the FV03 phone-width slice (4736d3399) are live verified. Next: remaining FV03 (night palette on book/background per owner 2026-11-27, N10 dropdowns, N19 conversations/Atlas, header strip at 390 px, Firefox abort error), then the other retained packets and integrated FV18 checks.",
   "current_delivery": {
-    "source": "4c70a0ee65db286153b95da0894de9ee087aaf68",
-    "image": "sha256:db1e9e59cde53871dcfc9b3536b312efb8531e78fcec4fd51c00bac3a469eed9",
-    "monitor": "docs/DADM_DEPLOY_MONITOR_TABLE_SEAT_ORDER_2026-11-27.md"
+    "source": "4736d3399d0edc97edc1efbee2ec5a1343eb528d",
+    "image": "sha256:d83512dbb3903c0c38a2a3a38b13c7830b7effecde4578696a7eecc7757b1179",
+    "monitor": "docs/DADM_DEPLOY_MONITOR_FV03_BOOK_WIDTH_2026-11-27.md"
   },
   "last_updated": "2026-11-27",
   "delivery_history": [
@@ -1191,6 +1207,11 @@
       "source": "78f565bc17775736736af9992f82ff42f3f0fa2d",
       "image": "sha256:49ea282c33157ca9684c1226778577d22435ae209f05db8fd2479f54b547cb38",
       "monitor": "docs/DADM_DEPLOY_MONITOR_FV18_CREATOR_CLICK_TIMING_2026-11-25.md"
+    },
+    {
+      "source": "4c70a0ee65db286153b95da0894de9ee087aaf68",
+      "image": "sha256:db1e9e59cde53871dcfc9b3536b312efb8531e78fcec4fd51c00bac3a469eed9",
+      "monitor": "docs/DADM_DEPLOY_MONITOR_TABLE_SEAT_ORDER_2026-11-27.md"
     }
   ],
   "owner_decisions": [
@@ -1224,6 +1245,24 @@
       ],
       "decision": "Defer unavailable rules content from this full version; continue technical packets. This covers the unavailable English Oglan/additional character-background rules asked about, rather than dropping the technical workflows or Ducky artwork/provenance restrictions.",
       "source": "Explicit owner reply: Defer unavailable rules content; continue the technical packets."
+    },
+    {
+      "date": "2026-11-27",
+      "packets": [
+        "FV03",
+        "FV18"
+      ],
+      "decision": "Palettes are fixed: paper = purple, parchment and gold; night = dark gray, silver and purple. Green/teal is not part of the scheme.",
+      "source": "Explicit owner message after seeing teal-accent screenshots; whether the opt-in Petrol accent stays is open."
+    },
+    {
+      "date": "2026-11-27",
+      "packets": [
+        "FV03",
+        "FV18"
+      ],
+      "decision": "Night mode must apply its colors to the background image and to the book itself (frame, edges, pages), not only to menus and cards.",
+      "source": "Explicit owner message."
     }
   ],
   "asset_constraints": {

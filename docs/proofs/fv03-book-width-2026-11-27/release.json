@@ -1,0 +1,41 @@
+{
+  "status": "live_verified",
+  "commit": "4736d3399d0edc97edc1efbee2ec5a1343eb528d",
+  "image": "roll-drauf-vtt-app:fv03-book-width-20261127-4736d3399",
+  "image_id": "sha256:d83512dbb3903c0c38a2a3a38b13c7830b7effecde4578696a7eecc7757b1179",
+  "prior_image": "roll-drauf-vtt-app:fv03-book-width-rollback-db1e9e59cde5",
+  "deployed_at": "2026-11-27T18:36:47.806857409Z",
+  "health": {
+    "now": "2026-11-27T18:36:57.232473",
+    "service": "roll_drauf_vtt",
+    "started_at": "2026-11-27T18:36:53.154682",
+    "status": "ok"
+  },
+  "baseline_source_verification": {
+    "checked": 403,
+    "mismatches": []
+  },
+  "built_source_verification": {
+    "checked": 403,
+    "mismatches": []
+  },
+  "schema_migration": {
+    "status": "pass",
+    "tables": [],
+    "previously_present": [],
+    "columns_verified": true
+  },
+  "other_services_unchanged": true,
+  "rollback_syntax_checked": true,
+  "rollback_executed": false,
+  "database_backup": {
+    "bytes": 546410,
+    "archive_readable": true,
+    "restore_exercised": false
+  },
+  "overlay_files": [
+    "vtt/static/css/book-scene.css",
+    "vtt/templates/campaigns.html",
+    "vtt/templates/login.html"
+  ]
+}

@@ -8,7 +8,7 @@ Complete, integrate, deploy and verify all retained outstanding packets below as
 
 All retained outstanding packets from the two 2026-11-23 reviews, the older explicitly open feedback items, and current release-quality findings. Formerly lower-priority terrain, radial palette and curved-text requests remain in this version goal.
 
-The goal baseline is `7e0a3c859`, with evidence `8a4dca5ed`. The current live application is `4c70a0ee6`, image `sha256:db1e9e59cde53871dcfc9b3536b312efb8531e78fcec4fd51c00bac3a469eed9`. The working release name is **next full version**; no version number or deadline has been assigned. Each functional slice is delivered separately; this register preserves the full release goal.
+The goal baseline is `7e0a3c859`, with evidence `8a4dca5ed`. The current live application is `4736d3399`, image `sha256:d83512dbb3903c0c38a2a3a38b13c7830b7effecde4578696a7eecc7757b1179`. The working release name is **next full version**; no version number or deadline has been assigned. Each functional slice is delivered separately; this register preserves the full release goal.
 
 ## Current packet progress
 
@@ -44,7 +44,7 @@ All eighteen packets below belong to the next full version. FV04 is delivered; o
 | --- | --- | --- | --- |
 | FV01 | Character module language | P1 | Partly live |
 | FV02 | Creator workflow and backgrounds | P2 | Delivered live; unavailable rules additions deferred by owner |
-| FV03 | Navigation and responsive page layouts | P1 | Planned |
+| FV03 | Navigation and responsive page layouts | P1 | Partly delivered; phone-width slice live |
 | FV04 | Layer targets and editor panels | P1 | Delivered live |
 | FV05 | Reference grids snapping and tile transforms | P1 | Partly live |
 | FV06 | Brush controls colors and quick palette | P1 | Delivered live |
@@ -101,6 +101,10 @@ Acceptance:
 - Reproduce direct entry, internal navigation, Back/Forward and delayed loading; keep one header and stable page state.
 - Check Atlas, conversations, the character archive and editor selects at 390/1440 pixels in both palettes and languages; separate native dropdown width from actual document reflow.
 - Controls and content remain reachable without accidental horizontal overflow or canvas displacement.
+
+Phone-width slice, 27 November: the character archive, login, register and signup no longer scroll sideways at 320–390 px; header doubling (N20) did not reproduce. See the [delivery Monitor](../DADM_DEPLOY_MONITOR_FV03_BOOK_WIDTH_2026-11-27.md). Still open: N10 dropdowns, N19 conversations/Atlas, the narrow header strip, a Firefox Back/Forward error and the night palette on the book and background.
+
+Owner decisions, 27 November: the palettes are fixed (paper: purple, parchment, gold; night: dark gray, silver, purple; no green/teal), and night mode must also recolor the background image and the book itself, not only menus and cards.
 
 ### FV04 Layer targets and editor panels
 
