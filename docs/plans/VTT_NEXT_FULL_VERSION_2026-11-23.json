@@ -123,15 +123,17 @@
       },
       "completed_subscope": [
         "Book pages and the login fit 320-1440 px screens without horizontal scrolling (character archive, login, register, signup overflowed by 2-128 px); live verified in six browser/width/language/palette combinations.",
-        "N20 header doubling not reproduced: direct entry, slow API, navigation and Back/Forward never showed more than one header."
+        "N20 header doubling not reproduced: direct entry, slow API, navigation and Back/Forward never showed more than one header.",
+        "Night palette reaches the flattened phone book (#book edges, spine, right edge) and the remaining parchment surfaces (login Discord card, register/signup notes and password rules, calendar days, character sheet identity cards, profile button); failing night text contrasts on six pages 146 -> 4 (emoji); paper unchanged; live verified."
       ],
       "remaining": [
         "N10 map editor long dropdowns (Brave): separate native popup width from page reflow",
         "N19 conversations/Atlas layout and typography consistency",
         "Header navigation strip shows about one entry at 390 px beside the account box and settings button",
         "Firefox Back/Forward from Atlas and compendium: uncaught 'The operation was aborted.'",
-        "Night palette must also recolor the book frame, parchment edges and background image (owner, 2026-11-27); low-contrast night login text"
-      ]
+        "Night inventory covered 13 pages; scan the play table and remaining pages; owner to decide whether the opt-in Petrol accent stays"
+      ],
+      "night_surfaces_monitor": "docs/DADM_DEPLOY_MONITOR_NIGHT_BOOK_SURFACES_2026-11-27.md"
     },
     {
       "id": "FV04",
@@ -1160,11 +1162,11 @@
     "A new billing system or automatic quota increases"
   ],
   "artifacts_retention": "permanent repository planning artifacts",
-  "next_step": "FV18 click timing (78f565bc1), table seat order (4c70a0ee6) and the FV03 phone-width slice (4736d3399) are live verified. Next: remaining FV03 (night palette on book/background per owner 2026-11-27, N10 dropdowns, N19 conversations/Atlas, header strip at 390 px, Firefox abort error), then the other retained packets and integrated FV18 checks.",
+  "next_step": "Live verified today: FV18 click timing (78f565bc1), table seat order (4c70a0ee6), FV03 phone width (4736d3399), night palette on the book (641ff6419). Next: remaining FV03 (N10 dropdowns, N19 conversations/Atlas, header strip at 390 px, Firefox abort error, night scan of play table/other pages), then the other retained packets and integrated FV18 checks.",
   "current_delivery": {
-    "source": "4736d3399d0edc97edc1efbee2ec5a1343eb528d",
-    "image": "sha256:d83512dbb3903c0c38a2a3a38b13c7830b7effecde4578696a7eecc7757b1179",
-    "monitor": "docs/DADM_DEPLOY_MONITOR_FV03_BOOK_WIDTH_2026-11-27.md"
+    "source": "641ff6419d8a0eb8a6f55cf1296f818788004b7d",
+    "image": "sha256:29a5a17fd5691ade663c243791b227df03ef9d3142d0898d85a0d9c7f74778c8",
+    "monitor": "docs/DADM_DEPLOY_MONITOR_NIGHT_BOOK_SURFACES_2026-11-27.md"
   },
   "last_updated": "2026-11-27",
   "delivery_history": [
@@ -1212,6 +1214,11 @@
       "source": "4c70a0ee65db286153b95da0894de9ee087aaf68",
       "image": "sha256:db1e9e59cde53871dcfc9b3536b312efb8531e78fcec4fd51c00bac3a469eed9",
       "monitor": "docs/DADM_DEPLOY_MONITOR_TABLE_SEAT_ORDER_2026-11-27.md"
+    },
+    {
+      "source": "4736d3399d0edc97edc1efbee2ec5a1343eb528d",
+      "image": "sha256:d83512dbb3903c0c38a2a3a38b13c7830b7effecde4578696a7eecc7757b1179",
+      "monitor": "docs/DADM_DEPLOY_MONITOR_FV03_BOOK_WIDTH_2026-11-27.md"
     }
   ],
   "owner_decisions": [

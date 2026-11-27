@@ -1,0 +1,156 @@
+{
+  "origin": "https://vtt.roll-drauf.de",
+  "combos": [
+    {
+      "engine": "chromium",
+      "width": 390,
+      "pages": {
+        "/characters": {
+          "checked": [
+            "#book",
+            "#book::after",
+            "#book::before",
+            ".vtt-account-profile"
+          ],
+          "light": {},
+          "theme": "night"
+        },
+        "/campaigns": {
+          "checked": [
+            "#book",
+            "#book::after",
+            "#book::before",
+            ".sc-day:not(.is-selected):not(.is-outside)",
+            ".vtt-account-profile"
+          ],
+          "light": {},
+          "theme": "night"
+        },
+        "/login": {
+          "checked": [
+            "#book",
+            "#book::after",
+            "#book::before",
+            ".login-discord-community"
+          ],
+          "light": {},
+          "theme": "night"
+        },
+        "/signup": {
+          "checked": [
+            "#book",
+            "#book::after",
+            "#book::before",
+            ".book-page-note",
+            ".book-password-item"
+          ],
+          "light": {},
+          "theme": "night"
+        }
+      },
+      "browser_errors": [],
+      "status": "pass"
+    },
+    {
+      "engine": "firefox",
+      "width": 390,
+      "pages": {
+        "/characters": {
+          "checked": [
+            "#book",
+            "#book::after",
+            "#book::before",
+            ".vtt-account-profile"
+          ],
+          "light": {},
+          "theme": "night"
+        },
+        "/campaigns": {
+          "checked": [
+            "#book",
+            "#book::after",
+            "#book::before",
+            ".sc-day:not(.is-selected):not(.is-outside)",
+            ".vtt-account-profile"
+          ],
+          "light": {},
+          "theme": "night"
+        },
+        "/login": {
+          "checked": [
+            "#book",
+            "#book::after",
+            "#book::before",
+            ".login-discord-community"
+          ],
+          "light": {},
+          "theme": "night"
+        },
+        "/signup": {
+          "checked": [
+            "#book",
+            "#book::after",
+            "#book::before",
+            ".book-page-note",
+            ".book-password-item"
+          ],
+          "light": {},
+          "theme": "night"
+        }
+      },
+      "browser_errors": [],
+      "status": "pass"
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "pages": {
+        "/characters": {
+          "checked": [
+            "#book",
+            "#book::after",
+            "#book::before",
+            ".vtt-account-profile"
+          ],
+          "light": {},
+          "theme": "night"
+        },
+        "/campaigns": {
+          "checked": [
+            "#book",
+            "#book::after",
+            "#book::before",
+            ".sc-day:not(.is-selected):not(.is-outside)",
+            ".vtt-account-profile"
+          ],
+          "light": {},
+          "theme": "night"
+        },
+        "/login": {
+          "checked": [
+            "#book",
+            "#book::after",
+            "#book::before",
+            ".login-discord-community"
+          ],
+          "light": {},
+          "theme": "night"
+        },
+        "/signup": {
+          "checked": [
+            "#book",
+            "#book::after",
+            "#book::before",
+            ".book-page-note",
+            ".book-password-item"
+          ],
+          "light": {},
+          "theme": "night"
+        }
+      },
+      "browser_errors": [],
+      "status": "pass"
+    }
+  ],
+  "status": "pass"
+}

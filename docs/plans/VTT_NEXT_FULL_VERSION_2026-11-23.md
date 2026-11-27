@@ -8,7 +8,7 @@ Complete, integrate, deploy and verify all retained outstanding packets below as
 
 All retained outstanding packets from the two 2026-11-23 reviews, the older explicitly open feedback items, and current release-quality findings. Formerly lower-priority terrain, radial palette and curved-text requests remain in this version goal.
 
-The goal baseline is `7e0a3c859`, with evidence `8a4dca5ed`. The current live application is `4736d3399`, image `sha256:d83512dbb3903c0c38a2a3a38b13c7830b7effecde4578696a7eecc7757b1179`. The working release name is **next full version**; no version number or deadline has been assigned. Each functional slice is delivered separately; this register preserves the full release goal.
+The goal baseline is `7e0a3c859`, with evidence `8a4dca5ed`. The current live application is `641ff6419`, image `sha256:29a5a17fd5691ade663c243791b227df03ef9d3142d0898d85a0d9c7f74778c8`. The working release name is **next full version**; no version number or deadline has been assigned. Each functional slice is delivered separately; this register preserves the full release goal.
 
 ## Current packet progress
 
@@ -102,7 +102,9 @@ Acceptance:
 - Check Atlas, conversations, the character archive and editor selects at 390/1440 pixels in both palettes and languages; separate native dropdown width from actual document reflow.
 - Controls and content remain reachable without accidental horizontal overflow or canvas displacement.
 
-Phone-width slice, 27 November: the character archive, login, register and signup no longer scroll sideways at 320–390 px; header doubling (N20) did not reproduce. See the [delivery Monitor](../DADM_DEPLOY_MONITOR_FV03_BOOK_WIDTH_2026-11-27.md). Still open: N10 dropdowns, N19 conversations/Atlas, the narrow header strip, a Firefox Back/Forward error and the night palette on the book and background.
+Phone-width slice, 27 November: the character archive, login, register and signup no longer scroll sideways at 320–390 px; header doubling (N20) did not reproduce. See the [delivery Monitor](../DADM_DEPLOY_MONITOR_FV03_BOOK_WIDTH_2026-11-27.md). Still open: N10 dropdowns, N19 conversations/Atlas, the narrow header strip and a Firefox Back/Forward error.
+
+Night palette slice, 27 November: on phones the book (edges, spine, right edge) and the remaining parchment surfaces now take the night colors; failing night text contrasts on six pages drop from 146 to 4 (emoji); paper is unchanged. See the [delivery Monitor](../DADM_DEPLOY_MONITOR_NIGHT_BOOK_SURFACES_2026-11-27.md). The play table and pages outside the 13 inventoried are still to be scanned.
 
 Owner decisions, 27 November: the palettes are fixed (paper: purple, parchment, gold; night: dark gray, silver, purple; no green/teal), and night mode must also recolor the background image and the book itself, not only menus and cards.
 
