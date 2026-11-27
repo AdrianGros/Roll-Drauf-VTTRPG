@@ -500,6 +500,15 @@
                 padding: 10px 14px;
                 font-size: 14px;
             }
+
+            /* Three columns broke "Registrieren" mid-word: sign-in spans the row. */
+            .book-auth-actions {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .book-auth-actions > :first-child {
+                grid-column: 1 / -1;
+            }
         }
     </style>
     <!-- Spellbook Theme -->

@@ -314,6 +314,13 @@
     min-height: calc(100% - (var(--book-shell-pad) * 2));
 }
 
+/* The book's grid and flex frame shrinks to the viewport instead of growing to its widest
+   unbreakable content; on a phone the character archive and the login were wider than the screen. */
+#book-dashboard-scene :is(.book-dashboard-page, .book-spread-shell, .book-spread-page, .book-spread-page-body) {
+    min-width: 0;
+    max-width: 100%;
+}
+
 .book-dashboard-page.book-focus-page .book-shell-frame,
 .book-dashboard-page.book-workspace-page .book-shell-frame {
     padding: 0;
@@ -1599,6 +1606,7 @@ body.is-book-scene-dashboard #book {
 #login-content .login-book-spread {
     position: relative;
     width: 100%;
+    min-width: 0; /* a narrow #login-content grid would grow to the widest content (phones) */
     height: auto;
     min-height: 100%;
     display: flex;
@@ -1724,6 +1732,7 @@ body.is-book-scene-dashboard #book {
 
 #login-content .login-book-paper--welcome {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
     align-content: center;
     gap: clamp(14px, 2vw, 22px);
@@ -2069,6 +2078,11 @@ body.is-book-scene-dashboard #book {
 
     #login-content .login-book-paper {
         padding: 22px 18px;
+    }
+
+    /* Below about 440px the two notes and the Regelwerk button no longer fit on one row. */
+    #login-content .login-book-welcome-footer {
+        flex-wrap: wrap;
     }
 
     .book-home-hero,
