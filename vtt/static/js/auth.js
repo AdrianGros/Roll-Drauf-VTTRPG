@@ -143,7 +143,8 @@ class Auth {
         const table = String(url).match(/^\/api\/(?:play\/)?campaigns\/(\d+)\/sessions\/(\d+)(?:\/|$)/);
         if (table && !String(url).endsWith('/contexts')) {
             // On the table page, re-enter the seat this person last chose there (null: remembered
-            // seat, else Player); elsewhere reads sit as Player and writes ask for the DM seat.
+            // seat, else Player). Elsewhere a read uses any seat this tab holds (else Player) and a
+            // write takes the DM seat where the server grants it, else the Player seat.
             await this.ensureTableContext(Number(table[1]), Number(table[2]),
                 /\/play(?:\.html)?$/.test(window.location.pathname) ? null
                     : /^(GET|HEAD)$/i.test(method) ? 'player' : 'dm');
@@ -224,15 +225,26 @@ class Auth {
         } catch (_) { return null; }
     }
 
+    // Tables where this page was refused the DM seat, so that each write does not ask again.
+    static dmSeatRefused = new Set();
+
+    // The seat this tab already holds serves, else: mode null takes the seat remembered for this
+    // table, 'player' the Player seat. Unforced 'dm' (a write outside the table) also replaces a
+    // held Player seat with the DM seat where the server grants it. Forced: exactly that seat.
     static async ensureTableContext(campaignId, sessionId, mode = null, force = false) {
         const remembered = mode ? null : this.rememberedTableSeat(campaignId, sessionId);
+        const table = `${campaignId}.${sessionId}`;
+        const preferDm = mode === 'dm' && !force && !this.dmSeatRefused.has(table);
+        if (mode === 'dm' && !force && !preferDm) mode = 'player';
         mode = mode || remembered || 'player';
-        const key = `vtt.table.context.v1.${campaignId}.${sessionId}`;
+        const key = `vtt.table.context.v1.${table}`;
         let saved = window.VTTTableContext;
         if (!saved || saved.campaignId !== campaignId || saved.sessionId !== sessionId) {
             try { saved = JSON.parse(sessionStorage.getItem(key) || 'null'); } catch (_) { saved = null; }
         }
-        if (saved && !force) {
+        // Before, the first table request on a page fixed the seat: a DM whose page read first
+        // could not write, and a Player whose page wrote first asked for the DM seat and failed.
+        if (saved && !force && (!preferDm || saved.mode === 'dm')) {
             window.VTTTableContext = saved;
             return saved;
         }
@@ -242,9 +254,18 @@ class Auth {
         try {
             entry = await this.makeAuthRequest(url, 'POST', {mode, tab});
         } catch (error) {
-            if (remembered !== 'dm') throw error;
-            // The remembered DM seat is no longer granted: forget it and sit as Player.
-            this.rememberTableSeat(campaignId, sessionId, null);
+            if (remembered === 'dm') {
+                // The remembered DM seat is no longer granted: forget it and sit as Player.
+                this.rememberTableSeat(campaignId, sessionId, null);
+            } else if (preferDm && error.status === 403) {
+                this.dmSeatRefused.add(table);
+                if (saved) {
+                    window.VTTTableContext = saved;
+                    return saved;
+                }
+            } else {
+                throw error;
+            }
             entry = await this.makeAuthRequest(url, 'POST', {mode: 'player', tab});
         }
         const context = {...entry, campaignId, sessionId};
