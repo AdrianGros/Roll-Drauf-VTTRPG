@@ -1,0 +1,27 @@
+{
+  "status": "pass",
+  "source": "ec390f2cb75eefaaead7d4c23d1c34fdfbabd716",
+  "image_id": "sha256:2f91b4f62ce46fcfe69c9872faf4b1366a1275cb05f4ab39086ccd1f1f4f8334",
+  "public_navigation_status": 200,
+  "navigation_sha256": "67d951b7d393697036bfb4b86ce2a05714a213f06e6a16828c6c3a6ff6c77d0a",
+  "source_verification": {
+    "checked": 403,
+    "mismatches": []
+  },
+  "legacy_backups_absent": true,
+  "other_services_unchanged": true,
+  "rollback": "/srv/migration/2026-11-30/fv03-memo-body/ec390f2cb/rollback.sh",
+  "rollback_syntax_checked": true,
+  "rollback_executed": false,
+  "database_backup": {
+    "bytes": 546410,
+    "archive_readable": true,
+    "restore_exercised": false
+  },
+  "schema": {
+    "status": "pass",
+    "tables": [],
+    "previously_present": [],
+    "columns_verified": true
+  }
+}

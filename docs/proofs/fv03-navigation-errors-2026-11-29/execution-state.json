@@ -8,8 +8,8 @@
     "relevant_source_frozen_until_baseline_run_ends": false
   },
   "live": {
-    "source": "641ff6419d8a0eb8a6f55cf1296f818788004b7d",
-    "image": "sha256:29a5a17fd5691ade663c243791b227df03ef9d3142d0898d85a0d9c7f74778c8",
+    "source": "ec390f2cb75eefaaead7d4c23d1c34fdfbabd716",
+    "image": "sha256:2f91b4f62ce46fcfe69c9872faf4b1366a1275cb05f4ab39086ccd1f1f4f8334",
     "old_nov24_trace": "Superseded: creator click loss already fixed/live verified by Claude25\u201327Nov. Keep later seat/width/night deliveries.",
     "qa_data_pending": false
   },
@@ -179,7 +179,7 @@
     "docs/DADM_APPLY_FV03_MEMO_RESPONSE_ERRORS_2026-11-29.md",
     "docs/DADM_DISCOVER_FV03_HISTORY_AUTH_SETTLEMENT_2026-11-29.md"
   ],
-  "current_phase": "30Nov05:28UTC full green on frozen506877f3; ready for commit/push/nav-only release and normal live journeys",
+  "current_phase": "30Nov: ec390f2cb pushed/live;4normalPlayer/DM Chromium/Firefox390/1440 DE/EN paper/night journeys pass; publicnavhash checked; only2syntheticusers/ownedrows and privatecredentials removed. Bounded memo slice delivered;FV03/FV18remainopen.",
   "verification": {
     "red_before": "4 expected failures; provisional Account/Konto never settles to existing Guest/Gast fallback",
     "worker_initial": "10 passed,426.47s,Python3.12.3,older worker source96f",

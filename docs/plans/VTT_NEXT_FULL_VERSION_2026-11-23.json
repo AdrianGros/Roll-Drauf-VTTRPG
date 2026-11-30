@@ -67,7 +67,12 @@
       },
       "content_apply": "docs/DADM_APPLY_FV01_CREATOR_CONTENT_2026-11-24.md",
       "equipment_apply": "docs/DADM_APPLY_FV01_CREATOR_EQUIPMENT_2026-11-24.md",
-      "species_apply": "docs/DADM_APPLY_FV01_SPECIES_LABELS_2026-11-24.md"
+      "species_apply": "docs/DADM_APPLY_FV01_SPECIES_LABELS_2026-11-24.md",
+      "candidate": {
+        "status": "worker only, not integrated/committed/deployed; builder/API6passed, browser checks running",
+        "apply": "docs/DADM_APPLY_FV01_SPECIES_DESCRIPTIONS_2026-11-30.md",
+        "scope": "6 exact English source Level1 cells,847names147terms64pins unchanged; editor/validation remain separate"
+      }
     },
     {
       "id": "FV02",
@@ -124,16 +129,22 @@
       "completed_subscope": [
         "Book pages and the login fit 320-1440 px screens without horizontal scrolling (character archive, login, register, signup overflowed by 2-128 px); live verified in six browser/width/language/palette combinations.",
         "N20 header doubling not reproduced: direct entry, slow API, navigation and Back/Forward never showed more than one header.",
-        "Night palette reaches the flattened phone book (#book edges, spine, right edge) and the remaining parchment surfaces (login Discord card, register/signup notes and password rules, calendar days, character sheet identity cards, profile button); failing night text contrasts on six pages 146 -> 4 (emoji); paper unchanged; live verified."
+        "Night palette reaches the flattened phone book (#book edges, spine, right edge) and the remaining parchment surfaces (login Discord card, register/signup notes and password rules, calendar days, character sheet identity cards, profile button); failing night text contrasts on six pages 146 -> 4 (emoji); paper unchanged; live verified.",
+        "Optional account memo body rejection handled inside existing catch; no global suppression or auth change. ec390f2cb live verified in4 Player/DM Chromium/Firefox390/1440 DE/EN paper/night journeys, profile/history/reload/direct entry, publichash and scoped QA cleanup. Controlled body rejection red before;69focused auth/browser cases and finalfull gauntlet green against unchanged55approved baseline failures."
       ],
       "remaining": [
         "N10 map editor long dropdowns (Brave): separate native popup width from page reflow",
         "N19 conversations/Atlas layout and typography consistency",
         "Header navigation strip shows about one entry at 390 px beside the account box and settings button",
-        "Firefox Back/Forward from Atlas and compendium: uncaught 'The operation was aborted.'",
-        "Night inventory covered 13 pages; scan the play table and remaining pages; owner to decide whether the opt-in Petrol accent stays"
+        "Night inventory covered 13 pages; scan the play table and remaining pages; owner to decide whether the opt-in Petrol accent stays",
+        "Separate rapid-history login detour remains unproven/unattributed; the memo fix closes only demonstrated body-read rejection, not every historical abort report."
       ],
-      "night_surfaces_monitor": "docs/DADM_DEPLOY_MONITOR_NIGHT_BOOK_SURFACES_2026-11-27.md"
+      "night_surfaces_monitor": "docs/DADM_DEPLOY_MONITOR_NIGHT_BOOK_SURFACES_2026-11-27.md",
+      "memo_response_errors_delivery": {
+        "source": "ec390f2cb75eefaaead7d4c23d1c34fdfbabd716",
+        "image": "sha256:2f91b4f62ce46fcfe69c9872faf4b1366a1275cb05f4ab39086ccd1f1f4f8334",
+        "monitor": "docs/DADM_DEPLOY_MONITOR_FV03_MEMO_RESPONSE_ERRORS_2026-11-30.md"
+      }
     },
     {
       "id": "FV04",
@@ -208,7 +219,13 @@
       "completed_subscope": [
         "Occupied-grid movement refused with explicit new empty layer/Undo",
         "Reference grid retained across tools independently of snapping"
-      ]
+      ],
+      "candidate": {
+        "status": "reviewed worker only, not integrated/committed/deployed",
+        "apply": "docs/DADM_APPLY_FV05_NUMERIC_GRID_2026-11-29.md",
+        "scope": "numeric8-256px controls, synchronized presets and occupied-layer safety; no format/snap/rotation change",
+        "pending_owner_question": "N04 stamps/place symbols13centres+intersections or25half-grid points; no reply yet; no dependent implementation"
+      }
     },
     {
       "id": "FV06",
@@ -593,12 +610,15 @@
       "completed_subscope": [
         "Five obsolete map test assertions reconciled with delivered FV04/FV05 contracts; all affected cases pass. Full integrated release and remaining baseline work stay open.",
         "Creator autosave click loss fixed: post-save and extras chrome renders wait while a pointer is pressed (78f565bc1); 4 held-PUT browser cases fail before/pass after; live DM Chromium1440 and Player Firefox390 journeys pass with scoped QA cleanup.",
-        "Table seat outside /play no longer depends on call order: a write replaces a held Player seat with a granted DM seat, a refused DM seat falls back to Player once per page (4c70a0ee6); both cases fail before/pass after; live DM combat start/end after a read and Player assignment without a prior read pass with scoped QA cleanup."
+        "Table seat outside /play no longer depends on call order: a write replaces a held Player seat with a granted DM seat, a refused DM seat falls back to Player once per page (4c70a0ee6); both cases fail before/pass after; live DM combat start/end after a read and Player assignment without a prior read pass with scoped QA cleanup.",
+        "Collection-time malformed-auth test data corrected to one execution anchor, preserving13cases and asserting exact reasons; no production auth change. Fresh default full green on506877f3 after59auth+10memo quick cases; unchanged55approved known failures. Navigation release live verified and QA cleaned."
       ],
       "remaining_observations": [
         "One creator DE-site/EN-rules home-startup test exceeded the5-second assertion and passed unchanged on retry; retain timing/stability follow-up before full release.",
         "Quota browser profile-entry click detached during initial dashboard/nav composition and exceeded8s; exact unchanged retry passed. Preserve startup/nav timing follow-up rather than calling this an app fix.",
-        "FV15 review retained existing inconsistencies: new headmaster NULL quota, campaign creation routes lacking quota enforcement, and differing active-vs-profile count filters. Triage before full release; request/review feature does not silently alter these contracts."
+        "FV15 review retained existing inconsistencies: new headmaster NULL quota, campaign creation routes lacking quota enforcement, and differing active-vs-profile count filters. Triage before full release; request/review feature does not silently alter these contracts.",
+        "T25 concurrency failed once in a full run, passed unchanged isolated35.64s and subsequent full; original traceback unavailable. Queue receive order hypothesis independently demonstrated, historical cause unconfirmed; no test/source/timeout/known-list changes or claimed fix.",
+        "FV05 numeric candidate20 targeted cases covered across19initial passes and one unchanged retry after20s fixture startup timeout before feature assertions; final modern-source checks still required."
       ],
       "timing_discovery": "docs/DADM_DISCOVER_FV18_INTERACTION_TIMING_2026-11-24.md",
       "timing_discovery_review": "docs/proofs/fv18-interaction-timing-2026-11-24/discovery.json",
@@ -1162,13 +1182,13 @@
     "A new billing system or automatic quota increases"
   ],
   "artifacts_retention": "permanent repository planning artifacts",
-  "next_step": "Live verified today: FV18 click timing (78f565bc1), table seat order (4c70a0ee6), FV03 phone width (4736d3399), night palette on the book (641ff6419). Next: remaining FV03 (N10 dropdowns, N19 conversations/Atlas, header strip at 390 px, Firefox abort error, night scan of play table/other pages), then the other retained packets and integrated FV18 checks.",
+  "next_step": "Deliver FV05 numeric tile-grid candidate after modern-source/browser/quick/full/live gates, then FV01 six source-backed species descriptions. Continue other retained technical packets; pending N04 snap-pattern reply gates only that snap change. FV03 rapid-history redirect/layout/night inventory and FV18 historicalT25/startup stability remain open.",
   "current_delivery": {
-    "source": "641ff6419d8a0eb8a6f55cf1296f818788004b7d",
-    "image": "sha256:29a5a17fd5691ade663c243791b227df03ef9d3142d0898d85a0d9c7f74778c8",
-    "monitor": "docs/DADM_DEPLOY_MONITOR_NIGHT_BOOK_SURFACES_2026-11-27.md"
+    "source": "ec390f2cb75eefaaead7d4c23d1c34fdfbabd716",
+    "image": "sha256:2f91b4f62ce46fcfe69c9872faf4b1366a1275cb05f4ab39086ccd1f1f4f8334",
+    "monitor": "docs/DADM_DEPLOY_MONITOR_FV03_MEMO_RESPONSE_ERRORS_2026-11-30.md"
   },
-  "last_updated": "2026-11-27",
+  "last_updated": "2026-11-30",
   "delivery_history": [
     {
       "source": "207c8e9fc8a465168c23d5528836ae3c95f3a619",
@@ -1219,6 +1239,11 @@
       "source": "4736d3399d0edc97edc1efbee2ec5a1343eb528d",
       "image": "sha256:d83512dbb3903c0c38a2a3a38b13c7830b7effecde4578696a7eecc7757b1179",
       "monitor": "docs/DADM_DEPLOY_MONITOR_FV03_BOOK_WIDTH_2026-11-27.md"
+    },
+    {
+      "source": "641ff6419d8a0eb8a6f55cf1296f818788004b7d",
+      "image": "sha256:29a5a17fd5691ade663c243791b227df03ef9d3142d0898d85a0d9c7f74778c8",
+      "monitor": "docs/DADM_DEPLOY_MONITOR_NIGHT_BOOK_SURFACES_2026-11-27.md"
     }
   ],
   "owner_decisions": [
@@ -1278,5 +1303,39 @@
     "source": "RD Team Discord",
     "preserve_originals": true,
     "rights_rule": "AI labeling or a generic rights checkbox does not grant generative rights to Ducky artwork."
+  },
+  "progress": {
+    "delivered_packets": [
+      "FV02",
+      "FV04",
+      "FV06",
+      "FV07",
+      "FV08",
+      "FV15"
+    ],
+    "owner_scope_closed": [
+      "FV17"
+    ],
+    "partial_packets": [
+      "FV01",
+      "FV03",
+      "FV05"
+    ],
+    "open_packets": [
+      "FV09",
+      "FV10",
+      "FV11",
+      "FV12",
+      "FV13",
+      "FV14",
+      "FV16"
+    ],
+    "release_gate": "FV18 ongoing; packet counts do not estimate weighted engineering completion"
+  },
+  "independent_claude_current": {
+    "actor": "real Claude Code existing subscription, file-only tools, no API/extra usage/provider fallback",
+    "worktree": "/home/admin/projects/roll-drauf-vtt-fv05-discovery-20261129",
+    "current": "FV09 source-only consumer inventory; no app/test edits, no commands/production/artwork access",
+    "report": "docs/DADM_DISCOVER_FV09_LINE_TEXT_CONSUMERS_2026-11-30.md"
   }
 }

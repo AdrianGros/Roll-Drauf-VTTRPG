@@ -1,0 +1,207 @@
+{
+  "origin": "https://vtt.roll-drauf.de",
+  "status": "pass",
+  "combos": [
+    {
+      "engine": "chromium",
+      "width": 390,
+      "language": "de",
+      "theme": "night",
+      "accent": "default",
+      "role": "player",
+      "status": "pass",
+      "visits": [
+        {
+          "kind": "pointer",
+          "path": "/atlas"
+        },
+        {
+          "kind": "pointer",
+          "path": "/conversations"
+        },
+        {
+          "kind": "pointer",
+          "path": "/regelwerk/compendium"
+        },
+        {
+          "kind": "back",
+          "path": "/conversations"
+        },
+        {
+          "kind": "back",
+          "path": "/atlas"
+        },
+        {
+          "kind": "forward",
+          "path": "/conversations"
+        },
+        {
+          "kind": "forward",
+          "path": "/regelwerk/compendium"
+        },
+        {
+          "kind": "reload",
+          "path": "/regelwerk/compendium"
+        },
+        {
+          "kind": "direct",
+          "path": "/atlas"
+        }
+      ],
+      "profile": "own synthetic account; zero counts",
+      "auth_status": 200,
+      "browser_errors": []
+    },
+    {
+      "engine": "firefox",
+      "width": 1440,
+      "language": "en",
+      "theme": "paper",
+      "accent": "default",
+      "role": "dm",
+      "status": "pass",
+      "visits": [
+        {
+          "kind": "pointer",
+          "path": "/atlas"
+        },
+        {
+          "kind": "pointer",
+          "path": "/conversations"
+        },
+        {
+          "kind": "pointer",
+          "path": "/regelwerk/compendium"
+        },
+        {
+          "kind": "back",
+          "path": "/conversations"
+        },
+        {
+          "kind": "back",
+          "path": "/atlas"
+        },
+        {
+          "kind": "forward",
+          "path": "/conversations"
+        },
+        {
+          "kind": "forward",
+          "path": "/regelwerk/compendium"
+        },
+        {
+          "kind": "reload",
+          "path": "/regelwerk/compendium"
+        },
+        {
+          "kind": "direct",
+          "path": "/atlas"
+        }
+      ],
+      "profile": "own synthetic account; zero counts",
+      "auth_status": 200,
+      "browser_errors": []
+    },
+    {
+      "engine": "firefox",
+      "width": 390,
+      "language": "en",
+      "theme": "night",
+      "accent": "default",
+      "role": "player",
+      "status": "pass",
+      "visits": [
+        {
+          "kind": "pointer",
+          "path": "/atlas"
+        },
+        {
+          "kind": "pointer",
+          "path": "/conversations"
+        },
+        {
+          "kind": "pointer",
+          "path": "/regelwerk/compendium"
+        },
+        {
+          "kind": "back",
+          "path": "/conversations"
+        },
+        {
+          "kind": "back",
+          "path": "/atlas"
+        },
+        {
+          "kind": "forward",
+          "path": "/conversations"
+        },
+        {
+          "kind": "forward",
+          "path": "/regelwerk/compendium"
+        },
+        {
+          "kind": "reload",
+          "path": "/regelwerk/compendium"
+        },
+        {
+          "kind": "direct",
+          "path": "/atlas"
+        }
+      ],
+      "profile": "own synthetic account; zero counts",
+      "auth_status": 200,
+      "browser_errors": []
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "language": "de",
+      "theme": "paper",
+      "accent": "default",
+      "role": "dm",
+      "status": "pass",
+      "visits": [
+        {
+          "kind": "pointer",
+          "path": "/atlas"
+        },
+        {
+          "kind": "pointer",
+          "path": "/conversations"
+        },
+        {
+          "kind": "pointer",
+          "path": "/regelwerk/compendium"
+        },
+        {
+          "kind": "back",
+          "path": "/conversations"
+        },
+        {
+          "kind": "back",
+          "path": "/atlas"
+        },
+        {
+          "kind": "forward",
+          "path": "/conversations"
+        },
+        {
+          "kind": "forward",
+          "path": "/regelwerk/compendium"
+        },
+        {
+          "kind": "reload",
+          "path": "/regelwerk/compendium"
+        },
+        {
+          "kind": "direct",
+          "path": "/atlas"
+        }
+      ],
+      "profile": "own synthetic account; zero counts",
+      "auth_status": 200,
+      "browser_errors": []
+    }
+  ],
+  "response_mutation": false
+}
