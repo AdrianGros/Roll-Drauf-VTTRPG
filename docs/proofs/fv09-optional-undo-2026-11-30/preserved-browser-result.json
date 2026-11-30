@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "scope": "five unchanged original node/curve/name/join/font/rotation browser checks; workeronly",
+  "checks": [
+    "tests/test_feedback_b05_browser.py::test_nameless_pin_curve_nodes_and_roundtrip_match_server",
+    "tests/test_review_maps_browser.py::test_named_paths_connect_only_by_explicit_action",
+    "tests/test_review_maps_browser.py::test_label_family_is_separate_from_style_and_roundtrips",
+    "tests/test_fv07_fv08_mapmaker_browser.py::test_rotation_presets_store_the_same_value_as_the_slider",
+    "tests/test_fv07_fv08_mapmaker_browser.py::test_node_mode_drag_return_and_pinch_do_not_add_accidental_nodes"
+  ],
+  "log": "/tmp/fv09-optional-undo-preserved-browser-20261130.log"
+}

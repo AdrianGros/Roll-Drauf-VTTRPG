@@ -1,0 +1,10 @@
+{
+  "status": "pass",
+  "scope": "only the two qa_feedback_fv05grid_ users and rows they own",
+  "removed": {
+    "sessions": 2,
+    "users": 2
+  },
+  "container_credentials_removed": true,
+  "host_credentials_removed": true
+}

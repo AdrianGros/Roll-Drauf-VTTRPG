@@ -1,0 +1,27 @@
+{
+  "status": "running",
+  "origin": "https://vtt.roll-drauf.de",
+  "journeys": [
+    {
+      "status": "pass",
+      "engine": "chromium",
+      "role": "dm",
+      "width": 1440,
+      "language": "de",
+      "theme": "night",
+      "accent": "default",
+      "normal_maps_entry": true,
+      "numeric_nonpreset_40_and_70": true,
+      "occupied_cells_unchanged": true,
+      "explicit_new_layer_undo_redo": true,
+      "fraction_refused": true,
+      "file_v1_triples": true,
+      "autosave_reload_exact_layers": true,
+      "controls_fit": true,
+      "file_sha256": "ea6299dece186b78d223fb43bd52c38dfa9682598a9fe6fbbdf603b24e9e594b",
+      "browser_errors": []
+    }
+  ],
+  "response_mutation": false,
+  "remote_projects_created": false
+}

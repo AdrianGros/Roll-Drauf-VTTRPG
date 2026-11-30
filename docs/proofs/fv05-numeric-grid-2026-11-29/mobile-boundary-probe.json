@@ -1,0 +1,64 @@
+{
+  "scope": "normal synthetic PlayerFirefox390paperMaps; readonly pointer listener, no response/domain injection",
+  "transform": {
+    "zero": {
+      "x": 6,
+      "y": 208
+    },
+    "hundred": {
+      "x": 21.75,
+      "y": 223.75
+    },
+    "requested": {
+      "x": 106.8,
+      "y": 308.8
+    }
+  },
+  "pointer_events": [
+    {
+      "x": 106,
+      "y": 308
+    },
+    {
+      "x": 109,
+      "y": 311
+    }
+  ],
+  "boundary_tiles": [
+    {
+      "id": "kv9jc1",
+      "name": "Kacheln 1",
+      "kind": "tiles",
+      "visible": true,
+      "opacity": 1,
+      "items": null,
+      "grid": 40,
+      "tiles": [
+        {
+          "col": 15,
+          "row": 15,
+          "asset": "color:kenney-rpg_e501b92574d44333"
+        }
+      ]
+    }
+  ],
+  "center_tiles": [
+    {
+      "id": "kvbbx2",
+      "name": "Kacheln 1",
+      "kind": "tiles",
+      "visible": true,
+      "opacity": 1,
+      "items": null,
+      "grid": 40,
+      "tiles": [
+        {
+          "col": 16,
+          "row": 16,
+          "asset": "color:kenney-rpg_e501b92574d44333"
+        }
+      ]
+    }
+  ],
+  "browser_errors": []
+}

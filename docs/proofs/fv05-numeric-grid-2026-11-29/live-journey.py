@@ -56,7 +56,8 @@ def run_combo(playwright, fixture, combo):
         assert ed.summary()["layers"] == initial["layers"] and steps(ed) == initial["historySteps"]
         if width < 760 and page.locator("#pane-tool").is_visible():
             page.locator("#tab-tool").click()
-        ed.click_doc(640, 640)
+        # The cell centre avoids CSS-pixel quantization at mobile zoom (recorded boundary probe).
+        ed.click_doc(660, 660)
         (original,) = tiles(ed)
         assert original["grid"] == 40 and len(original["tiles"]) == 1
         assert [(t["col"], t["row"]) for t in original["tiles"]] == [(16, 16)]

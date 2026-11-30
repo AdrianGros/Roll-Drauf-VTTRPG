@@ -69,7 +69,7 @@
       "equipment_apply": "docs/DADM_APPLY_FV01_CREATOR_EQUIPMENT_2026-11-24.md",
       "species_apply": "docs/DADM_APPLY_FV01_SPECIES_LABELS_2026-11-24.md",
       "candidate": {
-        "status": "worker only, not integrated/committed/deployed; builder/API6passed, browser checks running",
+        "status": "Immutable separate worker candidate:6builder/API+26browsers+workerquickgreen;not integrated/committed/deployed;modernfull/live required",
         "apply": "docs/DADM_APPLY_FV01_SPECIES_DESCRIPTIONS_2026-11-30.md",
         "scope": "6 exact English source Level1 cells,847names147terms64pins unchanged; editor/validation remain separate"
       }
@@ -210,7 +210,7 @@
         "Decide tile-grid transformation semantics, snap anchors and the versioned cell-rotation format before implementation."
       ],
       "apply": "docs/DADM_APPLY_FULL_VERSION_LAYERS_2026-11-23.md",
-      "remaining": "Arbitrary calibration, snap-anchor contract, native tile rotation and all format consumers still required.",
+      "remaining": "Field-count/map-size workflow, snap-anchor contract, native tile rotation and all affected format consumers remain required.",
       "delivery": {
         "source": "207c8e9fc8a465168c23d5528836ae3c95f3a619",
         "image": "sha256:384ab8657919735f893eaa2dad1e249c5ead23ad03108494778103ec1851146c",
@@ -218,13 +218,13 @@
       },
       "completed_subscope": [
         "Occupied-grid movement refused with explicit new empty layer/Undo",
-        "Reference grid retained across tools independently of snapping"
+        "Reference grid retained across tools independently of snapping",
+        "Numeric8–256px tool/layer controls, nonpreset40/70 display, strict refusal, synchronized defaults and explicit occupied-layer alternative delivered atafc9047b2;20modern browsers,quick/fullgreen,4normal live journeys and scoped cleanup verified."
       ],
-      "candidate": {
-        "status": "reviewed worker only, not integrated/committed/deployed",
-        "apply": "docs/DADM_APPLY_FV05_NUMERIC_GRID_2026-11-29.md",
-        "scope": "numeric8-256px controls, synchronized presets and occupied-layer safety; no format/snap/rotation change",
-        "pending_owner_question": "N04 stamps/place symbols13centres+intersections or25half-grid points; no reply yet; no dependent implementation"
+      "numeric_grid_delivery": {
+        "source": "afc9047b2422ffd49c0e98c2e3f2c2da43b3b881",
+        "image": "sha256:c251c30f136d66f6acbf2549ff3c697b7c1ce841ecd45bed16db28f73dd165df",
+        "monitor": "docs/DADM_DEPLOY_MONITOR_FV05_NUMERIC_GRID_2026-11-30.md"
       }
     },
     {
@@ -350,7 +350,13 @@
       ],
       "decisions_or_inputs": [
         "Define optional/versioned line, node, relation and text fields and compatibility behavior in Apply."
-      ]
+      ],
+      "candidate": {
+        "status": "Immutable separate Undo candidate;9browsercases+22quickpass;actualnewtestredbefore;not integrated/committed/deployed",
+        "apply": "docs/DADM_APPLY_FV09_OPTIONAL_UNDO_2026-11-30.md",
+        "source_inventory": "docs/DADM_DISCOVER_FV09_LINE_TEXT_CONSUMERS_2026-11-30.md",
+        "remaining": "All requested line/node/relation/curved-text format work remains separate."
+      }
     },
     {
       "id": "FV10",
@@ -376,7 +382,8 @@
       ],
       "decisions_or_inputs": [
         "Confirm the tileset package contract and the edit/revision behavior for existing assets; FV16 governs any public release."
-      ]
+      ],
+      "source_inventory": "docs/DADM_DISCOVER_FV10_ASSET_PACKAGE_CONSUMERS_2026-11-30.md"
     },
     {
       "id": "FV11",
@@ -409,7 +416,7 @@
       "id": "FV12",
       "title": "Land fill and coastline tools",
       "priority": "P2",
-      "status": "planned",
+      "status": "implementation_in_progress",
       "source_refs": [
         "M6",
         "S11 terrain",
@@ -427,7 +434,10 @@
         "FV04",
         "FV06"
       ],
-      "decisions_or_inputs": []
+      "decisions_or_inputs": [],
+      "tips_apply": "docs/DADM_APPLY_FV12_BRUSH_TIPS_2026-11-30.md",
+      "source_inventory": "docs/DADM_DISCOVER_FV12_TERRAIN_FILL_2026-11-30.md",
+      "boundary": "ActualClaude tip/roughness worker only;fill/waves separate;not delivered"
     },
     {
       "id": "FV13",
@@ -470,7 +480,9 @@
       "depends_on": [
         "FV01"
       ],
-      "decisions_or_inputs": []
+      "decisions_or_inputs": [],
+      "source_inventory": "docs/DADM_DISCOVER_FV14_HOMEBREW_APPROVALS_2026-11-30.md",
+      "source_review": "docs/DADM_DISCOVER_FV14_COORDINATOR_REVIEW_2026-11-30.md"
     },
     {
       "id": "FV15",
@@ -611,14 +623,15 @@
         "Five obsolete map test assertions reconciled with delivered FV04/FV05 contracts; all affected cases pass. Full integrated release and remaining baseline work stay open.",
         "Creator autosave click loss fixed: post-save and extras chrome renders wait while a pointer is pressed (78f565bc1); 4 held-PUT browser cases fail before/pass after; live DM Chromium1440 and Player Firefox390 journeys pass with scoped QA cleanup.",
         "Table seat outside /play no longer depends on call order: a write replaces a held Player seat with a granted DM seat, a refused DM seat falls back to Player once per page (4c70a0ee6); both cases fail before/pass after; live DM combat start/end after a read and Player assignment without a prior read pass with scoped QA cleanup.",
-        "Collection-time malformed-auth test data corrected to one execution anchor, preserving13cases and asserting exact reasons; no production auth change. Fresh default full green on506877f3 after59auth+10memo quick cases; unchanged55approved known failures. Navigation release live verified and QA cleaned."
+        "Collection-time malformed-auth test data corrected to one execution anchor, preserving13cases and asserting exact reasons; no production auth change. Fresh default full green on506877f3 after59auth+10memo quick cases; unchanged55approved known failures. Navigation release live verified and QA cleaned.",
+        "FV05 numeric controls finalmodern20browser,quick/defaultfull and4normal live DM/Player journeys passed;all405running+5publicsourcehashesmatch;QA cleaned. Proof boundaryclick corrected using observed FirefoxCSS rounding;no app/test assertion/timeout change."
       ],
       "remaining_observations": [
         "One creator DE-site/EN-rules home-startup test exceeded the5-second assertion and passed unchanged on retry; retain timing/stability follow-up before full release.",
         "Quota browser profile-entry click detached during initial dashboard/nav composition and exceeded8s; exact unchanged retry passed. Preserve startup/nav timing follow-up rather than calling this an app fix.",
         "FV15 review retained existing inconsistencies: new headmaster NULL quota, campaign creation routes lacking quota enforcement, and differing active-vs-profile count filters. Triage before full release; request/review feature does not silently alter these contracts.",
         "T25 concurrency failed once in a full run, passed unchanged isolated35.64s and subsequent full; original traceback unavailable. Queue receive order hypothesis independently demonstrated, historical cause unconfirmed; no test/source/timeout/known-list changes or claimed fix.",
-        "FV05 numeric candidate20 targeted cases covered across19initial passes and one unchanged retry after20s fixture startup timeout before feature assertions; final modern-source checks still required."
+        "InitialFV05 worker20sstartup timeout remains untraced;later finalmodern20passed inone299.86s run. No timeout or assertion change."
       ],
       "timing_discovery": "docs/DADM_DISCOVER_FV18_INTERACTION_TIMING_2026-11-24.md",
       "timing_discovery_review": "docs/proofs/fv18-interaction-timing-2026-11-24/discovery.json",
@@ -1182,11 +1195,11 @@
     "A new billing system or automatic quota increases"
   ],
   "artifacts_retention": "permanent repository planning artifacts",
-  "next_step": "Deliver FV05 numeric tile-grid candidate after modern-source/browser/quick/full/live gates, then FV01 six source-backed species descriptions. Continue other retained technical packets; pending N04 snap-pattern reply gates only that snap change. FV03 rapid-history redirect/layout/night inventory and FV18 historicalT25/startup stability remain open.",
+  "next_step": "Integrate FV01 six-description immutable candidate onto deliverednumeric base, final-source browser/quick/defaultfull/live;then guardedfunction-only FV09 Undo integration. ActualClaude implements FV12 tips independently. Retain all other packets and unanswered snap question.",
   "current_delivery": {
-    "source": "ec390f2cb75eefaaead7d4c23d1c34fdfbabd716",
-    "image": "sha256:2f91b4f62ce46fcfe69c9872faf4b1366a1275cb05f4ab39086ccd1f1f4f8334",
-    "monitor": "docs/DADM_DEPLOY_MONITOR_FV03_MEMO_RESPONSE_ERRORS_2026-11-30.md"
+    "source": "afc9047b2422ffd49c0e98c2e3f2c2da43b3b881",
+    "image": "sha256:c251c30f136d66f6acbf2549ff3c697b7c1ce841ecd45bed16db28f73dd165df",
+    "monitor": "docs/DADM_DEPLOY_MONITOR_FV05_NUMERIC_GRID_2026-11-30.md"
   },
   "last_updated": "2026-11-30",
   "delivery_history": [
@@ -1244,6 +1257,11 @@
       "source": "641ff6419d8a0eb8a6f55cf1296f818788004b7d",
       "image": "sha256:29a5a17fd5691ade663c243791b227df03ef9d3142d0898d85a0d9c7f74778c8",
       "monitor": "docs/DADM_DEPLOY_MONITOR_NIGHT_BOOK_SURFACES_2026-11-27.md"
+    },
+    {
+      "source": "ec390f2cb75eefaaead7d4c23d1c34fdfbabd716",
+      "image": "sha256:2f91b4f62ce46fcfe69c9872faf4b1366a1275cb05f4ab39086ccd1f1f4f8334",
+      "monitor": "docs/DADM_DEPLOY_MONITOR_FV03_MEMO_RESPONSE_ERRORS_2026-11-30.md"
     }
   ],
   "owner_decisions": [
@@ -1333,9 +1351,10 @@
     "release_gate": "FV18 ongoing; packet counts do not estimate weighted engineering completion"
   },
   "independent_claude_current": {
-    "actor": "real Claude Code existing subscription, file-only tools, no API/extra usage/provider fallback",
-    "worktree": "/home/admin/projects/roll-drauf-vtt-fv05-discovery-20261129",
-    "current": "FV09 source-only consumer inventory; no app/test edits, no commands/production/artwork access",
-    "report": "docs/DADM_DISCOVER_FV09_LINE_TEXT_CONSUMERS_2026-11-30.md"
+    "actor": "ActualClaudeCode existing subscription,file-only,noAPI/overage/providerfallback",
+    "worktree": "/home/admin/projects/roll-drauf-vtt-fv09-undo-20261130",
+    "task": "FV12tip/roughness implementation only",
+    "functional_baseline": "reviewed numeric/species/Undo candidates;primary will deliver each separately",
+    "apply": "docs/DADM_APPLY_FV12_BRUSH_TIPS_2026-11-30.md"
   }
 }

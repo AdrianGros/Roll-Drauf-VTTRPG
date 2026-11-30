@@ -1,0 +1,6 @@
+{
+  "exit_code": 0,
+  "scope": "worker source pin/builder/API tests, own disposable SQLite fixtures; no live/lane DB",
+  "generated": "6 exact source cells; all847names/147terms/64sourcepins and other overlay fields preserved",
+  "lint": "gauntlet lint ratchet green on4 changedPython source/tests; standalone builder retains pre-existing compile_display C901 only"
+}

@@ -1,0 +1,17 @@
+{
+  "exit_code": 0,
+  "start_fingerprint": "ba6fdf602689c65cd434e9b359df7db2af54fb7f6c0e198f9ddfc312fbc5d05d",
+  "verdict": {
+    "mode": "quick",
+    "green": true,
+    "fingerprint": "ba6fdf602689c65cd434e9b359df7db2af54fb7f6c0e198f9ddfc312fbc5d05d",
+    "base": "446f81909fb4e08a7ac3fd27bf134e07f4f2a6d8",
+    "new_failures": [],
+    "now_passing": [],
+    "known_red": 0,
+    "lint_green": true,
+    "at": "2026-11-30T06:11:09+0000"
+  },
+  "source_frozen": true,
+  "scope": "separateUndo worker only, noPG/browserstage,4newbrowser cases passed separately; modernintegration/full/live required"
+}

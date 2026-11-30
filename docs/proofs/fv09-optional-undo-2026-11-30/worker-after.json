@@ -1,0 +1,7 @@
+{
+  "exit_code": 0,
+  "start_fingerprint": "ba6fdf602689c65cd434e9b359df7db2af54fb7f6c0e198f9ddfc312fbc5d05d",
+  "end_fingerprint": "ba6fdf602689c65cd434e9b359df7db2af54fb7f6c0e198f9ddfc312fbc5d05d",
+  "scope": "separate Undo worker4full Chromium/Firefox/palette/language/file/autosave/library journeys, own SQLite only; primarynumeric source unchanged",
+  "log": "/tmp/fv09-optional-undo-worker-after-20261130.log"
+}

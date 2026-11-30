@@ -37,7 +37,7 @@
     "source_frozen": true,
     "log": "/tmp/fv05-numeric-grid-modern-browser-20261130.log"
   },
-  "current_phase": "Ready for numeric-only commit/push/source-checked overlay release; live stillmemoec390f2cb; no newnumericQAdata yet",
+  "current_phase": "Numeric controls committed/pushed/live verified:4normalMaps journeys pass, all405runningfiles+5publichashesmatch, only2QAusers/sessions removed and all credentials removed;FV05remainsopen forotherfeatures",
   "full": {
     "status": "GREEN exact08675935; unchanged55known list;57Python lintgreen; no new/healed failures",
     "log": "/tmp/fv05-numeric-grid-full-gauntlet-20261130.log",
@@ -67,5 +67,10 @@
     "species": "archived immutable10files;6builderAPI+26browsers+workerquickgreen;unintegrated/undeployed",
     "undo": "newfresh446worker actualClaude5lineupdateItemset patch,4browserjourneys running;nevercopywholeapp.js",
     "discovery": "FV09/FV10/FV14source inventories returned, oneFV14featureChoicesabsenceclaimrejectedbycoordinatorreview; none markswholepacketcomplete"
+  },
+  "live": {
+    "source": "afc9047b2422ffd49c0e98c2e3f2c2da43b3b881",
+    "image": "sha256:c251c30f136d66f6acbf2549ff3c697b7c1ce841ecd45bed16db28f73dd165df",
+    "qa_cleanup_pending": false
   }
 }

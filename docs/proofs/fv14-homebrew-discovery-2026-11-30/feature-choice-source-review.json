@@ -1,0 +1,17 @@
+{
+  "status": "source claim R7 rejected",
+  "selected_ids_input": {
+    "featureChoices": {
+      "fighter": {
+        "fighting-style": "homebrew.feat.35"
+      }
+    },
+    "name": "homebrew.feat.999",
+    "notes": "homebrew.feat.998"
+  },
+  "actual": [
+    "homebrew.feat.35"
+  ],
+  "canonical_file_sha256": "12fe4ff7ee675d642e9bbd021e2fca56d131dd51f171e0e8ba79dfce6af20ded",
+  "scope": "pure collector diagnostic only; no row lookup, DB, route or permissions runtime claim"
+}

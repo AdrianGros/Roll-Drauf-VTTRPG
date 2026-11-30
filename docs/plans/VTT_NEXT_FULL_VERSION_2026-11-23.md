@@ -8,9 +8,11 @@ Complete, integrate, deploy and verify all retained outstanding packets below as
 
 All retained outstanding packets from the two 2026-11-23 reviews, the older explicitly open feedback items, and current release-quality findings. Formerly lower-priority terrain, radial palette and curved-text requests remain in this version goal.
 
-The goal baseline is `7e0a3c859`, with evidence `8a4dca5ed`. The current live application is `ec390f2cb`, image `sha256:2f91b4f62ce46fcfe69c9872faf4b1366a1275cb05f4ab39086ccd1f1f4f8334`. The working release name is **next full version**; no version number or deadline has been assigned. Each functional slice is delivered separately; this register preserves the full release goal.
+The goal baseline is `7e0a3c859`, with evidence `8a4dca5ed`. The current live application is `afc9047b2`, image `sha256:c251c30f136d66f6acbf2549ff3c697b7c1ce841ecd45bed16db28f73dd165df`. The working release name is **next full version**; no version number or deadline has been assigned. Each functional slice is delivered separately; this register preserves the full release goal.
 
 ## Current packet progress
+
+30 November numeric-grid delivery: [8–256px controls are live](../DADM_DEPLOY_MONITOR_FV05_NUMERIC_GRID_2026-11-30.md) atafc9047b2, with20modern browser cases, quick/full green against unchanged55baseline failures and4normal DM/Player live journeys plus scoped cleanup. FV05 remains partial for field counts, snapping and native rotation. Species descriptions and Undo are separately archived verified worker candidates; neither is called delivered. ActualClaude is implementing FV12 tips/roughness independently; fill and waves remain open.
 
 30 November: **7/18 packets closed**: FV02/FV04/FV06/FV07/FV08/FV15 delivered, FV17 closed by owner scope decision. FV01/FV03/FV05 are partly live; FV09–14/FV16 remain open and FV18 is ongoing. This count is not a weighted completion estimate. The [optional memo body-read fix](../DADM_DEPLOY_MONITOR_FV03_MEMO_RESPONSE_ERRORS_2026-11-30.md) is committed/pushed/live at ec390f2cb with4 normal Player/DM Chromium/Firefox journeys, source hash verification and scoped QA cleanup. Full gauntlet green on frozen506877f3 with55 approved baseline failures unchanged; no complete-suite claim. Numeric grid controls and6 source-backed species descriptions are separately reviewed worker candidates, still awaiting integration/full/live gates. Claude is independently inventorying FV09 source consumers. No generated artwork or generative Ducky use.
 
@@ -48,14 +50,14 @@ All eighteen packets below belong to the next full version. FV04 is delivered; o
 | FV02 | Creator workflow and backgrounds | P2 | Delivered live; unavailable rules additions deferred by owner |
 | FV03 | Navigation and responsive page layouts | P1 | Partly delivered; phone width, night book and memo-response slice live |
 | FV04 | Layer targets and editor panels | P1 | Delivered live |
-| FV05 | Reference grids snapping and tile transforms | P1 | Partly live |
+| FV05 | Reference grids snapping and tile transforms | P1 | Partly live; numeric8–256px controls delivered |
 | FV06 | Brush controls colors and quick palette | P1 | Delivered live |
 | FV07 | Object list and label placement | P1 | Delivered live |
 | FV08 | Path drawing and editing modes | P1 | Delivered live |
 | FV09 | Line styles node curves and text geometry | P1 | Plan and inputs needed |
 | FV10 | Own images and tileset packages | P1 | Plan and inputs needed |
 | FV11 | Catalog metadata and personal sets | P1 | Plan and inputs needed |
-| FV12 | Land fill and coastline tools | P2 | Planned |
+| FV12 | Land fill and coastline tools | P2 | Tips/roughness implementation in worker; fill/waves open |
 | FV13 | World campaign and map place relationships | P2 | Plan and inputs needed |
 | FV14 | Campaign homebrew approvals | P2 | Planned |
 | FV15 | Campaign quota extension request | P2 | Delivered and live verified |

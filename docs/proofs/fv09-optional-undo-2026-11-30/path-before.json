@@ -1,0 +1,67 @@
+{
+  "kind": "path",
+  "key": "name",
+  "before": {
+    "layer": "wlrg82",
+    "id": "wlrg71",
+    "x": 600,
+    "y": 500,
+    "material": "road",
+    "width": 14,
+    "curve": true,
+    "points": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 300,
+        "y": 200
+      }
+    ]
+  },
+  "edited": {
+    "layer": "wlrg82",
+    "id": "wlrg71",
+    "x": 600,
+    "y": 500,
+    "material": "road",
+    "width": 14,
+    "curve": true,
+    "points": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 300,
+        "y": 200
+      }
+    ],
+    "name": "QA Route"
+  },
+  "after_undo": {
+    "layer": "wlrg82",
+    "id": "wlrg71",
+    "x": 600,
+    "y": 500,
+    "material": "road",
+    "width": 14,
+    "curve": true,
+    "points": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 300,
+        "y": 200
+      }
+    ],
+    "name": "QA Route"
+  },
+  "before_steps": 1,
+  "after_steps": 1,
+  "exact_undo": false,
+  "errors": []
+}

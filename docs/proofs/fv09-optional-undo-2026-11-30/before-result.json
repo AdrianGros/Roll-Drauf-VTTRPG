@@ -1,0 +1,5 @@
+{
+  "exit_code": 1,
+  "scope": "diagnostic2cases, currentworker only, localstatic andfresh browsercontexts, no app/test source edits or liveDB",
+  "log": "/tmp/fv09-optional-undo-probe-20261130.log"
+}

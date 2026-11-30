@@ -1,0 +1,5 @@
+{
+  "exit_code": 0,
+  "scope": "worker candidate only; creator species/description/content browser tests; disposable local SQLite only",
+  "log": "/tmp/fv01-species-descriptions-browser-20261130.log"
+}

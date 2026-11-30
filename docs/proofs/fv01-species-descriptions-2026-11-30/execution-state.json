@@ -1,0 +1,34 @@
+{
+  "worker": "/home/admin/projects/roll-drauf-vtt-fv05-discovery-20261129",
+  "base": "010a867ce",
+  "apply": "docs/DADM_APPLY_FV01_SPECIES_DESCRIPTIONS_2026-11-30.md",
+  "actor": "actual ClaudeCode subscription source/tests; Codex reviewed/generated/checks",
+  "status": "immutable separately archived worker candidate;26browser and6builder/API passed; no modern integration/commit/deploy yet",
+  "worker_source_log": "/tmp/fv01-claude-species-descriptions-20261130.jsonl",
+  "generation": "compile +--check passed: exactly6desc,847names/147terms/64sourcehashes byte-equivalent; all old overlay fields unchanged except intended unresolved removal",
+  "syntax": "both changedJS modules node--check green",
+  "lint": "actual gauntlet ratchet green on4 Pythonfiles; standalone compiler has pre-existing C901 (no added finding)",
+  "builder_api_log": "/tmp/fv01-species-descriptions-builder-api-20261130.log",
+  "builder_api_result": "/tmp/fv01-species-descriptions-builder-api-20261130-result.json",
+  "next": "After numeric release integrate only immutable10files; modern-source full/live still required; wholeFV01editor/validation remain open",
+  "archive": "/srv/migration/2026-11-30/fv01-species-descriptions-candidate",
+  "browser_summary": "26passed456.97s",
+  "builder_summary": "6passed16.94s",
+  "worker_quick": {
+    "exit_code": 0,
+    "start_fingerprint": "3509cc4c60177b2cbc2643c27599f0414316dd8e3a5a7fdf52ff02b50d29486f",
+    "verdict": {
+      "mode": "quick",
+      "green": true,
+      "fingerprint": "3509cc4c60177b2cbc2643c27599f0414316dd8e3a5a7fdf52ff02b50d29486f",
+      "base": "010a867ce186cc962aa79a189c4a5771480b37cd",
+      "new_failures": [],
+      "now_passing": [],
+      "known_red": 13,
+      "lint_green": true,
+      "at": "2026-11-30T06:00:24+0000"
+    },
+    "source_frozen": true,
+    "scope": "worker numeric+description candidates only, no PG/browserstage; final modern integration requires new full/live gates"
+  }
+}

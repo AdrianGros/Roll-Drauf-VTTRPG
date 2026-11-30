@@ -1,0 +1,17 @@
+{
+  "exit_code": 0,
+  "start_fingerprint": "3509cc4c60177b2cbc2643c27599f0414316dd8e3a5a7fdf52ff02b50d29486f",
+  "verdict": {
+    "mode": "quick",
+    "green": true,
+    "fingerprint": "3509cc4c60177b2cbc2643c27599f0414316dd8e3a5a7fdf52ff02b50d29486f",
+    "base": "010a867ce186cc962aa79a189c4a5771480b37cd",
+    "new_failures": [],
+    "now_passing": [],
+    "known_red": 13,
+    "lint_green": true,
+    "at": "2026-11-30T06:00:24+0000"
+  },
+  "source_frozen": true,
+  "scope": "worker numeric+description candidates only, no PG/browserstage; final modern integration requires new full/live gates"
+}

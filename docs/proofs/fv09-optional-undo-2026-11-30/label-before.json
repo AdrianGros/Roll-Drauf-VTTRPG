@@ -1,0 +1,61 @@
+{
+  "kind": "label",
+  "key": "font",
+  "before": {
+    "layer": "labels",
+    "id": "pm5gd1",
+    "x": 900,
+    "y": 700,
+    "text": "Neuer Ort",
+    "style": "town",
+    "size": 30,
+    "rot": 0,
+    "color": "#3b2a1a",
+    "pin": true,
+    "symbol": null,
+    "place": {
+      "kind": "landmark",
+      "lore": ""
+    }
+  },
+  "edited": {
+    "layer": "labels",
+    "id": "pm5gd1",
+    "x": 900,
+    "y": 700,
+    "text": "Neuer Ort",
+    "style": "town",
+    "size": 30,
+    "rot": 0,
+    "color": "#3b2a1a",
+    "pin": true,
+    "symbol": null,
+    "place": {
+      "kind": "landmark",
+      "lore": ""
+    },
+    "font": "badscript"
+  },
+  "after_undo": {
+    "layer": "labels",
+    "id": "pm5gd1",
+    "x": 900,
+    "y": 700,
+    "text": "Neuer Ort",
+    "style": "town",
+    "size": 30,
+    "rot": 0,
+    "color": "#3b2a1a",
+    "pin": true,
+    "symbol": null,
+    "place": {
+      "kind": "landmark",
+      "lore": ""
+    },
+    "font": "badscript"
+  },
+  "before_steps": 1,
+  "after_steps": 1,
+  "exact_undo": false,
+  "errors": []
+}

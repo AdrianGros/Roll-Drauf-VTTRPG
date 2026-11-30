@@ -1,0 +1,8 @@
+{
+  "scope": "proofclickonly, production/testassertions/timeouts unchanged",
+  "first_attempt": "DMChromium1440passedfulljourney;PlayerFirefox390failedboundary-celloracle",
+  "evidence": "requested106.8,308.8 received106,308 atzoom.1575 =>cell15,15; centreclick=>16,16",
+  "correction": "660,660 insidecell16 ratherthan640,640 exactborder; all exactcells/history/refusal/persistence assertionsretained",
+  "not_application_fix": true,
+  "next": "rerunall4normaljourneys;cleanupstillpending"
+}

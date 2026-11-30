@@ -1,0 +1,5 @@
+{
+  "exit_code": 1,
+  "scope": "actual unmodified newtest on446baseline app.js via local response override; launcher fixed external plugin import; first attempt never collected tests",
+  "log": "/tmp/fv09-optional-undo-new-test-before-v2-20261130.log"
+}

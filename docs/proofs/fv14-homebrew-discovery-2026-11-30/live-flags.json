@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-30",
+  "scope": "read-only three VTT feature flags, no user/content/database queries or updates",
+  "source": "ec390f2cb",
+  "flags": {
+    "CE_AUTHORING": true,
+    "CE_PLAYABLE_SPECIES": true,
+    "CE_PLAYABLE_ORIGINS": true
+  }
+}
