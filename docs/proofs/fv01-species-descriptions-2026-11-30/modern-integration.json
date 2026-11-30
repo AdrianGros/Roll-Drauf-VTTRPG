@@ -1,0 +1,17 @@
+{
+  "status": "exact8source/test files copied onto delivered numeric base, not committed/deployed",
+  "base": "e5c3182cf",
+  "candidate": "/srv/migration/2026-11-30/fv01-species-descriptions-candidate",
+  "hashes": {
+    "tools/creator_locale/descriptions.json": "cbe54272d18f4000f2182b6cebd30c73c768709e512ad6c862947ac271f063fd",
+    "tools/build_creator_locale.py": "1c9a3d8f63616a078baf5190068e6d0bd4380b608e836d9579ba513308b8e649",
+    "vtt/static/js/srd-creator-locale.js": "c8f3ad820a64d4e50ed530a2ff924c852c3ecf220097c89d51aaa5946aa6462f",
+    "vtt/static/js/srd-creator-steps.js": "0c5225df492160a5281755dd081f0d3ff6dd01ee1d61a32079b43a3cf75d533c",
+    "vtt/rules_content/srd-5.2.1-en/generated/creator-display.json": "cfb43a63e2f52ceb7dc4d8cabb24f9d78eea65422041f3cff7fe0a51ab28d695",
+    "tests/test_creator_display.py": "5f41e3e4793c2ba6901bd48d4c4c7dbe41754a78d1b89252e64bc56299f73c2e",
+    "tests/test_creator_species_browser.py": "6981947686e9ad2ab67215230a02b90e93e822af3539508642c03dc7b2c1c2d6",
+    "tests/test_creator_species_descriptions_browser.py": "601e40f05cbeb923281f15b8d91f6ad24296ccdb3a02b9f2d689702bc017a125"
+  },
+  "preserved": "new numeric controls, memo await, auth-test anchor and all earlier deliveries",
+  "next": "generationcheck, modernquick/26browsers, defaultfull thencommit/push/live"
+}

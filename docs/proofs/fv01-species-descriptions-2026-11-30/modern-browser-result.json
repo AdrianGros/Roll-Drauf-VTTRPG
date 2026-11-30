@@ -1,0 +1,8 @@
+{
+  "exit_code": 0,
+  "start_fingerprint": "87a09414e26e620d73a3117545148a7aef544c9599305ca05f38c780a7cf9606",
+  "end_fingerprint": "87a09414e26e620d73a3117545148a7aef544c9599305ca05f38c780a7cf9606",
+  "source_frozen": true,
+  "scope": "modern numeric/memo base; all26 focused species/description/content browser cases; no full unit worker load; disposable local SQLite",
+  "log": "/tmp/fv01-species-descriptions-modern-browser-20261130.log"
+}

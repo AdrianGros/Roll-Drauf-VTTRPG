@@ -244,10 +244,11 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
             const options = choice.options.map((o) => [o.id, SC.speciesOptionName(species, choice, o) + (o.damageType ? ` (${SC.speciesDamageTypeName(species, o.damageType)})` : ''), false, SC.speciesLabelsLocale(species)]);
             control = select(id, options, current, set, 'Bitte wählen');
             const chosen = choice.options.find((o) => o.id === current);
-            if (chosen && chosen.description) note = h('p', { class: 'sc-muted' },
-                !species.homebrew && window.VTTI18n.contentLocale()==='en'
+            const description = chosen && chosen.description ? SC.speciesOptionDescription(species, choice, chosen) : null;
+            if (description) note = h('p', { class: 'sc-muted' },
+                description.fallback
                     ? h('small', { text: ui('Dieser Regeltext ist derzeit nur auf Deutsch verfügbar.') }) : null, ' ',
-                h('span', { lang: species.homebrew ? undefined : 'de', text: chosen.description }));
+                h('span', { lang: description.lang, text: description.text }));
         } else if (choice.kind === 'ability') {
             control = select(id, choice.options.map((a) => [a, SC.abilityName(a)]), current, set, 'Bitte wählen');
         } else if (choice.kind === 'skill') {

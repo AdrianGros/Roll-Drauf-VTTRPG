@@ -1,0 +1,24 @@
+{
+  "status": "green-qualified",
+  "stages": {
+    "unit": {
+      "tests": 1963,
+      "passed": 1917,
+      "approved_baseline_failures": 43,
+      "errors": 0,
+      "skipped": 3,
+      "xml_sha256": "2e14fe454ee33e4057037f6d533fb1429398b3c42c6d5b54421c104b6cb4a27b"
+    },
+    "postgres": {
+      "tests": 447,
+      "passed": 435,
+      "approved_baseline_failures": 12,
+      "errors": 0,
+      "skipped": 0,
+      "xml_sha256": "cfcc2ea8e2542ad341d956e4671ec88d14520f059a17daa73dd801f4769e38ca"
+    }
+  },
+  "browser_default_stage": "not run; separate26focused browser checks passed",
+  "known_list_unchanged": true,
+  "source_fingerprint": "87a09414e26e620d73a3117545148a7aef544c9599305ca05f38c780a7cf9606"
+}

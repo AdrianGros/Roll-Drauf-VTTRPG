@@ -36,6 +36,47 @@ def strings(value):
                 yield from strings(item)
 
 
+DESCRIPTION_FIELDS = ('documentId', 'ruleId', 'rowName', 'column', 'quote')
+
+
+def description_keys(canonical):
+    return {f"{s['id']}/{c['id']}/{o['id']}" for s in canonical['species'] for c in s['choices']
+            if c['kind'] == 'option' for o in c['options'] if o.get('description')}
+
+
+def source_cell(root, sources, label, pin):
+    """Return the complete English table cell bound to the option's own label row."""
+    path = f'vtt/rules_content/srd-5.2.1-en/documents/{pin["documentId"]}.json'
+    if path not in sources:
+        raise ValueError('Description source must be pinned')
+    if (pin['documentId'], pin['ruleId'], pin['rowName']) != (label['documentId'], label['ruleId'], label['name']):
+        raise ValueError('Description must bind to its option label row')
+    table = next((block for block in read(root / path)['blocks'] if block['ruleId'] == pin['ruleId']), {})
+    columns = table.get('columns', [])
+    if table.get('type') != 'table' or pin['column'] != 'Level 1' or columns.count('Level 1') != 1:
+        raise ValueError('Description must use the unique Level 1 column')
+    rows = [row for row in table['rows'] if row[0] == pin['rowName']]
+    if len(rows) != 1 or rows[0][columns.index('Level 1')] != pin['quote']:
+        raise ValueError('Description quote must equal its full source cell')
+    return pin['quote']
+
+
+def compile_descriptions(root, canonical, sources, labels):
+    pins = read(root / 'tools/creator_locale/descriptions.json')
+    if pins['review']['status'] != 'approved_source_cells':
+        raise ValueError('Description source review is required')
+    entries = pins['speciesOptionDescriptions']
+    if set(entries) != description_keys(canonical):
+        raise ValueError('Description coverage differs from canonical option descriptions')
+    result = {}
+    for key, pin in sorted(entries.items()):
+        if set(pin) != set(DESCRIPTION_FIELDS):
+            raise ValueError(f'Unsupported description pin fields: {key}')
+        text = source_cell(root, sources, labels['speciesOptions:' + key], pin)
+        result[key] = {'text': text, **{field: pin[field] for field in DESCRIPTION_FIELDS[:-1]}}
+    return result
+
+
 def compile_display(root=ROOT):
     content = root / 'vtt/rules_content'
     pin_dir = root / 'tools/creator_locale'
@@ -161,24 +202,28 @@ def compile_display(root=ROOT):
     for kind, expected_ids in term_ids.items():
         if {key.split(':', 1)[1] for key in labels if key.startswith(kind + ':')} != expected_ids:
             raise ValueError(f'Incomplete term coverage: {kind}')
+    descriptions = compile_descriptions(root, canonical, sources, labels)
     return {'schemaVersion': 1, 'locale': 'en',
             'canonicalHash': digest(content / 'srd-5.2.1-de/generated/creator-data.json'),
             'sourceHashes': sources, 'names': names, 'terms': labels,
+            'speciesOptionDescriptions': descriptions,
             'coverage': {kind: {'total': count, 'mapped': counts[kind]} for kind, count in CORE.items()},
-            'unresolved': ['species-option-descriptions', 'remaining-rule-labels', 'validation', 'editor']}
+            'unresolved': ['remaining-rule-labels', 'validation', 'editor']}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
-    payload = json.dumps(compile_display(), ensure_ascii=False, sort_keys=True, indent=2) + '\n'
+    value = compile_display()
+    payload = json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2) + '\n'
     if args.check:
         if not OUTPUT.exists() or OUTPUT.read_text(encoding='utf-8') != payload:
             raise SystemExit('Stale creator display data; review sources and regenerate')
     else:
         OUTPUT.write_text(payload, encoding='utf-8')
-    print('847 reviewed entity names, 147 source-backed terms; pinned sources verified')
+    print(f"{len(value['names'])} reviewed entity names, {len(value['terms'])} source-backed terms, "
+          f"{len(value['speciesOptionDescriptions'])} source-cell species option descriptions; pinned sources verified")
 
 
 if __name__ == '__main__':

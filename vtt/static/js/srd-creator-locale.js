@@ -58,6 +58,14 @@
     SC.speciesCreatureTypeName=species=>speciesTerm(species,'creatureTypes',species.creatureType,species.creatureType);
     SC.speciesDamageTypeName=(species,name)=>speciesTerm(species,'damageTypes',name,name);
     SC.speciesLabelsLocale=species=>species.homebrew?undefined:(overlay()?'en':'de');
+    // Exact pinned English table cell, else the unchanged canonical German text with an honest fallback flag.
+    SC.speciesOptionDescription=function(species,choice,option){
+        const original=String(option.description ?? '');
+        if(species.homebrew)return {text:original,lang:undefined,fallback:false};
+        const mapped=overlay()?.speciesOptionDescriptions?.[species.id+'/'+choice.id+'/'+option.id];
+        if(typeof mapped?.text==='string' && mapped.text)return {text:mapped.text,lang:'en',fallback:false};
+        return {text:original,lang:'de',fallback:locale()==='en'};
+    };
     SC.className=key=>SC.ruleName(SC.L.classes[key],key);
     SC.subclassName=id=>SC.ruleName(id,String(id).split('subclass-').pop().replace(/-/g,' '));
     SC.spellName=id=>SC.ruleName(id,app.data.spells[id]?.name);

@@ -5314,6 +5314,50 @@
     "vtt/rules_content/srd-5.2.1-en/documents/spells.w-z.json": "191b484e23066e7d0ef3998b158829e549ac0ec07c5425a95721560b2afb0e13",
     "vtt/rules_content/srd-5.2.1-en/generated/compendium.json": "c3662ee7f936d6043406403ca20ebddf40b6f8f8d8cb4f8c237691a9fea0f6c1"
   },
+  "speciesOptionDescriptions": {
+    "character-origins.species.elf/lineage/drow": {
+      "column": "Level 1",
+      "documentId": "origins.species",
+      "rowName": "Drow",
+      "ruleId": "origins.species.elf.table-1",
+      "text": "The range of your Darkvision increases to 120 feet. ​ You also know the Dancing Lights cantrip."
+    },
+    "character-origins.species.elf/lineage/hochelf": {
+      "column": "Level 1",
+      "documentId": "origins.species",
+      "rowName": "High Elf",
+      "ruleId": "origins.species.elf.table-1",
+      "text": "You know the Prestidigitation cantrip. Whenever you finish a Long Rest, you can replace that cantrip with a different cantrip from the Wizard spell list."
+    },
+    "character-origins.species.elf/lineage/waldelf": {
+      "column": "Level 1",
+      "documentId": "origins.species",
+      "rowName": "Wood Elf",
+      "ruleId": "origins.species.elf.table-1",
+      "text": "Your Speed increases to 35 feet. You also know the Druidcraft cantrip."
+    },
+    "character-origins.species.tiefling/lineage/abyssisch": {
+      "column": "Level 1",
+      "documentId": "origins.species",
+      "rowName": "Abyssal",
+      "ruleId": "origins.species.human.table-1",
+      "text": "You have Resistance to Poison damage. You also know the Poison Spray cantrip."
+    },
+    "character-origins.species.tiefling/lineage/chthonisch": {
+      "column": "Level 1",
+      "documentId": "origins.species",
+      "rowName": "Chthonic",
+      "ruleId": "origins.species.human.table-1",
+      "text": "You have Resistance to Necrotic damage. You also know the Chill Touch cantrip."
+    },
+    "character-origins.species.tiefling/lineage/infernalisch": {
+      "column": "Level 1",
+      "documentId": "origins.species",
+      "rowName": "Infernal",
+      "ruleId": "origins.species.human.table-1",
+      "text": "You have Resistance to Fire damage. You also know the Fire Bolt cantrip."
+    }
+  },
   "terms": {
     "abilities:cha": {
       "abbreviation": "Cha.",
@@ -6063,7 +6107,6 @@
     }
   },
   "unresolved": [
-    "species-option-descriptions",
     "remaining-rule-labels",
     "validation",
     "editor"

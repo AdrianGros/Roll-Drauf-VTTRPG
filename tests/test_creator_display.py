@@ -52,7 +52,8 @@ def test_reviewed_names_terms_and_source_differences_keep_canonical_data():
 
 def _pinned_tree(tmp_path):
     pins=json.loads((ROOT/'tools/creator_locale/pins.json').read_text())
-    for name in [*pins['sourceHashes'],'tools/creator_locale/pins.json','tools/creator_locale/terms.json']:
+    for name in [*pins['sourceHashes'],'tools/creator_locale/pins.json','tools/creator_locale/terms.json',
+                 'tools/creator_locale/descriptions.json']:
         dest=tmp_path/name;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/name,dest)
     return pins
 
@@ -101,6 +102,85 @@ def test_builder_rejects_missing_or_wrong_scoped_species_labels(tmp_path):
     broken=copy.deepcopy(original);broken['terms'][key]['name']=broken['terms'][key]['quote']='Invented Elf'
     path.write_text(json.dumps(broken))
     with pytest.raises(ValueError,match='not found verbatim'):compile_display(tmp_path)
+
+
+# FV01 species option descriptions (docs/DADM_APPLY_FV01_SPECIES_DESCRIPTIONS_2026-11-30.md).
+ELF,TIEFLING='character-origins.species.elf/lineage/','character-origins.species.tiefling/lineage/'
+ZWSP=chr(0x200b)  # Preserved verbatim from the Drow source cell.
+DESCRIPTION_ROWS={ELF+'drow':('origins.species.elf.table-1','Drow'),
+                  ELF+'hochelf':('origins.species.elf.table-1','High Elf'),
+                  ELF+'waldelf':('origins.species.elf.table-1','Wood Elf'),
+                  TIEFLING+'abyssisch':('origins.species.human.table-1','Abyssal'),
+                  TIEFLING+'chthonisch':('origins.species.human.table-1','Chthonic'),
+                  TIEFLING+'infernalisch':('origins.species.human.table-1','Infernal')}
+
+
+def _level1_cell(rule_id,row_name):
+    # Independent reader of the pinned English table, not the builder's own lookup.
+    document=json.loads((ROOT/'vtt/rules_content/srd-5.2.1-en/documents/origins.species.json').read_text(encoding='utf-8'))
+    table=next(block for block in document['blocks'] if block['ruleId']==rule_id)
+    return next(row for row in table['rows'] if row[0]==row_name)[table['columns'].index('Level 1')]
+
+
+def test_six_species_option_descriptions_are_exact_level1_cells():
+    before=copy.deepcopy(load_creator_data())
+    pins=json.loads((ROOT/'tools/creator_locale/pins.json').read_text())
+    value=compile_display()
+    descriptions=value['speciesOptionDescriptions']
+    assert set(descriptions)==set(DESCRIPTION_ROWS)
+    for key,(rule_id,row_name) in DESCRIPTION_ROWS.items():
+        assert descriptions[key]=={'text':_level1_cell(rule_id,row_name),'documentId':'origins.species',
+                                   'ruleId':rule_id,'rowName':row_name,'column':'Level 1'}
+        label=value['terms']['speciesOptions:'+key]
+        assert (label['ruleId'],label['name'])==(rule_id,row_name)
+    assert descriptions[ELF+'drow']['text']=='The range of your Darkvision increases to 120 feet. '+ZWSP+' You also know the Dancing Lights cantrip.'
+    assert descriptions[TIEFLING+'infernalisch']['text']=='You have Resistance to Fire damage. You also know the Fire Bolt cantrip.'
+    # Canonical German text and metric mechanics stay untouched; only the display overlay grows.
+    canonical={f"{s['id']}/{c['id']}/{o['id']}":o for s in before['species'] for c in s['choices'] if c['kind']=='option' for o in c['options']}
+    assert canonical[ELF+'drow']['description'].startswith('Die Reichweite deiner Dunkelsicht ist auf 36 Meter')
+    assert {key for key,option in canonical.items() if option.get('description')}==set(DESCRIPTION_ROWS)
+    assert before==load_creator_data()
+    assert len(value['names'])==847 and len(value['terms'])==147
+    assert value['sourceHashes']==pins['sourceHashes'] and len(value['sourceHashes'])==64
+    assert value['unresolved']==['remaining-rule-labels','validation','editor']
+
+
+def _description_rejected(tmp_path,mutate,match):
+    path=tmp_path/'tools/creator_locale/descriptions.json'
+    original=json.loads((ROOT/'tools/creator_locale/descriptions.json').read_text(encoding='utf-8'))
+    broken=copy.deepcopy(original);mutate(broken,broken['speciesOptionDescriptions'])
+    path.write_text(json.dumps(broken,ensure_ascii=False),encoding='utf-8')
+    with pytest.raises(ValueError,match=match):compile_display(tmp_path)
+    path.write_text(json.dumps(original,ensure_ascii=False),encoding='utf-8')
+
+
+def test_builder_rejects_missing_extra_misbound_or_invented_descriptions(tmp_path):
+    _pinned_tree(tmp_path)
+    drow,abyssal=ELF+'drow',TIEFLING+'abyssisch'
+    high_elf_cell=_level1_cell('origins.species.elf.table-1','High Elf')
+    cases=[
+        (lambda doc,d:d.pop(drow),'coverage differs'),
+        (lambda doc,d:d.update({ELF+'mondelf':dict(d[drow])}),'coverage differs'),
+        (lambda doc,d:d.update({drow.replace('/lineage/','/wrong-choice/'):d.pop(drow)}),'coverage differs'),
+        (lambda doc,d:d[drow].update(rowName='High Elf',quote=high_elf_cell),'bind to its option label row'),
+        (lambda doc,d:d[abyssal].update(ruleId='origins.species.tiefling.table-1'),'bind to its option label row'),
+        (lambda doc,d:d[abyssal].update(ruleId='origins.species.elf.table-1'),'bind to its option label row'),
+        (lambda doc,d:d[drow].update(documentId='origins.invented'),'must be pinned'),
+        (lambda doc,d:d[drow].update(column='Level 3',quote='Faerie Fire'),'unique Level 1 column'),
+        (lambda doc,d:d[drow].update(quote=d[drow]['quote'].replace(ZWSP+' ','')),'full source cell'),
+        (lambda doc,d:d[drow].update(quote='The range of your Darkvision increases to 36 meters.'),'full source cell'),
+        (lambda doc,d:d[drow].update(quote='You also know the Dancing Lights cantrip.'),'full source cell'),
+        (lambda doc,d:d[abyssal].update(quote=d[TIEFLING+'chthonisch']['quote']),'full source cell'),
+        (lambda doc,d:d[drow].update(text='Invented'),'Unsupported description pin fields'),
+        (lambda doc,d:d[drow].pop('column'),'Unsupported description pin fields'),
+        (lambda doc,d:doc['review'].update(status='draft'),'review is required'),
+    ]
+    for mutate,match in cases:_description_rejected(tmp_path,mutate,match)
+    assert compile_display(tmp_path)['speciesOptionDescriptions']==compile_display()['speciesOptionDescriptions']
+    # A changed English source cell is source drift, never silently accepted text.
+    source=tmp_path/'vtt/rules_content/srd-5.2.1-en/documents/origins.species.json'
+    source.write_text(source.read_text(encoding='utf-8').replace('Fire Bolt cantrip.','Fire Bolt cantrip!'),encoding='utf-8')
+    with pytest.raises(ValueError,match='Reviewed source changed'):compile_display(tmp_path)
 
 
 def test_display_api_auth_cache_locale_hash_and_unavailable(site,monkeypatch,tmp_path):

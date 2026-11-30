@@ -56,8 +56,13 @@ def test_all_species_option_groups_and_traits_and_homebrew_stay_literal(wiz):
             assert page.locator('#scSpc-'+choice+' option').all_text_contents()[1:]==options
             if name in ['Elf','Tiefling']:
                 page.locator('#scSpc-'+choice).select_option(index=1)
-                expect(page.locator('.sc-detail').first).to_contain_text('This rule text is currently available only in German.')
-                expect(page.locator('.sc-detail .sc-muted span[lang="de"]')).to_be_visible()
+                # Deliberate accepted change (docs/DADM_APPLY_FV01_SPECIES_DESCRIPTIONS_2026-11-30.md):
+                # Drow/Abyssal now have a pinned English Level 1 cell instead of the German fallback.
+                # The fallback invariant itself stays covered by unmapped/503 cases in
+                # tests/test_creator_species_descriptions_browser.py.
+                expect(page.locator('.sc-detail .sc-muted span[lang="en"]')).to_contain_text(
+                    'Darkvision increases to 120 feet' if name=='Elf' else 'Resistance to Poison damage')
+                expect(page.locator('.sc-detail').first).not_to_contain_text('This rule text is currently available only in German.')
     # A test-owned homebrew record deliberately reuses canonical IDs/text: every authored field stays literal.
     assert page.evaluate("""() => {
         const SC=SrdCreator,s={...SC.L.species['character-origins.species.elf'],homebrew:true};

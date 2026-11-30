@@ -1,0 +1,17 @@
+{
+  "exit_code": 0,
+  "start_fingerprint": "87a09414e26e620d73a3117545148a7aef544c9599305ca05f38c780a7cf9606",
+  "verdict": {
+    "mode": "quick",
+    "green": true,
+    "fingerprint": "87a09414e26e620d73a3117545148a7aef544c9599305ca05f38c780a7cf9606",
+    "base": "e5c3182cfdadde9232de65281342b6464cea824e",
+    "new_failures": [],
+    "now_passing": [],
+    "known_red": 0,
+    "lint_green": true,
+    "at": "2026-11-30T06:39:30+0000"
+  },
+  "source_frozen": true,
+  "scope": "modern numeric+memo base; description generation/API related quick; final full defaultbase still required"
+}

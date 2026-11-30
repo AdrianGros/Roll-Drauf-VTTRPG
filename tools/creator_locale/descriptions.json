@@ -1,0 +1,51 @@
+{
+  "review": {
+    "status": "approved_source_cells",
+    "apply": "docs/DADM_APPLY_FV01_SPECIES_DESCRIPTIONS_2026-11-30.md",
+    "note": "Exact English Level 1 table cells for the nonempty canonical species option descriptions. Quotes are verbatim full cells; the Drow cell keeps its source zero-width space. The Fiendish Legacies table is genuinely anchored at origins.species.human.table-1."
+  },
+  "speciesOptionDescriptions": {
+    "character-origins.species.elf/lineage/drow": {
+      "documentId": "origins.species",
+      "ruleId": "origins.species.elf.table-1",
+      "rowName": "Drow",
+      "column": "Level 1",
+      "quote": "The range of your Darkvision increases to 120 feet. ​ You also know the Dancing Lights cantrip."
+    },
+    "character-origins.species.elf/lineage/hochelf": {
+      "documentId": "origins.species",
+      "ruleId": "origins.species.elf.table-1",
+      "rowName": "High Elf",
+      "column": "Level 1",
+      "quote": "You know the Prestidigitation cantrip. Whenever you finish a Long Rest, you can replace that cantrip with a different cantrip from the Wizard spell list."
+    },
+    "character-origins.species.elf/lineage/waldelf": {
+      "documentId": "origins.species",
+      "ruleId": "origins.species.elf.table-1",
+      "rowName": "Wood Elf",
+      "column": "Level 1",
+      "quote": "Your Speed increases to 35 feet. You also know the Druidcraft cantrip."
+    },
+    "character-origins.species.tiefling/lineage/abyssisch": {
+      "documentId": "origins.species",
+      "ruleId": "origins.species.human.table-1",
+      "rowName": "Abyssal",
+      "column": "Level 1",
+      "quote": "You have Resistance to Poison damage. You also know the Poison Spray cantrip."
+    },
+    "character-origins.species.tiefling/lineage/chthonisch": {
+      "documentId": "origins.species",
+      "ruleId": "origins.species.human.table-1",
+      "rowName": "Chthonic",
+      "column": "Level 1",
+      "quote": "You have Resistance to Necrotic damage. You also know the Chill Touch cantrip."
+    },
+    "character-origins.species.tiefling/lineage/infernalisch": {
+      "documentId": "origins.species",
+      "ruleId": "origins.species.human.table-1",
+      "rowName": "Infernal",
+      "column": "Level 1",
+      "quote": "You have Resistance to Fire damage. You also know the Fire Bolt cantrip."
+    }
+  }
+}
