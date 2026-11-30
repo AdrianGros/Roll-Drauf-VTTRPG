@@ -1,0 +1,8 @@
+{
+  "stage": "unit",
+  "outcomes": 1961,
+  "new_failures": [],
+  "healed_known": [],
+  "known_red": 43,
+  "full_verdict": "pending isolated PostgreSQL; do not deployyet"
+}

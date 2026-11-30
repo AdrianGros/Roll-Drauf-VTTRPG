@@ -1,0 +1,18 @@
+{
+  "scope": "local static/SQLite-free source probe; no live/lane database",
+  "source": "010a867ce plus unrelated FV03 memo await",
+  "normalized_grid": {
+    "size": 40
+  },
+  "loaded_grid": 40,
+  "tile_preset_value": "",
+  "layer_preset_value": "",
+  "numeric_grid_controls_present": 0,
+  "occupied_change_refused": true,
+  "refused_display_value": "",
+  "explicit_new_layer_grid": 64,
+  "existing_tiles_preserved": true,
+  "browser_errors": [],
+  "qualification": "Diagnostic capture passed: it reproduces two blank presets for a valid loaded40px grid; no numeric-grid fix exists yet. Existing occupied-grid refusal and explicit64px new-layer behavior remain correct.",
+  "runtime": "Python3.12.3; existing Chromium static-editor fixture; no production/lane database; 1 probe,37.56s"
+}

@@ -99,6 +99,23 @@ export function fitCropToContent(crop, { w, h, alpha }) {
     return cw > 0 && ch > 0 ? { x, y, w: cw, h: ch } : null;
 }
 
+/**
+ * Strict tile-grid size from a numeric field: plain whole numbers inside the format's
+ * LIMITS.tileGrid only. Anything else is null; values are never rounded or clamped.
+ */
+export function parseTileGridSize(raw) {
+    const text = String(raw ?? "").trim();
+    if (!/^[0-9]{1,4}$/.test(text)) return null;
+    const value = Number(text);
+    return value >= LIMITS.tileGrid[0] && value <= LIMITS.tileGrid[1] ? value : null;
+}
+
+// Both tile-size entries: the tile tool panel and the tile-layer properties.
+const TILE_SIZE_ENTRIES = {
+    tool: { select: "tileSize", number: "tileSizeNumber" },
+    layer: { select: "layerGrid", number: "layerGridNumber" },
+};
+
 const TRAIT_UNKNOWN = "unknown";
 const STYLE_FILTERS = () => ({ "": globalThis.VTTUi("Alle Darstellungen"), pixel: globalThis.VTTUi("Pixelgrafik"), painted: globalThis.VTTUi("Gemalt"),
     ink: globalThis.VTTUi("Tusche/Linie"), other: globalThis.VTTUi("Sonstiges"), [TRAIT_UNKNOWN]: globalThis.VTTUi("Ohne Angabe") });
@@ -756,14 +773,8 @@ export class UI {
         $("tileVariantAdd").addEventListener("click", () => { ed.addTileVariant(ed.tileOpts.asset); this.renderTileVariants(); });
         $("tileVariantClear").addEventListener("click", () => { ed.tileOpts.variants = []; this.renderTileVariants(); });
         this.renderTileVariants();
-        $("tileSize").value = String(ed.tileOpts.size);
-        $("tileSize").addEventListener("change", (event) => {
-            ed.tileOpts.size = Number(event.target.value);
-            const layer = ed.doc && ed.targetLayer("tiles", { quiet: true });
-            if (layer) ed.setLayerProp(layer.id, "gridSize", ed.tileOpts.size);
-            this.updateTargets();
-            ed.requestFrame();
-        });
+        this.bindTileSizeEntry("tool");
+        this.syncTileSizeControls();
         for (const id of ["tileSearch", "tilePack"]) {
             $(id).addEventListener(id === "tileSearch" ? "input" : "change", () => { this.tilePage = 0; this.renderTilePalette(); });
         }
@@ -1433,10 +1444,7 @@ export class UI {
         $("addPaths").addEventListener("click", () => ed.addLayer("paths"));
         $("addStamps").addEventListener("click", () => ed.addLayer("stamps"));
         $("addTiles").addEventListener("click", () => ed.addLayer("tiles"));
-        $("layerGrid").addEventListener("change", (event) => {
-            const layer = ed.activeLayer();
-            if (layer && layer.kind === "tiles") ed.setLayerProp(layer.id, "gridSize", Number(event.target.value));
-        });
+        this.bindTileSizeEntry("layer");
         $("addLabels").addEventListener("click", () => ed.addLayer("labels"));
         $("showTitle").addEventListener("change", (event) => ed.setMapStyle("showTitle", event.target.checked));
         $("seaTop").addEventListener("change", (event) => ed.setMapStyle("top", event.target.value));
@@ -1548,8 +1556,9 @@ export class UI {
             $('brushCoastWidth').value = active.effects.coastWidth ?? 2.5;
             $('brushCoastWidthOut').textContent = `${active.effects.coastWidth ?? 2.5} px`;
             $("layerGridRow").hidden = active.kind !== "tiles";
-            if (active.kind === "tiles") $("layerGrid").value = String(active.grid.size);
+            $("layerGridNumberRow").hidden = active.kind !== "tiles";
         }
+        this.syncTileSizeControls();
         const addRaster = $("addRaster");
         addRaster.disabled = ed.doc.layers.length >= LIMITS.layers || !ed.canAddRaster();
         addRaster.title = addRaster.disabled ? globalThis.VTTUi("Für diese Kartengröße sind keine weiteren Malebenen möglich.") : "";
@@ -1630,6 +1639,90 @@ export class UI {
     clearTileGridOffer() {
         this.tileGridOffer = null;
         for (const id of ["tileGridNotice", "layerGridNotice", "tileNewLayer", "layerNewGrid"]) $(id).hidden = true;
+    }
+
+    // ---- tile grid size: preset and numeric entries share one commit path --
+
+    bindTileSizeEntry(entry) {
+        const ids = TILE_SIZE_ENTRIES[entry];
+        const select = $(ids.select), number = $(ids.number);
+        $(`${ids.number}Label`).textContent = globalThis.VTTUi("Genaue Kachelgröße (px)");
+        number.min = String(LIMITS.tileGrid[0]);
+        number.max = String(LIMITS.tileGrid[1]);
+        select.addEventListener("change", () => {
+            const size = parseTileGridSize(select.value);
+            if (size === null) this.syncTileSizeControls();
+            else this.commitTileSize(entry, size);
+        });
+        // Typing only edits the field; change (blur, spinner) or Enter commits it once.
+        number.addEventListener("input", () => { number.dataset.editing = "true"; });
+        number.addEventListener("change", () => this.commitTileSizeNumber(entry));
+        number.addEventListener("keydown", (event) => {
+            if (event.key !== "Enter" || event.isComposing) return;
+            event.preventDefault();
+            this.commitTileSizeNumber(entry);
+        });
+        number.addEventListener("blur", () => { if (number.dataset.editing) this.commitTileSizeNumber(entry); });
+    }
+
+    /** Numeric field commit: strict parse first; a refusal changes no tool, document or history state. */
+    commitTileSizeNumber(entry) {
+        const number = $(TILE_SIZE_ENTRIES[entry].number);
+        delete number.dataset.editing;
+        if (number.value === number.dataset.committed) return; // effective value (e.g. Enter then change)
+        const size = parseTileGridSize(number.value);
+        if (size === null) {
+            this.syncTileSizeControls(); // restore the effective value, never a rounded or clamped one
+            this.toast(globalThis.VTTUi("Kachelgröße muss eine ganze Zahl von {min} bis {max} px sein.", { min: LIMITS.tileGrid[0], max: LIMITS.tileGrid[1] }));
+            return;
+        }
+        this.commitTileSize(entry, size);
+    }
+
+    commitTileSize(entry, size) {
+        const ed = this.ed;
+        if (entry === "tool") {
+            const layer = ed.doc && ed.targetLayer("tiles", { quiet: true });
+            if (layer) ed.setLayerProp(layer.id, "gridSize", size);
+            // The tool default follows the retained target, so a refused change leaves no stale size.
+            ed.tileOpts.size = layer ? layer.grid.size : size;
+            this.updateTargets();
+            ed.requestFrame();
+        } else {
+            const layer = ed.doc && ed.activeLayer();
+            if (layer && layer.kind === "tiles") {
+                ed.setLayerProp(layer.id, "gridSize", size);
+                // Same contract as the tool entry: accepted or refused, the default is the retained layer's size.
+                ed.tileOpts.size = layer.grid.size;
+            }
+        }
+        this.syncTileSizeControls();
+    }
+
+    /** Both entries show the effective size: tool target (or tool default) and active tile layer. */
+    syncTileSizeControls() {
+        const ed = this.ed;
+        const target = ed.doc ? ed.targetLayer("tiles", { quiet: true }) : null;
+        this.showTileSize("tool", target ? target.grid.size : ed.tileOpts.size);
+        const active = ed.doc ? ed.activeLayer() : null;
+        if (active && active.kind === "tiles") this.showTileSize("layer", active.grid.size);
+    }
+
+    /** Five presets stay; a valid non-preset size gets one labelled current-value option. */
+    showTileSize(entry, size) {
+        const ids = TILE_SIZE_ENTRIES[entry];
+        const select = $(ids.select), number = $(ids.number);
+        let current = select.querySelector("option[data-current-size]");
+        if ([...select.options].some((option) => option !== current && Number(option.value) === size)) current?.remove();
+        else {
+            current ||= el("option", { dataset: { currentSize: "true" } });
+            current.value = String(size);
+            current.textContent = globalThis.VTTUi("{size} px (aktuell)", { size });
+            select.insertBefore(current, [...select.options].find((option) => option !== current && Number(option.value) > size) || null);
+        }
+        select.value = String(size);
+        if (!number.dataset.editing) number.value = String(size); // never overwrite a value still being typed
+        number.dataset.committed = String(size);
     }
 
     renameLayer(li, layer) {
@@ -1891,7 +1984,7 @@ export class UI {
         $("pathTarget").textContent = ed.doc.layers.some((layer) => layer.kind === "paths") ? name("paths") : globalThis.VTTUi("Neue Ebene beim ersten Weg");
         const tiles = ed.targetLayer("tiles", { quiet: true });
         $("tileTarget").textContent = tiles ? tiles.name : globalThis.VTTUi("Neue Kachelebene bei der ersten Kachel");
-        $("tileSize").value = String(tiles ? tiles.grid.size : ed.tileOpts.size);
+        this.syncTileSizeControls();
         this.refreshToolLayer();
         this.refreshClip();
     }

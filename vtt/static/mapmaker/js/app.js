@@ -875,6 +875,11 @@ class Editor {
         const before = get();
         if (before === value) return;
         if (key === "gridSize") {
+            // Same bounds as the import contract; never round, clamp or store a transient value.
+            if (!Number.isInteger(value) || value < LIMITS.tileGrid[0] || value > LIMITS.tileGrid[1]) {
+                this.ui.refreshLayers();
+                return false;
+            }
             if (layer.cells.size) {
                 this.ui.offerTileGrid(value);
                 this.ui.refreshLayers();

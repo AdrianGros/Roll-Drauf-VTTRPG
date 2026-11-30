@@ -1,0 +1,17 @@
+{
+  "exit_code": 0,
+  "start_fingerprint": "0867593541f89ecaacf4c4fb9dfa7464463d77cb13d8f8d9794f76af59bd81f9",
+  "verdict": {
+    "mode": "quick",
+    "green": true,
+    "fingerprint": "0867593541f89ecaacf4c4fb9dfa7464463d77cb13d8f8d9794f76af59bd81f9",
+    "base": "446f81909fb4e08a7ac3fd27bf134e07f4f2a6d8",
+    "new_failures": [],
+    "now_passing": [],
+    "known_red": 13,
+    "lint_green": true,
+    "at": "2026-11-30T05:48:04+0000"
+  },
+  "source_frozen": true,
+  "scope": "focused quick on modern base446f; final full uses defaultbase; browser20 separatelypassed"
+}

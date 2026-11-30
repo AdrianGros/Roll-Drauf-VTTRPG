@@ -1,0 +1,4 @@
+{
+  "git_blob": "3f9f87995acde0c2f4d54d40f1af357e172e7c93",
+  "qualification": "byte-exact initial worker UI verified against its recorded pre-review diff blob; only served in local controlled regression, not written into an app checkout"
+}

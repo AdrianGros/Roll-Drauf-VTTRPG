@@ -1,0 +1,71 @@
+{
+  "worker": "/home/admin/projects/roll-drauf-vtt-fv05-discovery-20261129",
+  "base": "010a867ce",
+  "actor": "actual Claude Code subscription, file tools only; Codex owns checks/integration/release",
+  "root_coordinator_frozen_for_separate_memo_release": false,
+  "scope": "numeric8-256px tile sizes only, no snapping/rotation/format/art changes",
+  "owned_app_files": [
+    "vtt/static/mapmaker/index.html",
+    "vtt/static/mapmaker/js/ui.js",
+    "vtt/static/mapmaker/js/app.js"
+  ],
+  "coordinator_owned_locale_changes": [
+    "tools/i18n/tasks/fv05-numeric-grid.json",
+    "vtt/static/i18n/ui.de.json",
+    "vtt/static/i18n/ui.en.json",
+    "vtt/static/js/ui-catalog.js"
+  ],
+  "test": "tests/test_fv05_numeric_grid_browser.py",
+  "locale_proof": "3 new entries compiled and --check green; all3899 previous UI translations and847 creator names/147 terms byte-preserved",
+  "review_rework1": "layer-entry default now follows retained imported40/70px grid; verified exact pre-review3f9f87995 UI yields32px and two failures from actual new regression; no current app files replaced for before check",
+  "first_after": "1 fixture-startup timeout before feature assertion,19 passed; no weakened timeout/tests; isolated unchanged retry running",
+  "after_session": 14082,
+  "retry_session": 90097,
+  "retry_log": "/tmp/fv05-numeric-grid-first-case-retry-20261129.log",
+  "retry_result": "/tmp/fv05-numeric-grid-first-case-retry-20261129-result.json",
+  "integration_status": "exact10filecandidate copied to modernbase; no commit/deploy;20focusedbrowser cases passed in one299.86s run",
+  "next": "focused quick running, then default-base full on frozen final relevant files before commit/push/release; no sourcefiles change duringfull",
+  "retry_status": "1 passed,38.21s; same code/assertions20s timeout; startup reason untraced; retain FV18 cold-start observation",
+  "immutable_candidate": "/srv/migration/2026-11-29/fv05-numeric-grid-candidate/candidate.json",
+  "case_coverage": "all20 targeted distinct cases pass across first19 and isolated1retry; no clean single-run20 claim",
+  "modern_base": "446f81909",
+  "modern_browser": {
+    "exit_code": 0,
+    "scope": "final modern-source17numeric cases+3 preserved occupied/reference/tile roundtrip; no parallel full unit workers",
+    "start_fingerprint": "0867593541f89ecaacf4c4fb9dfa7464463d77cb13d8f8d9794f76af59bd81f9",
+    "end_fingerprint": "0867593541f89ecaacf4c4fb9dfa7464463d77cb13d8f8d9794f76af59bd81f9",
+    "source_frozen": true,
+    "log": "/tmp/fv05-numeric-grid-modern-browser-20261130.log"
+  },
+  "current_phase": "Ready for numeric-only commit/push/source-checked overlay release; live stillmemoec390f2cb; no newnumericQAdata yet",
+  "full": {
+    "status": "GREEN exact08675935; unchanged55known list;57Python lintgreen; no new/healed failures",
+    "log": "/tmp/fv05-numeric-grid-full-gauntlet-20261130.log",
+    "result": "/tmp/fv05-numeric-grid-full-gauntlet-20261130-result.json",
+    "capture": "/tmp/fv05-full-capture-20261130",
+    "source_frozen": true,
+    "record": {
+      "exit_code": 0,
+      "start_fingerprint": "0867593541f89ecaacf4c4fb9dfa7464463d77cb13d8f8d9794f76af59bd81f9",
+      "verdict": {
+        "mode": "full",
+        "green": true,
+        "fingerprint": "0867593541f89ecaacf4c4fb9dfa7464463d77cb13d8f8d9794f76af59bd81f9",
+        "base": "0d4776d8c91d9ee7b760339af41e13ef262734ab",
+        "new_failures": [],
+        "now_passing": [],
+        "known_red": 55,
+        "lint_green": true,
+        "at": "2026-11-30T06:14:12+0000"
+      },
+      "source_frozen": true,
+      "scope": "unchanged default full gauntlet, captured pytest output only; no test or selection changes",
+      "capture_directory": "/tmp/fv05-full-capture-20261130"
+    }
+  },
+  "independent_workers": {
+    "species": "archived immutable10files;6builderAPI+26browsers+workerquickgreen;unintegrated/undeployed",
+    "undo": "newfresh446worker actualClaude5lineupdateItemset patch,4browserjourneys running;nevercopywholeapp.js",
+    "discovery": "FV09/FV10/FV14source inventories returned, oneFV14featureChoicesabsenceclaimrejectedbycoordinatorreview; none markswholepacketcomplete"
+  }
+}

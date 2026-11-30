@@ -1,0 +1,18 @@
+{
+  "exit_code": 0,
+  "start_fingerprint": "0867593541f89ecaacf4c4fb9dfa7464463d77cb13d8f8d9794f76af59bd81f9",
+  "verdict": {
+    "mode": "full",
+    "green": true,
+    "fingerprint": "0867593541f89ecaacf4c4fb9dfa7464463d77cb13d8f8d9794f76af59bd81f9",
+    "base": "0d4776d8c91d9ee7b760339af41e13ef262734ab",
+    "new_failures": [],
+    "now_passing": [],
+    "known_red": 55,
+    "lint_green": true,
+    "at": "2026-11-30T06:14:12+0000"
+  },
+  "source_frozen": true,
+  "scope": "unchanged default full gauntlet, captured pytest output only; no test or selection changes",
+  "capture_directory": "/tmp/fv05-full-capture-20261130"
+}

@@ -260,6 +260,7 @@
                         <ul id="tileVariantList" class="mm-variant-list"></ul></div>
                     <label class="mm-field"><span><span data-ui-key="u_0d609b774049">Kachelgröße</span></span><select id="tileSize"><option value="16" data-ui-key="u_d1a28f9461fd">16 px</option><option value="24" data-ui-key="u_d2eda2f9d68e">24 px</option><option value="32" data-ui-key="u_1c4fb1334e30">32 px</option><option value="48" data-ui-key="u_414bbf0cac0d">48 px</option><option value="64" data-ui-key="u_0fd548f3aac9">64 px</option></select></label>
                 </div>
+                <label class="mm-field" for="tileSizeNumber"><span id="tileSizeNumberLabel">Genaue Kachelgröße (px)</span><input id="tileSizeNumber" class="mm-number" type="number" min="8" max="256" step="1" inputmode="numeric" autocomplete="off"></label>
                 <p id="tileGridNotice" class="mm-hint" role="status" hidden></p>
                 <button id="tileNewLayer" type="button" class="mm-btn mm-btn-small" hidden></button>
                 <label class="mm-field"><span><span data-ui-key="u_45532b2b8e85">Kacheln suchen</span></span><input id="tileSearch" type="search" placeholder="Gras, Dach, Mauer …" data-ui-placeholder="u_43b9d7f4100d" autocomplete="off"></label>
@@ -371,6 +372,7 @@
                 <label class="mm-range"><span><span data-ui-key="u_3c11c68b55b1">Deckkraft</span></span><input id="layerOpacity" type="range" min="0" max="100" step="1"><output id="layerOpacityOut"></output></label>
                 <label class="mm-check" id="layerCoastRow"><input id="layerCoast" type="checkbox"> <span data-ui-key="u_deff9fdc7fe7">Küstenlinie und Brandung</span></label>
                 <label class="mm-field" id="layerGridRow" hidden><span><span data-ui-key="u_0d609b774049">Kachelgröße</span></span><select id="layerGrid"><option value="16" data-ui-key="u_d1a28f9461fd">16 px</option><option value="24" data-ui-key="u_d2eda2f9d68e">24 px</option><option value="32" data-ui-key="u_1c4fb1334e30">32 px</option><option value="48" data-ui-key="u_414bbf0cac0d">48 px</option><option value="64" data-ui-key="u_0fd548f3aac9">64 px</option></select></label>
+                <label class="mm-field" id="layerGridNumberRow" for="layerGridNumber" hidden><span id="layerGridNumberLabel">Genaue Kachelgröße (px)</span><input id="layerGridNumber" class="mm-number" type="number" min="8" max="256" step="1" inputmode="numeric" autocomplete="off"></label>
                 <p id="layerGridNotice" class="mm-hint" role="status" hidden></p>
                 <button id="layerNewGrid" type="button" class="mm-btn mm-btn-small" hidden></button>
             </div>

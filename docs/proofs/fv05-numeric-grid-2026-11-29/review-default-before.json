@@ -1,0 +1,5 @@
+{
+  "exit_code": 1,
+  "phase": "new actual40/70px regression against verified initial UI3f9; local script override only, worker files untouched",
+  "expected": "two failures because ordinary new layer uses32 rather than retained40/70; inspect actual reason"
+}

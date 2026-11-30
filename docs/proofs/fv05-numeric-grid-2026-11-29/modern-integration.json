@@ -1,0 +1,19 @@
+{
+  "status": "copied exact immutable A1 candidate onto delivered446f81909 coordinator; uncommitted/undeployed; gates pending",
+  "base": "446f81909",
+  "source_candidate": "/srv/migration/2026-11-29/fv05-numeric-grid-candidate",
+  "files": {
+    "vtt/static/mapmaker/index.html": "eb49d40ca9ecbb966921b3c8c501f1c289ae8c76ccfd50f6d2d7f565c4ef6122",
+    "vtt/static/mapmaker/js/ui.js": "0ac161f859c5b479e866080aafb0ddcca9051deed2184db1674fda3595900baf",
+    "vtt/static/mapmaker/js/app.js": "0e5fa6cf5938bccdb23b40ccb043a75e13484ea17a9306a0bbc475533429cee1",
+    "tools/i18n/tasks/fv05-numeric-grid.json": "69d60fbd07d85a9b7b0b4b08af99e92cb7190328ebf1f4eee7cd1bf5eb395aca",
+    "vtt/static/i18n/ui.de.json": "89aac1fd14cf7b20590b82316be1da0295749eb70a614617292e7a94d82661b7",
+    "vtt/static/i18n/ui.en.json": "186b061db626cce5a9544c9a1bf808922a6d17188601218cfb7635882c435252",
+    "vtt/static/js/ui-catalog.js": "062c28d503874c92fb0c02c35236f8b03fa0783c833ef838ffd6491d4262cbbe",
+    "tests/test_fv05_numeric_grid_browser.py": "bbfe1e2d05affb160401ab4391c94b53158a5de33251b6aaf6b00df08c5e463f",
+    "docs/DADM_DEPLOY_FV05_NUMERIC_GRID_2026-11-29.md": "85551b95aa718400343eb51593ddc48a3b95a2b7299084b50d77cbf099304a54",
+    "docs/DADM_APPLY_FV05_NUMERIC_GRID_2026-11-29.md": "dac8060002210fc96342d4b587348c9919b046682a1929654cd2819c4841cea6"
+  },
+  "preserved": "new memo await/auth-test fixes and all previouslive work",
+  "next": "final modern-source20browser cases before full unit worker load; quick/default-full/live still required"
+}

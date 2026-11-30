@@ -1,0 +1,8 @@
+{
+  "exit_code": 0,
+  "scope": "final modern-source17numeric cases+3 preserved occupied/reference/tile roundtrip; no parallel full unit workers",
+  "start_fingerprint": "0867593541f89ecaacf4c4fb9dfa7464463d77cb13d8f8d9794f76af59bd81f9",
+  "end_fingerprint": "0867593541f89ecaacf4c4fb9dfa7464463d77cb13d8f8d9794f76af59bd81f9",
+  "source_frozen": true,
+  "log": "/tmp/fv05-numeric-grid-modern-browser-20261130.log"
+}

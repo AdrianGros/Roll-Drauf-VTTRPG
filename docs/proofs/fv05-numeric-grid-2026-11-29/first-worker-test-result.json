@@ -1,0 +1,7 @@
+{
+  "exit_code": 1,
+  "phase": "separate modern worker proposed numeric grid tests +preserved occupied/reference/file roundtrip tests",
+  "worker_base": "010a867ce",
+  "root_coordinator_untouched": true,
+  "full_gauntlet_still_required_on_later_final_integration": true
+}

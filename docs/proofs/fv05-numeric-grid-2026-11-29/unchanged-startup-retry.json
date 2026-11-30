@@ -1,0 +1,6 @@
+{
+  "exit_code": 0,
+  "scope": "exact failed40px case unchanged; same20s startup timeout; full unit stage has now ended, no parallel before-probe browser",
+  "initial_failure": "fixture wait for app ready before any numeric-grid assertion, call log already resolved visible ready node; resource cause remains inference",
+  "no_timeout_or_test_changes": true
+}

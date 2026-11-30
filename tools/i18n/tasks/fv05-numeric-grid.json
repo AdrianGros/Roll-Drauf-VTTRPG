@@ -1,0 +1,14 @@
+{
+  "Genaue Kachelgröße (px)": {
+    "de": "Genaue Kachelgröße (px)",
+    "en": "Exact tile size (px)"
+  },
+  "{size} px (aktuell)": {
+    "de": "{size} px (aktuell)",
+    "en": "{size} px (current)"
+  },
+  "Kachelgröße muss eine ganze Zahl von {min} bis {max} px sein.": {
+    "de": "Kachelgröße muss eine ganze Zahl von {min} bis {max} px sein.",
+    "en": "Tile size must be a whole number from {min} to {max} px."
+  }
+}
