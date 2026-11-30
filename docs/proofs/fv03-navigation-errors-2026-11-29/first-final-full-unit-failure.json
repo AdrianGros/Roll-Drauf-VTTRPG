@@ -1,0 +1,28 @@
+{
+  "status": "current full run has a new unit failure; release remains blocked; unfinished PG stage cancelled for required deterministic test-data rework",
+  "source_fingerprint": "118b93836401aecab78b5ae7fd3496f63169316df6df86e2a9160eefdaf59192",
+  "unit_outcomes": 1961,
+  "new_failures": [
+    "tests/test_auth_lifetime.py::test_invalid_or_partial_claims_are_refused[exp_after_until-overrides8]"
+  ],
+  "healed_known": [],
+  "known_red": 43,
+  "failure_details": [
+    {
+      "classname": "tests.test_auth_lifetime",
+      "name": "test_invalid_or_partial_claims_are_refused[exp_after_until-overrides8]",
+      "failure": "app = <Flask 'vtt'>, user = <User lifetime>, name = 'exp_after_until'\noverrides = {'exp': 1796006067}\n\n    @pytest.mark.parametrize(\"name,overrides\", [\n        (\"only_started\", {CLAIM_UNTIL: ...}),\n        (\"only_until\", {CLAIM_STARTED: ...}),\n        (\"string_started\", {CLAIM_STARTED: \"1\"}),\n        (\"bool_until\", {CLAIM_UNTIL: True}),\n        (\"float_started\", {CLAIM_STARTED: 1.5}),\n        (\"window_too_long\", {CLAIM_UNTIL: int(time.time()) + LIFE + 10}),\n        (\"window_too_short\", {CLAIM_UNTIL: int(time.time()) + LIFE - 10}),\n        (\"started_in_future\", {CLAIM_STARTED: int(time.time()) + 3600, CLAIM_UNTIL: int(time.time()) + 3600 + LIFE}),\n        (\"exp_after_until\", {\"exp\": int(time.time()) + LIFE + 100}),\n        (\"missing_exp\", {\"exp\": ...}),\n        (\"bad_sub\", {\"sub\": \"abc\"}),\n        (\"empty_jti\", {\"jti\": \"\"}),\n        (\"wrong_type_value\", {\"type\": \"magic\"}),\n    ])\n    def test_invalid_or_partial_claims_are_refused(app, user, name, overrides):\n        payload = payload_for(user.id, register=False, **overrides)\n        if isinstance(payload.get(\"jti\"), str) and payload[\"jti\"]:\n            db.session.add(Session(user_id=user.id, token_jti=payload[\"jti\"],\n                                   expires_at=ts_to_naive(int(time.time()) + LIFE)))\n            db.session.commit()\n>       with pytest.raises(AuthLifetimeError):\nE       Failed: DID NOT RAISE <class 'vtt.auth.lifetime.AuthLifetimeError'>\n\ntests/test_auth_lifetime.py:433: Failed"
+    }
+  ],
+  "causal_probe": {
+    "kind": "controlled101s scheduling offset; no real sleep or production/lane DB",
+    "old_case_exp_minus_until": -1,
+    "old_case_becomes_valid": true,
+    "proper_runtime_case_exp_minus_until": 100,
+    "proper_case_rejected_reason": "claims_implausible",
+    "production_auth_code_changed": false
+  },
+  "auth_source_unchanged": true,
+  "known_failure_list_unchanged": true,
+  "full_pass_claim": false
+}

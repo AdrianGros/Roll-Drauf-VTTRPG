@@ -1,0 +1,238 @@
+{
+  "date": "2026-11-29",
+  "goal": "Continue retained FV01\u2013FV18 full-version technical work; unavailable rules content deferred; no generated artwork or generative Ducky use",
+  "coordinator": {
+    "worktree": "/home/admin/projects/roll-drauf-vtt-full-version-20261129",
+    "branch": "fix/full-version-continue-20261129",
+    "base": "010a867ce186cc962aa79a189c4a5771480b37cd",
+    "relevant_source_frozen_until_baseline_run_ends": false
+  },
+  "live": {
+    "source": "641ff6419d8a0eb8a6f55cf1296f818788004b7d",
+    "image": "sha256:29a5a17fd5691ade663c243791b227df03ef9d3142d0898d85a0d9c7f74778c8",
+    "old_nov24_trace": "Superseded: creator click loss already fixed/live verified by Claude25\u201327Nov. Keep later seat/width/night deliveries.",
+    "qa_data_pending": false
+  },
+  "gauntlet": {
+    "required": "full green before commit integration/push/deploy; do not add known failures without owner approval or weaken/skip tests",
+    "session": 40691,
+    "pid_file": "/tmp/fv18-full-gauntlet-baseline-20261129.pid",
+    "log": "/tmp/fv18-full-gauntlet-baseline-20261129.log",
+    "result": "/tmp/fv18-full-gauntlet-baseline-20261129-result.json",
+    "start_fingerprint": "39b542f9870a9e2e7f7bc0205b32b4fe57122e4ebdc6a12fd0a89ce390c5f0fd",
+    "unit_interim": "1961 tests,43 failures all approved known,0 setup errors,0 new failures,0 healed-known entries; PG still pending",
+    "source_rule": "all coordinator app/test/tool/generated files frozen during run; docs/research proofs only. Final verdict fingerprint must equal start.",
+    "baseline_result": {
+      "exit_code": 0,
+      "start_fingerprint": "39b542f9870a9e2e7f7bc0205b32b4fe57122e4ebdc6a12fd0a89ce390c5f0fd",
+      "verdict": {
+        "mode": "full",
+        "green": true,
+        "fingerprint": "39b542f9870a9e2e7f7bc0205b32b4fe57122e4ebdc6a12fd0a89ce390c5f0fd",
+        "base": "0d4776d8c91d9ee7b760339af41e13ef262734ab",
+        "new_failures": [],
+        "now_passing": [],
+        "known_red": 55,
+        "lint_green": true,
+        "at": "2026-11-29T21:14:22+0100"
+      },
+      "source_frozen": true
+    },
+    "final_source_frozen": true,
+    "final_full": {
+      "session": 95171,
+      "log": "/tmp/fv03-final-full-gauntlet-20261129.log",
+      "result": "/tmp/fv03-final-full-gauntlet-20261129-result.json",
+      "status": "STOPPED exit2 after new unit failure; no completed final full verdict; cached baseline green is stale for118b"
+    },
+    "final_quick": {
+      "session": 48474,
+      "log": "/tmp/fv03-final-quick-gauntlet-20261129.log",
+      "result": "/tmp/fv03-final-quick-gauntlet-20261129-result.json",
+      "scope": "--quick --base010a --browser; no PG stage; can run alongside full isolated PG",
+      "result_record": {
+        "exit_code": 0,
+        "start_fingerprint": "118b93836401aecab78b5ae7fd3496f63169316df6df86e2a9160eefdaf59192",
+        "verdict": {
+          "mode": "quick",
+          "green": true,
+          "fingerprint": "118b93836401aecab78b5ae7fd3496f63169316df6df86e2a9160eefdaf59192",
+          "base": "010a867ce186cc962aa79a189c4a5771480b37cd",
+          "new_failures": [],
+          "now_passing": [],
+          "known_red": 0,
+          "lint_green": true,
+          "at": "2026-11-29T20:42:48+0000"
+        },
+        "source_frozen": true,
+        "scope": "focused quick includes new browser cases; final full uses default unchanged base"
+      },
+      "summary": "10 new browser cases pass;629.54s;lint green, same118b938... fingerprint"
+    },
+    "rework": {
+      "apply": "docs/DADM_APPLY_FV18_AUTH_TEST_CLOCK_2026-11-29.md",
+      "worker": "/home/admin/projects/roll-drauf-vtt-fv15-quota-20261124",
+      "session": 67735,
+      "log": "/tmp/fv18-claude-auth-test-clock-20261129.jsonl",
+      "scope": "malformed-claim test data runtime clock + exact reason; no production auth change",
+      "next": "review/copy only one function/param block, simulated scheduling delay and whole auth file checks, quick/fresh full on final fingerprint",
+      "status": "Reviewed exact source block; all13 malformed cases pass with exact reasons, including actual exp case under controlled101s delay; both changed test files lint green; production auth untouched"
+    },
+    "reworked_full": {
+      "session": 99662,
+      "pid_file": "/tmp/fv03-reworked-full-gauntlet-20261129.pid",
+      "log": "/tmp/fv03-reworked-full-gauntlet-20261129.log",
+      "result": "/tmp/fv03-reworked-full-gauntlet-20261129-result.json",
+      "status": "Completed RED: same506877f3 fingerprint,0 new unit failures; one new PG t25 concurrency failure;55 baseline known unchanged",
+      "unit_stage": "1961 outcomes:0 new failures,0 healed-known entries,43 approved known red; PG pending; JUnit /tmp/gauntlet-junit-5abk2ry_/unit.xml"
+    },
+    "reworked_quick": {
+      "session": 49429,
+      "log": "/tmp/fv03-reworked-quick-gauntlet-20261129.log",
+      "result": "/tmp/fv03-reworked-quick-gauntlet-20261129-result.json",
+      "scope": "whole auth module and new memo browsers; no PG, safe alongside full isolated PG",
+      "record": {
+        "exit_code": 0,
+        "start_fingerprint": "506877f3fac1d91072250ac84dd336e473d4900a422223700449995b180c8574",
+        "verdict": {
+          "mode": "quick",
+          "green": true,
+          "fingerprint": "506877f3fac1d91072250ac84dd336e473d4900a422223700449995b180c8574",
+          "base": "010a867ce186cc962aa79a189c4a5771480b37cd",
+          "new_failures": [],
+          "now_passing": [],
+          "known_red": 0,
+          "lint_green": true,
+          "at": "2026-11-29T21:02:07+0000"
+        },
+        "source_frozen": true,
+        "scope": "whole auth-lifetime file plus memo browser checks; focused quick base latest delivered010a, no PostgreSQL stage"
+      },
+      "summary": "59 auth-lifetime cases +10 memo browser cases pass; lint green; final relevant fingerprint506877f3..."
+    },
+    "captured_full": {
+      "session": 83268,
+      "log": "/tmp/fv03-captured-full-gauntlet-20261130.log",
+      "result": "/tmp/fv03-captured-full-gauntlet-20261130-result.json",
+      "capture_directory": "/tmp/fv03-full-capture-20261130",
+      "status": "COMPLETED GREEN, exact unchanged final source",
+      "record": {
+        "exit_code": 0,
+        "start_fingerprint": "506877f3fac1d91072250ac84dd336e473d4900a422223700449995b180c8574",
+        "verdict": {
+          "mode": "full",
+          "green": true,
+          "fingerprint": "506877f3fac1d91072250ac84dd336e473d4900a422223700449995b180c8574",
+          "base": "0d4776d8c91d9ee7b760339af41e13ef262734ab",
+          "new_failures": [],
+          "now_passing": [],
+          "known_red": 55,
+          "lint_green": true,
+          "at": "2026-11-30T05:28:47+0000"
+        },
+        "source_frozen": true,
+        "scope": "unchanged default full gauntlet, captured pytest output only; no test or selection changes",
+        "capture_directory": "/tmp/fv03-full-capture-20261130"
+      }
+    },
+    "t25_investigation": {
+      "report": "docs/DADM_DISCOVER_FV18_T25_CONCURRENCY_2026-11-30.md",
+      "isolated": "unchanged exact case passed35.64s; no full verdict substitution",
+      "controlled_queue_probe": "put orderdelivered/revoked, receive orderrevoked/delivered under held first serialization; hypothesis independently demonstrated, historical failure cause unconfirmed",
+      "current": "Unchanged current full passed; historic cause remains unconfirmed. No test/source/timeout/known list correction claimed."
+    }
+  },
+  "worker": {
+    "actor": "actual Claude Code existing claude.ai subscription only; no overage/API/provider fallback",
+    "worktree": "/home/admin/projects/roll-drauf-vtt-fv15-quota-20261124",
+    "branch": "feat/campaign-quota-fv15-20261124",
+    "base": "96f2f510a759ce881eff4c72796a6edc6580ca23",
+    "module_identity": "vtt-main-nav.js was byte-identical to coordinator before patch; preserve unrelated dirty old catalogs and handoff docs",
+    "session": 90977,
+    "log": "/tmp/fv03-claude-memo-implementation-20261129.jsonl",
+    "only_owned_writes": [
+      "vtt/static/js/vtt-main-nav.js (getMemo JSON await only)",
+      "tests/test_fv03_navigation_response_errors_browser.py",
+      "docs/DADM_DEPLOY_FV03_MEMO_RESPONSE_ERRORS_2026-11-29.md"
+    ],
+    "next": "Targeted browser tests, focused quick and final default-base full gauntlet on current source before commit/release.",
+    "reviewed_owned_files_copied": [
+      "vtt/static/js/vtt-main-nav.js",
+      "tests/test_fv03_navigation_response_errors_browser.py",
+      "docs/DADM_DEPLOY_FV03_MEMO_RESPONSE_ERRORS_2026-11-29.md"
+    ]
+  },
+  "evidence": {
+    "body_fault": "Controlled response.json AbortError yields unhandled pageerror in both engines on base",
+    "real_stream": "Firefox pending genuine memo body rejected while leaving Atlas gives exact error and buildAccount/scan stack; Chromium control has0 pageerrors",
+    "ordinary_history_probe": "First probe stopped at driver NS_BINDING_ABORTED; distinguish from pageerror",
+    "rapid_history_probe": "Instrumented original-direction run detoured through login to dashboard; uninstrumented console follow-up completed2 cycles and auth stayed200. Keep cause unproven/separate; no auth changes in memo patch.",
+    "temporary_probes": [
+      "/tmp/test_fv03_memo_body_probe_20261129.py",
+      "/tmp/test_fv03_stream_body_trace_20261129.py",
+      "/tmp/test_fv03_history_probe_v2_20261129.py",
+      "/tmp/test_fv03_auth_history_console_20261129.py"
+    ]
+  },
+  "reports": [
+    "docs/DADM_DISCOVER_FV03_FIREFOX_NAVIGATION_2026-11-29.md",
+    "docs/DADM_APPLY_FV03_MEMO_RESPONSE_ERRORS_2026-11-29.md",
+    "docs/DADM_DISCOVER_FV03_HISTORY_AUTH_SETTLEMENT_2026-11-29.md"
+  ],
+  "current_phase": "30Nov05:28UTC full green on frozen506877f3; ready for commit/push/nav-only release and normal live journeys",
+  "verification": {
+    "red_before": "4 expected failures; provisional Account/Konto never settles to existing Guest/Gast fallback",
+    "worker_initial": "10 passed,426.47s,Python3.12.3,older worker source96f",
+    "current_before_import_cleanup": "13 passed,537.84s,current010a+await; new10 plus existing3",
+    "lint_issue": "first quick red from F811 imported fixture shadow; actual Claude changed import to module registration only; root ruff now green with assertions byte-preserved"
+  },
+  "independent_claude": {
+    "task": "FV05 source-only Discover",
+    "session": 65392,
+    "worker": "/home/admin/projects/roll-drauf-vtt-fv05-discovery-20261129",
+    "log": "/tmp/fv05-claude-source-discovery-20261129.jsonl",
+    "allowed_write": "docs/DADM_DISCOVER_FV05_GRID_TILE_ROTATION_2026-11-29.md",
+    "status": "Source-only Discover returned; reviewed as inventory, not design approval or test evidence",
+    "report": "docs/DADM_DISCOVER_FV05_GRID_TILE_ROTATION_2026-11-29.md",
+    "fv16": {
+      "task": "FV16 provenance consumer source trace",
+      "worker": "/home/admin/projects/roll-drauf-vtt-fv05-discovery-20261129",
+      "original_log": "/tmp/fv16-claude-source-discovery-20261129.jsonl",
+      "status": "Source trace completed and copied to coordinator; source-only report, no verification claim",
+      "finish_log": "/tmp/fv16-claude-source-discovery-finish-20261129.jsonl",
+      "only_write": "docs/DADM_DISCOVER_FV16_PROVENANCE_CONSUMERS_2026-11-29.md",
+      "report": "docs/DADM_DISCOVER_FV16_PROVENANCE_CONSUMERS_2026-11-29.md"
+    },
+    "numeric_fv05": {
+      "worker": "/home/admin/projects/roll-drauf-vtt-fv05-discovery-20261129",
+      "base": "010a867ce",
+      "session": 45920,
+      "log": "/tmp/fv05-claude-numeric-grid-implementation-20261129.jsonl",
+      "handoff": "docs/CLAUDE_HANDOFF_FV05_NUMERIC_GRID_2026-11-29.md",
+      "status": "Candidate snapshot frozen at /srv/migration/2026-11-29/fv05-numeric-grid-candidate;20 distinct checks covered across19 first-run passes +unchanged isolated startup retry; do not claim a clean20 run; modern integration/full/live still required",
+      "review_session": null,
+      "review_log": "/tmp/fv05-claude-layer-default-review-20261129.jsonl"
+    },
+    "fv01_remaining": {
+      "phase": "Discover only",
+      "worker": "/home/admin/projects/roll-drauf-vtt-fv05-discovery-20261129",
+      "session": 70960,
+      "log": "/tmp/fv01-claude-remaining-gaps-20261129.jsonl",
+      "handoff": "docs/CLAUDE_HANDOFF_FV01_REMAINING_GAPS_2026-11-29.md",
+      "only_write": "docs/DADM_DISCOVER_FV01_REMAINING_GAPS_2026-11-29.md",
+      "status": "Source-only report completed30Nov; root reviewed exact6 available source cells plus separate sheet/validation gaps"
+    },
+    "fv01_descriptions": {
+      "worker": "/home/admin/projects/roll-drauf-vtt-fv05-discovery-20261129",
+      "log": "/tmp/fv01-claude-species-descriptions-20261130.jsonl",
+      "session": 65512,
+      "apply": "docs/DADM_APPLY_FV01_SPECIES_DESCRIPTIONS_2026-11-30.md",
+      "status": "bounded implementation only, generated output coordinator-owned; numeric candidate10hashes verified unchanged before start"
+    }
+  },
+  "pending_owner_question": {
+    "item": "FV05 N04 snap pattern",
+    "options": "13 stamp/place positions vs25 half-grid points",
+    "status": "async requested; no answer; no dependent snapping implementation started"
+  }
+}

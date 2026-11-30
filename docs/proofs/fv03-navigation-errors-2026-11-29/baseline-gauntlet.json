@@ -1,0 +1,16 @@
+{
+  "exit_code": 0,
+  "start_fingerprint": "39b542f9870a9e2e7f7bc0205b32b4fe57122e4ebdc6a12fd0a89ce390c5f0fd",
+  "verdict": {
+    "mode": "full",
+    "green": true,
+    "fingerprint": "39b542f9870a9e2e7f7bc0205b32b4fe57122e4ebdc6a12fd0a89ce390c5f0fd",
+    "base": "0d4776d8c91d9ee7b760339af41e13ef262734ab",
+    "new_failures": [],
+    "now_passing": [],
+    "known_red": 55,
+    "lint_green": true,
+    "at": "2026-11-29T21:14:22+0100"
+  },
+  "source_frozen": true
+}

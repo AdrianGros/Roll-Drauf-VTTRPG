@@ -1,0 +1,5 @@
+{
+  "exit_code": 0,
+  "phase": "all13 malformed-claim cases; actual exp_after_until case with controlled101s scheduling delay",
+  "changes": "runtime test-data anchor, predicate and exact error-code assertions only; production auth unchanged"
+}

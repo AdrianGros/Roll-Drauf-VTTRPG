@@ -1,0 +1,20 @@
+{
+  "exit_code": 1,
+  "start_fingerprint": "506877f3fac1d91072250ac84dd336e473d4900a422223700449995b180c8574",
+  "verdict": {
+    "mode": "full",
+    "green": false,
+    "fingerprint": "506877f3fac1d91072250ac84dd336e473d4900a422223700449995b180c8574",
+    "base": "0d4776d8c91d9ee7b760339af41e13ef262734ab",
+    "new_failures": [
+      "tests/creation_engine/test_ce_public.py::test_t25_competing_processes_order_delivery_and_revocation"
+    ],
+    "now_passing": [],
+    "known_red": 55,
+    "lint_green": true,
+    "at": "2026-11-29T21:37:33+0000"
+  },
+  "source_frozen": true,
+  "source": "010a867ce plus reviewed memo await, new browser tests, runtime-anchored malformed-claim test data with exact refusal reasons",
+  "browser_scope": "focused quick --browser separately; no complete-browser-suite claim"
+}

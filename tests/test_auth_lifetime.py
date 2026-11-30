@@ -409,29 +409,59 @@ def test_new_login_in_same_second_as_logout_stays_valid_and_old_one_dies(app, cl
 # ----------------------------------------------------- strict claims / types
 
 
+# Time-dependent values are callbacks on one execution-time anchor. They used to be
+# computed at module collection while the base window was built at execution; on
+# 29 Nov 2026 a >100 s collection-to-execution delay turned "exp_after_until" into
+# until-1, which the guard correctly accepted (a test-data timing defect).
 @pytest.mark.parametrize("name,overrides", [
     ("only_started", {CLAIM_UNTIL: ...}),
     ("only_until", {CLAIM_STARTED: ...}),
     ("string_started", {CLAIM_STARTED: "1"}),
     ("bool_until", {CLAIM_UNTIL: True}),
     ("float_started", {CLAIM_STARTED: 1.5}),
-    ("window_too_long", {CLAIM_UNTIL: int(time.time()) + LIFE + 10}),
-    ("window_too_short", {CLAIM_UNTIL: int(time.time()) + LIFE - 10}),
-    ("started_in_future", {CLAIM_STARTED: int(time.time()) + 3600, CLAIM_UNTIL: int(time.time()) + 3600 + LIFE}),
-    ("exp_after_until", {"exp": int(time.time()) + LIFE + 100}),
+    ("window_too_long", {CLAIM_UNTIL: lambda anchor: anchor + LIFE + 10}),
+    ("window_too_short", {CLAIM_UNTIL: lambda anchor: anchor + LIFE - 10}),
+    ("started_in_future", {CLAIM_STARTED: lambda anchor: anchor + 3600,
+                           CLAIM_UNTIL: lambda anchor: anchor + 3600 + LIFE}),
+    ("exp_after_until", {"exp": lambda anchor: anchor + LIFE + 100}),
     ("missing_exp", {"exp": ...}),
     ("bad_sub", {"sub": "abc"}),
     ("empty_jti", {"jti": ""}),
     ("wrong_type_value", {"type": "magic"}),
 ])
 def test_invalid_or_partial_claims_are_refused(app, user, name, overrides):
-    payload = payload_for(user.id, register=False, **overrides)
+    expected_code = {
+        "only_started": "claims_partial", "only_until": "claims_partial",
+        "string_started": "claim_invalid", "bool_until": "claim_invalid",
+        "float_started": "claim_invalid", "missing_exp": "claim_invalid",
+        "window_too_long": "claims_implausible", "window_too_short": "claims_implausible",
+        "started_in_future": "claims_implausible", "exp_after_until": "claims_implausible",
+        "bad_sub": "identity_invalid", "empty_jti": "jti_invalid", "wrong_type_value": "token_type",
+    }[name]
+    anchor = int(time.time())
+    resolved = {key: value(anchor) if callable(value) else value for key, value in overrides.items()}
+    payload = payload_for(user.id, started=anchor, register=False, **resolved)
+    # The intended malformed condition must hold against the same anchor used for
+    # the Session row and check_payload, so no incidental reason can satisfy it.
+    time_predicates = {
+        "window_too_long": lambda p: (p[CLAIM_STARTED] == anchor
+                                      and p[CLAIM_UNTIL] - p[CLAIM_STARTED] == LIFE + 10),
+        "window_too_short": lambda p: (p[CLAIM_STARTED] == anchor
+                                       and p[CLAIM_UNTIL] - p[CLAIM_STARTED] == LIFE - 10),
+        "started_in_future": lambda p: (p[CLAIM_STARTED] - anchor == 3600
+                                        and p[CLAIM_UNTIL] - p[CLAIM_STARTED] == LIFE),
+        "exp_after_until": lambda p: (p[CLAIM_STARTED] == anchor and p[CLAIM_UNTIL] == anchor + LIFE
+                                      and p["exp"] - p[CLAIM_UNTIL] == 100),
+    }
+    if name in time_predicates:
+        assert time_predicates[name](payload), (name, anchor, payload)
     if isinstance(payload.get("jti"), str) and payload["jti"]:
         db.session.add(Session(user_id=user.id, token_jti=payload["jti"],
-                               expires_at=ts_to_naive(int(time.time()) + LIFE)))
+                               expires_at=ts_to_naive(anchor + LIFE)))
         db.session.commit()
-    with pytest.raises(AuthLifetimeError):
-        check_payload(payload)
+    with pytest.raises(AuthLifetimeError) as refused:
+        check_payload(payload, now=anchor)
+    assert refused.value.code == expected_code, (name, refused.value.code)
 
 
 def test_valid_payload_passes_and_registration_is_mandatory(app, user):

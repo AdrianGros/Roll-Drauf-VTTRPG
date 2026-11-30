@@ -1,0 +1,5 @@
+{
+  "exit_code": 1,
+  "phase": "actual unchanged test under controlled101s scheduling delay",
+  "expected": "red from no AuthLifetimeError because old supposed-invalid expiry is now within the window"
+}

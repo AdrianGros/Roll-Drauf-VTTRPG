@@ -1,0 +1,13 @@
+{
+  "exit_code": 2,
+  "status": "stopped after confirmed new unit failure; no completed full verdict for this source",
+  "observed_fingerprint_after_stop": "118b93836401aecab78b5ae7fd3496f63169316df6df86e2a9160eefdaf59192",
+  "source_actually_frozen": true,
+  "unit_result": {
+    "new_failure": "tests/test_auth_lifetime.py::test_invalid_or_partial_claims_are_refused[exp_after_until-overrides8]",
+    "known_red": 43
+  },
+  "pg_stage": "cancelled; own disposable postgres container removed; production/lane untouched",
+  "cached_full_verdict_ignored": "The wrapper read the prior baseline39b... last-full.json after exit2; its green is not a verdict on118b...; wrapper source_frozen:false compared different cached runs, not observed source drift. Release guard correctly rejects it.",
+  "pending": "Claude test-data rework; targeted clock/auth checks and fresh full required"
+}

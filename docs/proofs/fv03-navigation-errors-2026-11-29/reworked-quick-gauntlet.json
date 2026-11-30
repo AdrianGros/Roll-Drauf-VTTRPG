@@ -1,0 +1,17 @@
+{
+  "exit_code": 0,
+  "start_fingerprint": "506877f3fac1d91072250ac84dd336e473d4900a422223700449995b180c8574",
+  "verdict": {
+    "mode": "quick",
+    "green": true,
+    "fingerprint": "506877f3fac1d91072250ac84dd336e473d4900a422223700449995b180c8574",
+    "base": "010a867ce186cc962aa79a189c4a5771480b37cd",
+    "new_failures": [],
+    "now_passing": [],
+    "known_red": 0,
+    "lint_green": true,
+    "at": "2026-11-29T21:02:07+0000"
+  },
+  "source_frozen": true,
+  "scope": "whole auth-lifetime file plus memo browser checks; focused quick base latest delivered010a, no PostgreSQL stage"
+}

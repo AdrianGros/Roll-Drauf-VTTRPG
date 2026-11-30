@@ -1,0 +1,52 @@
+[
+  {
+    "engine": "chromium",
+    "source": "010a867ce",
+    "path": "/atlas",
+    "injected_fault": "response.json rejects after a real successful optional memo fetch; no error suppression",
+    "observation": {
+      "jsonCalls": 1,
+      "unhandled": [
+        {
+          "name": "AbortError",
+          "message": "Controlled FV03 memo body rejection"
+        }
+      ],
+      "account": [
+        "Konto"
+      ]
+    },
+    "page_errors": [
+      {
+        "message": "Controlled FV03 memo body rejection",
+        "stack": ""
+      }
+    ],
+    "scope": "isolated SQLite and browser, no app source or production mutation"
+  },
+  {
+    "engine": "firefox",
+    "source": "010a867ce",
+    "path": "/atlas",
+    "injected_fault": "response.json rejects after a real successful optional memo fetch; no error suppression",
+    "observation": {
+      "jsonCalls": 1,
+      "unhandled": [
+        {
+          "name": "AbortError",
+          "message": "Controlled FV03 memo body rejection"
+        }
+      ],
+      "account": [
+        "Konto"
+      ]
+    },
+    "page_errors": [
+      {
+        "message": "Controlled FV03 memo body rejection",
+        "stack": "AbortError: Controlled FV03 memo body rejection\n    at buildAccount (http://127.0.0.1:39153/static/js/vtt-main-nav.js:304:28)\n    at async*scan/< (http://127.0.0.1:39153/static/js/vtt-main-nav.js:328:29)\n    at scan (http://127.0.0.1:39153/static/js/vtt-main-nav.js:325:75)\n    at scheduleScan/< (http://127.0.0.1:39153/static/js/vtt-main-nav.js:346:51)\n    at VoidFunction*scheduleScan (http://127.0.0.1:39153/static/js/vtt-main-nav.js:346:23)\n    at MutationCallback* (http://127.0.0.1:39153/static/js/vtt-main-nav.js:351:5)\n    at  (http://127.0.0.1:39153/static/js/vtt-main-nav.js:360:2)"
+      }
+    ],
+    "scope": "isolated SQLite and browser, no app source or production mutation"
+  }
+]

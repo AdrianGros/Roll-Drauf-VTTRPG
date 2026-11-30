@@ -1,0 +1,7 @@
+{
+  "phase": "current coordinator targeted browsers",
+  "exit_code": 0,
+  "base": "010a867ce",
+  "python": "3.12.3",
+  "fault_and_success_and_history": "new file plus preserved existing navigation tests"
+}

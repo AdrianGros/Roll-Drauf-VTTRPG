@@ -1,0 +1,29 @@
+{
+  "red_before": {
+    "source": "010a867ce",
+    "command": "/tmp/vtt-gauntlet-browser-20261129 -m pytest -q /tmp/test_fv03_navigation_response_errors_before_20261129.py -k rejected_memo_body",
+    "result": "4 failed,6 deselected,192.14s",
+    "reason": "All four fail at existing fallback name: expected Guest/Gast, actual provisional Account/Konto. Direct probe separately captures unhandled body rejection."
+  },
+  "worker_after": {
+    "base": "96f2f510a",
+    "result": "10 passed,426.47s",
+    "qualification": "initial fixture import later corrected for lint; no assertion changes"
+  },
+  "current_after_initial": {
+    "base": "010a867ce",
+    "result": "13 passed,537.84s",
+    "files": [
+      "tests/test_fv03_navigation_response_errors_browser.py",
+      "tests/test_feedback_navigation_browser.py"
+    ],
+    "qualification": "initial fixture import later corrected; new final quick --browser tests the corrected file"
+  },
+  "lint_correction": {
+    "first_quick": "RED; F811 0->4 from shadowed shared fixture import",
+    "actor": "actual Claude",
+    "change": "import module, register site = srd_sheet.site; test bodies and assertions unchanged",
+    "root_ruff": "green on new test E9,F and three release/acceptance proof scripts E9,F,B,C901"
+  },
+  "local_syntax": "JS node --check and ast.parse all three release/acceptance proof scripts passed; production commands have not been run"
+}

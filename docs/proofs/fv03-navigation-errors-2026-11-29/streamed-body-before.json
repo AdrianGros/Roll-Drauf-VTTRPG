@@ -1,0 +1,71 @@
+[
+  {
+    "engine": "firefox",
+    "source": "010a867ce",
+    "events": [
+      {
+        "document": "http://127.0.0.1:45359/atlas",
+        "at": 4654,
+        "type": "body-start",
+        "phase": "atlas-pending-body"
+      },
+      {
+        "document": "http://127.0.0.1:45359/atlas",
+        "at": 8833,
+        "type": "body-rejected",
+        "name": "AbortError",
+        "message": "The operation was aborted. ",
+        "phase": "navigate-conversations"
+      },
+      {
+        "document": "http://127.0.0.1:45359/conversations",
+        "at": 2812,
+        "type": "body-start",
+        "phase": "navigate-conversations"
+      },
+      {
+        "document": "http://127.0.0.1:45359/conversations",
+        "at": 3039,
+        "type": "body-complete",
+        "phase": "navigate-conversations"
+      }
+    ],
+    "page_errors": [
+      {
+        "phase": "navigate-conversations",
+        "message": "The operation was aborted. ",
+        "stack": "AbortError: The operation was aborted. \n    at buildAccount (http://127.0.0.1:45359/static/js/vtt-main-nav.js:304:28)\n    at async*scan/< (http://127.0.0.1:45359/static/js/vtt-main-nav.js:328:29)\n    at scan (http://127.0.0.1:45359/static/js/vtt-main-nav.js:325:75)\n    at scheduleScan/< (http://127.0.0.1:45359/static/js/vtt-main-nav.js:346:51)\n    at VoidFunction*scheduleScan (http://127.0.0.1:45359/static/js/vtt-main-nav.js:346:23)\n    at MutationCallback* (http://127.0.0.1:45359/static/js/vtt-main-nav.js:351:5)\n    at  (http://127.0.0.1:45359/static/js/vtt-main-nav.js:360:2)",
+        "url": "http://127.0.0.1:45359/atlas"
+      }
+    ],
+    "scope": "local throwaway SQLite; first genuine authorized memo response streams whitespace then holds its original JSON body",
+    "status": "observed"
+  },
+  {
+    "engine": "chromium",
+    "source": "010a867ce",
+    "events": [
+      {
+        "document": "http://127.0.0.1:33871/atlas",
+        "at": 1294.7999999523163,
+        "type": "body-start",
+        "phase": "atlas-pending-body"
+      },
+      {
+        "document": "http://127.0.0.1:33871/conversations",
+        "at": 4200.099999904633,
+        "type": "body-start",
+        "phase": "navigate-conversations"
+      },
+      {
+        "document": "http://127.0.0.1:33871/conversations",
+        "at": 4294.5,
+        "type": "body-complete",
+        "phase": "navigate-conversations"
+      }
+    ],
+    "page_errors": [],
+    "scope": "local throwaway SQLite; first genuine authorized memo response streams whitespace then holds its original JSON body",
+    "status": "observed"
+  }
+]

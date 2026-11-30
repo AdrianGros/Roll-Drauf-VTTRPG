@@ -71,7 +71,8 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
                     if (response.status === 401 && window.Auth?.refreshAccessToken) {
                         if (await window.Auth.refreshAccessToken()) response = await request();
                     }
-                    return response.ok ? response.json() : null;
+                    // FV03: await the body so a rejected read reaches the catch below.
+                    return response.ok ? await response.json() : null;
                 } catch (_) {
                     return null;
                 }

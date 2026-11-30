@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-30",
+  "full": {
+    "exit_code": 0,
+    "start_fingerprint": "506877f3fac1d91072250ac84dd336e473d4900a422223700449995b180c8574",
+    "verdict": {
+      "mode": "full",
+      "green": true,
+      "fingerprint": "506877f3fac1d91072250ac84dd336e473d4900a422223700449995b180c8574",
+      "base": "0d4776d8c91d9ee7b760339af41e13ef262734ab",
+      "new_failures": [],
+      "now_passing": [],
+      "known_red": 55,
+      "lint_green": true,
+      "at": "2026-11-30T05:28:47+0000"
+    },
+    "source_frozen": true,
+    "scope": "unchanged default full gauntlet, captured pytest output only; no test or selection changes",
+    "capture_directory": "/tmp/fv03-full-capture-20261130"
+  },
+  "stages": {
+    "unit": {
+      "outcomes": 1961,
+      "failed": 43,
+      "skipped": 3
+    },
+    "postgres": {
+      "outcomes": 447,
+      "failed": 12,
+      "skipped": 0
+    }
+  },
+  "known_list_unchanged": true,
+  "browser": "69 focused quick cases passed on same506877f3 fingerprint:59 auth+10memo; existing3nav also passed earlier; not fullbrowser suite",
+  "t25": "unchanged current full passed; historic one full failure remains unexplained; no test/source/timeout/knownlist changes",
+  "lint": "53 changed Python files, no new findings"
+}

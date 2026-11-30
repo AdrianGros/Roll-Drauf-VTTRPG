@@ -1,0 +1,6 @@
+{
+  "exit_code": 0,
+  "scope": "exact newly redPGtest, unchanged; own throwaway PostgreSQL16 at55495/55432; no live/lane DB",
+  "log": "/tmp/fv18-pg-t25-isolated-20261129.log",
+  "purpose": "capture actual failure details lost by gauntlet summary; not a substitute for a full green verdict"
+}

@@ -1,0 +1,121 @@
+{
+  "source": "010a867ce",
+  "engine": "firefox",
+  "width": 390,
+  "language": "en",
+  "page_errors": [],
+  "memo_events": [
+    {
+      "documentUrl": "http://127.0.0.1:37141/dashboard",
+      "at": 4325,
+      "type": "start",
+      "id": 1,
+      "phase": "/conversations:0:dashboard"
+    },
+    {
+      "documentUrl": "http://127.0.0.1:37141/dashboard",
+      "at": 7643,
+      "type": "headers",
+      "id": 1,
+      "status": 200,
+      "phase": "/conversations:0:dashboard"
+    },
+    {
+      "documentUrl": "http://127.0.0.1:37141/dashboard",
+      "at": 7643,
+      "type": "body-start",
+      "id": 1,
+      "phase": "/conversations:0:dashboard"
+    },
+    {
+      "documentUrl": "http://127.0.0.1:37141/dashboard",
+      "at": 7659,
+      "type": "body-complete",
+      "id": 1,
+      "phase": "/conversations:0:dashboard"
+    },
+    {
+      "documentUrl": "http://127.0.0.1:37141/conversations",
+      "at": 2717,
+      "type": "start",
+      "id": 1,
+      "phase": "/conversations:0:nav"
+    },
+    {
+      "documentUrl": "http://127.0.0.1:37141/conversations",
+      "at": 2995,
+      "type": "headers",
+      "id": 1,
+      "status": 200,
+      "phase": "/conversations:0:nav"
+    },
+    {
+      "documentUrl": "http://127.0.0.1:37141/conversations",
+      "at": 3024,
+      "type": "body-start",
+      "id": 1,
+      "phase": "/conversations:0:nav"
+    },
+    {
+      "documentUrl": "http://127.0.0.1:37141/conversations",
+      "at": 3065,
+      "type": "body-complete",
+      "id": 1,
+      "phase": "/conversations:0:nav"
+    },
+    {
+      "documentUrl": "http://127.0.0.1:37141/dashboard",
+      "at": 876,
+      "type": "start",
+      "id": 1,
+      "phase": "/conversations:0:back"
+    },
+    {
+      "documentUrl": "http://127.0.0.1:37141/dashboard",
+      "at": 2480,
+      "type": "fetch-rejected",
+      "id": 1,
+      "name": "TypeError",
+      "message": "NetworkError when attempting to fetch resource.",
+      "phase": "/conversations:0:forward"
+    },
+    {
+      "documentUrl": "http://127.0.0.1:37141/dashboard",
+      "at": 1592,
+      "type": "start",
+      "id": 1,
+      "phase": "/conversations:0:forward"
+    },
+    {
+      "documentUrl": "http://127.0.0.1:37141/dashboard",
+      "at": 2081,
+      "type": "headers",
+      "id": 1,
+      "status": 200,
+      "phase": "/conversations:0:forward"
+    },
+    {
+      "documentUrl": "http://127.0.0.1:37141/dashboard",
+      "at": 2082,
+      "type": "body-start",
+      "id": 1,
+      "phase": "/conversations:0:forward"
+    },
+    {
+      "documentUrl": "http://127.0.0.1:37141/dashboard",
+      "at": 2086,
+      "type": "body-complete",
+      "id": 1,
+      "phase": "/conversations:0:forward"
+    }
+  ],
+  "driver_interruptions": [
+    {
+      "phase": "/conversations:0:forward",
+      "error": "Page.go_forward: NS_BINDING_ABORTED\nCall log:\n  - waiting for navigation until \"commit\"\n"
+    }
+  ],
+  "journeys": [],
+  "status": "harness_incomplete",
+  "error": "Timeout 30000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation to \"**/conversations*\" until 'load'\n  navigated to \"http://127.0.0.1:37141/login.html\"\n  navigated to \"http://127.0.0.1:37141/dashboard\"\n  navigated to \"http://127.0.0.1:37141/dashboard\"\n============================================================"
+}

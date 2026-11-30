@@ -1,0 +1,14 @@
+{
+  "scope": "controlled multiprocessing.Queue probe; Python3.12; no app or database touched",
+  "put_call_order": [
+    "delivered",
+    "revoked"
+  ],
+  "receive_order": [
+    "revoked",
+    "delivered"
+  ],
+  "control": "first serialization held by an Event after put returned; second producer then allowed",
+  "historical_t25_failure_cause": "not established; initial full gauntlet discarded its traceback",
+  "source": "https://docs.python.org/3.12/library/multiprocessing.html#pipes-and-queues"
+}

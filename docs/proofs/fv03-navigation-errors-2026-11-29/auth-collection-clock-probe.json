@@ -1,0 +1,8 @@
+{
+  "kind": "controlled101s scheduling offset; no real sleep or production/lane DB",
+  "old_case_exp_minus_until": -1,
+  "old_case_becomes_valid": true,
+  "proper_runtime_case_exp_minus_until": 100,
+  "proper_case_rejected_reason": "claims_implausible",
+  "production_auth_code_changed": false
+}

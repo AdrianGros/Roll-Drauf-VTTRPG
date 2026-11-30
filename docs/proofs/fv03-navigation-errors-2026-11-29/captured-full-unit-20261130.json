@@ -1,0 +1,7 @@
+{
+  "outcomes": 1961,
+  "new_failures": [],
+  "healed_known": [],
+  "known_red": 43,
+  "status": "unit stage of current captured full only; PostgreSQL still pending"
+}
