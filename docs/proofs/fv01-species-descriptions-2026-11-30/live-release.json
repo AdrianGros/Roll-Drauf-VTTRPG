@@ -1,0 +1,77 @@
+{
+  "commit": "5408db1e9027c810128cb052825023b5f6fb42e6",
+  "base_source": "afc9047b2422ffd49c0e98c2e3f2c2da43b3b881",
+  "running_revision_label": "afc9047b2422ffd49c0e98c2e3f2c2da43b3b881",
+  "image": "roll-drauf-vtt-app:fv01-species-descriptions-20261130-5408db1e9",
+  "base_image_id": "sha256:c251c30f136d66f6acbf2549ff3c697b7c1ce841ecd45bed16db28f73dd165df",
+  "prior_image": "roll-drauf-vtt-app:fv01-species-descriptions-rollback-c251c30f136d",
+  "overlay_manifest": {
+    "vtt/rules_content/srd-5.2.1-en/generated/creator-display.json": "cfb43a63e2f52ceb7dc4d8cabb24f9d78eea65422041f3cff7fe0a51ab28d695",
+    "vtt/static/js/srd-creator-locale.js": "c8f3ad820a64d4e50ed530a2ff924c852c3ecf220097c89d51aaa5946aa6462f",
+    "vtt/static/js/srd-creator-steps.js": "0c5225df492160a5281755dd081f0d3ff6dd01ee1d61a32079b43a3cf75d533c"
+  },
+  "compose_project": "migration-production",
+  "compose_files": [
+    "/srv/migration/2026-10-07/setup/production.compose.json",
+    "/srv/migration/2026-10-07/setup/production.duck-species.override.yml"
+  ],
+  "other_services_before": {
+    "/roll-drauf-vtt-mailserver-1": {
+      "id": "d17377aeced889c1b8f7179bac736196c8985f3440036ea09568b8c7db088743",
+      "started_at": "2026-11-10T16:17:34.845940374Z"
+    },
+    "/roll-drauf-vtt-db-1": {
+      "id": "75d0b239cd1d6a8f2f791e78028aa6c42142a55f679cf663a49c0a731be62a49",
+      "started_at": "2026-11-10T16:17:34.827250527Z"
+    },
+    "/roll-drauf-vtt-redis-1": {
+      "id": "37ac298892f547099b3844172945475c17e206996b6596d68a3189fd240ead4c",
+      "started_at": "2026-11-10T16:17:34.8087529Z"
+    }
+  },
+  "prepared_at": "2026-11-30T11:27:31.665077+00:00",
+  "full_gauntlet": {
+    "mode": "full",
+    "green": true,
+    "fingerprint": "87a09414e26e620d73a3117545148a7aef544c9599305ca05f38c780a7cf9606",
+    "base": "0d4776d8c91d9ee7b760339af41e13ef262734ab",
+    "new_failures": [],
+    "now_passing": [],
+    "known_red": 55,
+    "lint_green": true,
+    "at": "2026-11-30T12:23:59+0100"
+  },
+  "verification_scope": "all shipped Python/JS/CSS/HTML, app.py, requirements.txt, 64 pinned rules inputs and creator overlay; artwork inherited unchanged",
+  "baseline_source_verification": {
+    "checked": 405,
+    "mismatches": []
+  },
+  "built_source_verification": {
+    "checked": 405,
+    "mismatches": []
+  },
+  "image_id": "sha256:fdff3c273890d4b3fbf4320317449e45dc353ced892276cff92cdfe668800e40",
+  "database_backup": {
+    "path": "/srv/migration/2026-11-30/fv01-species-descriptions/5408db1e9/database-before.dump",
+    "bytes": 546410,
+    "archive_readable": true,
+    "restore_exercised": false
+  },
+  "schema_migration": {
+    "status": "pass",
+    "tables": [],
+    "previously_present": [],
+    "columns_verified": true
+  },
+  "deployed_at": "2026-11-30T11:31:12.912321356Z",
+  "health": {
+    "now": "2026-11-30T11:31:32.691870",
+    "service": "roll_drauf_vtt",
+    "started_at": "2026-11-30T11:31:24.888675",
+    "status": "ok"
+  },
+  "other_services_unchanged": true,
+  "rollback": "/srv/migration/2026-11-30/fv01-species-descriptions/5408db1e9/rollback.sh",
+  "rollback_syntax_checked": true,
+  "rollback_executed": false
+}

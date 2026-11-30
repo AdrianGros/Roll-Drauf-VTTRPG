@@ -1,0 +1,131 @@
+{
+  "shape": "polygon",
+  "roughness": 40,
+  "region": [
+    480,
+    470,
+    150,
+    100
+  ],
+  "raster_layers": [
+    {
+      "id": "land",
+      "png_bytes_equal": true,
+      "rgba_bytes": 15360000,
+      "rgba_different_channels": 0,
+      "max_channel_difference": 0,
+      "effects": {
+        "coast": true
+      }
+    },
+    {
+      "id": "terrain",
+      "png_bytes_equal": false,
+      "rgba_bytes": 15360000,
+      "rgba_different_channels": 679,
+      "max_channel_difference": 127,
+      "effects": {
+        "coast": false
+      }
+    },
+    {
+      "id": "rivers",
+      "png_bytes_equal": true,
+      "rgba_bytes": 15360000,
+      "rgba_different_channels": 0,
+      "max_channel_difference": 0,
+      "effects": {
+        "coast": false
+      }
+    }
+  ],
+  "composite": {
+    "different_channels": 536,
+    "max_channel_difference": 1,
+    "first_differences": [
+      [
+        18,
+        1
+      ],
+      [
+        21,
+        1
+      ],
+      [
+        22,
+        1
+      ],
+      [
+        56,
+        1
+      ],
+      [
+        58,
+        1
+      ],
+      [
+        74,
+        1
+      ],
+      [
+        78,
+        1
+      ],
+      [
+        616,
+        1
+      ],
+      [
+        617,
+        1
+      ],
+      [
+        676,
+        1
+      ],
+      [
+        678,
+        1
+      ],
+      [
+        682,
+        1
+      ],
+      [
+        690,
+        1
+      ],
+      [
+        692,
+        1
+      ],
+      [
+        694,
+        1
+      ],
+      [
+        697,
+        1
+      ],
+      [
+        1214,
+        1
+      ],
+      [
+        1217,
+        1
+      ],
+      [
+        1218,
+        1
+      ],
+      [
+        1282,
+        1
+      ]
+    ],
+    "unpainted_pixels_differing": 4
+  },
+  "errors": [],
+  "scope": "local disposable SQLite and Firefox; no source edits; raster decode comparison only"
+}

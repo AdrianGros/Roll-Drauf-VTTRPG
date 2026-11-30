@@ -1,0 +1,23 @@
+{
+  "scope": "exact same synthetic getImageData values encoded by independent reference PNG encoder; no app/test edits",
+  "results": {
+    "default": {
+      "different_channels": 0,
+      "alpha_differences": 0,
+      "max_difference": 0,
+      "first": []
+    },
+    "none": {
+      "different_channels": 0,
+      "alpha_differences": 0,
+      "max_difference": 0,
+      "first": []
+    },
+    "premultiply": {
+      "different_channels": 0,
+      "alpha_differences": 0,
+      "max_difference": 0,
+      "first": []
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "status": "unavailable incomplete full run, not a red/green final verdict",
+  "unit": {
+    "outcomes": 1963,
+    "new_failures": [],
+    "healed_known": [],
+    "known_red": 43
+  },
+  "postgres": "no completed stage result; runner and pytest processes absent; exec session60149unknown",
+  "result_file_absent": true,
+  "cached_full": "numeric08675935 from06:14UTC is stale forspecies87a09414; not used",
+  "cause": "unconfirmed; kernel journal query shows no OOM entries",
+  "next": "remove only verified orphan gauntlet PG container and rerun same default full on unchanged source; no assertion/timeout/selection/knownlist edits",
+  "orphan_cleanup": {
+    "container": "vtt-gauntlet-pg-18a4d2ee",
+    "verified": "postgres16 own55432/55495 tmpfs testcontainer,0otherclients",
+    "removed": true
+  }
+}

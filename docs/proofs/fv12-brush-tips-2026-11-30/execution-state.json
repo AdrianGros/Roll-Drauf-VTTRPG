@@ -1,0 +1,60 @@
+{
+  "status": "separate worker candidate only; not integrated/committed/deployed",
+  "worker": "/home/admin/projects/roll-drauf-vtt-fv09-undo-20261130",
+  "functional_baseline": "numeric/species/Undo archived candidates; actual live numeric only",
+  "actor": "actual Claude Code, six allowed writes only, no command execution or production access",
+  "source_log": "/tmp/fv12-claude-brush-tips-20261130.jsonl",
+  "coordinator_locale": "3taskmessages+3explicitHTMLkeybindings;3905catalogcheckgreen,all3902priorUI messages andall10speciescandidatefiles preserved",
+  "syntax_and_test_lint": "green",
+  "browser": {
+    "status": "running6cases",
+    "session": null,
+    "log": "/tmp/fv12-brush-tips-worker-browser-20261130.log",
+    "result": "/tmp/fv12-brush-tips-worker-browser-20261130-result.json"
+  },
+  "source_review": "only four appfiles in approvedareas plus newtest/handoff; seedsfromfirstpointstableacrosseraserlayers; old0roughnesspaths/cachesretained; squareextentpreservedasaxisbox",
+  "next": "targeted results; actual before regression, unchanged oldtip/image/clip/shortcuts checks, workerquick; archiveboundedsource; final modern integration/full/live later; fill/waves remainopen",
+  "pixel_diagnostic": {
+    "status": "2 measurements completed after unit workers ended; both existing round and polygon reproduce PNG roundtrip difference, no app/test edits",
+    "logs": [
+      "/tmp/fv12-pixel-probe-v2-20261130.log",
+      "/tmp/fv12-pixel-probe-v3-20261130.log"
+    ],
+    "log_sha256": {
+      "/tmp/fv12-pixel-probe-v2-20261130.log": "6b89d903b6626af08418b628665dfe32d86fa26127bf3d1fb0e9f3dbe563dab4",
+      "/tmp/fv12-pixel-probe-v3-20261130.log": "dbf23a784f7a680b75f032758182a2ca6fe6dda371a3152b98b9c5ef85c22607"
+    },
+    "measurement": "must compare exact saved/reloaded raster RGBA plus legacy round control before classifying composite discrepancy",
+    "notes": "v2 diagnostic Playwright lifetime error corrected only in external diagnostic; v3 fixture lifetimes match existing tests. No app/test assertion/timeout/known list edits. Cause of startup timeouts unconfirmed. Database env keys absent, testing SQLite config only. Retry after concurrent full completes.",
+    "measurements": {
+      "round": {
+        "raw_raster_different_channels": 1184,
+        "composite_different_channels": 763,
+        "max_composite_difference": 1
+      },
+      "polygon": {
+        "raw_raster_different_channels": 679,
+        "composite_different_channels": 536,
+        "max_composite_difference": 1
+      },
+      "standalone64x64": {
+        "Chromium_native_roundtrip_different_channels": 0,
+        "Firefox_canvas_copy_different_channels": 0,
+        "Firefox_native_roundtrip_different_channels": 4966,
+        "Firefox_native_encode_vs_getImageData_different_channels": 5089,
+        "native_encode_max_channel_difference": 1,
+        "Firefox_independent_reference_encode_roundtrip_different_channels": 0
+      }
+    },
+    "next": "Keep E05 journey red and exact assertions unchanged; bounded FV18 raster serialization Discover/Apply needed. Neither renderer issue nor sample-only oracle has been established."
+  },
+  "raster_png_candidate": {
+    "status": "actualClaude returned4namedfiles, not integrated/deployed;8new+6unchanged E05 browser run in progress with failures, no green claim",
+    "apply": "docs/DADM_APPLY_FV18_EXACT_RASTER_PNG_2026-11-30.md",
+    "handoff": "docs/DADM_DEPLOY_FV18_EXACT_RASTER_PNG_2026-11-30.md",
+    "log": "/tmp/fv18-exact-raster-browser-20261130.log",
+    "result": "/tmp/fv18-exact-raster-browser-20261130-result.json",
+    "actor_log": "/tmp/fv18-claude-exact-raster-20261130.jsonl",
+    "reported_turns": 62
+  }
+}

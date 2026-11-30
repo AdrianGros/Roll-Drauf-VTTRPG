@@ -1,0 +1,119 @@
+{
+  "status": "pass",
+  "origin": "https://vtt.roll-drauf.de",
+  "journeys": [
+    {
+      "status": "pass",
+      "engine": "chromium",
+      "role": "dm",
+      "width": 1440,
+      "ui_language": "de",
+      "initial_rules_language": "en",
+      "switched_rules_language": "de",
+      "theme": "night",
+      "accent": "default",
+      "normal_creator_entry": true,
+      "six_descriptions": [
+        {
+          "species": "Elf",
+          "option": "drow",
+          "lang": "en",
+          "exact_source_text": true
+        },
+        {
+          "species": "Elf",
+          "option": "hochelf",
+          "lang": "en",
+          "exact_source_text": true
+        },
+        {
+          "species": "Elf",
+          "option": "waldelf",
+          "lang": "en",
+          "exact_source_text": true
+        },
+        {
+          "species": "Tiefling",
+          "option": "abyssisch",
+          "lang": "en",
+          "exact_source_text": true
+        },
+        {
+          "species": "Tiefling",
+          "option": "chthonisch",
+          "lang": "en",
+          "exact_source_text": true
+        },
+        {
+          "species": "Tiefling",
+          "option": "infernalisch",
+          "lang": "en",
+          "exact_source_text": true
+        }
+      ],
+      "literal_text_and_lang": true,
+      "draft_id_version_state_data_evaluation_preserved": true,
+      "saved_reload": true,
+      "unit_preference_preserved": true,
+      "state_sha256": "48b421b23d4e5e6c7f8bfc74e538d07fc324177d52605f2f3238934473f751b4",
+      "browser_errors": []
+    },
+    {
+      "status": "pass",
+      "engine": "firefox",
+      "role": "player",
+      "width": 390,
+      "ui_language": "en",
+      "initial_rules_language": "de",
+      "switched_rules_language": "en",
+      "theme": "paper",
+      "accent": "default",
+      "normal_creator_entry": true,
+      "six_descriptions": [
+        {
+          "species": "Elf",
+          "option": "drow",
+          "lang": "de",
+          "exact_source_text": true
+        },
+        {
+          "species": "Elf",
+          "option": "hochelf",
+          "lang": "de",
+          "exact_source_text": true
+        },
+        {
+          "species": "Elf",
+          "option": "waldelf",
+          "lang": "de",
+          "exact_source_text": true
+        },
+        {
+          "species": "Tiefling",
+          "option": "abyssisch",
+          "lang": "de",
+          "exact_source_text": true
+        },
+        {
+          "species": "Tiefling",
+          "option": "chthonisch",
+          "lang": "de",
+          "exact_source_text": true
+        },
+        {
+          "species": "Tiefling",
+          "option": "infernalisch",
+          "lang": "de",
+          "exact_source_text": true
+        }
+      ],
+      "literal_text_and_lang": true,
+      "draft_id_version_state_data_evaluation_preserved": true,
+      "saved_reload": true,
+      "unit_preference_preserved": true,
+      "state_sha256": "48b421b23d4e5e6c7f8bfc74e538d07fc324177d52605f2f3238934473f751b4",
+      "browser_errors": []
+    }
+  ],
+  "response_mutation": false
+}

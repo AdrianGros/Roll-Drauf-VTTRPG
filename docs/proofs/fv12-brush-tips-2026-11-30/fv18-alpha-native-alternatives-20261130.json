@@ -1,0 +1,949 @@
+{
+  "chromium": {
+    "scope": "synthetic scalar alpha pattern, standalone canvas/PNG decode diagnostic; no app or test edits",
+    "results": {
+      "canvas-source-over": {
+        "different_channels": 0,
+        "alpha_differences": 0,
+        "max_difference": 0,
+        "first": []
+      },
+      "canvas-copy": {
+        "different_channels": 0,
+        "alpha_differences": 0,
+        "max_difference": 0,
+        "first": []
+      },
+      "canvas-putImageData": {
+        "different_channels": 0,
+        "alpha_differences": 0,
+        "max_difference": 0,
+        "first": []
+      },
+      "alternative-dataurl": {
+        "different_channels": 0,
+        "alpha_differences": 0,
+        "max_difference": 0,
+        "first": []
+      },
+      "alternative-offscreen": {
+        "different_channels": 0,
+        "alpha_differences": 0,
+        "max_difference": 0,
+        "first": []
+      },
+      "alternative-cpu": {
+        "different_channels": 0,
+        "alpha_differences": 0,
+        "max_difference": 0,
+        "first": []
+      },
+      "png-img-source-over": {
+        "different_channels": 0,
+        "alpha_differences": 0,
+        "max_difference": 0,
+        "first": []
+      },
+      "png-img-copy": {
+        "different_channels": 0,
+        "alpha_differences": 0,
+        "max_difference": 0,
+        "first": []
+      },
+      "png-default-default-source-over": {
+        "different_channels": 0,
+        "alpha_differences": 0,
+        "max_difference": 0,
+        "first": []
+      },
+      "png-default-default-copy": {
+        "different_channels": 0,
+        "alpha_differences": 0,
+        "max_difference": 0,
+        "first": []
+      },
+      "png-default-none-source-over": {
+        "different_channels": 0,
+        "alpha_differences": 0,
+        "max_difference": 0,
+        "first": []
+      },
+      "png-default-none-copy": {
+        "different_channels": 0,
+        "alpha_differences": 0,
+        "max_difference": 0,
+        "first": []
+      },
+      "png-none-default-source-over": {
+        "different_channels": 0,
+        "alpha_differences": 0,
+        "max_difference": 0,
+        "first": []
+      },
+      "png-none-default-copy": {
+        "different_channels": 0,
+        "alpha_differences": 0,
+        "max_difference": 0,
+        "first": []
+      },
+      "png-none-none-source-over": {
+        "different_channels": 0,
+        "alpha_differences": 0,
+        "max_difference": 0,
+        "first": []
+      },
+      "png-none-none-copy": {
+        "different_channels": 0,
+        "alpha_differences": 0,
+        "max_difference": 0,
+        "first": []
+      },
+      "png-premultiply-default-source-over": {
+        "different_channels": 0,
+        "alpha_differences": 0,
+        "max_difference": 0,
+        "first": []
+      },
+      "png-premultiply-default-copy": {
+        "different_channels": 0,
+        "alpha_differences": 0,
+        "max_difference": 0,
+        "first": []
+      },
+      "png-premultiply-none-source-over": {
+        "different_channels": 0,
+        "alpha_differences": 0,
+        "max_difference": 0,
+        "first": []
+      },
+      "png-premultiply-none-copy": {
+        "different_channels": 0,
+        "alpha_differences": 0,
+        "max_difference": 0,
+        "first": []
+      }
+    }
+  },
+  "firefox": {
+    "scope": "synthetic scalar alpha pattern, standalone canvas/PNG decode diagnostic; no app or test edits",
+    "results": {
+      "canvas-source-over": {
+        "different_channels": 0,
+        "alpha_differences": 0,
+        "max_difference": 0,
+        "first": []
+      },
+      "canvas-copy": {
+        "different_channels": 0,
+        "alpha_differences": 0,
+        "max_difference": 0,
+        "first": []
+      },
+      "canvas-putImageData": {
+        "different_channels": 0,
+        "alpha_differences": 0,
+        "max_difference": 0,
+        "first": []
+      },
+      "alternative-dataurl": {
+        "different_channels": 4966,
+        "alpha_differences": 0,
+        "max_difference": 128,
+        "first": [
+          [
+            6,
+            127,
+            255
+          ],
+          [
+            14,
+            127,
+            191
+          ],
+          [
+            22,
+            127,
+            170
+          ],
+          [
+            24,
+            145,
+            182
+          ],
+          [
+            30,
+            95,
+            127
+          ],
+          [
+            32,
+            141,
+            169
+          ],
+          [
+            37,
+            178,
+            204
+          ],
+          [
+            42,
+            92,
+            115
+          ]
+        ]
+      },
+      "alternative-offscreen": {
+        "different_channels": 4966,
+        "alpha_differences": 0,
+        "max_difference": 128,
+        "first": [
+          [
+            6,
+            127,
+            255
+          ],
+          [
+            14,
+            127,
+            191
+          ],
+          [
+            22,
+            127,
+            170
+          ],
+          [
+            24,
+            145,
+            182
+          ],
+          [
+            30,
+            95,
+            127
+          ],
+          [
+            32,
+            141,
+            169
+          ],
+          [
+            37,
+            178,
+            204
+          ],
+          [
+            42,
+            92,
+            115
+          ]
+        ]
+      },
+      "alternative-cpu": {
+        "different_channels": 4966,
+        "alpha_differences": 0,
+        "max_difference": 128,
+        "first": [
+          [
+            6,
+            127,
+            255
+          ],
+          [
+            14,
+            127,
+            191
+          ],
+          [
+            22,
+            127,
+            170
+          ],
+          [
+            24,
+            145,
+            182
+          ],
+          [
+            30,
+            95,
+            127
+          ],
+          [
+            32,
+            141,
+            169
+          ],
+          [
+            37,
+            178,
+            204
+          ],
+          [
+            42,
+            92,
+            115
+          ]
+        ]
+      },
+      "png-img-source-over": {
+        "different_channels": 4966,
+        "alpha_differences": 0,
+        "max_difference": 128,
+        "first": [
+          [
+            6,
+            127,
+            255
+          ],
+          [
+            14,
+            127,
+            191
+          ],
+          [
+            22,
+            127,
+            170
+          ],
+          [
+            24,
+            145,
+            182
+          ],
+          [
+            30,
+            95,
+            127
+          ],
+          [
+            32,
+            141,
+            169
+          ],
+          [
+            37,
+            178,
+            204
+          ],
+          [
+            42,
+            92,
+            115
+          ]
+        ]
+      },
+      "png-img-copy": {
+        "different_channels": 4966,
+        "alpha_differences": 0,
+        "max_difference": 128,
+        "first": [
+          [
+            6,
+            127,
+            255
+          ],
+          [
+            14,
+            127,
+            191
+          ],
+          [
+            22,
+            127,
+            170
+          ],
+          [
+            24,
+            145,
+            182
+          ],
+          [
+            30,
+            95,
+            127
+          ],
+          [
+            32,
+            141,
+            169
+          ],
+          [
+            37,
+            178,
+            204
+          ],
+          [
+            42,
+            92,
+            115
+          ]
+        ]
+      },
+      "png-default-default-source-over": {
+        "different_channels": 4966,
+        "alpha_differences": 0,
+        "max_difference": 128,
+        "first": [
+          [
+            6,
+            127,
+            255
+          ],
+          [
+            14,
+            127,
+            191
+          ],
+          [
+            22,
+            127,
+            170
+          ],
+          [
+            24,
+            145,
+            182
+          ],
+          [
+            30,
+            95,
+            127
+          ],
+          [
+            32,
+            141,
+            169
+          ],
+          [
+            37,
+            178,
+            204
+          ],
+          [
+            42,
+            92,
+            115
+          ]
+        ]
+      },
+      "png-default-default-copy": {
+        "different_channels": 4966,
+        "alpha_differences": 0,
+        "max_difference": 128,
+        "first": [
+          [
+            6,
+            127,
+            255
+          ],
+          [
+            14,
+            127,
+            191
+          ],
+          [
+            22,
+            127,
+            170
+          ],
+          [
+            24,
+            145,
+            182
+          ],
+          [
+            30,
+            95,
+            127
+          ],
+          [
+            32,
+            141,
+            169
+          ],
+          [
+            37,
+            178,
+            204
+          ],
+          [
+            42,
+            92,
+            115
+          ]
+        ]
+      },
+      "png-default-none-source-over": {
+        "different_channels": 4966,
+        "alpha_differences": 0,
+        "max_difference": 128,
+        "first": [
+          [
+            6,
+            127,
+            255
+          ],
+          [
+            14,
+            127,
+            191
+          ],
+          [
+            22,
+            127,
+            170
+          ],
+          [
+            24,
+            145,
+            182
+          ],
+          [
+            30,
+            95,
+            127
+          ],
+          [
+            32,
+            141,
+            169
+          ],
+          [
+            37,
+            178,
+            204
+          ],
+          [
+            42,
+            92,
+            115
+          ]
+        ]
+      },
+      "png-default-none-copy": {
+        "different_channels": 4966,
+        "alpha_differences": 0,
+        "max_difference": 128,
+        "first": [
+          [
+            6,
+            127,
+            255
+          ],
+          [
+            14,
+            127,
+            191
+          ],
+          [
+            22,
+            127,
+            170
+          ],
+          [
+            24,
+            145,
+            182
+          ],
+          [
+            30,
+            95,
+            127
+          ],
+          [
+            32,
+            141,
+            169
+          ],
+          [
+            37,
+            178,
+            204
+          ],
+          [
+            42,
+            92,
+            115
+          ]
+        ]
+      },
+      "png-none-default-source-over": {
+        "different_channels": 4966,
+        "alpha_differences": 0,
+        "max_difference": 128,
+        "first": [
+          [
+            6,
+            127,
+            255
+          ],
+          [
+            14,
+            127,
+            191
+          ],
+          [
+            22,
+            127,
+            170
+          ],
+          [
+            24,
+            145,
+            182
+          ],
+          [
+            30,
+            95,
+            127
+          ],
+          [
+            32,
+            141,
+            169
+          ],
+          [
+            37,
+            178,
+            204
+          ],
+          [
+            42,
+            92,
+            115
+          ]
+        ]
+      },
+      "png-none-default-copy": {
+        "different_channels": 4966,
+        "alpha_differences": 0,
+        "max_difference": 128,
+        "first": [
+          [
+            6,
+            127,
+            255
+          ],
+          [
+            14,
+            127,
+            191
+          ],
+          [
+            22,
+            127,
+            170
+          ],
+          [
+            24,
+            145,
+            182
+          ],
+          [
+            30,
+            95,
+            127
+          ],
+          [
+            32,
+            141,
+            169
+          ],
+          [
+            37,
+            178,
+            204
+          ],
+          [
+            42,
+            92,
+            115
+          ]
+        ]
+      },
+      "png-none-none-source-over": {
+        "different_channels": 4966,
+        "alpha_differences": 0,
+        "max_difference": 128,
+        "first": [
+          [
+            6,
+            127,
+            255
+          ],
+          [
+            14,
+            127,
+            191
+          ],
+          [
+            22,
+            127,
+            170
+          ],
+          [
+            24,
+            145,
+            182
+          ],
+          [
+            30,
+            95,
+            127
+          ],
+          [
+            32,
+            141,
+            169
+          ],
+          [
+            37,
+            178,
+            204
+          ],
+          [
+            42,
+            92,
+            115
+          ]
+        ]
+      },
+      "png-none-none-copy": {
+        "different_channels": 4966,
+        "alpha_differences": 0,
+        "max_difference": 128,
+        "first": [
+          [
+            6,
+            127,
+            255
+          ],
+          [
+            14,
+            127,
+            191
+          ],
+          [
+            22,
+            127,
+            170
+          ],
+          [
+            24,
+            145,
+            182
+          ],
+          [
+            30,
+            95,
+            127
+          ],
+          [
+            32,
+            141,
+            169
+          ],
+          [
+            37,
+            178,
+            204
+          ],
+          [
+            42,
+            92,
+            115
+          ]
+        ]
+      },
+      "png-premultiply-default-source-over": {
+        "different_channels": 4966,
+        "alpha_differences": 0,
+        "max_difference": 128,
+        "first": [
+          [
+            6,
+            127,
+            255
+          ],
+          [
+            14,
+            127,
+            191
+          ],
+          [
+            22,
+            127,
+            170
+          ],
+          [
+            24,
+            145,
+            182
+          ],
+          [
+            30,
+            95,
+            127
+          ],
+          [
+            32,
+            141,
+            169
+          ],
+          [
+            37,
+            178,
+            204
+          ],
+          [
+            42,
+            92,
+            115
+          ]
+        ]
+      },
+      "png-premultiply-default-copy": {
+        "different_channels": 4966,
+        "alpha_differences": 0,
+        "max_difference": 128,
+        "first": [
+          [
+            6,
+            127,
+            255
+          ],
+          [
+            14,
+            127,
+            191
+          ],
+          [
+            22,
+            127,
+            170
+          ],
+          [
+            24,
+            145,
+            182
+          ],
+          [
+            30,
+            95,
+            127
+          ],
+          [
+            32,
+            141,
+            169
+          ],
+          [
+            37,
+            178,
+            204
+          ],
+          [
+            42,
+            92,
+            115
+          ]
+        ]
+      },
+      "png-premultiply-none-source-over": {
+        "different_channels": 4966,
+        "alpha_differences": 0,
+        "max_difference": 128,
+        "first": [
+          [
+            6,
+            127,
+            255
+          ],
+          [
+            14,
+            127,
+            191
+          ],
+          [
+            22,
+            127,
+            170
+          ],
+          [
+            24,
+            145,
+            182
+          ],
+          [
+            30,
+            95,
+            127
+          ],
+          [
+            32,
+            141,
+            169
+          ],
+          [
+            37,
+            178,
+            204
+          ],
+          [
+            42,
+            92,
+            115
+          ]
+        ]
+      },
+      "png-premultiply-none-copy": {
+        "different_channels": 4966,
+        "alpha_differences": 0,
+        "max_difference": 128,
+        "first": [
+          [
+            6,
+            127,
+            255
+          ],
+          [
+            14,
+            127,
+            191
+          ],
+          [
+            22,
+            127,
+            170
+          ],
+          [
+            24,
+            145,
+            182
+          ],
+          [
+            30,
+            95,
+            127
+          ],
+          [
+            32,
+            141,
+            169
+          ],
+          [
+            37,
+            178,
+            204
+          ],
+          [
+            42,
+            92,
+            115
+          ]
+        ]
+      }
+    }
+  }
+}

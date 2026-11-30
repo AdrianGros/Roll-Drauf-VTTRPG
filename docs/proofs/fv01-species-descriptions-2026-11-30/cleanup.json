@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "scope": "only the two qa_feedback_fv01desc_ users and rows they own",
+  "removed": {
+    "srd_creator_drafts": 2,
+    "sessions": 2,
+    "users": 2
+  },
+  "container_credentials_removed": true,
+  "host_credentials_removed": true
+}

@@ -47,7 +47,7 @@
       "apply": "docs/DADM_APPLY_FV01_CHARACTER_LANGUAGE_2026-11-23.md",
       "candidate_inventory": "docs/proofs/full-version-layers-2026-11-23/fv01-spell-candidates.json",
       "delivery": {
-        "monitor": "docs/DADM_DEPLOY_MONITOR_FV01_SPECIES_LABELS_2026-11-24.md",
+        "monitor": "docs/DADM_DEPLOY_MONITOR_FV01_SPECIES_DESCRIPTIONS_2026-11-30.md",
         "delivered": [
           "Creator explicitly cataloged interface labels follow resolved rules locale, separately from the site UI",
           "Live switching preserves draft identity/state/data/evaluation, focus, selected import file, pending user input and final campaign/in-flight result",
@@ -56,10 +56,11 @@
           "Genuine mapped EN class/spell/subclass details, actual source-difference notice, explicit DE fallback and stale response guards",
           "Stable caster/list/spell keys preserve checked canonical IDs after localized sorting; normal DM/Player source/selection/settings/reload verified",
           "184 reviewed equipment identities plus mastery/property/coin source terms:847 total names and74 terms; canonical worn armor/mastery selections, pack/currency labels and live DM/Player settings/reload verified",
-          "73 source-backed species trait/ancestry/size/type/damage labels:847 total identities/147 terms. Both mixed-language DM/Player normal journeys pass with saved-state waits, exact canonical draft invariance and scoped cleanup; rapid autosave click timing remains FV18 work."
+          "73 source-backed species trait/ancestry/size/type/damage labels:847 total identities/147 terms. Both mixed-language DM/Player normal journeys pass with saved-state waits, exact canonical draft invariance and scoped cleanup; rapid autosave click timing remains FV18 work.",
+          "Six source-backed Elf/Tiefling lineage descriptions delivered on5408db1e9; exact source text/lang, both rules languages, saved draft identity/version/state/data/evaluation, normal DM/Player settings/reload and scoped cleanup verified."
         ],
         "remaining": [
-          "Species option descriptions and remaining rule-derived labels/formulas/variants/prerequisites; unused trinket data has no current UI consumer",
+          "Remaining rule-derived labels/formulas/variants/prerequisites; unused trinket data has no current UI consumer",
           "Structured validation and API errors",
           "Character sheet, inventory, progression and shared character views",
           "Remaining dynamic status text, async preview own expansion reset and retained low view issues"
@@ -68,11 +69,15 @@
       "content_apply": "docs/DADM_APPLY_FV01_CREATOR_CONTENT_2026-11-24.md",
       "equipment_apply": "docs/DADM_APPLY_FV01_CREATOR_EQUIPMENT_2026-11-24.md",
       "species_apply": "docs/DADM_APPLY_FV01_SPECIES_LABELS_2026-11-24.md",
-      "candidate": {
-        "status": "Immutable separate worker candidate:6builder/API+26browsers+workerquickgreen;not integrated/committed/deployed;modernfull/live required",
+      "species_descriptions_delivery": {
+        "source": "5408db1e9027c810128cb052825023b5f6fb42e6",
+        "image": "sha256:fdff3c273890d4b3fbf4320317449e45dc353ced892276cff92cdfe668800e40",
+        "monitor": "docs/DADM_DEPLOY_MONITOR_FV01_SPECIES_DESCRIPTIONS_2026-11-30.md",
         "apply": "docs/DADM_APPLY_FV01_SPECIES_DESCRIPTIONS_2026-11-30.md",
-        "scope": "6 exact English source Level1 cells,847names147terms64pins unchanged; editor/validation remain separate"
-      }
+        "scope": "six exact pinned Level1 table cells;847names147terms64pins unchanged;26focused browser, quick/default-full,2normal live journeys and scoped cleanup passed"
+      },
+      "sheet_language_draft": "docs/DADM_APPLY_FV01_SHEET_LANGUAGE_DRAFT_2026-11-30.md",
+      "sheet_language_review": "docs/DADM_APPLY_FV01_SHEET_LANGUAGE_REVIEW_2026-11-30.md"
     },
     {
       "id": "FV02",
@@ -437,7 +442,8 @@
       "decisions_or_inputs": [],
       "tips_apply": "docs/DADM_APPLY_FV12_BRUSH_TIPS_2026-11-30.md",
       "source_inventory": "docs/DADM_DISCOVER_FV12_TERRAIN_FILL_2026-11-30.md",
-      "boundary": "ActualClaude tip/roughness worker only;fill/waves separate;not delivered"
+      "boundary": "Tips/roughness candidate initially4pass2Firefoxpersistencefail; shared raster PNG issue reproduced with old round and standalone scalar controls. Exact PNG dependency candidate returned,8new+6unchanged E05 browsers running; no delivery. Fill/waves retained.",
+      "raster_png_dependency_apply": "docs/DADM_APPLY_FV18_EXACT_RASTER_PNG_2026-11-30.md"
     },
     {
       "id": "FV13",
@@ -533,14 +539,14 @@
       "id": "FV16",
       "title": "Content provenance and publication policy",
       "priority": "P2",
-      "status": "planned",
+      "status": "implementation_candidate_in_verification",
       "source_refs": [
         "2026-11-23:E25",
         "2026-11-23:N08 content inputs",
         "2026-11-23:N23 content inputs",
         "review web English Oglan and additional system content"
       ],
-      "outcome": "Preserve truthful content provenance, settle the public AI-content policy and resolve the outstanding requests for additional approved rules or artwork.",
+      "outcome": "Preserve truthful content provenance, implement the decided AI-label/rights publication policy and resolve approved-content requests.",
       "acceptance": [
         "Keep source/license information and rights confirmation through private editing and export; public policy is a separate explicit owner decision.",
         "Use genuine approved material for available artwork; unavailable additional rules content including English Oglan/backgrounds is deferred by the owner. Never fabricate an official translation or content rights.",
@@ -552,7 +558,14 @@
       "publication_policy": "AI-generated images may be public with a required AI label and existing rights confirmation; implement and verify this policy.",
       "asset_source_inventory": "docs/DADM_DISCOVER_DUCKY_ASSETS_2026-11-24.md",
       "rules_content_owner_deferral": "Unavailable rules content, including English Oglan/additional approved backgrounds, deferred by explicit owner reply. Available source provenance, AI publication labels and artwork restrictions remain technical scope.",
-      "source_scan": "docs/DADM_DISCOVER_FV16_CONTENT_SOURCES_2026-11-24.md"
+      "source_scan": "docs/DADM_DISCOVER_FV16_CONTENT_SOURCES_2026-11-24.md",
+      "private_declarations_apply": "docs/DADM_APPLY_FV16_PRIVATE_IMAGE_DECLARATIONS_2026-11-30.md",
+      "private_declarations_candidate": {
+        "status": "source returned,69focusedserver cases passed and48newcases rerun after fixture fix;11newmessages preserve3902; browser/quick still in progress, not integrated/deployed",
+        "handoff": "docs/DADM_DEPLOY_FV16_PRIVATE_IMAGE_DECLARATIONS_2026-11-30.md",
+        "evidence": "docs/proofs/fv16-private-image-declarations-2026-11-30/execution-state.json",
+        "remaining": "Required publication labels/server guards, restore path, raster provenance, stale palette and visible credits remain open; no additional content rights inferred."
+      }
     },
     {
       "id": "FV17",
@@ -624,19 +637,23 @@
         "Creator autosave click loss fixed: post-save and extras chrome renders wait while a pointer is pressed (78f565bc1); 4 held-PUT browser cases fail before/pass after; live DM Chromium1440 and Player Firefox390 journeys pass with scoped QA cleanup.",
         "Table seat outside /play no longer depends on call order: a write replaces a held Player seat with a granted DM seat, a refused DM seat falls back to Player once per page (4c70a0ee6); both cases fail before/pass after; live DM combat start/end after a read and Player assignment without a prior read pass with scoped QA cleanup.",
         "Collection-time malformed-auth test data corrected to one execution anchor, preserving13cases and asserting exact reasons; no production auth change. Fresh default full green on506877f3 after59auth+10memo quick cases; unchanged55approved known failures. Navigation release live verified and QA cleaned.",
-        "FV05 numeric controls finalmodern20browser,quick/defaultfull and4normal live DM/Player journeys passed;all405running+5publicsourcehashesmatch;QA cleaned. Proof boundaryclick corrected using observed FirefoxCSS rounding;no app/test assertion/timeout change."
+        "FV05 numeric controls finalmodern20browser,quick/defaultfull and4normal live DM/Player journeys passed;all405running+5publicsourcehashesmatch;QA cleaned. Proof boundaryclick corrected using observed FirefoxCSS rounding;no app/test assertion/timeout change.",
+        "Six FV01 species descriptions: frozen87a09414 defaultfull green with2352passed/55approvedbaseline/3skip,26focusedbrowsers,2normal live DM/Player journeys,405running+7publichashes and scoped QA cleanup. Source5408db1e9/imagefdff3c27; wholeFV01/FV18 remain open."
       ],
       "remaining_observations": [
         "One creator DE-site/EN-rules home-startup test exceeded the5-second assertion and passed unchanged on retry; retain timing/stability follow-up before full release.",
         "Quota browser profile-entry click detached during initial dashboard/nav composition and exceeded8s; exact unchanged retry passed. Preserve startup/nav timing follow-up rather than calling this an app fix.",
         "FV15 review retained existing inconsistencies: new headmaster NULL quota, campaign creation routes lacking quota enforcement, and differing active-vs-profile count filters. Triage before full release; request/review feature does not silently alter these contracts.",
         "T25 concurrency failed once in a full run, passed unchanged isolated35.64s and subsequent full; original traceback unavailable. Queue receive order hypothesis independently demonstrated, historical cause unconfirmed; no test/source/timeout/known-list changes or claimed fix.",
-        "InitialFV05 worker20sstartup timeout remains untraced;later finalmodern20passed inone299.86s run. No timeout or assertion change."
+        "InitialFV05 worker20sstartup timeout remains untraced;later finalmodern20passed inone299.86s run. No timeout or assertion change.",
+        "FV12 exact persistence failure reproduced with oldround and standalone Firefox native PNG encoding. Independent exact reference PNG preserves pixels; bounded streaming raster-PNG candidate returned,8new+6unchanged E05 browsers running. No tolerance/assertion/timeout/known-list change and no fix claimed yet."
       ],
       "timing_discovery": "docs/DADM_DISCOVER_FV18_INTERACTION_TIMING_2026-11-24.md",
       "timing_discovery_review": "docs/proofs/fv18-interaction-timing-2026-11-24/discovery.json",
       "creator_click_timing_monitor": "docs/DADM_DEPLOY_MONITOR_FV18_CREATOR_CLICK_TIMING_2026-11-25.md",
-      "table_seat_order_monitor": "docs/DADM_DEPLOY_MONITOR_TABLE_SEAT_ORDER_2026-11-27.md"
+      "table_seat_order_monitor": "docs/DADM_DEPLOY_MONITOR_TABLE_SEAT_ORDER_2026-11-27.md",
+      "raster_roundtrip_discovery": "docs/DADM_DISCOVER_FV18_FIREFOX_RASTER_ROUNDTRIP_2026-11-30.md",
+      "raster_png_apply": "docs/DADM_APPLY_FV18_EXACT_RASTER_PNG_2026-11-30.md"
     }
   ],
   "coverage": {
@@ -1195,11 +1212,11 @@
     "A new billing system or automatic quota increases"
   ],
   "artifacts_retention": "permanent repository planning artifacts",
-  "next_step": "Integrate FV01 six-description immutable candidate onto deliverednumeric base, final-source browser/quick/defaultfull/live;then guardedfunction-only FV09 Undo integration. ActualClaude implements FV12 tips independently. Retain all other packets and unanswered snap question.",
+  "next_step": "Guarded function-only FV09 optional Undo integration onto delivered5408db1e9, then modern browser/quick/default-full/live. Resolve FV12/FV18 raster and FV16 candidate browser findings; rework sheet-language Apply. All retained packets and unanswered snap question remain.",
   "current_delivery": {
-    "source": "afc9047b2422ffd49c0e98c2e3f2c2da43b3b881",
-    "image": "sha256:c251c30f136d66f6acbf2549ff3c697b7c1ce841ecd45bed16db28f73dd165df",
-    "monitor": "docs/DADM_DEPLOY_MONITOR_FV05_NUMERIC_GRID_2026-11-30.md"
+    "source": "5408db1e9027c810128cb052825023b5f6fb42e6",
+    "image": "sha256:fdff3c273890d4b3fbf4320317449e45dc353ced892276cff92cdfe668800e40",
+    "monitor": "docs/DADM_DEPLOY_MONITOR_FV01_SPECIES_DESCRIPTIONS_2026-11-30.md"
   },
   "last_updated": "2026-11-30",
   "delivery_history": [
@@ -1262,6 +1279,16 @@
       "source": "ec390f2cb75eefaaead7d4c23d1c34fdfbabd716",
       "image": "sha256:2f91b4f62ce46fcfe69c9872faf4b1366a1275cb05f4ab39086ccd1f1f4f8334",
       "monitor": "docs/DADM_DEPLOY_MONITOR_FV03_MEMO_RESPONSE_ERRORS_2026-11-30.md"
+    },
+    {
+      "source": "afc9047b2422ffd49c0e98c2e3f2c2da43b3b881",
+      "image": "sha256:c251c30f136d66f6acbf2549ff3c697b7c1ce841ecd45bed16db28f73dd165df",
+      "monitor": "docs/DADM_DEPLOY_MONITOR_FV05_NUMERIC_GRID_2026-11-30.md"
+    },
+    {
+      "source": "5408db1e9027c810128cb052825023b5f6fb42e6",
+      "image": "sha256:fdff3c273890d4b3fbf4320317449e45dc353ced892276cff92cdfe668800e40",
+      "monitor": "docs/DADM_DEPLOY_MONITOR_FV01_SPECIES_DESCRIPTIONS_2026-11-30.md"
     }
   ],
   "owner_decisions": [
@@ -1351,10 +1378,21 @@
     "release_gate": "FV18 ongoing; packet counts do not estimate weighted engineering completion"
   },
   "independent_claude_current": {
-    "actor": "ActualClaudeCode existing subscription,file-only,noAPI/overage/providerfallback",
-    "worktree": "/home/admin/projects/roll-drauf-vtt-fv09-undo-20261130",
-    "task": "FV12tip/roughness implementation only",
-    "functional_baseline": "reviewed numeric/species/Undo candidates;primary will deliver each separately",
-    "apply": "docs/DADM_APPLY_FV12_BRUSH_TIPS_2026-11-30.md"
+    "actor": "Actual ClaudeCode existing subscription, file tools only; no API/overage/provider fallback",
+    "status": "All current assignments returned; Codex execution/review in progress",
+    "worktrees": [
+      "/home/admin/projects/roll-drauf-vtt-fv09-undo-20261130",
+      "/home/admin/projects/roll-drauf-vtt-fv16-declarations-20261130",
+      "/home/admin/projects/roll-drauf-vtt-fv05-discovery-20261129"
+    ],
+    "returned": [
+      "FV12tips and FV18exactPNG dependency source/test candidates",
+      "FV16private declarations source/test candidate",
+      "FV01sheet language Apply draft requiring coordinator rework"
+    ],
+    "implementation_delivered_by_Codex": [
+      "FV01six-description source5408db1e9"
+    ],
+    "current_tests": "FV12/FV18 candidate14browsers;FV16 candidate14browsers and workerquick; none of those candidates called delivered"
   }
 }

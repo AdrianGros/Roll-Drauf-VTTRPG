@@ -1,0 +1,21 @@
+{
+  "status": "worker candidate only, no integration or deployment",
+  "worker": "/home/admin/projects/roll-drauf-vtt-fv16-declarations-20261130",
+  "base": "e5c3182cf",
+  "actor": "actual Claude source/tests + Codex locale generation and bounded fixture/duplicate-ID corrections",
+  "actor_log": "/tmp/fv16-claude-declarations-20261130.jsonl",
+  "reported_turns": 89,
+  "source_apply": "docs/DADM_APPLY_FV16_PRIVATE_IMAGE_DECLARATIONS_2026-11-30.md",
+  "server": "69passed20.44s initially;48newcasespassed11.30s after fixture registration fix, old21 unchanged",
+  "before": "one actual new ai/True case fails against exact baseline custom_assets with missingorigin; final standard-env control external",
+  "lint": "green4Python after import fixture registration fixed, all assertions unchanged",
+  "catalog": "3913sources, all3902prior messages preserved;11new authored labels",
+  "browser_initial": "four shared duplicate-ID failures, latercases passing; stopped after standalone exact-source firstcase confirmed strict locator matched canvas+input; not a full green run",
+  "source_correction": "ownUpload canvas renamed ownUploadCanvas and paired CSS selector only, metadata input ownUploadSource retained; accepted Apply addendum",
+  "browser_final": {
+    "status": "completed red:11passed3failed891.26s; two Firefox first-save menu-button visibility failures and one startup25s timeout; no assertions/timeouts changed",
+    "log": "/tmp/fv16-declarations-browser-v3-20261130.log",
+    "result": "/tmp/fv16-declarations-browser-v3-20261130-result.json"
+  },
+  "next": "Diagnose file-menu state and startup before any browser green claim; quick running; candidate remains unintegrated/undeployed"
+}
