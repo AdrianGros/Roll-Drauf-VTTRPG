@@ -1,0 +1,774 @@
+{
+  "diagnostic_only": true,
+  "nodeid": "tests/test_fv09_optional_property_undo_browser.py::test_undo_restores_the_complete_item_and_persists_without_the_added_key[chromium-paper-de]",
+  "outcome": "passed",
+  "instrumentation": "performance marks only in local JS responses, no source edits/assertion/timeout change; never a release gate",
+  "states": [
+    {
+      "clock": 44748.10000014305,
+      "hidden": false,
+      "focus": true,
+      "app": "ready",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900,
+        "top": 0,
+        "right": 1440,
+        "bottom": 900,
+        "left": 0
+      },
+      "style": {
+        "display": "grid",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      "loading": "",
+      "marks": [
+        {
+          "name": "q:palette:start",
+          "time": 1312
+        },
+        {
+          "name": "q:palette:end",
+          "time": 8910.900000095367
+        },
+        {
+          "name": "q:ui:start",
+          "time": 8937.400000095367
+        },
+        {
+          "name": "q:ui:end",
+          "time": 9317.700000047684
+        },
+        {
+          "name": "q:fonts:start",
+          "time": 9317.799999952316
+        },
+        {
+          "name": "q:fonts:end",
+          "time": 9832.600000143051
+        },
+        {
+          "name": "q:library:start",
+          "time": 9853
+        },
+        {
+          "name": "q:library:end",
+          "time": 10577.5
+        }
+      ],
+      "packs": [
+        {
+          "id": "kenney-cartography",
+          "start": 1312,
+          "headers": 1414.4000000953674,
+          "parsed": 1462.5,
+          "entries": 38,
+          "accepted": 1463.9000000953674,
+          "end": 2368.600000143051
+        },
+        {
+          "id": "kma-muller",
+          "start": 2428.5,
+          "headers": 2625.600000143051,
+          "parsed": 2677.2000000476837,
+          "entries": 1631,
+          "accepted": 2687.2999999523163,
+          "end": 2693.5
+        },
+        {
+          "id": "kma-myer",
+          "start": 2693.600000143051,
+          "headers": 2715,
+          "parsed": 2725.7999999523163,
+          "entries": 148,
+          "accepted": 2730.4000000953674,
+          "end": 2731.4000000953674
+        },
+        {
+          "id": "kma-kensett",
+          "start": 2731.4000000953674,
+          "headers": 2801,
+          "parsed": 2846.7999999523163,
+          "entries": 387,
+          "accepted": 2854.600000143051,
+          "end": 2857.9000000953674
+        },
+        {
+          "id": "kma-zuodong",
+          "start": 2858,
+          "headers": 2884.600000143051,
+          "parsed": 2896.2000000476837,
+          "entries": 347,
+          "accepted": 2899.9000000953674,
+          "end": 2901.2000000476837
+        },
+        {
+          "id": "kma-ishikawa",
+          "start": 2901.2999999523163,
+          "headers": 3302.100000143051,
+          "parsed": 3404.4000000953674,
+          "entries": 754,
+          "accepted": 3408.7999999523163,
+          "end": 3411.4000000953674
+        },
+        {
+          "id": "kma-hyacinth",
+          "start": 3411.4000000953674,
+          "headers": 3646.2000000476837,
+          "parsed": 3653.4000000953674,
+          "entries": 196,
+          "accepted": 3654.7000000476837,
+          "end": 3655.600000143051
+        },
+        {
+          "id": "kma-homann",
+          "start": 3655.600000143051,
+          "headers": 3714.4000000953674,
+          "parsed": 3753.100000143051,
+          "entries": 429,
+          "accepted": 3756.4000000953674,
+          "end": 3757.7999999523163
+        },
+        {
+          "id": "kma-vischer",
+          "start": 3757.7999999523163,
+          "headers": 3888,
+          "parsed": 3938.2000000476837,
+          "entries": 959,
+          "accepted": 3944.7999999523163,
+          "end": 3949
+        },
+        {
+          "id": "kma-van-der-aa",
+          "start": 3949.2000000476837,
+          "headers": 4015.5,
+          "parsed": 4022.7999999523163,
+          "entries": 192,
+          "accepted": 4023.9000000953674,
+          "end": 4024.5
+        },
+        {
+          "id": "kma-gomboust",
+          "start": 4024.5,
+          "headers": 4045.5,
+          "parsed": 4062.9000000953674,
+          "entries": 607,
+          "accepted": 4067.2000000476837,
+          "end": 4068.9000000953674
+        },
+        {
+          "id": "kma-blaeu",
+          "start": 4068.9000000953674,
+          "headers": 4084.9000000953674,
+          "parsed": 4118.900000095367,
+          "entries": 513,
+          "accepted": 4121.900000095367,
+          "end": 4124.100000143051
+        },
+        {
+          "id": "kma-walser",
+          "start": 4124.100000143051,
+          "headers": 4152.100000143051,
+          "parsed": 4157.5,
+          "entries": 255,
+          "accepted": 4160,
+          "end": 4160.799999952316
+        },
+        {
+          "id": "polyhaven-terrain",
+          "start": 4160.799999952316,
+          "headers": 4181.5,
+          "parsed": 4184.700000047684,
+          "entries": 0,
+          "accepted": 4184.700000047684,
+          "end": 4586.5
+        },
+        {
+          "id": "kenney-rpg",
+          "start": 4586.600000143051,
+          "headers": 4615.5,
+          "parsed": 4626.799999952316,
+          "entries": 1752,
+          "accepted": 4641.799999952316,
+          "end": 4649.600000143051
+        },
+        {
+          "id": "kenney-tiny",
+          "start": 4649.700000047684,
+          "headers": 4682,
+          "parsed": 4689.799999952316,
+          "entries": 153,
+          "accepted": 4690.900000095367,
+          "end": 4691.600000143051
+        },
+        {
+          "id": "kenney-rts",
+          "start": 4691.600000143051,
+          "headers": 4739.100000143051,
+          "parsed": 4743.299999952316,
+          "entries": 260,
+          "accepted": 4745.700000047684,
+          "end": 4746.799999952316
+        },
+        {
+          "id": "kenney-iso",
+          "start": 4746.799999952316,
+          "headers": 4789.700000047684,
+          "parsed": 4792.299999952316,
+          "entries": 132,
+          "accepted": 4793.400000095367,
+          "end": 4794
+        },
+        {
+          "id": "green-village",
+          "start": 4794.100000143051,
+          "headers": 4826.200000047684,
+          "parsed": 4827.700000047684,
+          "entries": 39,
+          "accepted": 4828.100000143051,
+          "end": 4828.400000095367
+        },
+        {
+          "id": "lpc-revised",
+          "start": 4828.400000095367,
+          "headers": 4868.799999952316,
+          "parsed": 5434.200000047684,
+          "entries": 80007,
+          "accepted": 6048.400000095367,
+          "end": 6927.5
+        },
+        {
+          "id": "2dpixx-forest",
+          "start": 6927.600000143051,
+          "headers": 7056.5,
+          "parsed": 7198.400000095367,
+          "entries": 74,
+          "accepted": 7241.5,
+          "end": 7241.900000095367
+        },
+        {
+          "id": "2dpixx-cave",
+          "start": 7241.900000095367,
+          "headers": 7346.799999952316,
+          "parsed": 7349.5,
+          "entries": 54,
+          "accepted": 7350.299999952316,
+          "end": 7350.600000143051
+        },
+        {
+          "id": "2dpixx-snow",
+          "start": 7350.700000047684,
+          "headers": 7447.299999952316,
+          "parsed": 7457.799999952316,
+          "entries": 46,
+          "accepted": 7459.700000047684,
+          "end": 7461.100000143051
+        },
+        {
+          "id": "2dpixx-town",
+          "start": 7461.100000143051,
+          "headers": 7837,
+          "parsed": 7839.299999952316,
+          "entries": 58,
+          "accepted": 7839.700000047684,
+          "end": 7840
+        },
+        {
+          "id": "2dpixx-ruins",
+          "start": 7840,
+          "headers": 7863.100000143051,
+          "parsed": 7867.100000143051,
+          "entries": 15,
+          "accepted": 7867.299999952316,
+          "end": 7867.400000095367
+        },
+        {
+          "id": "2dpixx-interior",
+          "start": 7867.400000095367,
+          "headers": 7897.799999952316,
+          "parsed": 7904.700000047684,
+          "entries": 19,
+          "accepted": 7904.900000095367,
+          "end": 7905.100000143051
+        },
+        {
+          "id": "2dpixx-village",
+          "start": 7905.200000047684,
+          "headers": 7988.799999952316,
+          "parsed": 7989.600000143051,
+          "entries": 7,
+          "accepted": 7989.700000047684,
+          "end": 7989.799999952316
+        },
+        {
+          "id": "2dpixx-mountain",
+          "start": 7989.799999952316,
+          "headers": 8118.5,
+          "parsed": 8129.400000095367,
+          "entries": 845,
+          "accepted": 8141.100000143051,
+          "end": 8144.700000047684
+        },
+        {
+          "id": "medieval-props",
+          "start": 8144.799999952316,
+          "headers": 8283.700000047684,
+          "parsed": 8309.299999952316,
+          "entries": 708,
+          "accepted": 8326.400000095367,
+          "end": 8328.900000095367
+        },
+        {
+          "id": "lpc-castle",
+          "start": 8328.900000095367,
+          "headers": 8502.900000095367,
+          "parsed": 8713.900000095367,
+          "entries": 154,
+          "accepted": 8811.5,
+          "end": 8813.900000095367
+        },
+        {
+          "id": "castle-rpg",
+          "start": 8814,
+          "headers": 8898.900000095367,
+          "parsed": 8905.700000047684,
+          "entries": 281,
+          "accepted": 8907.900000095367,
+          "end": 8908.900000095367
+        }
+      ],
+      "slow": [
+        {
+          "path": "/api/assets/mapmaker/projects",
+          "duration": 1684.4000000953674,
+          "bytes": 346
+        },
+        {
+          "path": "/static/mapmaker/assets/kenney-rpg/3b24640b736f858e8ee227d85837a502.png",
+          "duration": 1613,
+          "bytes": 126
+        },
+        {
+          "path": "/static/mapmaker/assets/kenney-rpg/0df0e6e4acfcba91e9aa5dd6facc7e56.png",
+          "duration": 1601.7000000476837,
+          "bytes": 105
+        },
+        {
+          "path": "/static/mapmaker/assets/kenney-rpg/6d09db79766a1536c2fa87895b29785f.png",
+          "duration": 1588.5,
+          "bytes": 100
+        },
+        {
+          "path": "/static/mapmaker/assets/kenney-rpg/5f337e3b1b389d1d555d62af608c4a89.png",
+          "duration": 1587.1000001430511,
+          "bytes": 97
+        },
+        {
+          "path": "/static/mapmaker/assets/kenney-rpg/b7db8cb083220995c9c8fe33347a44d9.png",
+          "duration": 1585.9000000953674,
+          "bytes": 105
+        },
+        {
+          "path": "/static/mapmaker/assets/kenney-rpg/115d5b073e23dcfa9695b54dc9dee48f.png",
+          "duration": 1585.9000000953674,
+          "bytes": 86
+        },
+        {
+          "path": "/static/mapmaker/assets/kenney-rpg/d8370981d1c6865ad96be0714dcf1561.png",
+          "duration": 1584.5,
+          "bytes": 127
+        }
+      ]
+    },
+    {
+      "clock": 23374.60000014305,
+      "hidden": false,
+      "focus": true,
+      "app": "ready",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900,
+        "top": 0,
+        "right": 1440,
+        "bottom": 900,
+        "left": 0
+      },
+      "style": {
+        "display": "grid",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      "loading": "",
+      "marks": [
+        {
+          "name": "q:palette:start",
+          "time": 1447.5
+        },
+        {
+          "name": "q:palette:end",
+          "time": 9798
+        },
+        {
+          "name": "q:ui:start",
+          "time": 9871.5
+        },
+        {
+          "name": "q:ui:end",
+          "time": 10215.5
+        },
+        {
+          "name": "q:fonts:start",
+          "time": 10215.5
+        },
+        {
+          "name": "q:fonts:end",
+          "time": 10837.5
+        },
+        {
+          "name": "q:library:start",
+          "time": 10842.700000047684
+        },
+        {
+          "name": "q:library:end",
+          "time": 11537.900000095367
+        },
+        {
+          "name": "q:document:start",
+          "time": 12323.900000095367
+        },
+        {
+          "name": "q:document:end",
+          "time": 17535.400000095367
+        }
+      ],
+      "packs": [
+        {
+          "id": "kenney-cartography",
+          "start": 1448.7000000476837,
+          "headers": 1554.2000000476837,
+          "parsed": 1567.8000001907349,
+          "entries": 38,
+          "accepted": 1572.3000001907349,
+          "end": 2219
+        },
+        {
+          "id": "kma-muller",
+          "start": 2310.800000190735,
+          "headers": 2334.9000000953674,
+          "parsed": 2360.2000000476837,
+          "entries": 1631,
+          "accepted": 2372.300000190735,
+          "end": 2412.2000000476837
+        },
+        {
+          "id": "kma-myer",
+          "start": 2412.300000190735,
+          "headers": 2464.100000143051,
+          "parsed": 2472.100000143051,
+          "entries": 148,
+          "accepted": 2474.4000000953674,
+          "end": 2476.4000000953674
+        },
+        {
+          "id": "kma-kensett",
+          "start": 2476.5,
+          "headers": 2539.600000143051,
+          "parsed": 2545.800000190735,
+          "entries": 387,
+          "accepted": 2548.800000190735,
+          "end": 2550.4000000953674
+        },
+        {
+          "id": "kma-zuodong",
+          "start": 2550.5,
+          "headers": 2583.5,
+          "parsed": 2589.300000190735,
+          "entries": 347,
+          "accepted": 2592,
+          "end": 2593.100000143051
+        },
+        {
+          "id": "kma-ishikawa",
+          "start": 2593.4000000953674,
+          "headers": 2625,
+          "parsed": 2635.7000000476837,
+          "entries": 754,
+          "accepted": 2642,
+          "end": 2645.4000000953674
+        },
+        {
+          "id": "kma-hyacinth",
+          "start": 2645.600000143051,
+          "headers": 2674.100000143051,
+          "parsed": 2678.300000190735,
+          "entries": 196,
+          "accepted": 2679.800000190735,
+          "end": 2680.600000143051
+        },
+        {
+          "id": "kma-homann",
+          "start": 2680.7000000476837,
+          "headers": 2704.100000143051,
+          "parsed": 2722.600000143051,
+          "entries": 429,
+          "accepted": 2726.7000000476837,
+          "end": 2728.5
+        },
+        {
+          "id": "kma-vischer",
+          "start": 2728.600000143051,
+          "headers": 2764.2000000476837,
+          "parsed": 2782,
+          "entries": 959,
+          "accepted": 2788.9000000953674,
+          "end": 2793.9000000953674
+        },
+        {
+          "id": "kma-van-der-aa",
+          "start": 2794.100000143051,
+          "headers": 2851.2000000476837,
+          "parsed": 2860.300000190735,
+          "entries": 192,
+          "accepted": 2861.9000000953674,
+          "end": 2862.600000143051
+        },
+        {
+          "id": "kma-gomboust",
+          "start": 2862.7000000476837,
+          "headers": 2905.600000143051,
+          "parsed": 2936.800000190735,
+          "entries": 607,
+          "accepted": 2942.9000000953674,
+          "end": 2945.2000000476837
+        },
+        {
+          "id": "kma-blaeu",
+          "start": 2945.2000000476837,
+          "headers": 2994.9000000953674,
+          "parsed": 3044.7000000476837,
+          "entries": 513,
+          "accepted": 3051.300000190735,
+          "end": 3058.100000143051
+        },
+        {
+          "id": "kma-walser",
+          "start": 3058.2000000476837,
+          "headers": 3128.800000190735,
+          "parsed": 3146.300000190735,
+          "entries": 255,
+          "accepted": 3158.600000143051,
+          "end": 3171.800000190735
+        },
+        {
+          "id": "polyhaven-terrain",
+          "start": 3171.800000190735,
+          "headers": 3238.600000143051,
+          "parsed": 3248.600000143051,
+          "entries": 0,
+          "accepted": 3248.7000000476837,
+          "end": 3695.800000190735
+        },
+        {
+          "id": "kenney-rpg",
+          "start": 3695.9000000953674,
+          "headers": 3742.2000000476837,
+          "parsed": 3765.300000190735,
+          "entries": 1752,
+          "accepted": 3861.300000190735,
+          "end": 3879.4000000953674
+        },
+        {
+          "id": "kenney-tiny",
+          "start": 3879.5,
+          "headers": 3934.7000000476837,
+          "parsed": 3936.5,
+          "entries": 153,
+          "accepted": 3938,
+          "end": 3938.7000000476837
+        },
+        {
+          "id": "kenney-rts",
+          "start": 3938.800000190735,
+          "headers": 3988.800000190735,
+          "parsed": 4015.600000143051,
+          "entries": 260,
+          "accepted": 4019.300000190735,
+          "end": 4026.100000143051
+        },
+        {
+          "id": "kenney-iso",
+          "start": 4026.100000143051,
+          "headers": 4108.300000190735,
+          "parsed": 4113.600000143051,
+          "entries": 132,
+          "accepted": 4114.700000047684,
+          "end": 4115.200000047684
+        },
+        {
+          "id": "green-village",
+          "start": 4115.300000190735,
+          "headers": 4136.700000047684,
+          "parsed": 4141.700000047684,
+          "entries": 39,
+          "accepted": 4143.400000095367,
+          "end": 4145.100000143051
+        },
+        {
+          "id": "lpc-revised",
+          "start": 4145.100000143051,
+          "headers": 4188.400000095367,
+          "parsed": 5358.100000143051,
+          "entries": 80007,
+          "accepted": 8294.600000143051,
+          "end": 9070.300000190735
+        },
+        {
+          "id": "2dpixx-forest",
+          "start": 9070.600000143051,
+          "headers": 9129,
+          "parsed": 9136.300000190735,
+          "entries": 74,
+          "accepted": 9152.300000190735,
+          "end": 9171
+        },
+        {
+          "id": "2dpixx-cave",
+          "start": 9171.100000143051,
+          "headers": 9284.700000047684,
+          "parsed": 9287.300000190735,
+          "entries": 54,
+          "accepted": 9288.100000143051,
+          "end": 9288.5
+        },
+        {
+          "id": "2dpixx-snow",
+          "start": 9288.5,
+          "headers": 9311.100000143051,
+          "parsed": 9313.100000143051,
+          "entries": 46,
+          "accepted": 9313.700000047684,
+          "end": 9314
+        },
+        {
+          "id": "2dpixx-town",
+          "start": 9314,
+          "headers": 9338.800000190735,
+          "parsed": 9347.200000047684,
+          "entries": 58,
+          "accepted": 9347.600000143051,
+          "end": 9347.900000095367
+        },
+        {
+          "id": "2dpixx-ruins",
+          "start": 9347.900000095367,
+          "headers": 9402.900000095367,
+          "parsed": 9405,
+          "entries": 15,
+          "accepted": 9405.200000047684,
+          "end": 9405.400000095367
+        },
+        {
+          "id": "2dpixx-interior",
+          "start": 9405.400000095367,
+          "headers": 9435.100000143051,
+          "parsed": 9436.400000095367,
+          "entries": 19,
+          "accepted": 9436.600000143051,
+          "end": 9436.800000190735
+        },
+        {
+          "id": "2dpixx-village",
+          "start": 9436.800000190735,
+          "headers": 9452.200000047684,
+          "parsed": 9452.800000190735,
+          "entries": 7,
+          "accepted": 9452.900000095367,
+          "end": 9453
+        },
+        {
+          "id": "2dpixx-mountain",
+          "start": 9453,
+          "headers": 9484.700000047684,
+          "parsed": 9492.300000190735,
+          "entries": 845,
+          "accepted": 9499.300000190735,
+          "end": 9505.400000095367
+        },
+        {
+          "id": "medieval-props",
+          "start": 9505.5,
+          "headers": 9533.400000095367,
+          "parsed": 9543.900000095367,
+          "entries": 708,
+          "accepted": 9548.200000047684,
+          "end": 9554.200000047684
+        },
+        {
+          "id": "lpc-castle",
+          "start": 9554.200000047684,
+          "headers": 9665.5,
+          "parsed": 9698,
+          "entries": 154,
+          "accepted": 9699,
+          "end": 9702
+        },
+        {
+          "id": "castle-rpg",
+          "start": 9702.100000143051,
+          "headers": 9771.600000143051,
+          "parsed": 9784.200000047684,
+          "entries": 281,
+          "accepted": 9791.700000047684,
+          "end": 9792.700000047684
+        }
+      ],
+      "slow": [
+        {
+          "path": "/static/mapmaker/assets/kenney-rpg/115d5b073e23dcfa9695b54dc9dee48f.png",
+          "duration": 1984.7000000476837,
+          "bytes": 86
+        },
+        {
+          "path": "/static/mapmaker/assets/kenney-rpg/3b24640b736f858e8ee227d85837a502.png",
+          "duration": 1984.4000000953674,
+          "bytes": 126
+        },
+        {
+          "path": "/static/mapmaker/assets/kenney-rpg/0df0e6e4acfcba91e9aa5dd6facc7e56.png",
+          "duration": 1983.9000000953674,
+          "bytes": 105
+        },
+        {
+          "path": "/static/mapmaker/assets/kenney-rpg/6d09db79766a1536c2fa87895b29785f.png",
+          "duration": 1983.5999999046326,
+          "bytes": 100
+        },
+        {
+          "path": "/static/mapmaker/assets/kenney-rpg/5f337e3b1b389d1d555d62af608c4a89.png",
+          "duration": 1865.1000001430511,
+          "bytes": 97
+        },
+        {
+          "path": "/static/mapmaker/assets/kenney-rpg/d8370981d1c6865ad96be0714dcf1561.png",
+          "duration": 1810.2999999523163,
+          "bytes": 127
+        },
+        {
+          "path": "/static/mapmaker/assets/kenney-rpg/b2344352c13a098fe7eca223d1fc3bf7.png",
+          "duration": 1766.2999999523163,
+          "bytes": 141
+        },
+        {
+          "path": "/static/mapmaker/assets/kenney-rpg/5bac706fbac5d16a53a7baff1fce732f.png",
+          "duration": 1700.8999998569489,
+          "bytes": 86
+        }
+      ]
+    }
+  ]
+}

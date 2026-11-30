@@ -1,0 +1,20 @@
+{
+  "status": "unit stage complete, full verdict pending PostgreSQL and final fingerprint",
+  "unit": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "43",
+    "skipped": "3",
+    "tests": "1963",
+    "time": "620.617",
+    "timestamp": "2026-11-30T20:57:18.084051+00:00",
+    "hostname": "vmd208406"
+  },
+  "unit_passed": 1917,
+  "approved_known_red": 43,
+  "new_failures": [],
+  "now_passing": [],
+  "full_service": "vtt-fv09-optional-undo-gauntlet-20261130.service",
+  "source_fingerprint_expected": "ec7b9f7ba3b14c5a9151497745cd15da013866d7587b153d3f237fa3ce1ae6bd",
+  "note": "No full-green claim; source and proof Python helpers remain frozen"
+}

@@ -1,0 +1,9 @@
+{
+  "status": "function-only candidate integrated, uncommitted/undeployed; modern gates/live still required",
+  "base": "355d44cd4b48cce877103dff67bb2eb2680b48cc",
+  "live_source": "5408db1e9027c810128cb052825023b5f6fb42e6",
+  "before_function_sha256": "e7ab0653742dd80a61fb870d19130868bd0956129b046a2c9c820c96cf8a0291",
+  "after_function_sha256": "b92157a8f5f3506cdf141ec2eb66ed3a2f558c2cdc3d3cea61ce8d2433831f4b",
+  "new_test_sha256": "9bc35a46775b2b01e8f1cb4b22bcd9c573f3766589580ff14f26aceaef7dc73c",
+  "preservation": "only exact updateItem function block replaced; complete older worker app.js never copied; numeric, memo, six descriptions and all other code preserved"
+}

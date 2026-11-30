@@ -1,0 +1,22 @@
+{
+  "unit": {
+    "tests": 1963,
+    "failures": 43,
+    "errors": 0,
+    "skipped": 3,
+    "seconds": "591.416",
+    "passed": 1917
+  },
+  "postgres": {
+    "tests": 447,
+    "failures": 12,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": "1530.121",
+    "passed": 435
+  },
+  "new_failures": [],
+  "now_passing": [],
+  "approved_known_red": 55,
+  "known_list_sha256": "e6e76ec8b5a6994f97a73935f507ee369d0a9badb4db6fa2b2344e44b4b3a960"
+}

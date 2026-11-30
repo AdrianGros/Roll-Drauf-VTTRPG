@@ -1,0 +1,17 @@
+{
+  "exit_code": 0,
+  "source_unchanged": true,
+  "candidate_hashes": {
+    "tests/test_fv09_optional_property_undo_browser.py": "9bc35a46775b2b01e8f1cb4b22bcd9c573f3766589580ff14f26aceaef7dc73c",
+    "vtt/static/mapmaker/js/app.js": "84fae86ff7e739490aa7d7a4041ceef624a6c5b31531156c43c4f2a7a4aa4aa4"
+  },
+  "checks": [
+    "tests/test_fv09_optional_property_undo_browser.py",
+    "tests/test_feedback_b05_browser.py::test_nameless_pin_curve_nodes_and_roundtrip_match_server",
+    "tests/test_review_maps_browser.py::test_named_paths_connect_only_by_explicit_action",
+    "tests/test_review_maps_browser.py::test_label_family_is_separate_from_style_and_roundtrips",
+    "tests/test_fv07_fv08_mapmaker_browser.py::test_rotation_presets_store_the_same_value_as_the_slider",
+    "tests/test_fv07_fv08_mapmaker_browser.py::test_node_mode_drag_return_and_pinch_do_not_add_accidental_nodes"
+  ],
+  "scope": "4 new complete optional-property Undo journeys plus5 unchanged original node/curve/name/join/font/rotation cases on modern source; disposable SQLite/static only"
+}

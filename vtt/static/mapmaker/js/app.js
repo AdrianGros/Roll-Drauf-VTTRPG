@@ -1303,8 +1303,11 @@ class Editor {
 
     updateItem(item, before, after, label) {
         const set = (state) => {
+            // Restore the complete snapshot in place: optional keys absent from it (name, font, …) are removed.
+            const next = snapshot(state);
             this.invalidateItem(item);
-            Object.assign(item, snapshot(state));
+            for (const key of Object.keys(item)) if (!Object.hasOwn(next, key)) delete item[key];
+            Object.assign(item, next);
             this.invalidateItem(item);
             this.afterItemChange();
         };

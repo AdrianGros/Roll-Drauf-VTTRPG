@@ -1,0 +1,7 @@
+{
+  "initial": "5passed4readiness timeouts, no Undo assertion failure; exact source unchanged",
+  "retry": "one controlled unchanged nine-case run after other browser/gauntlet test jobs completed",
+  "changed_app_test_assertion_timeout_known_list": false,
+  "hypothesis": "test-job contention may contribute; not proven and not a claimed app fix",
+  "next": "All nine must complete green before full/release; retained FV18 startup finding stays open"
+}

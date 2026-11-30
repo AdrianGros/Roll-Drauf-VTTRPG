@@ -1,0 +1,9 @@
+{
+  "status": "fresh plain nine-case run, no instrumentation and no other test jobs",
+  "live_reconciled": "5408db1e9 / imagefdff3c273890 unchanged; no pending production QA credentials",
+  "prior": "morning first nine5pass4readiness failures; controlledrepeat knownred stopped for profiling, not a green gate",
+  "profile": "one timing-instrumented case passed; palette about8s and initialempty renderer about5s; not counted as release acceptance",
+  "hypotheses": "native browser/host startup timing remains FV18, no asserted root cause",
+  "assertions_timeouts_known_list_unchanged": true,
+  "source": "same guarded optional-property Undo plus verified archivedtest; helper import path corrected before full"
+}

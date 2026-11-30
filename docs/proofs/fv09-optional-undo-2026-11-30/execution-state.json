@@ -1,5 +1,5 @@
 {
-  "status": "worker source only;not integrated/committed/deployed",
+  "status": "modern guarded function+test integrated, uncommitted/undeployed; quickgreen, browser gate pending",
   "worker": "/home/admin/projects/roll-drauf-vtt-fv09-undo-20261130",
   "base": "446f81909",
   "actor": "actualClaudeCode filetools existing subscription;Codexchecks/integration/delivery",
@@ -8,10 +8,49 @@
   "syntax_and_test_lint": "green",
   "four_browser_journeys": "4passed209.70s, before/after fingerprintsidenticalba6fdf602689c65cd434e9b359df7db2af54fb7f6c0e198f9ddfc312fbc5d05d",
   "primary_numeric_source": "stillfrozen08675935, fullgatepending",
-  "next": "Modern integration after numeric/species releases; onlyguardedfunction +newtest; newfull/live needed",
+  "next": "All nine targeted cases must pass, then unchanged default-base full before commit/push/deploy/live; startup finding remains FV18",
   "worker_quick": "green22passed23.94s, no knownred in selected5unitfiles",
   "red_before_actual_newtest": "1expectedfailure31.69s onoldapp servedlocally: firstUndo leaves nameQA Route; untouchedtestassertions; originalfontdiagnostic also red",
   "instrumentation_note": "Initial baseline launcher didnotimport/tmp plugin so no testscollected; corrected externallauncher only, app/testsourceunchanged. Not counted asbefore evidence.",
   "preserved_original_browsers": "5passed97.78s",
-  "immutable_candidate": "/srv/migration/2026-11-30/fv09-optional-undo-candidate"
+  "immutable_candidate": "/srv/migration/2026-11-30/fv09-optional-undo-candidate",
+  "modern_quick": {
+    "status": "green22passed31.65s,4Pythonlint, no known/new failures",
+    "fingerprint": "ec7b9f7ba3b14c5a9151497745cd15da013866d7587b153d3f237fa3ce1ae6bd",
+    "result": "/tmp/fv09-optional-undo-modern-quick-20261130-result.json"
+  },
+  "modern_browser": {
+    "first": "5passed4readiness failures, source unchanged; serialretry knownred stopped for profiling, not green",
+    "current": "completed9passed,0failed,0skipped in494.38s; all actual assertions unchanged and source frozen",
+    "log": "/tmp/fv09-optional-undo-modern-browser-evening-20261130.log",
+    "result": "/tmp/fv09-optional-undo-modern-browser-evening-20261130-result.json"
+  },
+  "full": {
+    "status": "fresh unchanged default full GREEN;prior red retained,not an asserted T25 fix",
+    "result": "full-result.json",
+    "counts": {
+      "unit": {
+        "tests": 1963,
+        "failures": 43,
+        "errors": 0,
+        "skipped": 3,
+        "seconds": "591.416",
+        "passed": 1917
+      },
+      "postgres": {
+        "tests": 447,
+        "failures": 12,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": "1530.121",
+        "passed": 435
+      },
+      "new_failures": [],
+      "now_passing": [],
+      "approved_known_red": 55,
+      "known_list_sha256": "e6e76ec8b5a6994f97a73935f507ee369d0a9badb4db6fa2b2344e44b4b3a960"
+    },
+    "source_fingerprint": "ec7b9f7ba3b14c5a9151497745cd15da013866d7587b153d3f237fa3ce1ae6bd",
+    "app_commit_push_live": "next,not yet delivered"
+  }
 }
