@@ -1,0 +1,9 @@
+{
+  "exit_code": 1,
+  "failure": "Player Firefox390 EN/paper #app[data-state=ready] 30000ms timeout; loading symbols/fonts in screenshot",
+  "credentials": "fresh and valid",
+  "feature_checks_reached": false,
+  "runtime_source_changed": false,
+  "screenshot": "live-player-fresh-session/failure-player-firefox-390-en-paper.png",
+  "followup": "passive diagnostic and final document synchronization retained separately; no runtime startup fix claimed"
+}

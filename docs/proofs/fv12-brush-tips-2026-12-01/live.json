@@ -1,0 +1,48 @@
+{
+  "status": "pass",
+  "origin": "https://vtt.roll-drauf.de",
+  "journeys": [
+    {
+      "status": "pass",
+      "engine": "chromium",
+      "role": "dm",
+      "width": 1440,
+      "language": "de",
+      "theme": "night",
+      "accent": "default",
+      "normal_maps_entry": true,
+      "three_distinct_previews": true,
+      "both_new_tips_drawn": true,
+      "three_undo_redo_cycles_each_exact_pixels_and_history": true,
+      "independent_brush_eraser_settings": true,
+      "v1_file_and_autosave_reload_exact_pixels": true,
+      "transient_settings_absent_in_file_and_reset_on_reload": true,
+      "rgba_region_sha256": "f61981c532b00c2d3e2e14b75c4088325e22dfd1f3e912da4af95e571f20b4ef",
+      "file_sha256": "4710d03438019422ed9b604bf2e46442f9aaa2226725fe72682045a457586ca8",
+      "browser_errors": []
+    },
+    {
+      "status": "pass",
+      "engine": "firefox",
+      "role": "player",
+      "width": 390,
+      "language": "en",
+      "theme": "paper",
+      "accent": "default",
+      "normal_maps_entry": true,
+      "three_distinct_previews": true,
+      "both_new_tips_drawn": true,
+      "three_undo_redo_cycles_each_exact_pixels_and_history": true,
+      "independent_brush_eraser_settings": true,
+      "v1_file_and_autosave_reload_exact_pixels": true,
+      "transient_settings_absent_in_file_and_reset_on_reload": true,
+      "rgba_region_sha256": "13163e2ff6032335c50625e216ad9353a7796e40321fdaabd3de0fe548fa23f1",
+      "file_sha256": "54657453da4ef281c88b46bb48c3e5ee443dd68409344a65d8e0bc57da007db4",
+      "browser_errors": []
+    }
+  ],
+  "response_mutation": false,
+  "remote_projects_created": false,
+  "artwork": "synthetic local marks only, no original Ducky asset",
+  "startup_followup": "Original two30s readiness failures retained, one invalid expired-session attempt retained; passive startup diagnostic reached ready without page errors. Final Player uses explicit normal editor-document navigation synchronization before unchanged30s readiness and unchanged feature assertions. FV18 startup performance remains open."
+}

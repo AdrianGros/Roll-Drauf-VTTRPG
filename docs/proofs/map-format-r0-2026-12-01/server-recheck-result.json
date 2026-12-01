@@ -1,0 +1,24 @@
+{
+  "exit_code": 0,
+  "source_unchanged": true,
+  "source_hashes": {
+    "vtt/mapmaker_document.py": "9a5df19cbe38a688b8d8214794b79e0bee8de931cdd1a1ac6173374d39c1176f",
+    "tests/test_map_format_compat_server.py": "83d8c7fdba3c080a829aad6b00f6f6d04059fe9f90b3e334d9c88946e4f76d9a",
+    "tests/fixtures/map_format/compat_cases.json": "67ecf4d5b221ce894df0ecfa1445da9e0e09470744bfe7460d6f555c064d053f",
+    "tests/fixtures/map_format/capabilities.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "tests/fixtures/map_format/legacy/assigned-base.json": "7f5ff1d8184fb9ae0824432997a69629a945cab210e18d46a5816e14cb00e423"
+  },
+  "scope": "partial actualClaude R0 server candidate plus unchanged old map/library cases; disposable SQLite/no production; no lint/full/browser/recovery/live claim",
+  "suites": [
+    {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "108",
+      "time": "37.885",
+      "timestamp": "2026-12-01T08:02:52.719060+00:00",
+      "hostname": "vmd208406"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "status": "invalid QA attempt; no acceptance claim",
+  "cause": "QA credentials expired during pause; both auth checks401 and JWT expiry confirmed before refreshing",
+  "action": "Stopped only owned retry process; refresh only manifest-owned two QA sessions; retain original readiness failure separately"
+}

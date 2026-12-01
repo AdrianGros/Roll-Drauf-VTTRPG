@@ -80,7 +80,7 @@
       "sheet_language_review": "docs/DADM_APPLY_FV01_SHEET_LANGUAGE_REVIEW_2026-11-30.md",
       "sheet_language": {
         "apply": "docs/DADM_APPLY_FV01_SHEET_LANGUAGE_ACCEPTANCE_2026-11-30.md",
-        "status": "Foundation38browsers and quickb618 green before consumer changes; four foundation hashes preserved. ActualClaude S1core/feedback returned94turnsuccess;18newbrowsercases and84messages unverified, template/feedbacksyntax pass. Coherent consumers/full/live pending.",
+        "status": "Foundation38browsers and quickb618 green, hashes preserved. ActualClaude S1core/feedback returned94turnsuccess; first plain run stopped after5new-test-selector failures355.132s. Codex corrected only selectors with56assertions/expected values/deadlines unchanged; rerun pending. No S1release; coherent S2-S4/full/live pending.",
         "worker": "/home/admin/projects/roll-drauf-vtt-fv01-sheet-language-20261130",
         "remaining": "All coherent sheet consumers,diagnostics/shared view/pinned gaps remain retained"
       }
@@ -438,7 +438,7 @@
       "id": "FV12",
       "title": "Land fill and coastline tools",
       "priority": "P2",
-      "status": "implementation_in_progress",
+      "status": "partial_delivered_verified",
       "source_refs": [
         "M6",
         "S11 terrain",
@@ -459,8 +459,17 @@
       "decisions_or_inputs": [],
       "tips_apply": "docs/DADM_APPLY_FV12_BRUSH_TIPS_2026-11-30.md",
       "source_inventory": "docs/DADM_DISCOVER_FV12_TERRAIN_FILL_2026-11-30.md",
-      "boundary": "All14 PNG/tip feature cases passed across first10+unchanged4retry;10existingstaticchecks passed. Twoold asyncsavecases passed with only encoder-pause adapter changed, and same2assertions passed against oldnative wrapper. ActualnewFirefoxdocument check fails oldnative at101949changedchannels/max128. Final preserved regressions/quick/modernfull/live pending;fill/waves retained.",
-      "raster_png_dependency_apply": "docs/DADM_APPLY_FV18_EXACT_RASTER_PNG_2026-11-30.md"
+      "boundary": "E05tips/roughness and exactRGBA PNG delivered4f930b416/image01e39729:2352fullpass55approvedknown,16modernbrowser+16preservedpass,2normalDMPlayerlivejourneys,406running+9publichashes,backup/no-schema/rollback and cleanup. QAfinaldocument navigation synchronized; original startup failures retained underFV18. E01fill/E06waves remain open.",
+      "raster_png_dependency_apply": "docs/DADM_APPLY_FV18_EXACT_RASTER_PNG_2026-11-30.md",
+      "delivery": {
+        "source": "4f930b41630538657a98b2670f532cbe4e7ffc65",
+        "image": "sha256:01e39729bb39612d0de5664815fe60ee50f77dc47b78f65da166c38108adc3c6",
+        "monitor": "docs/DADM_DEPLOY_MONITOR_FV12_TIPS_EXACT_PNG_2026-12-01.md"
+      },
+      "remaining": [
+        "Land-outline fill with bounded analysis/history and one Undo",
+        "Coast-aligned editable waves with compatible format/validator/render contracts"
+      ]
     },
     {
       "id": "FV13",
@@ -507,7 +516,7 @@
       "source_inventory": "docs/DADM_DISCOVER_FV14_HOMEBREW_APPROVALS_2026-11-30.md",
       "source_review": "docs/DADM_DISCOVER_FV14_COORDINATOR_REVIEW_2026-11-30.md",
       "apply": "docs/DADM_APPLY_FV14_CAMPAIGN_APPROVALS_ACCEPTANCE_2026-11-30.md",
-      "boundary": "Accepted revised Apply plus coordinator clarifications. Pure occurrence collector only is implemented and verified in an isolated worktree; models, migration, enforcement and coherent UI remain pending.",
+      "boundary": "Accepted revised Apply plus coordinator clarifications. Pure collector and additive schema candidates verified in isolation:64targeted and broad quick1335pass37known. No live schema or integration; approval evaluator/anchor/API/enforcement/UI/races pending.",
       "occurrence_foundation": {
         "status": "verified internal source candidate, not integrated/committed/pushed/deployed",
         "author": "Codex while actualClaude subscription limited",
@@ -728,11 +737,12 @@
         "note": ""
       },
       "E05": {
-        "status": "open",
+        "status": "delivered",
         "packets": [
           "FV12"
         ],
-        "note": ""
+        "note": "",
+        "notes": "Triangle/polygon/roughness delivered4f930b416; fill/waves remain open"
       },
       "E06": {
         "status": "open",
@@ -1253,11 +1263,11 @@
     "A new billing system or automatic quota increases"
   ],
   "artifacts_retention": "permanent repository planning artifacts",
-  "next_step": "Complete preserved brush/PNG regressions then candidate quick and modern integration/defaultfull/live. Generate/review/test S1core, continue coherent S2–S4 sheet consumers and approval evaluator/enforcement/UI. Review/test R0 implementation with captured legacy controls. Pending snap/publication-surface decisions affect only dependent scope.",
+  "next_step": "Hand actualClaude bounded fill/waves Apply after completed tips/PNG release. Codex reruns corrected S1test selectors and continues coherent sheet consumers; verify/fix R0native recovery retention and remaining approval enforcement/API/UI. Pending snap/publication-surface decisions affect only dependent scope.",
   "current_delivery": {
-    "source": "df807a4bf4a292f8de09644ce3f84afa564c4847",
-    "image": "sha256:bcecad13b13ee85be57656809553249703863982a5d7f506cc76c1606099ac44",
-    "monitor": "docs/DADM_DEPLOY_MONITOR_FV09_OPTIONAL_UNDO_2026-11-30.md"
+    "source": "4f930b41630538657a98b2670f532cbe4e7ffc65",
+    "image": "sha256:01e39729bb39612d0de5664815fe60ee50f77dc47b78f65da166c38108adc3c6",
+    "monitor": "docs/DADM_DEPLOY_MONITOR_FV12_TIPS_EXACT_PNG_2026-12-01.md"
   },
   "last_updated": "2026-12-01",
   "delivery_history": [
@@ -1335,6 +1345,11 @@
       "source": "df807a4bf4a292f8de09644ce3f84afa564c4847",
       "image": "sha256:bcecad13b13ee85be57656809553249703863982a5d7f506cc76c1606099ac44",
       "monitor": "docs/DADM_DEPLOY_MONITOR_FV09_OPTIONAL_UNDO_2026-11-30.md"
+    },
+    {
+      "source": "4f930b41630538657a98b2670f532cbe4e7ffc65",
+      "image": "sha256:01e39729bb39612d0de5664815fe60ee50f77dc47b78f65da166c38108adc3c6",
+      "monitor": "docs/DADM_DEPLOY_MONITOR_FV12_TIPS_EXACT_PNG_2026-12-01.md"
     }
   ],
   "owner_decisions": [
@@ -1411,12 +1426,12 @@
       "FV01",
       "FV03",
       "FV05",
-      "FV09"
+      "FV09",
+      "FV12"
     ],
     "open_packets": [
       "FV10",
       "FV11",
-      "FV12",
       "FV13",
       "FV14",
       "FV16"
@@ -1425,7 +1440,7 @@
   },
   "independent_claude_current": {
     "actor": "Actual ClaudeCode existing subscription,file tools only;no API/overage/provider fallback",
-    "status": "Actual Claude S1core/feedback returned success94turns under Codex review; R0 implementation file-only job active in separate worktree. Existing subscription only; no API/extra usage/provider fallback.",
+    "status": "Prior R0 job hit subscription cap73turns/is_errortrue; reset12:50Europe/Berlin passed. New fill/waves design-only handoff prepared, not yet launched; Codex owns source integration/tests/live. Existing subscription only; no API/extra usage/provider fallback.",
     "worktrees": [
       "/home/admin/projects/roll-drauf-vtt-fv01-sheet-language-20261130",
       "/home/admin/projects/roll-drauf-vtt-fv09-undo-20261130",
@@ -1445,11 +1460,12 @@
     ],
     "implementation_delivered_by_Codex": [
       "FV01six-descriptions source5408db1e9",
-      "FV09optionalpropertyUndo source df807a4bf"
+      "FV09optionalpropertyUndo source df807a4bf",
+      "FV12tips/FV18exactPNGsource4f930b416"
     ],
-    "current_tests": "Schema/collector final quickGREEN1335pass37approvedknown, no new/healed. Preserved16brush/PNG browser cases running. S1core18newcases need root generation/review before running; foundation38browsers already pass.",
+    "current_tests": "Tips/PNGdelivered4f930b416;2352fullpass55known and modern16browserpass,2normalDMPlayerlivejourneys+cleanup. Schema/collector quick1335pass37known. S1test-selector-only recheck and R0native recovery/UI tests pending.",
     "not_returned": [
-      "R0 implementation running in separate current-base worktree",
+      "R0 implementation incomplete: no held-draft browser module or Deploy handoff from Claude; Codex wrote native/UI recovery tests, not run yet",
       "FV12 fill/waves Apply: earlier cap0writes; no draft returned"
     ],
     "outcomes": "docs/proofs/claude-full-version-2026-11-30/current-outcomes.json"
@@ -1458,7 +1474,7 @@
     "draft": "docs/DADM_APPLY_MAP_FORMAT_FV05_FV09_FV10_DRAFT_2026-11-30.md",
     "actual_claude": "success/is_errorfalse44turns; one named document only",
     "review": "docs/DADM_APPLY_MAP_FORMAT_COORDINATOR_REVIEW_2026-12-01.md",
-    "status": "R0 compatibility/recovery accepted with exact-record identity and EVERY-save transactional guard corrections. ActualClaude implementing in separate current-base worktree. Future token slices retain geometry/shaping rework and original scope.",
+    "status": "R0 isolated partial candidate, not integrated/deployed. ActualClaude hit subscription cap; Codex server messages now match accepted M1/M2/M3,108servercases pass with10C1legacyvalues/bytesunchanged. Recovery native/UI cases written but unrun; exact-record protection/discard/export review gaps remain; C2/quick/full/coherent live pending. Future token slices retain geometry/shaping rework.",
     "r0_acceptance": "docs/DADM_APPLY_MAP_FORMAT_R0_ACCEPTANCE_2026-12-01.md",
     "r0_baseline": "docs/proofs/map-format-r0-2026-12-01/baseline-capture.json"
   }

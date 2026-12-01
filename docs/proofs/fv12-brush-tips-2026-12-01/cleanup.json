@@ -1,0 +1,18 @@
+{
+  "status": "pass",
+  "scope": "only the two qa_feedback_fv12tips_ users and rows they own",
+  "removed": {
+    "sessions": 2,
+    "users": 2
+  },
+  "container_credentials_removed": true,
+  "host_credentials_removed": true,
+  "host_private_directory_removed": true,
+  "expired_qa_sessions_replaced_and_final_owned_sessions_removed": true,
+  "post_cleanup_health": {
+    "now": "2026-12-01T12:04:57.416676",
+    "service": "roll_drauf_vtt",
+    "started_at": "2026-12-01T08:52:57.557662",
+    "status": "ok"
+  }
+}

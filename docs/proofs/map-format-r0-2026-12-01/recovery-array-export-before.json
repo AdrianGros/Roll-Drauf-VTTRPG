@@ -1,0 +1,23 @@
+{
+  "status": "red:review finding reproduced in isolated candidate",
+  "exit_code": 1,
+  "scope": "pure Node real recoveryFile, not IndexedDB/UI acceptance",
+  "cases": [
+    {
+      "location": "layers",
+      "refused": false,
+      "input_unchanged": true
+    },
+    {
+      "location": "assets",
+      "refused": false,
+      "input_unchanged": true
+    },
+    {
+      "location": "meta",
+      "refused": false,
+      "input_unchanged": true
+    }
+  ],
+  "finding": "Enumerable non-index array keys disappear during JSON export; accepted R0 requires refusing unrepresentable data and retaining raw record. Source correction/native tests pending."
+}

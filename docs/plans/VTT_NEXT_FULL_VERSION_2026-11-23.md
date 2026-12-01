@@ -8,17 +8,17 @@ Complete, integrate, deploy and verify all retained outstanding packets below as
 
 All retained outstanding packets from the two 2026-11-23 reviews, the older explicitly open feedback items, and current release-quality findings. Formerly lower-priority terrain, radial palette and curved-text requests remain in this version goal.
 
-The goal baseline is `7e0a3c859`, with evidence `8a4dca5ed`. The current live application is `df807a4bf`, image `sha256:bcecad13b13ee85be57656809553249703863982a5d7f506cc76c1606099ac44`. The working release name is **next full version**; no version number or deadline has been assigned. Each functional slice is delivered separately; this register preserves the full release goal.
+The goal baseline is `7e0a3c859`, with evidence `8a4dca5ed`. The current live application is `4f930b416`, image `sha256:01e39729bb39612d0de5664815fe60ee50f77dc47b78f65da166c38108adc3c6`. The working release name is **next full version**; no version number or deadline has been assigned. Each functional slice is delivered separately; this register preserves the full release goal.
 
 ## Current packet progress
 
-1 December continuation: Undo remains live at `df807a4bf`/`bcecad13`, with no new production change. All38 sheet-foundation browser cases pass, and its normal quick is green (38browsercases are separate; quick selected no additional unit cases). The schema/collector targeted run passes64 cases in an isolated PostgreSQL. Actual Claude returned the798line shared format draft; root requires rework, and R0 is accepted with exact-record/every-save corrections and implementation is running in a separate checkout. The sheet-core candidate returned for review; no API, extra usage or provider fallback. All candidate and remaining packet scopes below are retained.
+1 December: [triangle/polygon tips, roughness and exact RGBA PNG saves are delivered](../DADM_DEPLOY_MONITOR_FV12_TIPS_EXACT_PNG_2026-12-01.md) at `4f930b416`/`01e39729`. Default full2352passed/55unchangedapprovedknown/3skips,16modernfocused+16preservedbrowsercases,2normalDMPlayerlivejourneys,406running+9publichashes,backup/no-schema/rollback and scoped QA cleanup pass. Final Player QA synchronizes the real editor document after the wrapper redirect; original30s readiness failures and passive startup evidence remain FV18 follow-ups. No startup runtime fix is claimed. E05delivered; E01fill/E06waves remain open.
 
-30November latest delivery: [optional-property Undo is live](../DADM_DEPLOY_MONITOR_FV09_OPTIONAL_UNDO_2026-11-30.md) atdf807a4bf.9focused browsers,quick and freshdefaultfull pass on frozenec7;2normalDM/Player journeys,405running+8publichashes,backup/rollback andQAcleanup pass. EarlierT25entered20timeout is retained; the unchangedgreenrecheck isnot a claimedfix. FV09 remains partial; the full7/18closed count is unchanged.
+**7/18 packets closed:** FV02/FV04/FV06/FV07/FV08/FV15 delivered, FV17 closed by owner scope decision. FV01/FV03/FV05/FV09/FV12 are partly live; FV10/FV11/FV13/FV14/FV16 remain open; FV18 is ongoing. This count is not a weighted engineering estimate. Numeric grid, optional-property Undo, species descriptions, phone-width/night-book/memo fixes and all prior deliveries are preserved.
 
-Previous30November delivery: [six pinned species descriptions are live](../DADM_DEPLOY_MONITOR_FV01_SPECIES_DESCRIPTIONS_2026-11-30.md) at5408db1e9. Final-source26focused browsers, quick and default full passed with unchanged55approved baseline failures;2normal DM/Player language/settings/reload journeys,405running/7public file hashes and scoped QA cleanup passed. FV01 stays partial for remaining labels/validation and editor/shared views. The revised [sheet-language Apply is accepted](../DADM_APPLY_FV01_SHEET_LANGUAGE_ACCEPTANCE_2026-11-30.md). Its isolated foundation passed3JS syntax checks and the test lint gate; the canonical-term rework and pure147term/11abbreviation checks pass;38browser cases remain pending. S1–S4 ship together; no sheet change is delivered yet.
+Sheet foundation:147terms/11abbreviations and38plainbrowsercases pass; quickgreen. ActualClaude S1core/feedback returned94turnsuccess; first new-test run exposed five selector errors, corrected without changing56assertions/expected values/deadlines. Plain rerun and coherent S2–S4 consumers/full/live remain pending. No sheet change is delivered. Campaign schema/collector:64targeted pass and broadquick1335pass37approvedknown, isolated and unshipped; enforcement/API/UI/races remain open.
 
-30 November: **7/18 packets closed**: FV02/FV04/FV06/FV07/FV08/FV15 delivered, FV17 closed by owner scope decision. FV01/FV03/FV05/FV09 are partly live; FV10–14/FV16 remain open and FV18 is ongoing. This is not a weighted completion estimate. The [memo-response fix](../DADM_DEPLOY_MONITOR_FV03_MEMO_RESPONSE_ERRORS_2026-11-30.md) and [8–256px grid controls](../DADM_DEPLOY_MONITOR_FV05_NUMERIC_GRID_2026-11-30.md) remain delivered and preserved. Optional-property Undo is delivered with the fresh unchanged green full and live proof above; the prior T25 entry deadline failure remains an unconfirmed FV18 stability finding. FV12 tips initially exposed a [shared Firefox PNG round-trip issue](../DADM_DISCOVER_FV18_FIREFOX_RASTER_ROUNDTRIP_2026-11-30.md); all14PNG/tip feature cases have now passed across the first run and unchanged retry. The two existing asynchronous save cases passed with a codec-aware pause adapter and also against the old native wrapper; all test functions/assertions/timeouts stay unchanged. Actual new Firefox document coverage rejects the old native encoder at101949changedchannels/max128. FV16 quick/server checks pass. The second-resave File-menu case passed with passive diagnostics after failing an unchanged retry; no cause or fix is established, and the final plain gate remains pending. None of these candidates is delivered. Fill/waves, publication enforcement and the other technical packets remain in scope. No generated artwork or generative Ducky use.
+R0 format/recovery: accepted exact-record/every-save design, partial source from actualClaude before subscription cap; Codex server108cases pass with10legacy values/encoded bytes unchanged. Native recovery/UI tests are written but unrun, retention/export review gaps remain, and no R0 code is integrated/live. The12:50Europe/Berlin subscription reset has passed; a bounded fill/waves Apply handoff is prepared for independent Claude work. No API/extra usage/provider fallback. FV16 private declarations retain their server/quick proofs and unresolved final plain menu gate; publication enforcement remains open. Missing rules additions remain owner-deferred, with no generated artwork or generative use of Ducky assets.
 
 Owner assignment, 24 November: Claude implements FV07 and FV08 in `/home/admin/projects/roll-drauf-vtt-fv07-fv08-20261124` (branch `feat/mapmaker-fv07-fv08-20261124`). Both are now integrated, corrected, committed/pushed, deployed and live verified by Codex; see [delivery Monitor](../DADM_DEPLOY_MONITOR_FV07_FV08_2026-11-24.md). The handoff worktree is preserved.
 
@@ -61,7 +61,7 @@ All eighteen packets below belong to the next full version. FV04 is delivered; o
 | FV09 | Line styles node curves and text geometry | P1 | Undo delivered live; line/text formats remain open |
 | FV10 | Own images and tileset packages | P1 | Plan and inputs needed |
 | FV11 | Catalog metadata and personal sets | P1 | Plan and inputs needed |
-| FV12 | Land fill and coastline tools | P2 | Tips/PNG dependency under verification; fill/waves open |
+| FV12 | Land fill and coastline tools | P2 | Tips/roughness and exact PNG delivered; fill/waves open |
 | FV13 | World campaign and map place relationships | P2 | Plan and inputs needed |
 | FV14 | Campaign homebrew approvals | P2 | Apply accepted; collector/schema64targeted pass,broadquickGREEN1335pass/37known;enforcement/UI open |
 | FV15 | Campaign quota extension request | P2 | Delivered and live verified |
@@ -299,7 +299,7 @@ Acceptance:
 
 Dependencies: FV01.
 
-[Campaign-approval Apply is accepted](../DADM_APPLY_FV14_CAMPAIGN_APPROVALS_ACCEPTANCE_2026-11-30.md), with explicit lock/freshness/transfer/repeat-selection/migration contracts and coherent DM/Player UI rollout. Actual Claude revised the source-backed draft. Codex has implemented the isolated pure occurrence collector:40 targeted cases and its quick gate pass. Models, migration, approval enforcement and coherent UI are still pending. No auto-seeded approvals or private-read grant is added.
+[Campaign-approval Apply is accepted](../DADM_APPLY_FV14_CAMPAIGN_APPROVALS_ACCEPTANCE_2026-11-30.md), with explicit lock/freshness/transfer/repeat-selection/migration contracts and coherent DM/Player UI rollout. Actual Claude revised the source-backed draft. Codex has implemented isolated collector and additive schema candidates:64targeted pass and broadquickGREEN1335pass37approvedknown. Approval enforcement, API, coherent UI, concurrency checks and live schema delivery remain pending. No auto-seeded approvals or private-read grant is added.
 
 ### FV15 Campaign quota extension request
 
@@ -385,7 +385,7 @@ IDs are namespaced by review date: for example, the November 13 N07 is campaign 
 | E02 | open | FV06 |  |
 | E03 | delivered | FV18 | DE character-based hotkeys delivered; physical DE hardware verification remains. |
 | E04 | open | FV06 |  |
-| E05 | open | FV12 |  |
+| E05 | delivered | FV12 | Triangle/polygon/roughness live4f930b416; fill/waves remain open. |
 | E06 | open | FV12 |  |
 | E07 | open | FV06 |  |
 | E08 | open | FV06 |  |
@@ -473,7 +473,7 @@ IDs are namespaced by review date: for example, the November 13 N07 is campaign 
 | T4_remaining | FV02, FV16 |
 | T5 | FV13 |
 
-The full-version goal adopts the remaining scope. Proposed shortcut bindings, geometry fields, tileset formats, persistence choices and world-sharing rules still need their packet Apply. E26 is partially complete: the filter defect is delivered, while full catalog classification and suitability remain in FV11. The unidentified zero-percent control retains its owner deferral until it can be identified.
+The full-version goal adopts the remaining scope. Proposed shortcut bindings, geometry fields, tileset formats, persistence choices and world-sharing rules still need their packet Apply. E26 is partially complete: the filter defect is delivered, while full catalog classification and suitability remain in FV11. The unidentified zero-percent report is closed by the owner instruction to disregard it.
 
 ## Release completion criteria
 

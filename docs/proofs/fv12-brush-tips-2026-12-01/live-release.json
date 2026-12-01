@@ -1,0 +1,108 @@
+{
+  "commit": "4f930b41630538657a98b2670f532cbe4e7ffc65",
+  "base_source": "df807a4bf4a292f8de09644ce3f84afa564c4847",
+  "running_revision_label": "df807a4bf4a292f8de09644ce3f84afa564c4847",
+  "image": "roll-drauf-vtt-app:fv12-tips-exact-png-20261201-4f930b416",
+  "base_image_id": "sha256:bcecad13b13ee85be57656809553249703863982a5d7f506cc76c1606099ac44",
+  "prior_image": "roll-drauf-vtt-app:fv12-tips-exact-png-rollback-bcecad13b13e",
+  "overlay_manifest": {
+    "vtt/static/i18n/ui.de.json": "56382a4d370289f30f281f63ff7cde14ff19a7576df81730708472a1acbf5c41",
+    "vtt/static/i18n/ui.en.json": "c5eeb91fa11abbdf6403ff88469880460fe861636b59f077074fb459c0a1bc24",
+    "vtt/static/js/ui-catalog.js": "ac459a7ed3864ab5a228eaa937eae5a442a5d74548a2ed55523a800dfa349ee4",
+    "vtt/static/mapmaker/index.html": "4d2ee521756bd677a5d4af67813f8d9d118dda60c96aa63b280a439dcd913dfc",
+    "vtt/static/mapmaker/js/app.js": "b3b4e467b9d85d93754829a082deb2cb0a8c0bf24b2a717a8eceabc1efbc9b33",
+    "vtt/static/mapmaker/js/brush.js": "71818b680146fa18cf2d0f053370b15339fa4b1b0a2ee07b9ec12e4ff0bc0fdf",
+    "vtt/static/mapmaker/js/document.js": "9d1b01fe18e8919a909c9f06b3849b87c9bc7badaccb4c88a59efff2b7876f58",
+    "vtt/static/mapmaker/js/raster-png.js": "fc174b796a2636fda51a3e233ef5d0ff54448eace5a4ce187bb1e33399b38237",
+    "vtt/static/mapmaker/js/ui.js": "6725c869bb95450ca80190add4565535bf48931c23aa59422edbbbcf5ff0f86b"
+  },
+  "compose_project": "migration-production",
+  "compose_files": [
+    "/srv/migration/2026-10-07/setup/production.compose.json",
+    "/srv/migration/2026-10-07/setup/production.duck-species.override.yml"
+  ],
+  "other_services_before": {
+    "/roll-drauf-vtt-mailserver-1": {
+      "id": "d17377aeced889c1b8f7179bac736196c8985f3440036ea09568b8c7db088743",
+      "started_at": "2026-11-10T16:17:34.845940374Z"
+    },
+    "/roll-drauf-vtt-db-1": {
+      "id": "75d0b239cd1d6a8f2f791e78028aa6c42142a55f679cf663a49c0a731be62a49",
+      "started_at": "2026-11-10T16:17:34.827250527Z"
+    },
+    "/roll-drauf-vtt-redis-1": {
+      "id": "37ac298892f547099b3844172945475c17e206996b6596d68a3189fd240ead4c",
+      "started_at": "2026-11-10T16:17:34.8087529Z"
+    }
+  },
+  "prepared_at": "2026-12-01T08:50:03.663842+00:00",
+  "full_gauntlet": {
+    "mode": "full",
+    "green": true,
+    "fingerprint": "3ff8e52c2acf36ace6b0ada4a1bedabd9f16809643a2f7bae56d7b520febd9da",
+    "base": "0d4776d8c91d9ee7b760339af41e13ef262734ab",
+    "new_failures": [],
+    "now_passing": [],
+    "known_red": 55,
+    "lint_green": true,
+    "at": "2026-12-01T09:39:11+0100"
+  },
+  "verification_scope": "all shipped Python/JS/CSS/HTML, app.py, requirements.txt, 64 pinned rules inputs and creator overlay; artwork inherited unchanged",
+  "baseline_source_verification": {
+    "checked": 405,
+    "mismatches": []
+  },
+  "built_source_verification": {
+    "checked": 406,
+    "mismatches": []
+  },
+  "image_id": "sha256:01e39729bb39612d0de5664815fe60ee50f77dc47b78f65da166c38108adc3c6",
+  "database_backup": {
+    "path": "/srv/migration/2026-12-01/fv12-tips-exact-png/4f930b416/database-before.dump",
+    "bytes": 546410,
+    "archive_readable": true,
+    "restore_exercised": false
+  },
+  "schema_migration": {
+    "status": "pass",
+    "tables": [],
+    "previously_present": [],
+    "columns_verified": true
+  },
+  "deployed_at": "2026-12-01T08:52:49.779897741Z",
+  "health": {
+    "now": "2026-12-01T08:53:03.088374",
+    "service": "roll_drauf_vtt",
+    "started_at": "2026-12-01T08:52:57.557662",
+    "status": "ok"
+  },
+  "other_services_unchanged": true,
+  "rollback": "/srv/migration/2026-12-01/fv12-tips-exact-png/4f930b416/rollback.sh",
+  "rollback_syntax_checked": true,
+  "rollback_executed": false,
+  "live_journeys": "2normal DM/Player passed; Player QA final-document navigation synchronized; original startup failures retained",
+  "qa_cleanup": {
+    "status": "pass",
+    "scope": "only the two qa_feedback_fv12tips_ users and rows they own",
+    "removed": {
+      "sessions": 2,
+      "users": 2
+    },
+    "container_credentials_removed": true,
+    "host_credentials_removed": true,
+    "host_private_directory_removed": true,
+    "expired_qa_sessions_replaced_and_final_owned_sessions_removed": true,
+    "post_cleanup_health": {
+      "now": "2026-12-01T12:04:57.416676",
+      "service": "roll_drauf_vtt",
+      "started_at": "2026-12-01T08:52:57.557662",
+      "status": "ok"
+    }
+  },
+  "post_cleanup_health": {
+    "now": "2026-12-01T12:04:57.416676",
+    "service": "roll_drauf_vtt",
+    "started_at": "2026-12-01T08:52:57.557662",
+    "status": "ok"
+  }
+}

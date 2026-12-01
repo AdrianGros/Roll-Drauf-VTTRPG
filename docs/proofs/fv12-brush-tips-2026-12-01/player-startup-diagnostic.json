@@ -1,0 +1,971 @@
+{
+  "status": "diagnostic only; no feature acceptance",
+  "original_check": "original 30000ms check failed at ready",
+  "events": [
+    {
+      "seconds": 12.165,
+      "path": "/dashboard",
+      "status": 200
+    },
+    {
+      "seconds": 14.094,
+      "path": "/static/js/ui-catalog.js",
+      "status": 200
+    },
+    {
+      "seconds": 14.174,
+      "path": "/static/js/display-preferences.js",
+      "status": 200
+    },
+    {
+      "seconds": 14.174,
+      "path": "/static/css/spellbook-theme.css",
+      "status": 200
+    },
+    {
+      "seconds": 14.183,
+      "path": "/static/css/book-shell.css",
+      "status": 200
+    },
+    {
+      "seconds": 14.2,
+      "path": "/static/css/book-page.css",
+      "status": 200
+    },
+    {
+      "seconds": 14.2,
+      "path": "/static/css/components.css",
+      "status": 200
+    },
+    {
+      "seconds": 14.201,
+      "path": "/static/css/fonts.css",
+      "status": 200
+    },
+    {
+      "seconds": 14.218,
+      "path": "/static/css/theme.css",
+      "status": 200
+    },
+    {
+      "seconds": 14.219,
+      "path": "/static/css/book-scene.css",
+      "status": 200
+    },
+    {
+      "seconds": 14.227,
+      "path": "/static/css/display-preferences.css",
+      "status": 200
+    },
+    {
+      "seconds": 14.234,
+      "path": "/static/js/creation-engine-nav.js",
+      "status": 200
+    },
+    {
+      "seconds": 14.235,
+      "path": "/static/js/auth.js",
+      "status": 200
+    },
+    {
+      "seconds": 14.235,
+      "path": "/static/css/vtt-main-nav.css",
+      "status": 200
+    },
+    {
+      "seconds": 14.236,
+      "path": "/static/js/book-scene.js",
+      "status": 200
+    },
+    {
+      "seconds": 14.237,
+      "path": "/static/js/regelwerk-navigation.js",
+      "status": 200
+    },
+    {
+      "seconds": 14.238,
+      "path": "/static/js/vtt-main-nav.js",
+      "status": 200
+    },
+    {
+      "seconds": 14.32,
+      "path": "/static/css/review-web.css",
+      "status": 200
+    },
+    {
+      "seconds": 15.167,
+      "path": "/api/theme/settings",
+      "status": 200
+    },
+    {
+      "seconds": 15.4,
+      "path": "/api/content/shared",
+      "status": 200
+    },
+    {
+      "seconds": 15.405,
+      "path": "/api/rulesets/main",
+      "status": 200
+    },
+    {
+      "seconds": 15.408,
+      "path": "/api/content/dashboard",
+      "status": 200
+    },
+    {
+      "seconds": 15.409,
+      "path": "/api/dashboard/navigation",
+      "status": 200
+    },
+    {
+      "seconds": 15.41,
+      "path": "/api/dashboard/capabilities",
+      "status": 200
+    },
+    {
+      "seconds": 15.471,
+      "path": "/api/auth/check",
+      "status": 200
+    },
+    {
+      "seconds": 15.478,
+      "path": "/static/fonts/literata-var.woff2",
+      "status": 200
+    },
+    {
+      "seconds": 15.488,
+      "path": "/static/fonts/cinzel-bold.woff2",
+      "status": 200
+    },
+    {
+      "seconds": 15.488,
+      "path": "/static/fonts/cinzel-regular.woff2",
+      "status": 200
+    },
+    {
+      "seconds": 15.492,
+      "path": "/static/fonts/literata-italic-var.woff2",
+      "status": 200
+    },
+    {
+      "seconds": 15.859,
+      "path": "/static/assets/sternenstaub/icons/server-icon-64.png",
+      "status": 200
+    },
+    {
+      "seconds": 15.983,
+      "path": "/api/dashboard/home",
+      "status": 200
+    },
+    {
+      "seconds": 18.612,
+      "path": "/mapmaker",
+      "status": 200
+    },
+    {
+      "seconds": 18.971,
+      "path": "/static/mapmaker/index.html",
+      "status": 200
+    },
+    {
+      "seconds": 19.002,
+      "path": "/static/assets/sternenstaub/icons/server-icon-64.png",
+      "status": 200
+    },
+    {
+      "seconds": 19.33,
+      "path": "/static/js/ui-catalog.js",
+      "status": 304
+    },
+    {
+      "seconds": 19.414,
+      "path": "/static/js/display-preferences.js",
+      "status": 304
+    },
+    {
+      "seconds": 19.418,
+      "path": "/static/css/vtt-main-nav.css",
+      "status": 304
+    },
+    {
+      "seconds": 19.782,
+      "path": "/static/js/auth.js",
+      "status": 304
+    },
+    {
+      "seconds": 19.942,
+      "path": "/static/css/display-preferences.css",
+      "status": 304
+    },
+    {
+      "seconds": 19.943,
+      "path": "/static/js/vtt-main-nav.js",
+      "status": 304
+    },
+    {
+      "seconds": 19.944,
+      "path": "/static/mapmaker/js/app.js",
+      "status": 200
+    },
+    {
+      "seconds": 20.19,
+      "path": "/static/mapmaker/mapmaker.css",
+      "status": 200
+    },
+    {
+      "seconds": 20.191,
+      "path": "/static/css/document-book-frame.css",
+      "status": 200
+    },
+    {
+      "seconds": 20.197,
+      "path": "/static/js/document-book-frame.js",
+      "status": 200
+    },
+    {
+      "seconds": 20.198,
+      "path": "/static/css/project-library.css",
+      "status": 200
+    },
+    {
+      "seconds": 20.198,
+      "path": "/static/icons/icon-book-sparkles.svg",
+      "status": 200
+    },
+    {
+      "seconds": 20.408,
+      "path": "/static/css/review-web.css",
+      "status": 304
+    },
+    {
+      "seconds": 21.106,
+      "path": "/static/fonts/cinzel-regular.woff2",
+      "status": 304
+    },
+    {
+      "seconds": 21.138,
+      "path": "/static/fonts/cinzel-bold.woff2",
+      "status": 304
+    },
+    {
+      "seconds": 21.17,
+      "path": "/static/mapmaker/js/credits.js",
+      "status": 200
+    },
+    {
+      "seconds": 21.174,
+      "path": "/static/js/regelwerk-navigation.js",
+      "status": 304
+    },
+    {
+      "seconds": 21.175,
+      "path": "/static/mapmaker/js/snapshot.js",
+      "status": 200
+    },
+    {
+      "seconds": 21.187,
+      "path": "/static/js/creation-engine-nav.js",
+      "status": 304
+    },
+    {
+      "seconds": 21.191,
+      "path": "/static/mapmaker/js/selection.js",
+      "status": 200
+    },
+    {
+      "seconds": 21.199,
+      "path": "/static/mapmaker/js/document.js",
+      "status": 200
+    },
+    {
+      "seconds": 21.2,
+      "path": "/static/mapmaker/js/history.js",
+      "status": 200
+    },
+    {
+      "seconds": 21.205,
+      "path": "/static/mapmaker/js/stamps.js",
+      "status": 200
+    },
+    {
+      "seconds": 21.206,
+      "path": "/static/mapmaker/js/asset-dialogs.js",
+      "status": 200
+    },
+    {
+      "seconds": 21.206,
+      "path": "/api/rulesets/main",
+      "status": 200
+    },
+    {
+      "seconds": 21.229,
+      "path": "/static/mapmaker/js/brush.js",
+      "status": 200
+    },
+    {
+      "seconds": 21.242,
+      "path": "/static/mapmaker/js/render.js",
+      "status": 200
+    },
+    {
+      "seconds": 21.247,
+      "path": "/static/mapmaker/js/tools.js",
+      "status": 200
+    },
+    {
+      "seconds": 21.273,
+      "path": "/static/mapmaker/js/starter.js",
+      "status": 200
+    },
+    {
+      "seconds": 21.287,
+      "path": "/static/mapmaker/js/storage.js",
+      "status": 200
+    },
+    {
+      "seconds": 21.288,
+      "path": "/static/mapmaker/js/ui.js",
+      "status": 200
+    },
+    {
+      "seconds": 21.293,
+      "path": "/static/mapmaker/js/zip.js",
+      "status": 200
+    },
+    {
+      "seconds": 21.294,
+      "path": "/static/mapmaker/js/atlas-bridge.js",
+      "status": 200
+    },
+    {
+      "seconds": 21.294,
+      "path": "/static/mapmaker/js/library.js",
+      "status": 200
+    },
+    {
+      "seconds": 21.295,
+      "path": "/static/mapmaker/js/landmass-dialog.js",
+      "status": 200
+    },
+    {
+      "seconds": 21.332,
+      "path": "/static/mapmaker/js/raster-png.js",
+      "status": 200
+    },
+    {
+      "seconds": 21.347,
+      "path": "/static/mapmaker/js/sha256.js",
+      "status": 200
+    },
+    {
+      "seconds": 21.364,
+      "path": "/api/dashboard/capabilities",
+      "status": 200
+    },
+    {
+      "seconds": 21.414,
+      "path": "/static/js/atlas-common.js",
+      "status": 200
+    },
+    {
+      "seconds": 21.432,
+      "path": "/api/dashboard/navigation",
+      "status": 200
+    },
+    {
+      "seconds": 21.474,
+      "path": "/static/mapmaker/js/thumbnails.js",
+      "status": 200
+    },
+    {
+      "seconds": 21.475,
+      "path": "/static/mapmaker/js/landmass.js",
+      "status": 200
+    },
+    {
+      "seconds": 21.622,
+      "path": "/static/mapmaker/assets/kenney-cartography/manifest.json",
+      "status": 200
+    },
+    {
+      "seconds": 21.693,
+      "path": "/api/theme/settings",
+      "status": 200
+    },
+    {
+      "seconds": 21.9,
+      "path": "/static/icons/icon-maps-compass.svg",
+      "status": 200
+    },
+    {
+      "seconds": 23.481,
+      "path": "/static/mapmaker/assets/kenney-cartography/lake.png",
+      "status": 200
+    },
+    {
+      "seconds": 23.516,
+      "path": "/static/mapmaker/assets/kenney-cartography/mountains.png",
+      "status": 200
+    },
+    {
+      "seconds": 23.519,
+      "path": "/static/mapmaker/assets/kenney-cartography/mesa.png",
+      "status": 200
+    },
+    {
+      "seconds": 23.527,
+      "path": "/static/mapmaker/assets/kenney-cartography/crags.png",
+      "status": 200
+    },
+    {
+      "seconds": 23.528,
+      "path": "/static/mapmaker/assets/kenney-cartography/rocks.png",
+      "status": 200
+    },
+    {
+      "seconds": 23.528,
+      "path": "/static/mapmaker/assets/kenney-cartography/pine.png",
+      "status": 200
+    },
+    {
+      "seconds": 23.544,
+      "path": "/static/mapmaker/assets/kenney-cartography/tall_pine.png",
+      "status": 200
+    },
+    {
+      "seconds": 23.572,
+      "path": "/static/mapmaker/assets/kenney-cartography/volcano.png",
+      "status": 200
+    },
+    {
+      "seconds": 23.818,
+      "path": "/static/mapmaker/assets/kenney-cartography/forest.png",
+      "status": 200
+    },
+    {
+      "seconds": 23.829,
+      "path": "/static/mapmaker/assets/kenney-cartography/cactus.png",
+      "status": 200
+    },
+    {
+      "seconds": 23.83,
+      "path": "/static/mapmaker/assets/kenney-cartography/longhouse.png",
+      "status": 200
+    },
+    {
+      "seconds": 23.833,
+      "path": "/static/mapmaker/assets/kenney-cartography/tree.png",
+      "status": 200
+    },
+    {
+      "seconds": 23.835,
+      "path": "/static/mapmaker/assets/kenney-cartography/palm.png",
+      "status": 200
+    },
+    {
+      "seconds": 23.836,
+      "path": "/static/mapmaker/assets/kenney-cartography/village.png",
+      "status": 200
+    },
+    {
+      "seconds": 23.852,
+      "path": "/static/mapmaker/assets/kenney-cartography/town.png",
+      "status": 200
+    },
+    {
+      "seconds": 23.859,
+      "path": "/static/mapmaker/assets/kenney-cartography/scrub.png",
+      "status": 200
+    },
+    {
+      "seconds": 23.887,
+      "path": "/static/mapmaker/assets/kenney-cartography/tower.png",
+      "status": 200
+    },
+    {
+      "seconds": 23.888,
+      "path": "/static/mapmaker/assets/kenney-cartography/temple.png",
+      "status": 200
+    },
+    {
+      "seconds": 23.925,
+      "path": "/static/mapmaker/assets/kenney-cartography/citadel.png",
+      "status": 200
+    },
+    {
+      "seconds": 23.935,
+      "path": "/static/mapmaker/assets/kenney-cartography/mill.png",
+      "status": 200
+    },
+    {
+      "seconds": 23.947,
+      "path": "/static/mapmaker/assets/kenney-cartography/castle.png",
+      "status": 200
+    },
+    {
+      "seconds": 23.95,
+      "path": "/static/mapmaker/assets/kenney-cartography/lighthouse.png",
+      "status": 200
+    },
+    {
+      "seconds": 23.961,
+      "path": "/static/mapmaker/assets/kenney-cartography/watermill.png",
+      "status": 200
+    },
+    {
+      "seconds": 23.961,
+      "path": "/static/mapmaker/assets/kenney-cartography/ruins.png",
+      "status": 200
+    },
+    {
+      "seconds": 23.964,
+      "path": "/static/mapmaker/assets/kenney-cartography/graveyard.png",
+      "status": 200
+    },
+    {
+      "seconds": 23.974,
+      "path": "/static/mapmaker/assets/kenney-cartography/mine.png",
+      "status": 200
+    },
+    {
+      "seconds": 23.984,
+      "path": "/static/mapmaker/assets/kenney-cartography/camp.png",
+      "status": 200
+    },
+    {
+      "seconds": 23.985,
+      "path": "/static/mapmaker/assets/kenney-cartography/campfire.png",
+      "status": 200
+    },
+    {
+      "seconds": 23.985,
+      "path": "/static/mapmaker/assets/kenney-cartography/ship.png",
+      "status": 200
+    },
+    {
+      "seconds": 24.021,
+      "path": "/static/mapmaker/assets/kenney-cartography/bridge.png",
+      "status": 200
+    },
+    {
+      "seconds": 24.071,
+      "path": "/static/mapmaker/assets/kenney-cartography/watchtower.png",
+      "status": 200
+    },
+    {
+      "seconds": 24.071,
+      "path": "/static/mapmaker/assets/kenney-cartography/well.png",
+      "status": 200
+    },
+    {
+      "seconds": 24.093,
+      "path": "/static/mapmaker/assets/kenney-cartography/rope_bridge.png",
+      "status": 200
+    },
+    {
+      "seconds": 24.094,
+      "path": "/static/mapmaker/assets/kenney-cartography/harbor.png",
+      "status": 200
+    },
+    {
+      "seconds": 24.106,
+      "path": "/static/mapmaker/assets/kenney-cartography/danger.png",
+      "status": 200
+    },
+    {
+      "seconds": 24.11,
+      "path": "/static/mapmaker/assets/kenney-cartography/compass.png",
+      "status": 200
+    },
+    {
+      "seconds": 24.111,
+      "path": "/static/mapmaker/assets/kenney-cartography/banner.png",
+      "status": 200
+    },
+    {
+      "seconds": 24.112,
+      "path": "/static/mapmaker/assets/kenney-cartography/flag.png",
+      "status": 200
+    },
+    {
+      "seconds": 24.14,
+      "path": "/static/mapmaker/assets/kenney-cartography/parchment.png",
+      "status": 200
+    },
+    {
+      "seconds": 24.329,
+      "path": "/static/mapmaker/assets/kenney-cartography/folded_parchment.png",
+      "status": 200
+    },
+    {
+      "seconds": 24.414,
+      "path": "/static/mapmaker/assets/packs.json",
+      "status": 200
+    },
+    {
+      "seconds": 24.46,
+      "path": "/static/mapmaker/assets/kma-muller/manifest.json",
+      "status": 200
+    },
+    {
+      "seconds": 24.595,
+      "path": "/static/mapmaker/assets/kma-myer/manifest.json",
+      "status": 200
+    },
+    {
+      "seconds": 24.791,
+      "path": "/static/mapmaker/assets/kma-kensett/manifest.json",
+      "status": 200
+    },
+    {
+      "seconds": 24.976,
+      "path": "/static/mapmaker/assets/kma-zuodong/manifest.json",
+      "status": 200
+    },
+    {
+      "seconds": 25.11,
+      "path": "/static/mapmaker/assets/kma-ishikawa/manifest.json",
+      "status": 200
+    },
+    {
+      "seconds": 25.208,
+      "path": "/static/mapmaker/assets/kma-hyacinth/manifest.json",
+      "status": 200
+    },
+    {
+      "seconds": 25.267,
+      "path": "/static/mapmaker/assets/kma-homann/manifest.json",
+      "status": 200
+    },
+    {
+      "seconds": 25.394,
+      "path": "/static/mapmaker/assets/kma-vischer/manifest.json",
+      "status": 200
+    },
+    {
+      "seconds": 26.065,
+      "path": "/static/mapmaker/assets/kma-van-der-aa/manifest.json",
+      "status": 200
+    },
+    {
+      "seconds": 26.63,
+      "path": "/static/mapmaker/assets/kma-gomboust/manifest.json",
+      "status": 200
+    },
+    {
+      "seconds": 27.935,
+      "path": "/static/mapmaker/assets/kma-blaeu/manifest.json",
+      "status": 200
+    },
+    {
+      "seconds": 28.267,
+      "path": "/static/mapmaker/assets/kma-walser/manifest.json",
+      "status": 200
+    },
+    {
+      "seconds": 28.882,
+      "path": "/static/mapmaker/assets/polyhaven-terrain/manifest.json",
+      "status": 200
+    },
+    {
+      "seconds": 29.416,
+      "path": "/static/mapmaker/assets/polyhaven-terrain/ph_aerial_grass_rock.png",
+      "status": 200
+    },
+    {
+      "seconds": 29.629,
+      "path": "/static/mapmaker/assets/polyhaven-terrain/ph_aerial_ground_rock.png",
+      "status": 200
+    },
+    {
+      "seconds": 30.342,
+      "path": "/static/mapmaker/assets/polyhaven-terrain/ph_aerial_rocks_02.png",
+      "status": 200
+    },
+    {
+      "seconds": 30.674,
+      "path": "/static/mapmaker/assets/polyhaven-terrain/ph_brown_mud.png",
+      "status": 200
+    },
+    {
+      "seconds": 30.962,
+      "path": "/static/mapmaker/assets/polyhaven-terrain/ph_coast_sand_01.png",
+      "status": 200
+    },
+    {
+      "seconds": 31.228,
+      "path": "/static/mapmaker/assets/polyhaven-terrain/ph_forest_ground_04.png",
+      "status": 200
+    },
+    {
+      "seconds": 31.342,
+      "path": "/static/mapmaker/assets/polyhaven-terrain/ph_rock_boulder_dry.png",
+      "status": 200
+    },
+    {
+      "seconds": 32.004,
+      "path": "/static/mapmaker/assets/polyhaven-terrain/ph_snow_02.png",
+      "status": 200
+    },
+    {
+      "seconds": 32.769,
+      "path": "/static/mapmaker/assets/kenney-rpg/palette.json",
+      "status": 200
+    },
+    {
+      "seconds": 32.933,
+      "path": "/static/mapmaker/assets/kenney-tiny/palette.json",
+      "status": 200
+    },
+    {
+      "seconds": 33.012,
+      "path": "/static/mapmaker/assets/kenney-rts/palette.json",
+      "status": 200
+    },
+    {
+      "seconds": 33.319,
+      "path": "/static/mapmaker/assets/kenney-iso/palette.json",
+      "status": 200
+    },
+    {
+      "seconds": 33.517,
+      "path": "/static/mapmaker/assets/green-village/palette.json",
+      "status": 200
+    },
+    {
+      "seconds": 33.667,
+      "path": "/static/mapmaker/assets/lpc-revised/palette.json",
+      "status": 200
+    },
+    {
+      "seconds": 44.003,
+      "path": "/static/mapmaker/assets/2dpixx-forest/palette.json",
+      "status": 200
+    },
+    {
+      "seconds": 44.301,
+      "path": "/static/mapmaker/assets/2dpixx-cave/palette.json",
+      "status": 200
+    },
+    {
+      "seconds": 44.362,
+      "path": "/static/mapmaker/assets/2dpixx-snow/palette.json",
+      "status": 200
+    },
+    {
+      "seconds": 44.505,
+      "path": "/static/mapmaker/assets/2dpixx-town/palette.json",
+      "status": 200
+    },
+    {
+      "seconds": 44.542,
+      "path": "/static/mapmaker/assets/2dpixx-ruins/palette.json",
+      "status": 200
+    },
+    {
+      "seconds": 44.632,
+      "path": "/static/mapmaker/assets/2dpixx-interior/palette.json",
+      "status": 200
+    },
+    {
+      "seconds": 44.661,
+      "path": "/static/mapmaker/assets/2dpixx-village/palette.json",
+      "status": 200
+    },
+    {
+      "seconds": 44.732,
+      "path": "/static/mapmaker/assets/2dpixx-mountain/palette.json",
+      "status": 200
+    },
+    {
+      "seconds": 44.919,
+      "path": "/static/mapmaker/assets/medieval-props/palette.json",
+      "status": 200
+    },
+    {
+      "seconds": 45.01,
+      "path": "/static/mapmaker/assets/lpc-castle/palette.json",
+      "status": 200
+    },
+    {
+      "seconds": 45.123,
+      "path": "/static/mapmaker/assets/castle-rpg/palette.json",
+      "status": 200
+    },
+    {
+      "seconds": 46.104,
+      "path": "/static/fonts/badscript-regular.woff2",
+      "status": 200
+    },
+    {
+      "seconds": 46.118,
+      "path": "/static/mapmaker/assets/kenney-rpg/69b975f822f104493d9dea0bfc63991f.png",
+      "status": 200
+    },
+    {
+      "seconds": 46.494,
+      "path": "/api/assets/mapmaker/projects",
+      "status": 200
+    },
+    {
+      "seconds": 49.961,
+      "path": "/api/assets/mapmaker/projects",
+      "status": 200
+    }
+  ],
+  "states": [
+    {
+      "seconds": 50.71,
+      "state": "ready",
+      "loading": "",
+      "url": "/static/mapmaker/index.html",
+      "readyState": "complete",
+      "appVisible": true,
+      "newDialog": true
+    }
+  ],
+  "slowest_resources": [
+    {
+      "path": "/static/icons/icon-maps-compass.svg",
+      "duration": 2347,
+      "responseEnd": 3213,
+      "transferSize": 1808,
+      "decodedBodySize": 1508
+    },
+    {
+      "path": "/static/mapmaker/assets/lpc-revised/palette.json",
+      "duration": 2010,
+      "responseEnd": 16844,
+      "transferSize": 17148518,
+      "decodedBodySize": 17148218
+    },
+    {
+      "path": "/static/mapmaker/assets/kenney-cartography/flag.png",
+      "duration": 1854,
+      "responseEnd": 5413,
+      "transferSize": 1379,
+      "decodedBodySize": 1079
+    },
+    {
+      "path": "/static/mapmaker/assets/kenney-cartography/compass.png",
+      "duration": 1812,
+      "responseEnd": 5347,
+      "transferSize": 2489,
+      "decodedBodySize": 2189
+    },
+    {
+      "path": "/static/mapmaker/assets/kenney-cartography/danger.png",
+      "duration": 1806,
+      "responseEnd": 5341,
+      "transferSize": 1766,
+      "decodedBodySize": 1466
+    },
+    {
+      "path": "/static/mapmaker/assets/kenney-cartography/banner.png",
+      "duration": 1795,
+      "responseEnd": 5349,
+      "transferSize": 1547,
+      "decodedBodySize": 1247
+    },
+    {
+      "path": "/static/mapmaker/assets/kenney-cartography/harbor.png",
+      "duration": 1757,
+      "responseEnd": 5292,
+      "transferSize": 2144,
+      "decodedBodySize": 1844
+    },
+    {
+      "path": "/static/mapmaker/assets/kenney-cartography/castle.png",
+      "duration": 1750,
+      "responseEnd": 5249,
+      "transferSize": 1932,
+      "decodedBodySize": 1632
+    },
+    {
+      "path": "/static/mapmaker/assets/kenney-cartography/watchtower.png",
+      "duration": 1749,
+      "responseEnd": 5284,
+      "transferSize": 2109,
+      "decodedBodySize": 1809
+    },
+    {
+      "path": "/static/mapmaker/assets/kenney-cartography/well.png",
+      "duration": 1749,
+      "responseEnd": 5284,
+      "transferSize": 1298,
+      "decodedBodySize": 998
+    },
+    {
+      "path": "/static/mapmaker/assets/kenney-cartography/rope_bridge.png",
+      "duration": 1749,
+      "responseEnd": 5284,
+      "transferSize": 1407,
+      "decodedBodySize": 1107
+    },
+    {
+      "path": "/static/mapmaker/assets/kenney-cartography/bridge.png",
+      "duration": 1741,
+      "responseEnd": 5275,
+      "transferSize": 1637,
+      "decodedBodySize": 1337
+    },
+    {
+      "path": "/static/mapmaker/assets/kenney-cartography/citadel.png",
+      "duration": 1740,
+      "responseEnd": 5240,
+      "transferSize": 2945,
+      "decodedBodySize": 2645
+    },
+    {
+      "path": "/static/mapmaker/assets/kenney-cartography/ship.png",
+      "duration": 1735,
+      "responseEnd": 5269,
+      "transferSize": 2429,
+      "decodedBodySize": 2129
+    },
+    {
+      "path": "/static/mapmaker/assets/kenney-cartography/camp.png",
+      "duration": 1732,
+      "responseEnd": 5266,
+      "transferSize": 1967,
+      "decodedBodySize": 1667
+    },
+    {
+      "path": "/static/mapmaker/assets/kenney-cartography/campfire.png",
+      "duration": 1732,
+      "responseEnd": 5266,
+      "transferSize": 1547,
+      "decodedBodySize": 1247
+    },
+    {
+      "path": "/static/mapmaker/assets/kenney-cartography/mine.png",
+      "duration": 1727,
+      "responseEnd": 5261,
+      "transferSize": 1498,
+      "decodedBodySize": 1198
+    },
+    {
+      "path": "/static/mapmaker/assets/kenney-cartography/graveyard.png",
+      "duration": 1726,
+      "responseEnd": 5260,
+      "transferSize": 1349,
+      "decodedBodySize": 1049
+    },
+    {
+      "path": "/static/mapmaker/assets/kenney-cartography/ruins.png",
+      "duration": 1721,
+      "responseEnd": 5255,
+      "transferSize": 1788,
+      "decodedBodySize": 1488
+    },
+    {
+      "path": "/static/mapmaker/assets/kenney-cartography/watermill.png",
+      "duration": 1719,
+      "responseEnd": 5253,
+      "transferSize": 2360,
+      "decodedBodySize": 2060
+    }
+  ],
+  "page_errors": [],
+  "response_or_app_mutation": false
+}

@@ -1,0 +1,28 @@
+{
+  "status": "pass",
+  "origin": "https://vtt.roll-drauf.de",
+  "journeys": [
+    {
+      "status": "pass",
+      "engine": "firefox",
+      "role": "player",
+      "width": 390,
+      "language": "en",
+      "theme": "paper",
+      "accent": "default",
+      "normal_maps_entry": true,
+      "three_distinct_previews": true,
+      "both_new_tips_drawn": true,
+      "three_undo_redo_cycles_each_exact_pixels_and_history": true,
+      "independent_brush_eraser_settings": true,
+      "v1_file_and_autosave_reload_exact_pixels": true,
+      "transient_settings_absent_in_file_and_reset_on_reload": true,
+      "rgba_region_sha256": "13163e2ff6032335c50625e216ad9353a7796e40321fdaabd3de0fe548fa23f1",
+      "file_sha256": "54657453da4ef281c88b46bb48c3e5ee443dd68409344a65d8e0bc57da007db4",
+      "browser_errors": []
+    }
+  ],
+  "response_mutation": false,
+  "remote_projects_created": false,
+  "artwork": "synthetic local marks only, no original Ducky asset"
+}

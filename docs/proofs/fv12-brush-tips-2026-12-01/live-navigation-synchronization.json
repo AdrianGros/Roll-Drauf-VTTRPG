@@ -1,0 +1,11 @@
+{
+  "scope": "QA navigation setup only: wait for actual editor document after existing dashboard/ribbon wrapper redirect before unchanged readiness check",
+  "before_sha256": "b3917d4d8c91afc0fe717ef0d3850e33fd6bcbd8aff1d51201fa005bd1bb8b53",
+  "after_sha256": "54c628677b0af6ecff3690b0aca911c80d5a4a69c9fa399d4db46b1fda4d1517",
+  "assertions_preserved": 11,
+  "readiness_predicate": "#app[data-state=ready]",
+  "default_timeout_ms": 30000,
+  "feature_assertions_or_deadlines_changed": false,
+  "original_failures_retained": true,
+  "startup_runtime_fix_claimed": false
+}

@@ -1,0 +1,8 @@
+{
+  "exit_code": 1,
+  "passed_journeys": 1,
+  "failure": "Player Firefox390 EN/paper initial #app[data-state=ready] 30000ms timeout; map-choice dialog visible in failure screenshot; feature assertions not reached",
+  "screenshot": "failure-player-firefox-390-en-paper.png",
+  "source_changed": false,
+  "cause": "unconfirmed startup/readiness timing; unchanged plain retry pending"
+}

@@ -52,6 +52,7 @@ def run_combo(playwright, fixture, combo):
     try:
         page.goto(ORIGIN + '/dashboard')
         page.locator('.book-dashboard-ribbon:visible a[href="/mapmaker"]').click()
+        page.wait_for_url(ORIGIN + '/static/mapmaker/index.html', wait_until='load')
         page.wait_for_selector('#app[data-state=ready]')
         page.locator('#newEmpty').click()
         expect(page.locator('#newDialog')).to_be_hidden()

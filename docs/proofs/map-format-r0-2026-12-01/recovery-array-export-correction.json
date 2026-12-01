@@ -1,0 +1,43 @@
+{
+  "status": "pure Node regression red before, green after; native browser proof pending",
+  "before": {
+    "cases": [
+      {
+        "location": "layers",
+        "refused": false,
+        "input_unchanged": true
+      },
+      {
+        "location": "assets",
+        "refused": false,
+        "input_unchanged": true
+      },
+      {
+        "location": "meta",
+        "refused": false,
+        "input_unchanged": true
+      }
+    ]
+  },
+  "after": {
+    "cases": [
+      {
+        "location": "layers",
+        "refused": true,
+        "input_unchanged": true
+      },
+      {
+        "location": "assets",
+        "refused": true,
+        "input_unchanged": true
+      },
+      {
+        "location": "meta",
+        "refused": true,
+        "input_unchanged": true
+      }
+    ]
+  },
+  "source_sha256": "7c571445144880243190af7610bf4704af1f0c5f6bd47e1f741d43fb2e9abea6",
+  "scope": "Reject non-JSON array holes/prototypes/non-index keys before known PNG conversion and during JSON serialization; original raw record retained. __proto__/constructor valid JSON regression remains green. No app integration/live change."
+}

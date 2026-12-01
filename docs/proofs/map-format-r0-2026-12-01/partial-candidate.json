@@ -1,0 +1,31 @@
+{
+  "archive": "/srv/migration/2026-12-01/map-format-r0-partial-candidate",
+  "manifest": {
+    "status": "immutable partial actualClaude output at subscription cap;not acceptance",
+    "is_error": true,
+    "reported_turns": 73,
+    "created_at": "2026-12-01T07:56:28.430668+00:00",
+    "missing": [
+      "held-draft browser tests",
+      "Deploy handoff",
+      "coordinator review/generation/verification"
+    ],
+    "files": {
+      "vtt/mapmaker_document.py": "510586e92c41e09413b975bb25195546ccfbf67b98616dd0edcb8e706fc2f034",
+      "vtt/static/mapmaker/js/document.js": "925d6f75239e6f583c434e84de0438eb5c4e86b1f1fe8b55117aff4bdde0a5e0",
+      "vtt/static/mapmaker/js/storage.js": "454d6221423c9ad4ac2f4067e3a89d0fb397874b6a0dd462edca9146f92c9fd7",
+      "vtt/static/mapmaker/js/app.js": "4cf9fdb4f321a7e75a2cd7b9aa90552e1dcb5b40e1a805408d666403a369df32",
+      "vtt/static/mapmaker/js/ui.js": "dcbc03510f9f70095567a4fecf4e8939cc0a83acb1a698f0eb8bfc0d0fd6ebf3",
+      "vtt/static/mapmaker/js/library.js": "b599ac8cd39a6264f2e3c2857624cd2d577a059f7ecb54c28b3919130547c73e",
+      "vtt/static/mapmaker/index.html": "99eea4bc2bc2d6b603a6a5c484bc75eec9deb99cc68eeea88166e51b92787942",
+      "tests/test_map_format_compat_server.py": "8fcb331bac6bc2bd9bd80939fe129113765ea72a29f8de23cef5f7c32f65dca7",
+      "tests/test_map_format_compat_browser.py": "6a6c464d4769c6205e4539d6a20cfe6d201bfaed39a158de6056140a19799a24",
+      "tests/fixtures/map_format/capabilities.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "tests/fixtures/map_format/compat_cases.json": "67ecf4d5b221ce894df0ecfa1445da9e0e09470744bfe7460d6f555c064d053f",
+      "tools/i18n/tasks/map-format-r0.json": "a27d063a2be8058581a2a74daddbea83ae0a57a34965a0a1a525b3eb87fdab7e"
+    }
+  },
+  "scope": "12ownedpaths only;root legacy fixture preserved;existing source candidates not overwritten",
+  "subscription": "limit resets12:50Europe/Berlin;no API/extra usage/provider fallback",
+  "next": "Codex review/finish acceptedR0 while main brush/PNG gates proceed"
+}
