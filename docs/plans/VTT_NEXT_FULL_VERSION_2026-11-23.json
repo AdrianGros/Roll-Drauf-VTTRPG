@@ -80,7 +80,7 @@
       "sheet_language_review": "docs/DADM_APPLY_FV01_SHEET_LANGUAGE_REVIEW_2026-11-30.md",
       "sheet_language": {
         "apply": "docs/DADM_APPLY_FV01_SHEET_LANGUAGE_ACCEPTANCE_2026-11-30.md",
-        "status": "S1-S4 design accepted;foundation canonical-term rework returned,3syntax+testlint and actualpure147terms/11abbr pass;38browsers/quick/full/live pending",
+        "status": "Foundation38browsers and quickb618 green before consumer changes; four foundation hashes preserved. ActualClaude S1core/feedback returned94turnsuccess;18newbrowsercases and84messages unverified, template/feedbacksyntax pass. Coherent consumers/full/live pending.",
         "worker": "/home/admin/projects/roll-drauf-vtt-fv01-sheet-language-20261130",
         "remaining": "All coherent sheet consumers,diagnostics/shared view/pinned gaps remain retained"
       }
@@ -522,7 +522,13 @@
         "remaining": "All approvalmodels/migration/checker/API/server enforcement/progression/UI/races/finalmodernfull/live; this collector alone grants nothing",
         "scope": "one path-aware walker; existing selected_ids derives sameordered deduplicated origin IDs; derived linked-background feat is appended by future already-authorized revision resolver, not a second state walker"
       },
-      "occurrence_handoff": "docs/DADM_DEPLOY_FV14_OCCURRENCE_FOUNDATION_2026-11-30.md"
+      "occurrence_handoff": "docs/DADM_DEPLOY_FV14_OCCURRENCE_FOUNDATION_2026-11-30.md",
+      "schema_foundation": {
+        "status": "24schema+27collector+13unchanged origin targeted64pass; final broad quickGREEN2f71034c:1006unit+329PGpassed,37approvedknown,0new/healed,lint8green. Isolated candidate; no production schema/source integration.",
+        "boundary": "docs/DADM_DEPLOY_FV14_SCHEMA_FOUNDATION_BOUNDARY_2026-12-01.md",
+        "proof": "docs/proofs/fv14-campaign-approvals-2026-12-01/schema-candidate.json",
+        "remaining": "approval evaluator/atomic anchor, all enforcement/role paths, API/catalog/UI, PostgreSQL races and coherent release"
+      }
     },
     {
       "id": "FV15",
@@ -1247,7 +1253,7 @@
     "A new billing system or automatic quota increases"
   ],
   "artifacts_retention": "permanent repository planning artifacts",
-  "next_step": "Complete preserved tips/exact-PNG regressions and modern quick/default-full/live gates; run sheet foundation38 browser cases and continue accepted consumers/approvals. Private menu passive trace passes but plain final gate and cause remain pending. Actual Claude resumed shared map-format design only after subscription reset; no paid fallback. Pending FV05 snap and FV16 sharing-surface clarification gate only dependent scope.",
+  "next_step": "Complete preserved brush/PNG regressions then candidate quick and modern integration/defaultfull/live. Generate/review/test S1core, continue coherent S2–S4 sheet consumers and approval evaluator/enforcement/UI. Review/test R0 implementation with captured legacy controls. Pending snap/publication-surface decisions affect only dependent scope.",
   "current_delivery": {
     "source": "df807a4bf4a292f8de09644ce3f84afa564c4847",
     "image": "sha256:bcecad13b13ee85be57656809553249703863982a5d7f506cc76c1606099ac44",
@@ -1419,29 +1425,41 @@
   },
   "independent_claude_current": {
     "actor": "Actual ClaudeCode existing subscription,file tools only;no API/overage/provider fallback",
-    "status": "One actual Claude process resumed after subscription reset, shared FV05/FV09/FV10 Apply DRAFT only; existing subscription/file tools, no API/extra usage/provider fallback. Other jobs stopped.",
+    "status": "Actual Claude S1core/feedback returned success94turns under Codex review; R0 implementation file-only job active in separate worktree. Existing subscription only; no API/extra usage/provider fallback.",
     "worktrees": [
       "/home/admin/projects/roll-drauf-vtt-fv01-sheet-language-20261130",
       "/home/admin/projects/roll-drauf-vtt-fv09-undo-20261130",
-      "/home/admin/projects/roll-drauf-vtt-fv16-declarations-20261130"
+      "/home/admin/projects/roll-drauf-vtt-fv16-declarations-20261130",
+      "/home/admin/projects/roll-drauf-vtt-map-format-r0-20261201"
     ],
     "returned": [
       "FV12tips+FV18exactPNG candidates",
       "FV16private declarations candidate",
       "FV01sheetApply revised/accepted and foundation source returned",
       "FV14 Apply accepted; Codex occurrence collector40targeted/quick green; remaining implementation pending",
-      "FV01canonical-term rework succeeded;pure resolver147terms/11abbr passes;38browserspending",
-      "FV11Discover written before maxturnlimit; reviewed byCodex,metadata audited;CLI notsuccess"
+      "FV01 canonical terms147/11 and38browsercases pass; normal quickgreen; coherent consumers pending",
+      "FV11Discover written before maxturnlimit; reviewed byCodex,metadata audited;CLI notsuccess",
+      "Shared FV05/FV09/FV10 Apply draft798lines,44turnsuccess; root review requires bounded rework",
+      "R0 Apply revised42turnsuccess; accepted with coordinator every-save/exact-record corrections",
+      "S1sheet-core/feedback candidate94turnsuccess;5ownedpaths only,foundation preserved"
     ],
     "implementation_delivered_by_Codex": [
       "FV01six-descriptions source5408db1e9",
       "FV09optionalpropertyUndo source df807a4bf"
     ],
-    "current_tests": "Undo default full and live acceptance complete. Isolated sheet foundation38 browser cases running; preserved brush/PNG candidate regression gate next. Candidate-only status remains explicit.",
+    "current_tests": "Schema/collector final quickGREEN1335pass37approvedknown, no new/healed. Preserved16brush/PNG browser cases running. S1core18newcases need root generation/review before running; foundation38browsers already pass.",
     "not_returned": [
-      "Shared FV05/FV09/FV10 format Apply: earlier cap0writes; independent draft retry running after reset",
+      "R0 implementation running in separate current-base worktree",
       "FV12 fill/waves Apply: earlier cap0writes; no draft returned"
     ],
     "outcomes": "docs/proofs/claude-full-version-2026-11-30/current-outcomes.json"
+  },
+  "shared_map_format": {
+    "draft": "docs/DADM_APPLY_MAP_FORMAT_FV05_FV09_FV10_DRAFT_2026-11-30.md",
+    "actual_claude": "success/is_errorfalse44turns; one named document only",
+    "review": "docs/DADM_APPLY_MAP_FORMAT_COORDINATOR_REVIEW_2026-12-01.md",
+    "status": "R0 compatibility/recovery accepted with exact-record identity and EVERY-save transactional guard corrections. ActualClaude implementing in separate current-base worktree. Future token slices retain geometry/shaping rework and original scope.",
+    "r0_acceptance": "docs/DADM_APPLY_MAP_FORMAT_R0_ACCEPTANCE_2026-12-01.md",
+    "r0_baseline": "docs/proofs/map-format-r0-2026-12-01/baseline-capture.json"
   }
 }

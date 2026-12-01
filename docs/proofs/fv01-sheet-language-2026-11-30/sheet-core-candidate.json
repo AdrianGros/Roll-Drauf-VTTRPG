@@ -1,0 +1,20 @@
+{
+  "archive": "/srv/migration/2026-12-01/fv01-sheet-core-first-candidate",
+  "manifest": {
+    "status": "immutable actualClaude source candidate before coordinator fixes/generation; not acceptance",
+    "actor": "actual ClaudeCode success/is_errorfalse94reportedturns",
+    "created_at": "2026-12-01T07:37:31.850652+00:00",
+    "files": {
+      "vtt/templates/character-sheet.html": "d33bc26a75e505e37c699b302204325e3eebebfb9f373a64f67f3fd9ef30d482",
+      "vtt/static/js/sheet-feedback.js": "23581f48a348a98d2d5dabf5bdf9c17b4dfa7da13e4a4b280b7f5ea93c3ee32b",
+      "tools/i18n/tasks/fv01-sheet-core.json": "f5dd31ce86a3fde731743395b171279878a17878a9c106c568fec3036173ab69",
+      "tests/test_sheet_core_rules_locale_browser.py": "7ba6ca4fabc6f3c4aa7361f1fad78a1aafb4038d22db9ed707049cdbb4c8303d",
+      "docs/DADM_DEPLOY_FV01_SHEET_CORE_2026-12-01.md": "bea29371a7e7a3ccd20ca6127e42fce96cdef14f0065b2e6b482e63bb5954ab9"
+    }
+  },
+  "foundation_preserved": true,
+  "syntax": "template inline JS and sheet-feedback Node24 checks pass",
+  "new_tests": "18written,unrun;Ruff2unused-local findings only,gauntlet E9/F has no finding",
+  "catalog": "84new messages; compiler accepts sources then rejects stale generated outputs as expected; generation pending",
+  "review": "root source review underway; all S1\u2013S4 and broader regressions/full/live still pending"
+}

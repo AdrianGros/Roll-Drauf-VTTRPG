@@ -1,0 +1,1 @@
+{"status": "interrupted after lint rejected one new F401 in model registry; tests had started, no green claim", "reason": "new registered class must be exported in __all__; fix before rerunning normal quick", "lint_new_findings": 1, "known_failures_changed": false}

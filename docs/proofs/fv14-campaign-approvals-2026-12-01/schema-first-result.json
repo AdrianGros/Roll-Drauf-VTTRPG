@@ -1,0 +1,27 @@
+{
+  "exit_code": 1,
+  "source_unchanged": true,
+  "source_hashes": {
+    "tools/migrate_fv14_campaign_homebrew_approvals.py": "2f9410633250a89c77037908ae77257055ab92dd422f06e821367c682a3cbe1c",
+    "vtt/models/campaign_homebrew_approval.py": "df6c4f8f9387561ec6f56a1fd83c1e4948b0f70b4773c8bd6672488b09311d03",
+    "vtt/models/campaign_srd_rules.py": "4734ac41d1520578287b7b6bc265a25bc03390c7bc7c7d4692ceceb934be1cbb",
+    "vtt/models/srd_creator_draft.py": "9afe2ab88728da3fab719327cfc3285684c5be9822ac79ec6c3b7c4d71c2fe40",
+    "vtt/models/__init__.py": "2c30351118e31bc2a4b74e36dc923130d09642564ba62817f0e5e2dc722bbe69",
+    "tests/test_campaign_homebrew_migration.py": "23e4b1b4d56f286492e56b7534826d0aa6144fba04a6e0ec4b1e50c80ffa93e7",
+    "migrations/migration_m82_campaign_homebrew_approvals.sql": "d301dfb40698c4f5baab6bb15c9c6de2af6f2ab2e350db0ff616915f2fc9f8ca"
+  },
+  "database": "own disposable PostgreSQL16 on55432/55495; removed by context manager",
+  "scope": "isolated internal schema/collector candidate, not API/enforcement/full/live verification",
+  "suites": [
+    {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "1",
+      "skipped": "0",
+      "tests": "63",
+      "time": "51.492",
+      "timestamp": "2026-12-01T06:58:54.634950+00:00",
+      "hostname": "vmd208406"
+    }
+  ]
+}

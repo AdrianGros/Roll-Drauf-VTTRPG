@@ -1,0 +1,9 @@
+{
+  "assertions_unchanged_after_two_unused_local_renames": true,
+  "assertion_count": 56,
+  "inline_template_js": "Node24syntaxpass",
+  "feedback_js": "Node24syntaxpass",
+  "new_test_full_ruff": "green",
+  "catalog": "3986labels,84new,all3902priorDE/ENentriesunchanged",
+  "browser": "runner prepared;18cases not run until current brush browser job finishes"
+}

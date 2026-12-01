@@ -1,0 +1,15 @@
+{
+  "suites": [
+    {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "38",
+      "time": "746.867",
+      "timestamp": "2026-12-01T06:52:12.077627+00:00",
+      "hostname": "vmd208406"
+    }
+  ],
+  "status": "38passed747.11s, source unchanged; synthetic foundation fixture and real canonical endpoints; consumers/full/live pending"
+}

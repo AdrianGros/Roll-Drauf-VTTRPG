@@ -12,7 +12,7 @@ The goal baseline is `7e0a3c859`, with evidence `8a4dca5ed`. The current live ap
 
 ## Current packet progress
 
-1 December continuation: Undo remains live at `df807a4bf`/`bcecad13`, with no new production change. The 38 sheet-foundation browser cases are running in their isolated worktree. Actual Claude resumed only the shared FV05/FV09/FV10 Apply draft after the subscription reset; no API, extra usage or provider fallback. All candidate and remaining packet scopes below are retained.
+1 December continuation: Undo remains live at `df807a4bf`/`bcecad13`, with no new production change. All38 sheet-foundation browser cases pass, and its normal quick is green (38browsercases are separate; quick selected no additional unit cases). The schema/collector targeted run passes64 cases in an isolated PostgreSQL. Actual Claude returned the798line shared format draft; root requires rework, and R0 is accepted with exact-record/every-save corrections and implementation is running in a separate checkout. The sheet-core candidate returned for review; no API, extra usage or provider fallback. All candidate and remaining packet scopes below are retained.
 
 30November latest delivery: [optional-property Undo is live](../DADM_DEPLOY_MONITOR_FV09_OPTIONAL_UNDO_2026-11-30.md) atdf807a4bf.9focused browsers,quick and freshdefaultfull pass on frozenec7;2normalDM/Player journeys,405running+8publichashes,backup/rollback andQAcleanup pass. EarlierT25entered20timeout is retained; the unchangedgreenrecheck isnot a claimedfix. FV09 remains partial; the full7/18closed count is unchanged.
 
@@ -63,7 +63,7 @@ All eighteen packets below belong to the next full version. FV04 is delivered; o
 | FV11 | Catalog metadata and personal sets | P1 | Plan and inputs needed |
 | FV12 | Land fill and coastline tools | P2 | Tips/PNG dependency under verification; fill/waves open |
 | FV13 | World campaign and map place relationships | P2 | Plan and inputs needed |
-| FV14 | Campaign homebrew approvals | P2 | Apply accepted; internal occurrence collector40targeted/quickgreen,remaining implementation open |
+| FV14 | Campaign homebrew approvals | P2 | Apply accepted; collector/schema64targeted pass,broadquickGREEN1335pass/37known;enforcement/UI open |
 | FV15 | Campaign quota extension request | P2 | Delivered and live verified |
 | FV16 | Content provenance and publication policy | P2 | Declaration candidate under verification; publication enforcement open |
 | FV17 | Identify the deferred zero percent control | P2 | Closed by owner scope decision |

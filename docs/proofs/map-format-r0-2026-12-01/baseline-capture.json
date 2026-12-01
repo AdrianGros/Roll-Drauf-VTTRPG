@@ -1,0 +1,19 @@
+{
+  "base": "fdf1d37ea",
+  "source_hashes": {
+    "vtt/mapmaker_document.py": "e44c84618513fee88ad90326d227a43993e067b6eb21eec19915c57d13c6d37e",
+    "tests/test_review_maps_server.py": "7302235f7ca3da61b43d509d8fa68e8705109e550c8427c363bb53930544733b",
+    "tests/test_mapmaker_library.py": "84454d3868854a4b7b9e7260060072dff4c1ee201d4e11041c83925948b62f6f",
+    "vtt/static/mapmaker/js/document.js": "eda7e8a7b278394a75632bed385708b1f91461fe2da6459108778d4aac1406d5",
+    "vtt/static/mapmaker/js/storage.js": "182ec84e3ed54edcc3f678cab5faeb6b71e16d4d63d51fa7c78111688ab57793",
+    "vtt/static/mapmaker/js/app.js": "84fae86ff7e739490aa7d7a4041ceef624a6c5b31531156c43c4f2a7a4aa4aa4",
+    "vtt/static/mapmaker/js/ui.js": "0ac161f859c5b479e866080aafb0ddcca9051deed2184db1674fda3595900baf",
+    "vtt/static/mapmaker/js/library.js": "15f15d23e2eb1330b953ccc4a03cd6103e7a92e7e944cd36bff07d44b7ce24a0",
+    "vtt/static/mapmaker/index.html": "eb49d40ca9ecbb966921b3c8c501f1c289ae8c76ccfd50f6d2d7f565c4ef6122"
+  },
+  "server_legacy_cases": 10,
+  "archive": "/srv/migration/2026-12-01/map-format-r0-baseline",
+  "worker_baseline_verified": true,
+  "client_C2": "pending actual browser baseline comparison on archived source",
+  "no_application_factory_or_DB": true
+}

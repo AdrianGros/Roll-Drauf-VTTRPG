@@ -1,0 +1,14 @@
+{
+  "actor": "actual ClaudeCode existing subscription",
+  "status": "success",
+  "is_error": false,
+  "reported_turns": 44,
+  "write_paths": [
+    "docs/DADM_APPLY_MAP_FORMAT_FV05_FV09_FV10_DRAFT_2026-11-30.md"
+  ],
+  "draft_sha256": "50190b0df3217800d755adab2a5b8e7f206e67a8d4d0e2588ba5e54a9e51c673",
+  "lines": 798,
+  "root_review": "DADM_APPLY_MAP_FORMAT_COORDINATOR_REVIEW_2026-12-01.md; rework required, not accepted or implemented",
+  "source_untouched": "only named draft Write/Edit events in CLI trace",
+  "execution": "no commands/tests/runtime/production/art by worker; no delivery claim"
+}

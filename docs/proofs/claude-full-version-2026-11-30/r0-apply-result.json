@@ -1,0 +1,13 @@
+{
+  "actor": "actual ClaudeCode existing subscription/file tools",
+  "status": "success",
+  "is_error": false,
+  "reported_turns": 42,
+  "draft_sha256": "98a62962aac96ac87c83e807c5842acea10eeba160f70baab88e34940e859a27",
+  "lines": 415,
+  "writes": [
+    "DADM_APPLY_MAP_FORMAT_R0_DRAFT_2026-12-01.md"
+  ],
+  "root_acceptance": "DADM_APPLY_MAP_FORMAT_R0_ACCEPTANCE_2026-12-01.md; exact identity/every-save guard and scope corrections override stale draft",
+  "code_tests_runtime": "not implemented/run/delivered"
+}

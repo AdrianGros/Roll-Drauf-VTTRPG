@@ -1,0 +1,36 @@
+{
+  "status": "GREEN;1335passed37approvedknown,0new/healed;27deselected",
+  "stages": [
+    {
+      "stage": "unit",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "25",
+          "skipped": "0",
+          "tests": "1031",
+          "time": "553.404",
+          "timestamp": "2026-12-01T07:04:39.062727+00:00",
+          "hostname": "vmd208406"
+        }
+      ]
+    },
+    {
+      "stage": "postgres",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "12",
+          "skipped": "0",
+          "tests": "341",
+          "time": "1509.358",
+          "timestamp": "2026-12-01T07:04:51.777181+00:00",
+          "hostname": "vmd208406"
+        }
+      ]
+    }
+  ],
+  "scope": "normal quick --base HEAD on final schema/collector candidate, not full or live"
+}
