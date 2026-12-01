@@ -1,0 +1,29 @@
+{
+  "exit_code": 1,
+  "source_unchanged": true,
+  "source_hashes": {
+    "vtt/static/mapmaker/js/document.js": "9d1b01fe18e8919a909c9f06b3849b87c9bc7badaccb4c88a59efff2b7876f58",
+    "vtt/static/mapmaker/js/raster-png.js": "fc174b796a2636fda51a3e233ef5d0ff54448eace5a4ce187bb1e33399b38237",
+    "tests/test_mapmaker_browser.py": "aff870204294de1572dd838d51bb0488eb7fa7d349c028d3966bb6bfcf5dc868",
+    "tests/test_raster_png_browser.py": "1791d8fc9cdf086ecd7926a27c80f2de076bf594b019b2ade45c7e06dea7d68f"
+  },
+  "scope": "document-before-native",
+  "response_override": "only local document.js canvasToBlob wrapper restored to prior native implementation; no source/assertion/timeout change",
+  "trace": {
+    "wrapper_responses": 1,
+    "test_exit_code": 1,
+    "scope": "local browser response only, native canvasToBlob wrapper substituted; source/assertions/timeouts unchanged"
+  },
+  "counts": [
+    {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "1",
+      "skipped": "0",
+      "tests": "1",
+      "time": "41.177",
+      "timestamp": "2026-11-30T21:26:48.803269+00:00",
+      "hostname": "vmd208406"
+    }
+  ]
+}

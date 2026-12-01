@@ -1,0 +1,447 @@
+{
+  "result": {
+    "exit_code": 0,
+    "source_unchanged": true,
+    "scope": "passive click/focus/menu-state diagnostics on unchanged resave case;no timeout/readiness/continuation override;not a release gate"
+  },
+  "observations": [
+    {
+      "when": "before click",
+      "selector": "#fileMenuBtn",
+      "outcome": null,
+      "menu_hidden": true,
+      "menu_expanded": "false",
+      "clock": 26119,
+      "app_state": "ready",
+      "last_events": [
+        {
+          "kind": "pointerdown",
+          "id": "pixelNew",
+          "time": 23578,
+          "menuHidden": true
+        },
+        {
+          "kind": "pointerdown",
+          "id": "pixelCanvas",
+          "time": 23947,
+          "menuHidden": true
+        },
+        {
+          "kind": "pointerdown",
+          "id": "pixelRights",
+          "time": 25246,
+          "menuHidden": true
+        },
+        {
+          "kind": "pointerdown",
+          "id": "pixelSave",
+          "time": 25691,
+          "menuHidden": true
+        }
+      ]
+    },
+    {
+      "when": "after click or failure",
+      "selector": "#fileMenuBtn",
+      "outcome": null,
+      "menu_hidden": false,
+      "menu_expanded": "true",
+      "clock": 26503,
+      "app_state": "ready",
+      "last_events": [
+        {
+          "kind": "pointerdown",
+          "id": "fileMenuBtn",
+          "time": 26431,
+          "menuHidden": true
+        },
+        {
+          "kind": "pointerup",
+          "id": "fileMenuBtn",
+          "time": 26440,
+          "menuHidden": true
+        },
+        {
+          "kind": "click",
+          "id": "fileMenuBtn",
+          "time": 26440,
+          "menuHidden": true
+        },
+        {
+          "kind": "mutation",
+          "id": "fileMenuBtn",
+          "time": 26443,
+          "menuHidden": false
+        }
+      ]
+    },
+    {
+      "when": "before click",
+      "selector": "#saveBtn",
+      "outcome": null,
+      "menu_hidden": false,
+      "menu_expanded": "true",
+      "clock": 26534,
+      "app_state": "ready",
+      "last_events": [
+        {
+          "kind": "pointerdown",
+          "id": "fileMenuBtn",
+          "time": 26431,
+          "menuHidden": true
+        },
+        {
+          "kind": "pointerup",
+          "id": "fileMenuBtn",
+          "time": 26440,
+          "menuHidden": true
+        },
+        {
+          "kind": "click",
+          "id": "fileMenuBtn",
+          "time": 26440,
+          "menuHidden": true
+        },
+        {
+          "kind": "mutation",
+          "id": "fileMenuBtn",
+          "time": 26443,
+          "menuHidden": false
+        }
+      ]
+    },
+    {
+      "when": "after click or failure",
+      "selector": "#saveBtn",
+      "outcome": null,
+      "menu_hidden": true,
+      "menu_expanded": "false",
+      "clock": 27807,
+      "app_state": "ready",
+      "last_events": [
+        {
+          "kind": "pointerdown",
+          "id": "saveBtn",
+          "time": 27530,
+          "menuHidden": false
+        },
+        {
+          "kind": "pointerup",
+          "id": "saveBtn",
+          "time": 27547,
+          "menuHidden": false
+        },
+        {
+          "kind": "click",
+          "id": "saveBtn",
+          "time": 27549,
+          "menuHidden": false
+        },
+        {
+          "kind": "mutation",
+          "id": "fileMenuBtn",
+          "time": 27549,
+          "menuHidden": true
+        }
+      ]
+    },
+    {
+      "when": "before click",
+      "selector": "#fileMenuBtn",
+      "outcome": null,
+      "menu_hidden": true,
+      "menu_expanded": "false",
+      "clock": 30600,
+      "app_state": "ready",
+      "last_events": [
+        {
+          "kind": "pointerup",
+          "id": "saveBtn",
+          "time": 27547,
+          "menuHidden": false
+        },
+        {
+          "kind": "click",
+          "id": "saveBtn",
+          "time": 27549,
+          "menuHidden": false
+        },
+        {
+          "kind": "mutation",
+          "id": "fileMenuBtn",
+          "time": 27549,
+          "menuHidden": true
+        },
+        {
+          "kind": "pointerdown",
+          "id": "ownAssetManageLabel",
+          "time": 30199,
+          "menuHidden": true
+        }
+      ]
+    },
+    {
+      "when": "after click or failure",
+      "selector": "#fileMenuBtn",
+      "outcome": null,
+      "menu_hidden": false,
+      "menu_expanded": "true",
+      "clock": 30904,
+      "app_state": "ready",
+      "last_events": [
+        {
+          "kind": "pointerdown",
+          "id": "fileMenuBtn",
+          "time": 30834,
+          "menuHidden": true
+        },
+        {
+          "kind": "pointerup",
+          "id": "fileMenuBtn",
+          "time": 30870,
+          "menuHidden": true
+        },
+        {
+          "kind": "click",
+          "id": "fileMenuBtn",
+          "time": 30871,
+          "menuHidden": true
+        },
+        {
+          "kind": "mutation",
+          "id": "fileMenuBtn",
+          "time": 30877,
+          "menuHidden": false
+        }
+      ]
+    },
+    {
+      "when": "before click",
+      "selector": "#saveBtn",
+      "outcome": null,
+      "menu_hidden": false,
+      "menu_expanded": "true",
+      "clock": 30973,
+      "app_state": "ready",
+      "last_events": [
+        {
+          "kind": "pointerdown",
+          "id": "fileMenuBtn",
+          "time": 30834,
+          "menuHidden": true
+        },
+        {
+          "kind": "pointerup",
+          "id": "fileMenuBtn",
+          "time": 30870,
+          "menuHidden": true
+        },
+        {
+          "kind": "click",
+          "id": "fileMenuBtn",
+          "time": 30871,
+          "menuHidden": true
+        },
+        {
+          "kind": "mutation",
+          "id": "fileMenuBtn",
+          "time": 30877,
+          "menuHidden": false
+        }
+      ]
+    },
+    {
+      "when": "after click or failure",
+      "selector": "#saveBtn",
+      "outcome": null,
+      "menu_hidden": true,
+      "menu_expanded": "false",
+      "clock": 31474,
+      "app_state": "ready",
+      "last_events": [
+        {
+          "kind": "pointerdown",
+          "id": "saveBtn",
+          "time": 31155,
+          "menuHidden": false
+        },
+        {
+          "kind": "pointerup",
+          "id": "saveBtn",
+          "time": 31168,
+          "menuHidden": false
+        },
+        {
+          "kind": "click",
+          "id": "saveBtn",
+          "time": 31168,
+          "menuHidden": false
+        },
+        {
+          "kind": "mutation",
+          "id": "fileMenuBtn",
+          "time": 31168,
+          "menuHidden": true
+        }
+      ]
+    },
+    {
+      "when": "before click",
+      "selector": "#fileMenuBtn",
+      "outcome": null,
+      "menu_hidden": true,
+      "menu_expanded": "false",
+      "clock": 19969,
+      "app_state": "ready",
+      "last_events": [
+        {
+          "kind": "pointerdown",
+          "id": "restoreYes",
+          "time": 16724,
+          "menuHidden": true
+        }
+      ]
+    },
+    {
+      "when": "after click or failure",
+      "selector": "#fileMenuBtn",
+      "outcome": null,
+      "menu_hidden": false,
+      "menu_expanded": "true",
+      "clock": 20174,
+      "app_state": "ready",
+      "last_events": [
+        {
+          "kind": "pointerdown",
+          "id": "fileMenuBtn",
+          "time": 20120,
+          "menuHidden": true
+        },
+        {
+          "kind": "pointerup",
+          "id": "fileMenuBtn",
+          "time": 20129,
+          "menuHidden": true
+        },
+        {
+          "kind": "click",
+          "id": "fileMenuBtn",
+          "time": 20129,
+          "menuHidden": true
+        },
+        {
+          "kind": "mutation",
+          "id": "fileMenuBtn",
+          "time": 20133,
+          "menuHidden": false
+        }
+      ]
+    },
+    {
+      "when": "before click",
+      "selector": "#saveBtn",
+      "outcome": null,
+      "menu_hidden": false,
+      "menu_expanded": "true",
+      "clock": 20218,
+      "app_state": "ready",
+      "last_events": [
+        {
+          "kind": "pointerdown",
+          "id": "fileMenuBtn",
+          "time": 20120,
+          "menuHidden": true
+        },
+        {
+          "kind": "pointerup",
+          "id": "fileMenuBtn",
+          "time": 20129,
+          "menuHidden": true
+        },
+        {
+          "kind": "click",
+          "id": "fileMenuBtn",
+          "time": 20129,
+          "menuHidden": true
+        },
+        {
+          "kind": "mutation",
+          "id": "fileMenuBtn",
+          "time": 20133,
+          "menuHidden": false
+        }
+      ]
+    },
+    {
+      "when": "after click or failure",
+      "selector": "#saveBtn",
+      "outcome": null,
+      "menu_hidden": true,
+      "menu_expanded": "false",
+      "clock": 20714,
+      "app_state": "ready",
+      "last_events": [
+        {
+          "kind": "pointerdown",
+          "id": "saveBtn",
+          "time": 20482,
+          "menuHidden": false
+        },
+        {
+          "kind": "pointerup",
+          "id": "saveBtn",
+          "time": 20496,
+          "menuHidden": false
+        },
+        {
+          "kind": "click",
+          "id": "saveBtn",
+          "time": 20496,
+          "menuHidden": false
+        },
+        {
+          "kind": "mutation",
+          "id": "fileMenuBtn",
+          "time": 20497,
+          "menuHidden": true
+        }
+      ]
+    },
+    {
+      "when": "call",
+      "selector": null,
+      "outcome": "passed",
+      "menu_hidden": true,
+      "menu_expanded": "false",
+      "clock": 23674,
+      "app_state": "ready",
+      "last_events": [
+        {
+          "kind": "click",
+          "id": "saveBtn",
+          "time": 20496,
+          "menuHidden": false
+        },
+        {
+          "kind": "mutation",
+          "id": "fileMenuBtn",
+          "time": 20497,
+          "menuHidden": true
+        },
+        {
+          "kind": "pointerdown",
+          "id": "exportActionBtn",
+          "time": 21126,
+          "menuHidden": true
+        },
+        {
+          "kind": "pointerdown",
+          "id": "exportBundle",
+          "time": 21312,
+          "menuHidden": true
+        }
+      ]
+    }
+  ],
+  "conclusion": "Three normal open/save/close cycles; diagnostic passes; root cause remains unconfirmed. Plain release gate still required."
+}

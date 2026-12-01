@@ -1,0 +1,9 @@
+{
+  "exit_code": 0,
+  "source_unchanged": true,
+  "source_hashes": {
+    "tests/creation_engine/test_ce_public.py": "8eb0fd476c4deb728d31ef2ad327280cb7b56ab51a0d2184b08881699bb1752b",
+    "vtt/creation_engine/store/public.py": "8786e20adaedf247ff557dc3e3e2f7606996357b11eca4829463836b80c09260"
+  },
+  "scope": "isolated actual T25 with external child milestone tracing only; all original assertion/deadline values intact; disposable PostgreSQL16 on55495/55432; no production DB; not a full verdict"
+}

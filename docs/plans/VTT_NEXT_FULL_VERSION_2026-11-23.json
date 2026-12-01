@@ -77,7 +77,13 @@
         "scope": "six exact pinned Level1 table cells;847names147terms64pins unchanged;26focused browser, quick/default-full,2normal live journeys and scoped cleanup passed"
       },
       "sheet_language_draft": "docs/DADM_APPLY_FV01_SHEET_LANGUAGE_DRAFT_2026-11-30.md",
-      "sheet_language_review": "docs/DADM_APPLY_FV01_SHEET_LANGUAGE_REVIEW_2026-11-30.md"
+      "sheet_language_review": "docs/DADM_APPLY_FV01_SHEET_LANGUAGE_REVIEW_2026-11-30.md",
+      "sheet_language": {
+        "apply": "docs/DADM_APPLY_FV01_SHEET_LANGUAGE_ACCEPTANCE_2026-11-30.md",
+        "status": "S1-S4 design accepted;foundation canonical-term rework returned,3syntax+testlint and actualpure147terms/11abbr pass;38browsers/quick/full/live pending",
+        "worker": "/home/admin/projects/roll-drauf-vtt-fv01-sheet-language-20261130",
+        "remaining": "All coherent sheet consumers,diagnostics/shared view/pinned gaps remain retained"
+      }
     },
     {
       "id": "FV02",
@@ -330,7 +336,7 @@
       "id": "FV09",
       "title": "Line styles node curves and text geometry",
       "priority": "P1",
-      "status": "planned_input_needed",
+      "status": "partially_delivered",
       "source_refs": [
         "S7",
         "S11 curved text",
@@ -357,10 +363,19 @@
         "Define optional/versioned line, node, relation and text fields and compatibility behavior in Apply."
       ],
       "candidate": {
-        "status": "Immutable separate Undo candidate;9browsercases+22quickpass;actualnewtestredbefore;not integrated/committed/deployed",
+        "status": "Function-only Undo candidate now delivered asdf807a4bf;remainingformat/line/textscope stillopen",
         "apply": "docs/DADM_APPLY_FV09_OPTIONAL_UNDO_2026-11-30.md",
         "source_inventory": "docs/DADM_DISCOVER_FV09_LINE_TEXT_CONSUMERS_2026-11-30.md",
-        "remaining": "All requested line/node/relation/curved-text format work remains separate."
+        "evidence": "docs/proofs/fv09-optional-undo-2026-11-30/full-first-result.json",
+        "remaining": "Every line/node/relation/curved-text format request remains separate and open."
+      },
+      "optional_undo": {
+        "source": "df807a4bf4a292f8de09644ce3f84afa564c4847",
+        "image": "sha256:bcecad13b13ee85be57656809553249703863982a5d7f506cc76c1606099ac44",
+        "monitor": "docs/DADM_DEPLOY_MONITOR_FV09_OPTIONAL_UNDO_2026-11-30.md",
+        "status": "delivered_live",
+        "proof": "docs/proofs/fv09-optional-undo-2026-11-30",
+        "validation": "9modernbrowsers+22quick+freshdefaultfull2352pass/55approvedknown/3skip;2liveDMPlayerjourneys,405running+8publichashes,QAclean"
       }
     },
     {
@@ -415,7 +430,9 @@
       "decisions_or_inputs": [
         "Choose account or local persistence for sets; supply the clipped tree asset ID; additional artwork needs approved content tracked in FV16."
       ],
-      "asset_source_inventory": "docs/DADM_DISCOVER_DUCKY_ASSETS_2026-11-24.md"
+      "asset_source_inventory": "docs/DADM_DISCOVER_DUCKY_ASSETS_2026-11-24.md",
+      "source_inventory": "docs/DADM_DISCOVER_FV11_CATALOG_SETS_2026-11-30.md",
+      "source_review": "docs/DADM_DISCOVER_FV11_CATALOG_SETS_COORDINATOR_REVIEW_2026-11-30.md"
     },
     {
       "id": "FV12",
@@ -442,7 +459,7 @@
       "decisions_or_inputs": [],
       "tips_apply": "docs/DADM_APPLY_FV12_BRUSH_TIPS_2026-11-30.md",
       "source_inventory": "docs/DADM_DISCOVER_FV12_TERRAIN_FILL_2026-11-30.md",
-      "boundary": "Tips/roughness candidate initially4pass2Firefoxpersistencefail; shared raster PNG issue reproduced with old round and standalone scalar controls. Exact PNG dependency candidate returned,8new+6unchanged E05 browsers running; no delivery. Fill/waves retained.",
+      "boundary": "All14 PNG/tip feature cases passed across first10+unchanged4retry;10existingstaticchecks passed. Twoold asyncsavecases passed with only encoder-pause adapter changed, and same2assertions passed against oldnative wrapper. ActualnewFirefoxdocument check fails oldnative at101949changedchannels/max128. Final preserved regressions/quick/modernfull/live pending;fill/waves retained.",
       "raster_png_dependency_apply": "docs/DADM_APPLY_FV18_EXACT_RASTER_PNG_2026-11-30.md"
     },
     {
@@ -472,7 +489,7 @@
       "id": "FV14",
       "title": "Campaign homebrew approvals",
       "priority": "P2",
-      "status": "planned",
+      "status": "implementation_in_progress",
       "source_refs": [
         "2026-11-13:N07",
         "B04 remaining"
@@ -488,7 +505,24 @@
       ],
       "decisions_or_inputs": [],
       "source_inventory": "docs/DADM_DISCOVER_FV14_HOMEBREW_APPROVALS_2026-11-30.md",
-      "source_review": "docs/DADM_DISCOVER_FV14_COORDINATOR_REVIEW_2026-11-30.md"
+      "source_review": "docs/DADM_DISCOVER_FV14_COORDINATOR_REVIEW_2026-11-30.md",
+      "apply": "docs/DADM_APPLY_FV14_CAMPAIGN_APPROVALS_ACCEPTANCE_2026-11-30.md",
+      "boundary": "Accepted revised Apply plus coordinator clarifications. Pure occurrence collector only is implemented and verified in an isolated worktree; models, migration, enforcement and coherent UI remain pending.",
+      "occurrence_foundation": {
+        "status": "verified internal source candidate, not integrated/committed/pushed/deployed",
+        "author": "Codex while actualClaude subscription limited",
+        "files": {
+          "vtt/rules_content/origin_profiles.py": "e640a434f1562c35e2b646d56ce0866724e0bc795f390737033cd58fba746afe",
+          "tests/test_campaign_homebrew_occurrences.py": "89129ad8f18663816a46a5f9b14226bca6d0895db47cc16ac72061d6669cfdf7"
+        },
+        "targeted": "40passed21.197s:27newpure occurrence cases+13unchanged origin publication cases",
+        "quick": "green on11ead2fdb47f7d8f5065c5976f905122084ed9f2155637c05975547caa86f9c3;27overlapping newcases,0PGselected/0newfailures/0knownred",
+        "source_unchanged_during_targeted": true,
+        "primary_origin_module_preserved": true,
+        "remaining": "All approvalmodels/migration/checker/API/server enforcement/progression/UI/races/finalmodernfull/live; this collector alone grants nothing",
+        "scope": "one path-aware walker; existing selected_ids derives sameordered deduplicated origin IDs; derived linked-background feat is appended by future already-authorized revision resolver, not a second state walker"
+      },
+      "occurrence_handoff": "docs/DADM_DEPLOY_FV14_OCCURRENCE_FOUNDATION_2026-11-30.md"
     },
     {
       "id": "FV15",
@@ -561,7 +595,7 @@
       "source_scan": "docs/DADM_DISCOVER_FV16_CONTENT_SOURCES_2026-11-24.md",
       "private_declarations_apply": "docs/DADM_APPLY_FV16_PRIVATE_IMAGE_DECLARATIONS_2026-11-30.md",
       "private_declarations_candidate": {
-        "status": "source returned,69focusedserver cases passed and48newcases rerun after fixture fix;11newmessages preserve3902; browser/quick still in progress, not integrated/deployed",
+        "status": "69 server cases pass; 48 new rerun after fixture correction; quick 168 unit +3 PostgreSQL pass with13 approved known. First browser run11/14 pass; unchanged three-case retry2pass/1repeat menu-hidden failure on second resave. Passive unchanged resave diagnostic passes with normal menu events; no cause or fix established. Plain final gate, integration and delivery pending.",
         "handoff": "docs/DADM_DEPLOY_FV16_PRIVATE_IMAGE_DECLARATIONS_2026-11-30.md",
         "evidence": "docs/proofs/fv16-private-image-declarations-2026-11-30/execution-state.json",
         "remaining": "Required publication labels/server guards, restore path, raster provenance, stale palette and visible credits remain open; no additional content rights inferred."
@@ -638,15 +672,16 @@
         "Table seat outside /play no longer depends on call order: a write replaces a held Player seat with a granted DM seat, a refused DM seat falls back to Player once per page (4c70a0ee6); both cases fail before/pass after; live DM combat start/end after a read and Player assignment without a prior read pass with scoped QA cleanup.",
         "Collection-time malformed-auth test data corrected to one execution anchor, preserving13cases and asserting exact reasons; no production auth change. Fresh default full green on506877f3 after59auth+10memo quick cases; unchanged55approved known failures. Navigation release live verified and QA cleaned.",
         "FV05 numeric controls finalmodern20browser,quick/defaultfull and4normal live DM/Player journeys passed;all405running+5publicsourcehashesmatch;QA cleaned. Proof boundaryclick corrected using observed FirefoxCSS rounding;no app/test assertion/timeout change.",
-        "Six FV01 species descriptions: frozen87a09414 defaultfull green with2352passed/55approvedbaseline/3skip,26focusedbrowsers,2normal live DM/Player journeys,405running+7publichashes and scoped QA cleanup. Source5408db1e9/imagefdff3c27; wholeFV01/FV18 remain open."
+        "Six FV01 species descriptions: frozen87a09414 defaultfull green with2352passed/55approvedbaseline/3skip,26focusedbrowsers,2normal live DM/Player journeys,405running+7publichashes and scoped QA cleanup. Source5408db1e9/imagefdff3c27; wholeFV01/FV18 remain open.",
+        "FV09optionalpropertyUndo source df807a4bf/imagebcecad13:9focusedbrowsers,quick/defaultfull,2normalDMPlayerlivejourneys,405running+8publichashes,backup/rollback andQA185/186cleanup. PriorT25entrytimeoutretained;unchangedrecheckgreen isnotclaimedfix."
       ],
       "remaining_observations": [
         "One creator DE-site/EN-rules home-startup test exceeded the5-second assertion and passed unchanged on retry; retain timing/stability follow-up before full release.",
         "Quota browser profile-entry click detached during initial dashboard/nav composition and exceeded8s; exact unchanged retry passed. Preserve startup/nav timing follow-up rather than calling this an app fix.",
         "FV15 review retained existing inconsistencies: new headmaster NULL quota, campaign creation routes lacking quota enforcement, and differing active-vs-profile count filters. Triage before full release; request/review feature does not silently alter these contracts.",
-        "T25 concurrency failed once in a full run, passed unchanged isolated35.64s and subsequent full; original traceback unavailable. Queue receive order hypothesis independently demonstrated, historical cause unconfirmed; no test/source/timeout/known-list changes or claimed fix.",
+        "T25 historical full failure had no traceback. Current ec7 first full captured entered.wait(20) false before delivery callback:434 PostgreSQL pass/12 known plus1 unapproved failure. External traced isolated case passes with entry3.8s/whole workers7.8s. Fresh unchanged default full is GREEN:1917unit+435PostgreSQL pass,55 approved known,3skip. Read-only disposable-test-DB wait sampling used; no source/assertion/deadline/known-list change. Cause unconfirmed; green recheck is not a T25 fix.",
         "InitialFV05 worker20sstartup timeout remains untraced;later finalmodern20passed inone299.86s run. No timeout or assertion change.",
-        "FV12 exact persistence failure reproduced with oldround and standalone Firefox native PNG encoding. Independent exact reference PNG preserves pixels; bounded streaming raster-PNG candidate returned,8new+6unchanged E05 browsers running. No tolerance/assertion/timeout/known-list change and no fix claimed yet."
+        "FV12 raster dependency actualnewFirefoxdocument test rejects prior native encoder with101949changedchannels/max128;newcandidate14featurecases allpass across first+targetedretry. Twoexistingasyncsave tests now use a codec-aware pause adapter, all functions/assertions byte-identical;newencoder2pass,oldnativecontrol2pass. Finalmodernfull/live pending;no tolerance/deadline/knownlist changes."
       ],
       "timing_discovery": "docs/DADM_DISCOVER_FV18_INTERACTION_TIMING_2026-11-24.md",
       "timing_discovery_review": "docs/proofs/fv18-interaction-timing-2026-11-24/discovery.json",
@@ -1212,13 +1247,13 @@
     "A new billing system or automatic quota increases"
   ],
   "artifacts_retention": "permanent repository planning artifacts",
-  "next_step": "Guarded function-only FV09 optional Undo integration onto delivered5408db1e9, then modern browser/quick/default-full/live. Resolve FV12/FV18 raster and FV16 candidate browser findings; rework sheet-language Apply. All retained packets and unanswered snap question remain.",
+  "next_step": "Complete preserved tips/exact-PNG regressions and modern quick/default-full/live gates; run sheet foundation38 browser cases and continue accepted consumers/approvals. Private menu passive trace passes but plain final gate and cause remain pending. Actual Claude resumed shared map-format design only after subscription reset; no paid fallback. Pending FV05 snap and FV16 sharing-surface clarification gate only dependent scope.",
   "current_delivery": {
-    "source": "5408db1e9027c810128cb052825023b5f6fb42e6",
-    "image": "sha256:fdff3c273890d4b3fbf4320317449e45dc353ced892276cff92cdfe668800e40",
-    "monitor": "docs/DADM_DEPLOY_MONITOR_FV01_SPECIES_DESCRIPTIONS_2026-11-30.md"
+    "source": "df807a4bf4a292f8de09644ce3f84afa564c4847",
+    "image": "sha256:bcecad13b13ee85be57656809553249703863982a5d7f506cc76c1606099ac44",
+    "monitor": "docs/DADM_DEPLOY_MONITOR_FV09_OPTIONAL_UNDO_2026-11-30.md"
   },
-  "last_updated": "2026-11-30",
+  "last_updated": "2026-12-01",
   "delivery_history": [
     {
       "source": "207c8e9fc8a465168c23d5528836ae3c95f3a619",
@@ -1289,6 +1324,11 @@
       "source": "5408db1e9027c810128cb052825023b5f6fb42e6",
       "image": "sha256:fdff3c273890d4b3fbf4320317449e45dc353ced892276cff92cdfe668800e40",
       "monitor": "docs/DADM_DEPLOY_MONITOR_FV01_SPECIES_DESCRIPTIONS_2026-11-30.md"
+    },
+    {
+      "source": "df807a4bf4a292f8de09644ce3f84afa564c4847",
+      "image": "sha256:bcecad13b13ee85be57656809553249703863982a5d7f506cc76c1606099ac44",
+      "monitor": "docs/DADM_DEPLOY_MONITOR_FV09_OPTIONAL_UNDO_2026-11-30.md"
     }
   ],
   "owner_decisions": [
@@ -1364,10 +1404,10 @@
     "partial_packets": [
       "FV01",
       "FV03",
-      "FV05"
+      "FV05",
+      "FV09"
     ],
     "open_packets": [
-      "FV09",
       "FV10",
       "FV11",
       "FV12",
@@ -1378,21 +1418,30 @@
     "release_gate": "FV18 ongoing; packet counts do not estimate weighted engineering completion"
   },
   "independent_claude_current": {
-    "actor": "Actual ClaudeCode existing subscription, file tools only; no API/overage/provider fallback",
-    "status": "All current assignments returned; Codex execution/review in progress",
+    "actor": "Actual ClaudeCode existing subscription,file tools only;no API/overage/provider fallback",
+    "status": "One actual Claude process resumed after subscription reset, shared FV05/FV09/FV10 Apply DRAFT only; existing subscription/file tools, no API/extra usage/provider fallback. Other jobs stopped.",
     "worktrees": [
+      "/home/admin/projects/roll-drauf-vtt-fv01-sheet-language-20261130",
       "/home/admin/projects/roll-drauf-vtt-fv09-undo-20261130",
-      "/home/admin/projects/roll-drauf-vtt-fv16-declarations-20261130",
-      "/home/admin/projects/roll-drauf-vtt-fv05-discovery-20261129"
+      "/home/admin/projects/roll-drauf-vtt-fv16-declarations-20261130"
     ],
     "returned": [
-      "FV12tips and FV18exactPNG dependency source/test candidates",
-      "FV16private declarations source/test candidate",
-      "FV01sheet language Apply draft requiring coordinator rework"
+      "FV12tips+FV18exactPNG candidates",
+      "FV16private declarations candidate",
+      "FV01sheetApply revised/accepted and foundation source returned",
+      "FV14 Apply accepted; Codex occurrence collector40targeted/quick green; remaining implementation pending",
+      "FV01canonical-term rework succeeded;pure resolver147terms/11abbr passes;38browserspending",
+      "FV11Discover written before maxturnlimit; reviewed byCodex,metadata audited;CLI notsuccess"
     ],
     "implementation_delivered_by_Codex": [
-      "FV01six-description source5408db1e9"
+      "FV01six-descriptions source5408db1e9",
+      "FV09optionalpropertyUndo source df807a4bf"
     ],
-    "current_tests": "FV12/FV18 candidate14browsers;FV16 candidate14browsers and workerquick; none of those candidates called delivered"
+    "current_tests": "Undo default full and live acceptance complete. Isolated sheet foundation38 browser cases running; preserved brush/PNG candidate regression gate next. Candidate-only status remains explicit.",
+    "not_returned": [
+      "Shared FV05/FV09/FV10 format Apply: earlier cap0writes; independent draft retry running after reset",
+      "FV12 fill/waves Apply: earlier cap0writes; no draft returned"
+    ],
+    "outcomes": "docs/proofs/claude-full-version-2026-11-30/current-outcomes.json"
   }
 }

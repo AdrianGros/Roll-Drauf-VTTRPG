@@ -1,0 +1,14 @@
+{
+  "status": "One actual Claude shared-map-format Apply-only retry running after subscription reset1December; other jobs stopped; no API/extra usage/provider fallback",
+  "foundation_rework": "success,is_errorfalse;3owned paths; archived candidate,Node147terms+11abbr and syntax/lint pass,38browsersunrun",
+  "fv11": "error_max_turns,is_errortrue,46reportedturns;one real304lineDiscover written,reviewed byCodex with metadata parse;not CLI success",
+  "shared_map_format": "subscriptionlimit,is_errortrue,36turns;0Write/Edit;no draft delivered",
+  "fv12_fill_waves": "subscriptionlimit,is_errortrue,1turn;0Write/Edit;no draft delivered",
+  "scope_metadata_correction": "two generic copied runner result scope strings mentioned foundation; their actual prompts/tooltraces show design-only/no writes. This record supplies correct task scope; original logs/results retained.",
+  "next": "Codex continues tests/integration/delivery; review returned design before implementation. Stop on subscription limit; no paid fallback.",
+  "shared_map_format_retry": {
+    "status": "running",
+    "log": "/tmp/map-format-claude-apply-resume-20261201.jsonl",
+    "scope": "one named Apply DRAFT only; all runtime/test/catalog source untouched"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "exit_code": 0,
+  "test_source_unchanged": true,
+  "test_sha256": "aff870204294de1572dd838d51bb0488eb7fa7d349c028d3966bb6bfcf5dc868",
+  "scope": "same two persistence tests, only shared encoder-pause injection adapted; all functions/assertions/timeouts unchanged; candidate only"
+}

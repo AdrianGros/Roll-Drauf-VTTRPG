@@ -1,0 +1,75 @@
+{
+  "commit": "df807a4bf4a292f8de09644ce3f84afa564c4847",
+  "base_source": "5408db1e9027c810128cb052825023b5f6fb42e6",
+  "running_revision_label": "5408db1e9027c810128cb052825023b5f6fb42e6",
+  "image": "roll-drauf-vtt-app:fv09-optional-undo-20261130-df807a4bf",
+  "base_image_id": "sha256:fdff3c273890d4b3fbf4320317449e45dc353ced892276cff92cdfe668800e40",
+  "prior_image": "roll-drauf-vtt-app:fv09-optional-undo-rollback-fdff3c273890",
+  "overlay_manifest": {
+    "vtt/static/mapmaker/js/app.js": "84fae86ff7e739490aa7d7a4041ceef624a6c5b31531156c43c4f2a7a4aa4aa4"
+  },
+  "compose_project": "migration-production",
+  "compose_files": [
+    "/srv/migration/2026-10-07/setup/production.compose.json",
+    "/srv/migration/2026-10-07/setup/production.duck-species.override.yml"
+  ],
+  "other_services_before": {
+    "/roll-drauf-vtt-mailserver-1": {
+      "id": "d17377aeced889c1b8f7179bac736196c8985f3440036ea09568b8c7db088743",
+      "started_at": "2026-11-10T16:17:34.845940374Z"
+    },
+    "/roll-drauf-vtt-db-1": {
+      "id": "75d0b239cd1d6a8f2f791e78028aa6c42142a55f679cf663a49c0a731be62a49",
+      "started_at": "2026-11-10T16:17:34.827250527Z"
+    },
+    "/roll-drauf-vtt-redis-1": {
+      "id": "37ac298892f547099b3844172945475c17e206996b6596d68a3189fd240ead4c",
+      "started_at": "2026-11-10T16:17:34.8087529Z"
+    }
+  },
+  "prepared_at": "2026-11-30T22:06:56.400357+00:00",
+  "full_gauntlet": {
+    "mode": "full",
+    "green": true,
+    "fingerprint": "ec7b9f7ba3b14c5a9151497745cd15da013866d7587b153d3f237fa3ce1ae6bd",
+    "base": "0d4776d8c91d9ee7b760339af41e13ef262734ab",
+    "new_failures": [],
+    "now_passing": [],
+    "known_red": 55,
+    "lint_green": true,
+    "at": "2026-11-30T23:05:00+0100"
+  },
+  "verification_scope": "all shipped Python/JS/CSS/HTML, app.py, requirements.txt, 64 pinned rules inputs and creator overlay; artwork inherited unchanged",
+  "baseline_source_verification": {
+    "checked": 405,
+    "mismatches": []
+  },
+  "built_source_verification": {
+    "checked": 405,
+    "mismatches": []
+  },
+  "image_id": "sha256:bcecad13b13ee85be57656809553249703863982a5d7f506cc76c1606099ac44",
+  "database_backup": {
+    "path": "/srv/migration/2026-11-30/fv09-optional-undo/df807a4bf/database-before.dump",
+    "bytes": 546410,
+    "archive_readable": true,
+    "restore_exercised": false
+  },
+  "schema_migration": {
+    "status": "pass",
+    "tables": [],
+    "previously_present": [],
+    "columns_verified": true
+  },
+  "deployed_at": "2026-11-30T22:09:51.589152943Z",
+  "health": {
+    "now": "2026-11-30T22:10:01.635883",
+    "service": "roll_drauf_vtt",
+    "started_at": "2026-11-30T22:09:57.877881",
+    "status": "ok"
+  },
+  "other_services_unchanged": true,
+  "rollback": "/srv/migration/2026-11-30/fv09-optional-undo/df807a4bf/rollback.sh",
+  "rollback_syntax_checked": true,
+  "rollback_executed": false
+}

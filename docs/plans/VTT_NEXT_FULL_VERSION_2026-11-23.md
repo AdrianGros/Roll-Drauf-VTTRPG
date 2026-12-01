@@ -8,13 +8,17 @@ Complete, integrate, deploy and verify all retained outstanding packets below as
 
 All retained outstanding packets from the two 2026-11-23 reviews, the older explicitly open feedback items, and current release-quality findings. Formerly lower-priority terrain, radial palette and curved-text requests remain in this version goal.
 
-The goal baseline is `7e0a3c859`, with evidence `8a4dca5ed`. The current live application is `5408db1e9`, image `sha256:fdff3c273890d4b3fbf4320317449e45dc353ced892276cff92cdfe668800e40`. The working release name is **next full version**; no version number or deadline has been assigned. Each functional slice is delivered separately; this register preserves the full release goal.
+The goal baseline is `7e0a3c859`, with evidence `8a4dca5ed`. The current live application is `df807a4bf`, image `sha256:bcecad13b13ee85be57656809553249703863982a5d7f506cc76c1606099ac44`. The working release name is **next full version**; no version number or deadline has been assigned. Each functional slice is delivered separately; this register preserves the full release goal.
 
 ## Current packet progress
 
-30 November latest delivery: [six pinned species descriptions are live](../DADM_DEPLOY_MONITOR_FV01_SPECIES_DESCRIPTIONS_2026-11-30.md) at5408db1e9. Final-source26focused browsers, quick and default full passed with unchanged55approved baseline failures;2normal DM/Player language/settings/reload journeys,405running/7public file hashes and scoped QA cleanup passed. FV01 stays partial for remaining labels/validation and editor/shared views. The [sheet-language draft](../DADM_APPLY_FV01_SHEET_LANGUAGE_DRAFT_2026-11-30.md) needs [technical Apply rework](../DADM_APPLY_FV01_SHEET_LANGUAGE_REVIEW_2026-11-30.md) before implementation.
+1 December continuation: Undo remains live at `df807a4bf`/`bcecad13`, with no new production change. The 38 sheet-foundation browser cases are running in their isolated worktree. Actual Claude resumed only the shared FV05/FV09/FV10 Apply draft after the subscription reset; no API, extra usage or provider fallback. All candidate and remaining packet scopes below are retained.
 
-30 November: **7/18 packets closed**: FV02/FV04/FV06/FV07/FV08/FV15 delivered, FV17 closed by owner scope decision. FV01/FV03/FV05 are partly live; FV09–14/FV16 remain open and FV18 is ongoing. This is not a weighted completion estimate. The [memo-response fix](../DADM_DEPLOY_MONITOR_FV03_MEMO_RESPONSE_ERRORS_2026-11-30.md) and [8–256px grid controls](../DADM_DEPLOY_MONITOR_FV05_NUMERIC_GRID_2026-11-30.md) remain delivered and preserved. Optional-property Undo is a separately verified immutable candidate, next for guarded integration. FV12 tips initially exposed a [shared Firefox PNG round-trip issue](../DADM_DISCOVER_FV18_FIREFOX_RASTER_ROUNDTRIP_2026-11-30.md); an exact PNG dependency candidate and FV16 private declarations are under checks, not delivered. Fill/waves, publication enforcement and the other technical packets remain in scope. No generated artwork or generative Ducky use.
+30November latest delivery: [optional-property Undo is live](../DADM_DEPLOY_MONITOR_FV09_OPTIONAL_UNDO_2026-11-30.md) atdf807a4bf.9focused browsers,quick and freshdefaultfull pass on frozenec7;2normalDM/Player journeys,405running+8publichashes,backup/rollback andQAcleanup pass. EarlierT25entered20timeout is retained; the unchangedgreenrecheck isnot a claimedfix. FV09 remains partial; the full7/18closed count is unchanged.
+
+Previous30November delivery: [six pinned species descriptions are live](../DADM_DEPLOY_MONITOR_FV01_SPECIES_DESCRIPTIONS_2026-11-30.md) at5408db1e9. Final-source26focused browsers, quick and default full passed with unchanged55approved baseline failures;2normal DM/Player language/settings/reload journeys,405running/7public file hashes and scoped QA cleanup passed. FV01 stays partial for remaining labels/validation and editor/shared views. The revised [sheet-language Apply is accepted](../DADM_APPLY_FV01_SHEET_LANGUAGE_ACCEPTANCE_2026-11-30.md). Its isolated foundation passed3JS syntax checks and the test lint gate; the canonical-term rework and pure147term/11abbreviation checks pass;38browser cases remain pending. S1–S4 ship together; no sheet change is delivered yet.
+
+30 November: **7/18 packets closed**: FV02/FV04/FV06/FV07/FV08/FV15 delivered, FV17 closed by owner scope decision. FV01/FV03/FV05/FV09 are partly live; FV10–14/FV16 remain open and FV18 is ongoing. This is not a weighted completion estimate. The [memo-response fix](../DADM_DEPLOY_MONITOR_FV03_MEMO_RESPONSE_ERRORS_2026-11-30.md) and [8–256px grid controls](../DADM_DEPLOY_MONITOR_FV05_NUMERIC_GRID_2026-11-30.md) remain delivered and preserved. Optional-property Undo is delivered with the fresh unchanged green full and live proof above; the prior T25 entry deadline failure remains an unconfirmed FV18 stability finding. FV12 tips initially exposed a [shared Firefox PNG round-trip issue](../DADM_DISCOVER_FV18_FIREFOX_RASTER_ROUNDTRIP_2026-11-30.md); all14PNG/tip feature cases have now passed across the first run and unchanged retry. The two existing asynchronous save cases passed with a codec-aware pause adapter and also against the old native wrapper; all test functions/assertions/timeouts stay unchanged. Actual new Firefox document coverage rejects the old native encoder at101949changedchannels/max128. FV16 quick/server checks pass. The second-resave File-menu case passed with passive diagnostics after failing an unchanged retry; no cause or fix is established, and the final plain gate remains pending. None of these candidates is delivered. Fill/waves, publication enforcement and the other technical packets remain in scope. No generated artwork or generative Ducky use.
 
 Owner assignment, 24 November: Claude implements FV07 and FV08 in `/home/admin/projects/roll-drauf-vtt-fv07-fv08-20261124` (branch `feat/mapmaker-fv07-fv08-20261124`). Both are now integrated, corrected, committed/pushed, deployed and live verified by Codex; see [delivery Monitor](../DADM_DEPLOY_MONITOR_FV07_FV08_2026-11-24.md). The handoff worktree is preserved.
 
@@ -54,12 +58,12 @@ All eighteen packets below belong to the next full version. FV04 is delivered; o
 | FV06 | Brush controls colors and quick palette | P1 | Delivered live |
 | FV07 | Object list and label placement | P1 | Delivered live |
 | FV08 | Path drawing and editing modes | P1 | Delivered live |
-| FV09 | Line styles node curves and text geometry | P1 | Undo candidate verified; line/text formats remain open |
+| FV09 | Line styles node curves and text geometry | P1 | Undo delivered live; line/text formats remain open |
 | FV10 | Own images and tileset packages | P1 | Plan and inputs needed |
 | FV11 | Catalog metadata and personal sets | P1 | Plan and inputs needed |
 | FV12 | Land fill and coastline tools | P2 | Tips/PNG dependency under verification; fill/waves open |
 | FV13 | World campaign and map place relationships | P2 | Plan and inputs needed |
-| FV14 | Campaign homebrew approvals | P2 | Planned |
+| FV14 | Campaign homebrew approvals | P2 | Apply accepted; internal occurrence collector40targeted/quickgreen,remaining implementation open |
 | FV15 | Campaign quota extension request | P2 | Delivered and live verified |
 | FV16 | Content provenance and publication policy | P2 | Declaration candidate under verification; publication enforcement open |
 | FV17 | Identify the deferred zero percent control | P2 | Closed by owner scope decision |
@@ -294,6 +298,8 @@ Acceptance:
 - Test unauthorized changes, revocation, existing characters and creator/editor consistency.
 
 Dependencies: FV01.
+
+[Campaign-approval Apply is accepted](../DADM_APPLY_FV14_CAMPAIGN_APPROVALS_ACCEPTANCE_2026-11-30.md), with explicit lock/freshness/transfer/repeat-selection/migration contracts and coherent DM/Player UI rollout. Actual Claude revised the source-backed draft. Codex has implemented the isolated pure occurrence collector:40 targeted cases and its quick gate pass. Models, migration, approval enforcement and coherent UI are still pending. No auto-seeded approvals or private-read grant is added.
 
 ### FV15 Campaign quota extension request
 

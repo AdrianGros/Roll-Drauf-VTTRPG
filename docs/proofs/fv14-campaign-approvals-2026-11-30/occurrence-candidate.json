@@ -1,0 +1,14 @@
+{
+  "status": "verified internal source candidate, not integrated/committed/pushed/deployed",
+  "author": "Codex while actualClaude subscription limited",
+  "files": {
+    "vtt/rules_content/origin_profiles.py": "e640a434f1562c35e2b646d56ce0866724e0bc795f390737033cd58fba746afe",
+    "tests/test_campaign_homebrew_occurrences.py": "89129ad8f18663816a46a5f9b14226bca6d0895db47cc16ac72061d6669cfdf7"
+  },
+  "targeted": "40passed21.197s:27newpure occurrence cases+13unchanged origin publication cases",
+  "quick": "green on11ead2fdb47f7d8f5065c5976f905122084ed9f2155637c05975547caa86f9c3;27overlapping newcases,0PGselected/0newfailures/0knownred",
+  "source_unchanged_during_targeted": true,
+  "primary_origin_module_preserved": true,
+  "remaining": "All approvalmodels/migration/checker/API/server enforcement/progression/UI/races/finalmodernfull/live; this collector alone grants nothing",
+  "scope": "one path-aware walker; existing selected_ids derives sameordered deduplicated origin IDs; derived linked-background feat is appended by future already-authorized revision resolver, not a second state walker"
+}

@@ -1,0 +1,9 @@
+{
+  "exit_code": 0,
+  "source_unchanged": true,
+  "candidate_hashes": {
+    "vtt/rules_content/origin_profiles.py": "e640a434f1562c35e2b646d56ce0866724e0bc795f390737033cd58fba746afe",
+    "tests/test_campaign_homebrew_occurrences.py": "89129ad8f18663816a46a5f9b14226bca6d0895db47cc16ac72061d6669cfdf7"
+  },
+  "scope": "pure position-aware collector plus existing origin-publication regressions,disposablefixtures;not approval enforcement/full/live verdict"
+}

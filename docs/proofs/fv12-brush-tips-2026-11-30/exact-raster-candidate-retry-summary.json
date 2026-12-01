@@ -1,0 +1,54 @@
+{
+  "status": "all14 candidate feature cases have passed unchanged across first+targeted repeat; no final modern/full/live verdict",
+  "stage_counts": {
+    "first": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "4",
+        "skipped": "0",
+        "tests": "14",
+        "time": "868.207",
+        "timestamp": "2026-11-30T11:34:46.483024+00:00",
+        "hostname": "vmd208406"
+      }
+    ],
+    "retry": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "4",
+        "time": "190.197",
+        "timestamp": "2026-11-30T21:11:16.793222+00:00",
+        "hostname": "vmd208406"
+      }
+    ],
+    "static": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "10",
+        "time": "255.458",
+        "timestamp": "2026-11-30T21:05:19.518739+00:00",
+        "hostname": "vmd208406"
+      }
+    ]
+  },
+  "first_red_retained": true,
+  "retry_assertions_and_timeouts_unchanged": true,
+  "immutable_archive": "/srv/migration/2026-11-30/fv12-tips-exact-png-candidate",
+  "archive_files": 9,
+  "modern_baseline_checks": "4 tips-owned files match prior baseline exactly; document matches delivered5408; only reviewed hunks will integrate",
+  "remaining": [
+    "old persistence/brush/image/clip/budget regressions",
+    "native-only async-hold fixture compatibility check",
+    "working quick",
+    "guarded modern integration and final focused/default full",
+    "commit/push/guarded live roles/file+reload/source/cleanup"
+  ],
+  "artwork": "synthetic pixels and existing renderer checks only, no AI images/generative artwork use"
+}

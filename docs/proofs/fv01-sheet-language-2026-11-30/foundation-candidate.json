@@ -1,0 +1,15 @@
+{
+  "status": "reworked immutable foundation candidate, not integrated/committed/delivered",
+  "files": {
+    "vtt/static/js/display-preferences.js": "951463238315605725369ce35c65b15532d632ba3f274a8d29bca7163c81bfe9",
+    "vtt/static/js/srd-rules-display.js": "65039b1ae810921edbb881b31c60dfd2887fdb20f0b0db14a97697b47377512d",
+    "vtt/static/js/auth.js": "338ed16333ee1ca0e1eb8549519dd4627d5377c0c06a1bde9322be4af1ec9d68",
+    "tests/test_sheet_rules_bindings_browser.py": "fc7e872ea34eb1c72a1dabbaf2a9241d01dcf827d150b61118ae1b9edb98a68f"
+  },
+  "prior_assertions_preserved": 68,
+  "new_assertions_added": 25,
+  "unchanged_previous_binding_and_auth_source": true,
+  "syntax_and_lint": "three JSsyntax and newtest ratchet green; pure resolver147terms/11abbr real data passes Node with stub fetch",
+  "browser_cases": 38,
+  "browser_quick_full_live": "pending"
+}

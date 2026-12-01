@@ -1,0 +1,42 @@
+{
+  "status": "pass",
+  "origin": "https://vtt.roll-drauf.de",
+  "journeys": [
+    {
+      "status": "pass",
+      "engine": "chromium",
+      "role": "dm",
+      "width": 1440,
+      "language": "de",
+      "theme": "night",
+      "accent": "default",
+      "normal_maps_entry": true,
+      "complete_name_and_font_snapshots": true,
+      "three_undo_redo_cycles_each": true,
+      "ordinary_existing_property_change": true,
+      "same_ids_selection_and_exact_history_steps": true,
+      "v1_file_and_actual_autosave_reload_keep_keys_absent": true,
+      "file_sha256": "c1920d99db2371f393b333e08966738f1f8cc60d4909469531e99d36d57a4a82",
+      "browser_errors": []
+    },
+    {
+      "status": "pass",
+      "engine": "firefox",
+      "role": "player",
+      "width": 390,
+      "language": "en",
+      "theme": "paper",
+      "accent": "default",
+      "normal_maps_entry": true,
+      "complete_name_and_font_snapshots": true,
+      "three_undo_redo_cycles_each": true,
+      "ordinary_existing_property_change": true,
+      "same_ids_selection_and_exact_history_steps": true,
+      "v1_file_and_actual_autosave_reload_keep_keys_absent": true,
+      "file_sha256": "90fc790ff0cdb5ca04c6da783f6098fe696add752715ce6730a9a6a1130e0b8c",
+      "browser_errors": []
+    }
+  ],
+  "response_mutation": false,
+  "remote_projects_created": false
+}

@@ -1,0 +1,36 @@
+{
+  "exit_code": 0,
+  "source_unchanged": true,
+  "candidate_hashes": {
+    "tests/test_creator_display.py": "5f41e3e4793c2ba6901bd48d4c4c7dbe41754a78d1b89252e64bc56299f73c2e",
+    "tests/test_creator_species_browser.py": "6981947686e9ad2ab67215230a02b90e93e822af3539508642c03dc7b2c1c2d6",
+    "tests/test_creator_species_descriptions_browser.py": "601e40f05cbeb923281f15b8d91f6ad24296ccdb3a02b9f2d689702bc017a125",
+    "tests/test_fv05_numeric_grid_browser.py": "bbfe1e2d05affb160401ab4391c94b53158a5de33251b6aaf6b00df08c5e463f",
+    "tests/test_fv09_optional_property_undo_browser.py": "9bc35a46775b2b01e8f1cb4b22bcd9c573f3766589580ff14f26aceaef7dc73c",
+    "tests/test_fv12_brush_tips_browser.py": "bb30cd1af1e7c3dd4b158e89c20dbe9ec8c4c3fe99118572b0bcc81a2ef98af3",
+    "tests/test_raster_png_browser.py": "1791d8fc9cdf086ecd7926a27c80f2de076bf594b019b2ade45c7e06dea7d68f",
+    "tools/build_creator_locale.py": "1c9a3d8f63616a078baf5190068e6d0bd4380b608e836d9579ba513308b8e649",
+    "tools/creator_locale/descriptions.json": "cbe54272d18f4000f2182b6cebd30c73c768709e512ad6c862947ac271f063fd",
+    "tools/i18n/tasks/fv05-numeric-grid.json": "69d60fbd07d85a9b7b0b4b08af99e92cb7190328ebf1f4eee7cd1bf5eb395aca",
+    "tools/i18n/tasks/fv12-brush-tips.json": "cb188081b9b96faecad38c5822f0efddaa00138eca72569b64890c55edc89638",
+    "vtt/rules_content/srd-5.2.1-en/generated/creator-display.json": "cfb43a63e2f52ceb7dc4d8cabb24f9d78eea65422041f3cff7fe0a51ab28d695",
+    "vtt/static/i18n/ui.de.json": "56382a4d370289f30f281f63ff7cde14ff19a7576df81730708472a1acbf5c41",
+    "vtt/static/i18n/ui.en.json": "c5eeb91fa11abbdf6403ff88469880460fe861636b59f077074fb459c0a1bc24",
+    "vtt/static/js/srd-creator-locale.js": "c8f3ad820a64d4e50ed530a2ff924c852c3ecf220097c89d51aaa5946aa6462f",
+    "vtt/static/js/srd-creator-steps.js": "0c5225df492160a5281755dd081f0d3ff6dd01ee1d61a32079b43a3cf75d533c",
+    "vtt/static/js/ui-catalog.js": "ac459a7ed3864ab5a228eaa937eae5a442a5d74548a2ed55523a800dfa349ee4",
+    "vtt/static/mapmaker/index.html": "4d2ee521756bd677a5d4af67813f8d9d118dda60c96aa63b280a439dcd913dfc",
+    "vtt/static/mapmaker/js/app.js": "b3b4e467b9d85d93754829a082deb2cb0a8c0bf24b2a717a8eceabc1efbc9b33",
+    "vtt/static/mapmaker/js/brush.js": "71818b680146fa18cf2d0f053370b15339fa4b1b0a2ee07b9ec12e4ff0bc0fdf",
+    "vtt/static/mapmaker/js/document.js": "9d1b01fe18e8919a909c9f06b3849b87c9bc7badaccb4c88a59efff2b7876f58",
+    "vtt/static/mapmaker/js/raster-png.js": "fc174b796a2636fda51a3e233ef5d0ff54448eace5a4ce187bb1e33399b38237",
+    "vtt/static/mapmaker/js/ui.js": "6725c869bb95450ca80190add4565535bf48931c23aa59422edbbbcf5ff0f86b"
+  },
+  "selected": [
+    "tests/test_raster_png_browser.py::test_exact_rgba_survives_save_and_native_decode[firefox]",
+    "tests/test_raster_png_browser.py::test_document_snapshot_cache_and_failure_behavior_is_kept[firefox]",
+    "tests/test_fv12_brush_tips_browser.py::test_tip_masks_seeds_roughness_and_stroke_pixels[firefox]",
+    "tests/test_fv12_brush_tips_browser.py::test_tip_choices_draw_undo_redo_and_persist_as_raster_pixels[firefox-paper-de-390]"
+  ],
+  "scope": "plain repeat of four prior readiness failures only; all assertions/timeouts unchanged; combined worker candidate, not final modern/full/live gate"
+}

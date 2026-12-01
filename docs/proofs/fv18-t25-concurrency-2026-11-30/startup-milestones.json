@@ -1,0 +1,69 @@
+{
+  "status": "isolated diagnostic pass, not cause/fix/full verdict",
+  "events": [
+    {
+      "stage": "parent:process-start-SpawnProcess-1",
+      "relative_seconds": 0.0
+    },
+    {
+      "stage": "parent:process-started-SpawnProcess-1",
+      "relative_seconds": 0.195
+    },
+    {
+      "stage": "delivery:target-entered-before-test-import",
+      "relative_seconds": 0.308
+    },
+    {
+      "stage": "delivery:test-module-imported",
+      "relative_seconds": 2.589
+    },
+    {
+      "stage": "delivery:gateway-start",
+      "relative_seconds": 2.611
+    },
+    {
+      "stage": "delivery:gateway-built",
+      "relative_seconds": 2.612
+    },
+    {
+      "stage": "delivery:entered-set",
+      "relative_seconds": 3.795
+    },
+    {
+      "stage": "parent:process-start-SpawnProcess-2",
+      "relative_seconds": 3.8
+    },
+    {
+      "stage": "parent:process-started-SpawnProcess-2",
+      "relative_seconds": 3.805
+    },
+    {
+      "stage": "revocation:target-entered-before-test-import",
+      "relative_seconds": 3.936
+    },
+    {
+      "stage": "revocation:test-module-imported",
+      "relative_seconds": 6.656
+    },
+    {
+      "stage": "revocation:gateway-start",
+      "relative_seconds": 6.681
+    },
+    {
+      "stage": "revocation:gateway-built",
+      "relative_seconds": 6.682
+    },
+    {
+      "stage": "revocation:ready-set",
+      "relative_seconds": 6.682
+    },
+    {
+      "stage": "delivery:worker-finished",
+      "relative_seconds": 6.73
+    },
+    {
+      "stage": "revocation:worker-finished",
+      "relative_seconds": 7.839
+    }
+  ]
+}

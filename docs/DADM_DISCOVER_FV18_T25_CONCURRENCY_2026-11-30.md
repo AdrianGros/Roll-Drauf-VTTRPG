@@ -64,3 +64,36 @@ choosing bounded Apply; if green, record the earlier non-reproduction and retain
 harness finding without claiming its cause fixed. Any later test-harness correction needs
 controlled evidence of the original false observation and preservation of the real ordering
 and refusal invariants, followed by targeted checks and a fresh full gauntlet.
+
+## Captured recurrence30November evening
+
+The Undo candidate's exact frozenec7b9f7b defaultfull completed RED at21:32:43UTC:
+1917unitpass/43approvedknown/3skip;434PGpass/12approvedknown+1newT25failure. Lint68files
+green,0healed;55knownlist unchanged. The retained JUnit now proves the actual failed
+assertion was entered.wait(20)==false at test_ce_public.py341. Delivery/revocation receive
+ordering and post-revocation refusal were not reached. No child exception was present in
+the captured pytest log. Thus the earlier Queue-order probe is NOT the cause established
+for this occurrence. The cause of failing to enter the callback remains unconfirmed.
+
+No primary application/test/assertion/deadline/known-list change followed. A focused external
+trace ran the original worker functions with timing wrappers only, in its own throwawayPG16
+on55495/55432. It passed: delivery target bootstrap0.308s, testmodule imported2.589s,
+gatewaybuilt2.612s, entered.set3.795s; revocation started3.800s, imported6.656s, ready6.682s;
+workers finished6.730/7.839s relative to first process start. This is diagnostic evidence,
+not a replacement full verdict or a claimed fix. A separate direct testmodule import took
+3.895s in the correct Python3.12venv. An earlier host-python attempt lacked pytest and
+provides no timing evidence. No inference about CPU/focus/DB waits is established.
+
+An unchanged defaultfull recheck started21:38UTC in independent transient service
+vtt-fv09-optional-undo-gauntlet-recheck-20261130. Browser jobs are paused for this run.
+A read-only monitor samples only that run's disposable ce_test activity/wait types and
+blocker IDs every2s, with hashed query identities and no raw data/credentials. It changes
+no test selection, arguments, process deadlines, assertions or verdict rules. The unit
+stage completed1917pass/43known/3skip; PostgreSQL/finalfingerprint remain pending at21:50.
+Recheck output/captures: /tmp/fv09-optional-undo-full-recheck-20261130* and
+/tmp/fv09-optional-undo-full-recheck-capture-20261130/. All protected outsideGit.
+
+The Undo release is blocked by its RED firstfull until a fresh exact-source completed
+green verdict exists. A subsequent pass would verify that source, not establish a T25
+root cause or close the retained FV18 stability investigation. Do not mark the case known,
+weaken/sort away its intended ordering, change deadlines or modify production to hide it.

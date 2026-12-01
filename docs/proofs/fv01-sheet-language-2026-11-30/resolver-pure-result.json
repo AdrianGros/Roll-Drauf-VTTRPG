@@ -1,0 +1,10 @@
+{
+  "status": "pass",
+  "scope": "actual pure resolver in Node with real canonical/compiled data, stubbed fetch; not browser/auth/full/live gate",
+  "terms": 147,
+  "abbreviations": 11,
+  "requests": 1,
+  "de_en_de": true,
+  "unknown_literal": true,
+  "source_sha256": "65039b1ae810921edbb881b31c60dfd2887fdb20f0b0db14a97697b47377512d"
+}

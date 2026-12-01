@@ -1,0 +1,8 @@
+{
+  "gauntlet_lint_ratchet": "green",
+  "full_style_findings_before": 7,
+  "full_style_findings_after": 7,
+  "style_findings_unchanged": true,
+  "adapter_js_syntax": "green",
+  "note": "No unrelated historical style fixes applied; all test functions/assertions byte-identical"
+}

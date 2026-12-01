@@ -17,5 +17,15 @@
     "log": "/tmp/fv16-declarations-browser-v3-20261130.log",
     "result": "/tmp/fv16-declarations-browser-v3-20261130-result.json"
   },
-  "next": "Diagnose file-menu state and startup before any browser green claim; quick running; candidate remains unintegrated/undeployed"
+  "next": "Run final plain browser gate without instrumentation; retain unexplained menu/startup findings; not integrated or deployed.",
+  "quick": "GREEN:168unit+3PostgreSQLpassed,13approvedknown,lint4green; no known-list changes",
+  "browser_retry": "Three unchanged prior failures:2passed/1failed at second resave hidden Save button; source unchanged",
+  "passive_menu_diagnostic": {
+    "status": "pass, unchanged single resave case with passive click/menu diagnostics",
+    "source_unchanged": true,
+    "menu_open_save_close_cycles": 3,
+    "root_cause": "unconfirmed",
+    "gate": "not release acceptance; no assertion/timeout/readiness/continuation override",
+    "proof": "passive-menu-diagnostic.json"
+  }
 }

@@ -1,8 +1,10 @@
 # Apply DRAFT — FV01 character sheet/editor rules language
 
-Status: **Apply draft only, for Codex review.** I only read source; nothing was implemented, run, tested, browsed or deployed. **FV01 remains partial.** I wrote only this file; the register, catalogs, code and tests are unchanged.
+Status: **Apply draft (rework 1), for Codex review. Not accepted.** I only read source; nothing was implemented, run, tested, browsed or deployed. **FV01 remains partial.** I wrote only this file; the register, catalogs, code and tests are unchanged.
 
-- **Base:** worktree `roll-drauf-vtt-fv05-discovery-20261129` at `010a867ce`, plus the dirty numeric-grid and species-description candidates present in the tree. Live is numeric `afc9047b2`. This source is not claimed to be identical to every live file, so Deploy must re-verify every line reference against the coordinator's exact integration base.
+- **Rework:** resolves the eight points of `docs/DADM_APPLY_FV01_SHEET_LANGUAGE_REVIEW_2026-11-30.md` (map in §11), plus the coordinator's inventory-identity fact (§2.4, §4.4).
+- **Base:** worktree `roll-drauf-vtt-fv05-discovery-20261129` at `010a867ce`, plus the dirty candidates in the tree. Live is `5408db1e9`, which includes the six species descriptions. That delivery did not change the sheet consumers this draft names.
+- **Source limitation:** I read this worktree, not `5408db1e9` itself. Every `file:line` here is a worktree reference. Before any edit, the reference must be reconciled against the coordinator's exact integration base. That is a reconciliation step, not open discovery: the facts below were verified in source for this Apply. Facts I could **not** verify are listed as retained acceptance gaps in §2.7, never handed to Deploy as open contracts.
 - **Inputs:** `AGENTS.md`, `CLAUDE.md`, `dadm/framework/runtime/cards/apply-card.md`, the handoff `docs/CLAUDE_HANDOFF_FV01_SHEET_LANGUAGE_DRAFT_2026-11-30.md`, and the inventory `docs/DADM_DISCOVER_FV01_REMAINING_GAPS_2026-11-29.md` (items B1–B7, A2–A6).
 - **Settled scope (owner, not re-asked):** the selected rules language controls the entire character creator **and** editor. The surrounding website keeps its own UI language (register `docs/plans/VTT_NEXT_FULL_VERSION_2026-11-23.md:68-78`).
 - **Separate delivery:** the six creator option descriptions already have their own verified candidate and stay a separate delivery. This draft does not touch them.
@@ -17,11 +19,12 @@ The sheet/editor switches rules language **in place**. Nothing is torn down and 
    - Controls, values, focus, caret, selected files, `<details>` state, active tabs, scroll position, request tokens and in-flight closures are never replaced.
 2. **Static template labels.** The sheet template's existing `data-ui-key` labels already switch live through the existing marked-node translator once their containers carry `data-rules-locale-scope`. A small `data-site-locale-scope` opt-out keeps settings chrome nested inside the module in the site language.
 3. **Rule names.** Names and terms come from the existing source-pinned overlay (`/api/srd-creator/creator-display`, 847 names / 147 terms) and are looked up by **canonical identity only**. A new adapter `SrdRulesDisplay` does this without any creator app state. The creator stays unchanged.
-   - Missing English → canonical German, marked `lang="de"`.
-   - Homebrew, user and custom text stays literal.
-4. **API errors.** Server error **codes** map to authored module labels. Unknown codes show an authored generic sentence plus the German server detail, marked `lang="de"`.
+   - Missing English for an ID or key **in the canonical index** → canonical German, marked `lang="de"`.
+   - Homebrew, user, custom and imported text stays literal, with **no** `lang` claim.
+   - Stored inventory names and costs are **never replaced**. Identity-backed rows get a separate, authored reference line with the pinned name and price (§4.4).
+4. **API errors.** Server error **codes** map to authored module labels. Unknown codes show an authored generic sentence plus the server `message` **literally, with no `lang` claim**. The server writes both German messages (`srd_creator.py:536`) and English ones (`dnd5e_portable.py:133`), so a language cannot be asserted.
    - Validation semantics are unchanged.
-   - Server findings, formulas and prerequisites stay canonical German with `lang="de"` until a later code-keyed or source-pinned slice exists. No wording is invented.
+   - `lang="de"` is set only where this Apply proved a German producer (§2.6). Everything else stays literal. No wording is invented.
 
 ---
 
@@ -42,7 +45,7 @@ The sheet/editor switches rules language **in place**. Nothing is torn down and 
   - `:184-195` — `apiError()` uses the site language. Unknown codes return the server message only when the site is German.
 - `vtt/static/js/auth.js:173-188`
   - `makeAuthRequest` throws `Error(VTTI18n.error(body))` with `err.apiError = body.error`.
-  - The raw server `message` is **discarded**, so callers cannot show the honest German detail in EN mode.
+  - The raw server `message` is **discarded**, so callers cannot show the honest server detail in EN mode.
 - `tools/i18n/build_catalog.py:46-73`
   - New strings enter through disjoint `tools/i18n/tasks/*.json` fragments (`{source: {de, en}}`), with placeholder parity enforced.
   - The generated files are `vtt/static/js/ui-catalog.js` and `vtt/static/i18n/ui.{de,en}.json`.
@@ -143,20 +146,60 @@ The sheet/editor switches rules language **in place**. Nothing is torn down and 
 
 ### 2.4 Inventory data identity
 
-`vtt/characters/srd_inventory.py`:
+Verified paths. A stored name says **nothing** about authorship:
 
-- `:184-205` — each row returns its stored `name`, `itemId` from metadata and `custom: entry is None`.
-- `:236-247` — catalog insertions store the canonical German name at insert time.
-- `:396` — variant rows store `"{base} ({variant})"`.
-- `:611` — package option labels are German compositions.
+- `vtt/characters/srd_inventory.py:184-205` — `item_view` returns the stored `name` and `cost`, `itemId` from `effects.srd`, and `custom: entry is None`. So `custom` only says whether `itemId` resolves in the catalog (`:186`, `:200`). It is **not** a provenance flag.
+- `srd_inventory.py:235-248` — catalog insertion stores `name or entry["name"]` and `cost_text(costCp)` (`:75-82`, German codes `GM/SM/KM`).
+- `srd_inventory.py:396` — variant rows store `"{base} ({variant})"` with a known `itemId`.
+- `vtt/characters/srd_creator.py:565-577` — the inventory PATCH renames a row only when `row.item_type == 'custom'` (`:568-570`).
+- `vtt/characters/dnd5e_portable.py:71-75` — portable import permits free `inventory.name`, `cost`, `type` and `effects`.
+  - `:97-108` `_check_metadata` limits shape and size only. `RESERVED_METADATA` (`:20-21`) does **not** reserve `srd`.
+  - `:184-187` `import_payload` copies the fields into `InventoryItem`.
 
-I found no rename path for catalog rows; PATCH changes only quantity and equipped (read only, not exhaustive).
+So an imported row can carry a known `effects.srd.itemId` with a user-authored `name` and `cost`, including a name equal to the canonical string. This is a **presentation ambiguity**, not a permission or security defect. Equality between a stored name and a canonical name therefore proves nothing, and §4.4 never uses it.
 
 ### 2.5 Anonymous shared page
 
 - `vtt/templates/shared-sheet.html:32` loads only `srd-shared-ui.js`. There is no `display-preferences.js`, so the page is German regardless of preferences.
 - `srd-shared-ui.js:113` fetches anonymously.
 - The payload carries names without canonical IDs (`:41`, `:90`, `:95`).
+- Its anonymous-view permissions are **not** re-checked here. S6 rechecks them in its own Discover.
+
+### 2.6 Verified term keys and proven German producers
+
+**Overlay term keys** (`vtt/rules_content/srd-5.2.1-en/generated/creator-display.json`, `terms`, `:5361-6103`). These are the exact keys; no mapping is invented:
+
+| Kind | Exact keys | Consumer key source (verified) |
+|---|---|---|
+| `abilities` (with `abbreviation`, e.g. `Str.`) | `str` `dex` `con` `int` `wis` `cha` | `character-sheet.html:1540-1541` uses the same keys. **Identity, no mapping table** |
+| `coins` (with `abbreviation` `CP/SP/EP/GP/PP`) | `KM` `SM` `EM` `GM` `PM` | `srd-inventory-ui.js:8`, `srd_inventory.py:23` `COIN_ORDER`. Identity |
+| `damageTypes` | `Blitz` `Feuer` `Gift` `Kälte` `Säure` (only these five) | Weapon attacks send `Hieb`/`Stich`/`Wucht` (`srd_inventory.py:25`, `:533`, `:514`). **None of them is pinned** |
+| `weaponProperties` | `Finesse` `Geschosse` `Laden` `Leicht` `Schwer` `Vielseitig` `Weitreichend` `Wurfwaffe` `Zweihändig` | The canonical weapon entry's `properties[].name` (`srd_inventory.py:87-88`) |
+| `weaponMasteries` | `Auslaugen` `Einkerben` `Plagen` `Spalten` `Stoßen` `Streifen` `Umstoßen` `Verlangsamen` | `weapon["mastery"]` (`srd_inventory.py:536`) |
+| `sizes` | `Klein` `Mittelgroß` (only these two) | — |
+| `alignments` | the nine slugs (`rechtschaffen-gut` … `chaotisch-boese`) | — |
+| `skills` | eighteen slugs (`akrobatik` … `wahrnehmung`) | — |
+
+**Proven German producers.** Only these get `lang="de"` when shown untranslated in EN rules:
+- names, abbreviations and terms of entries in the canonical index (German `creator-data`);
+- `item.summary` — `summary()` (`srd_inventory.py:108-127`) composes German from canonical data (`Meisterschaft`, `RK`, `GES`, `W` dice);
+- `attack.properties` entries — `weapon_properties()` (`:85-95`): canonical name plus an optional `(… m)` or `(…W…)` suffix;
+- `attack.damageType` **only** when it is `Hieb`, `Stich` or `Wucht` (`:25`). The raw fallback `DAMAGE_TYPES.get(t, t)` (`:533`) is not proven German, so it stays literal without `lang`;
+- `payload.coinNames` — canonical coin names from `creator-data` (`:616`).
+
+Not proven German, so **literal without `lang`**:
+- every server `message`;
+- the server roll `result.label` (`srd_creator.py:414` route; producer not read);
+- `armorClass.formula` (`creator_rules.py:707`; producer not read);
+- provenance `value.label`/`part.label`;
+- all imported or user text.
+
+### 2.7 Retained acceptance gaps (not delegated to Deploy)
+
+- **G1 — formula/provenance/roll-label language.** These stay literal without `lang`. Marking them `lang="de"` needs a later proof of their producers (S5). Until then A4 does not claim `lang` for them.
+- **G2 — decorated properties.** `attack.properties` entries with a range or versatile suffix are server compositions with no structured parameters. They stay German `lang="de"` (proven producer) and are not translated until S7 adds structured fields or pins.
+- **G3 — weapon damage types.** `Hieb`/`Stich`/`Wucht` have no pinned English term. They stay `lang="de"` until S7.
+- **G4 — integration-base reconciliation.** Line references come from this worktree (see Base).
 
 ---
 
@@ -181,10 +224,11 @@ I found no rename path for catalog rows; PATCH changes only quantity and equippe
 |---|---|---|
 | **Authored module label** | Section titles, buttons, help, statuses, error tables, roll modes, kind labels | Catalog source resolved in the rules locale through a binding. Never shown from raw literals |
 | **Canonical rule name/term** (identity known) | species/class/subclass/spell/feat/item IDs; abilities, skills, alignments, coins, weapon masteries/properties, sizes | `SrdRulesDisplay` by ID. English when the overlay is ready and mapped (`lang="en"`), else canonical German (`lang="de"`) |
-| **Canonical/derived German data without a pinned English source** | AC `formula`, `item.summary`, `attack.damageType` for weapon types not in `damageTypes`, `prerequisite`, `cost`, `variant`, `grants.source`, package labels | Shown verbatim, wrapped `lang="de"`. Never paraphrased. English only after a pinned-term content slice (S7) |
-| **Server diagnostics** | `error` codes; `message`, `finding.message`, `blockers[].message`, `verdict.reasons`, `notes` | A known code gives an authored label. An unknown code gives an authored generic sentence plus the German detail in `lang="de"`. Findings and blockers stay German `lang="de"` until S5 |
-| **User/homebrew text** | Character name, custom item names, companion fields, notes, homebrew origin name/traits/prose, campaign/session names, uploaded file names | Literal and never looked up. No `lang` attribute (consistent with the creator, `srd-creator-locale.js:24`, `:60`) |
-| **Stored inventory names** | `item.name` | §4.4 identity rule only. Never matched by resemblance |
+| **German data from a proven producer, without a pinned English source** | `item.summary`, decorated `attack.properties`, `attack.damageType` ∈ {`Hieb`,`Stich`,`Wucht`}, `payload.coinNames` (§2.6) | Shown verbatim, wrapped `lang="de"`. Never paraphrased. English only after S7 |
+| **Server text of unproven language** | `armorClass.formula`, `prerequisite`, `cost`, `grants.source`, provenance labels, roll `result.label`, package labels | Shown verbatim, **no** `lang` claim (G1). S5 may prove or key them later |
+| **Server diagnostics** | `error` codes; `message`, `finding.message`, `blockers[].message`, `verdict.reasons`, `notes` | A known code gives an authored label. An unknown code gives an authored generic sentence plus `message` literally, **no** `lang` claim. Findings and blockers stay literal until S5 |
+| **User/homebrew/imported text** | Character name, custom item names, companion fields, notes, homebrew origin name/traits/prose, campaign/session names, uploaded file names, all imported fields | Literal and never looked up. No `lang` attribute (consistent with the creator, `srd-creator-locale.js:24`, `:60`) |
+| **Stored inventory names and costs** | `item.name`, `item.cost`, variant names, `attack.name` | **Always literal**, no `lang` claim, whatever `itemId` or `custom` says. Identity-backed rows add a separate reference line (§4.4). No equality or resemblance test exists |
 | **Numbers/units** | XP, kg, bonuses, distances | Digits format in the rules locale. Units stay canonical (kg, and the existing m/ft preference). No lb conversion (§9 Q2) |
 
 ### 3.3 Non-goals
@@ -202,17 +246,24 @@ I found no rename path for catalog rows; PATCH changes only quantity and equippe
 ### 4.1 Binding API (additive members on `VTTI18n.module()`, owned by `display-preferences.js`)
 
 ```text
-R = VTTI18n.module()           // existing: locale(), t(), literal(), translate()
-R.setText(el, source, params?)          -> el
-R.setAttr(el, attr, source, params?)    -> el    // attr ∈ title|placeholder|aria-label|alt
-R.label(source, params?, tag='span')    -> HTMLElement (owned leaf element)
-R.refresh(root=document)                -> void
-R.useResolver(fn)                       -> void  // one resolver: ref -> {text, lang?}
+R = VTTI18n.module()                       // existing: locale(), t(), literal(), translate()
+R.setText(el, source, params?)       -> el           // owns slot 'text' of a leaf element
+R.setAttr(el, attr, source, params?) -> el           // owns slot 'attr:'+attr; attr ∈ title|placeholder|aria-label|alt
+R.label(source, params?, tag='span') -> HTMLElement  // new element; owns its slot 'text' as Text + <bdi> parts
+R.clear(el, slot?)                   -> void         // releases one slot (or all) before a literal write
+R.refresh(root=document)             -> void
+R.useResolver(fn)                    -> void         // ref -> {text: string, lang: 'de'|'en'|null}
+
+Slot       = 'text' | 'attr:title' | 'attr:placeholder' | 'attr:aria-label' | 'attr:alt'
+Descriptor = {source: string, params: object, mode: 'leaf'|'label'|'attr', signature: string|null}
+Registry   = WeakMap<Element, Map<Slot, Descriptor>>, plus the marker attribute data-rules-bound
+Resolved   = {text: string, lang: 'de'|'en'|null, parts: Array<{text: string, lang: 'de'|'en'|null}>}
+signature  = JSON of [text, lang, parts.map(p => [p.text, p.lang])]
 ```
 
 **Source.** Always an authored catalog source string (German source, as today).
 - Lookup is `bySource` in `R.locale()`.
-- A source missing from the catalog is shown verbatim. The static test (§6, T-static) forbids that case in owned files.
+- A source missing from the catalog is shown verbatim. The existing compiler checks and B1 (§6) catch that case.
 
 **Parameters.** Each value has exactly one type:
 
@@ -220,23 +271,33 @@ R.useResolver(fn)                       -> void  // one resolver: ref -> {text, 
 |---|---|---|
 | `string \| number \| boolean` | **Literal** (user text, server text, IDs, already-formatted numbers) | Inserted verbatim and **never** looked up in the catalog. This protects user and server text from accidental translation. |
 | `{ui: source, params?}` | Nested authored label | Resolved recursively in the rules locale |
+| `{de: string}` | Literal from a **proven German producer** (§2.6 list only) | Inserted verbatim, never looked up. Part `lang` = `'de'` when the rules locale is EN, `null` when DE. Not allowed for server messages, imported or user text |
 | `{number: n, max?: k}` | Number | `Intl.NumberFormat(R.locale()==='en'?'en-US':'de-DE', {maximumFractionDigits:k??2})` |
-| `{rule: id, fallback}` / `{term: [kind,key], fallback}` / `{abbr: [kind,key], fallback}` / `{item: row}` | Canonical reference | Passed to the registered resolver. Without a resolver: `fallback`, no `lang` |
+| `{rule: id, fallback}` / `{term: [kind,key], fallback}` / `{abbr: [kind,key], fallback}` | Canonical reference, by the exact keys of §2.6 | Passed to the registered resolver. Without a resolver: `fallback`, no `lang` |
+| `{price: costCp}` | Catalog price of a canonical item | `{number}` of the unit amount plus `{abbr:['coins',code]}`, with the code chosen exactly as `cost_text` does (`srd_inventory.py:75-82`: `GM` if divisible by 100, `SM` if by 10, else `KM`). `lang` = the abbreviation's `lang` |
+
+There is deliberately **no** `{item: row}` reference. A stored row is never resolved (§4.4).
 
 **Semantics.**
-- **`setText`** owns the element's whole text content. It is for leaf elements without element children: buttons, `<option>`, chips, status divs and `<summary>`.
-  - Refresh writes `textContent` only if the resolved string changed. This never touches focus: a focused button keeps focus because only its child `Text` changes.
-  - Reference parameters are flattened to text. An `<option>` whose source is exactly one `{x}` reference gets `option.lang` from the resolver.
-  - If the element has element children, refresh skips it and logs a dev warning. A binding therefore never deletes a control: `labelled()`/`<label>` wrappers must bind their inner `span`, never the `label`.
-- **`setAttr`** works the same way for the four attributes. Updating `placeholder`/`aria-label` on a focused input keeps focus, value and caret.
-- **`label`** creates an element that **the binding owns**. Refresh regenerates its children from the resolved template:
+- **Independent slots.** One element may own a `text` slot **and** several `attr:*` slots. Each slot has its own descriptor and signature. Refreshing one slot never reads or writes another.
+- **Signature includes language and parts.** A slot is written when `[text, lang, parts]` changes, not only when the text changes. Example: `Charisma` is identical in DE and EN, but its `lang` must change from none (DE rules) to `en` (EN ready) or `de` (EN fallback). The signature catches that.
+- **Single ownership.** A slot has exactly one owner:
+  - `setText` on an element that carries `data-ui-key`, or `setAttr(el, a)` on an element with `data-ui-<a>`, is **rejected**: no write, a `console.error`, and the binding check B1 (§6) fails. A callsite that makes a static node dynamic removes its `data-ui-key` in the same change.
+  - A callsite that later writes literal text into a bound slot calls `R.clear(el, slot)` first. Otherwise the next refresh would overwrite the literal.
+- **`setText` (mode `leaf`)** is only for elements **without element children**: `<option>`, `<summary>`, chips, status divs, and the text `<span>` of a control.
+  - It writes `Text.data` of the single child `Text` when one exists (the node stays the same), else `textContent`. Focus stays on a focused button because the button element is untouched.
+  - **Mixed text/icon children.** If an element has, or later gains, element children, refresh **skips** it and warns. It never overwrites them. Controls with an icon plus text bind a dedicated text `<span>`; the icon child is never a binding target. `labelled()`/`<label>` wrappers bind their inner `span`, never the `label`.
+  - **`lang` of a leaf.** If the source is exactly one reference (`'{name}'`), the slot sets `el.lang` to the resolved `lang`, or removes `lang` when it is `null`. A leaf whose template mixes authored words with a reference can only carry one language. Such a template is allowed only on elements that cannot hold markup (`<option>`, `<title>`). There the slot leaves `lang` unset (scope language) — a documented limitation. Everywhere else it must use `label`.
+- **`<option>` values are frozen.** Before the first text write, `setText` on an `<option>` without a `value` attribute materializes the implicit value: `el.setAttribute('value', el.value)`. The implicit value (the current text) becomes explicit, so a text change cannot change it. Text writes never touch `id`, `value`, `selected`, `defaultSelected`, `disabled` or `dataset`. `select.value` and `selectedIndex` stay unchanged because no option is added, removed or reordered.
+  - Today every owned-file option already passes an explicit value: `srd-inventory-ui.js:146,148,168,281`; `srd-progression-ui.js:122,153,435-439,467-471,509-513,585,628-632`; `srd-manage-ui.js:201,205`; `sheet-feedback.js:31`; `character-sheet.html:1699-1700,1780`. The materialization guards missed and future cases.
+- **`setAttr` (mode `attr`)** writes only that attribute. Updating `placeholder`/`aria-label`/`title` on a focused input keeps focus, value and caret. An attribute cannot carry a per-part language: a German fallback name inside an EN `aria-label` stays unmarked. That is a documented limitation.
+- **`label` (mode `label`)** creates an element that **the binding owns**. Refresh regenerates its children from `parts`:
   - literal segments become `Text`;
   - each reference becomes a `<bdi>`, with `lang` set only when the resolver returns one.
-  - Callers must not append controls into it. It exists so that a rule name inside a sentence can carry its own `lang="de"` fallback, which a single `Text` node cannot.
-- **Registry.** A `WeakMap<Element, Descriptor>` plus a marker attribute `data-rules-bound`.
+  - Callers never append controls into it, and it is never focusable. It exists so that a rule name inside a sentence can carry its own `lang`.
+- **Registry.** `WeakMap<Element, Map<Slot, Descriptor>>` plus the marker `data-rules-bound`.
   - Refresh scans `root.querySelectorAll('[data-rules-bound]')` (and `root` itself).
-  - Detached nodes are skipped and garbage-collected; there is no global list to prune.
-  - Each descriptor caches a signature (`locale + resolved output`), so unchanged leaves are never written.
+  - Disconnected elements are skipped; the `WeakMap` releases them. There is no global list to prune.
 - **When refresh runs:**
   - `translateAll(root)` calls `refreshBindings(root)` after `translate`. So `apply()` (every `vtt:displaychange`) refreshes the document, and the existing `MutationObserver` refreshes every newly attached subtree.
   - A subtree built in one locale and attached after a switch is therefore corrected on insertion.
@@ -248,9 +309,9 @@ R.useResolver(fn)                       -> void  // one resolver: ref -> {text, 
   - `translate()` chooses its language by `node.closest('[data-rules-locale-scope],[data-site-locale-scope]')?.hasAttribute('data-rules-locale-scope')`.
   - `translateAll()` sets `lang=language` (site) on `[data-site-locale-scope]` nodes.
   - The creator uses neither, so its behavior is unchanged.
-- **One-shot use.** `R.literal()` stays the API for transient strings (`confirm()`, download names). Persistent DOM text must use a binding. The T-static check enforces this per owned file.
+- **One-shot use.** `R.literal()` stays the API for transient strings (`confirm()`, download names). Persistent DOM text must use a binding. B1 (§6) checks the result behaviorally.
 
-**Trust boundary.** Only the `source` argument and `{ui}` parameters are ever catalog-resolved. Everything a user, homebrew author or server writes enters as a literal parameter or through `{item}`/`{rule}` with an identity check. It cannot become a catalog key, even if it equals a catalog source string.
+**Trust boundary.** Only the `source` argument and `{ui}` parameters are ever catalog-resolved. Everything a user, homebrew author, importer or server writes enters as a literal parameter. It cannot become a catalog key, even if it equals a catalog source string. Canonical references are built only from **identity fields** (`itemId`, `source.id`, ability/coin/skill keys, canonical entry fields), never from display strings.
 
 ### 4.2 `SrdRulesDisplay` (new `vtt/static/js/srd-rules-display.js`; independent of creator state)
 
@@ -269,11 +330,11 @@ SrdRulesDisplay.entrySource(id) -> {id, locale, featureIds?, fallback?}  // for 
 | Ref | English source | Fallback |
 |---|---|---|
 | `{rule:id}` | `names[id].name` | canonical `name`, else `fallback` |
-| `{term:[kind,key]}` | `terms[kind+':'+key].name`, for kinds abilities, skills, languages, alignments, weaponMasteries, weaponProperties, coins, sizes, creatureTypes, damageTypes | canonical label |
-| `{abbr:[kind,key]}` | `.abbreviation` (abilities, coins) | canonical abbreviation/code |
-| `{item:row}` | §4.4 | literal stored name |
+| `{term:[kind,key]}` | `terms[kind+':'+key].name`, with the exact keys of §2.6 (key = the consumer's identity value, no mapping table) | canonical label |
+| `{abbr:[kind,key]}` | `terms[kind+':'+key].abbreviation` (abilities, coins) | canonical abbreviation/code |
+| `{price:cp}` | number + `{abbr:['coins',code]}` | `cost_text`-equivalent German code |
 
-An unknown ID or key returns the fallback **with `lang:'de'` only if** the ID belongs to the canonical index. Unknown non-canonical values get no `lang`.
+`lang:'de'` on a fallback is set **only** if the ID or key belongs to the canonical index (German `creator-data`), so the German producer is proven. An unknown or non-canonical value gets its `fallback` with `lang:null`. Example: `{term:['damageTypes','Hieb']}` has no pinned term; the call site uses the §2.6 rule instead (`Hieb` is a proven German producer value, so it is shown as `lang="de"` literal).
 
 **Load.** The same contract as `srd-creator-locale.js:79-104`:
 - `seq = ++loadSeq`, `wanted = contentLocale()`;
@@ -293,25 +354,27 @@ An unknown ID or key returns the fallback **with `lang:'de'` only if** the ID be
 - **Per-panel tables hold sources, not resolved strings** (`ERRORS` in inventory, progression and manage, plus `SRD_LOCAL_REASONS`). A shared helper decides what to show:
   1. a panel-table code → `{ui: table[code]}`;
   2. a code in the `apiError` known list (`display-preferences.js:186-190`) → the same source, in the rules locale;
-  3. otherwise the authored generic source (for example `'Die Änderung ist fehlgeschlagen.'`), followed by `apiMessage` as a `<span lang="de">` when the rules locale is EN and the message exists. When the rules locale is DE, `apiMessage` is shown alone, as today.
+  3. otherwise the authored generic source (for example `'Die Änderung ist fehlgeschlagen.'`), followed by `apiMessage` as a **literal** part with **no** `lang` attribute, when the rules locale is EN and the message exists. When the rules locale is DE, `apiMessage` is shown alone, as today. No language is asserted, because the server writes German (`srd_creator.py:536`) and English (`dnd5e_portable.py:133`) messages.
+- The same literal-without-`lang` rule applies to `srdRollHistory` errors, the roll `result.label` fallback and local client errors that embed server text.
 - **No change** to codes, statuses, validation or retry behavior.
 
 ### 4.4 Inventory identity rule (stored names)
 
-A stored row shows the overlay name **only if all of these hold**:
-- `row.custom === false`;
-- `row.itemId` is in the canonical index;
-- `row.name === canonicalIndex[row.itemId].name`, i.e. the row is the unmodified catalog insertion from `srd_inventory.py:245`.
+**Stored text is never replaced.** `row.name`, `row.cost`, variant names and `attack.name` are always shown **literally**, with **no** `lang` claim, in every locale and for every row: catalog, variant, handout, custom and imported. There is no equality or resemblance test, and user intent is never inferred (§2.4: an imported row may carry a known `itemId` with a user-authored name, even one equal to the canonical string).
 
-In every other case the stored `row.name` is shown literally:
-- variant rows (`:396`);
-- rows stored under an older canonical name;
-- handout or custom labels;
-- custom rows.
+**Reference line for identity-backed rows.** A row gets one extra line **only if** `row.custom === false` **and** `row.itemId` is in the client canonical index. Both are identity facts.
+- It is an `R.label` element `.srd-inv-reference`, never focusable, with the authored source `'Regelwerk: {name} · {price}'`, or `'Regelwerk: {name}'` when the canonical entry has no `costCp`. The parameters are `{rule: row.itemId}` and `{price: entry.costCp}`.
+- Name and price come **only** from the canonical entry for `itemId` (the same `creator-data` that `srd_inventory.py:59-65` reads), never from the row.
+- It is rendered in **every** rules locale. In DE it shows the canonical German reference. In EN it shows the pinned English name and `GP/SP/CP` price, or the German fallback with `lang="de"`. The DOM structure is therefore locale-independent, so a live switch only updates leaves (§4.6).
+- If the server says `custom === false` but the client index lacks the `itemId` (for example a hash difference), no reference line is shown. That is the honest fallback.
+- `custom === true` rows (including imported rows whose `itemId` does not resolve) get no reference line.
 
-Identity-backed rows that keep German text get `lang="de"`. Custom rows get no `lang`.
-
-The same rule decides `item.cost`: it is recomputed from catalog `costCp` with `{abbr:['coins',…]}` only if it equals the German `cost_text` of that same `itemId`, else literal. Attack names (`attack.name`) follow their inventory row through `inventoryId`. No string-similarity matching exists anywhere.
+**Attacks** (rows come from canonical weapon entries, `srd_inventory.py:520-537`):
+- `attack.name` is literal. The weapon reference line is not repeated in the attack table.
+- Mastery: `{term:['weaponMasteries', attack.mastery]}`. The server takes `attack.mastery` from the canonical entry (`:536`), not from the row.
+- Properties: walk the canonical weapon entry's `properties[i]`, found via `attack.inventoryId` → row → `itemId`. An entry without `range`/`versatile` becomes `{term:['weaponProperties', prop.name]}`. A decorated entry shows the server string `attack.properties[i]` as `{de: …}` (G2). If the two lists differ in length, all server strings are shown as `{de: …}`.
+- Damage type: `Hieb`/`Stich`/`Wucht` as `{de: …}` (G3); any other value literal.
+- No string-similarity matching exists anywhere.
 
 ### 4.5 Exact callsite contract
 
@@ -332,20 +395,21 @@ The same rule decides `item.cost`: it is recomputed from catalog `costCp` with `
   - `showMessage` (`:1215`): accepts `{source, params}` or a literal;
   - load state (`:2204-2219`);
   - every status in `saveCore`/`add*`/`delete*`/`export`/`identity` (`:2196-2473`).
-- **Constant maps become source maps** (resolved at bind time): `SRD_ABILITY_NAMES` becomes `{term:['abilities',key]}`, plus `SRD_ROLL_MODES`, `SRD_LOCAL_REASONS`, `stacking`, `editions`/`sizes` and the jump labels.
+- **Constant maps become source maps** (resolved at bind time): `SRD_ABILITY_NAMES` becomes `{term:['abilities',key]}` with the sheet's own keys `str…cha` (`:1540`, identical to the overlay keys, §2.6), plus `SRD_ROLL_MODES`, `SRD_LOCAL_REASONS`, `stacking`, `editions`/`sizes` and the jump labels.
 - **Roll bar and results:**
   - roll bar labels (`:1776-1814`) and the destination (`:1675-1717`); `context.message` goes through §4.3 by `context.error`, and `context.session.name` stays literal;
-  - the local roll result (`:1741-1764`) is composed client-side from `kind` and the canonical `key` using authored roll-label sources with reference parameters (for example `'{ability}-Probe'` with `{term:['abilities',key]}`, and `'{weapon}: Schaden'` with `{item:row}`);
-  - an unknown `kind` falls back to the server `result.label` in `lang="de"`;
+  - the local roll result (`:1741-1764`) is composed client-side from `kind` and the canonical `key` using authored roll-label sources with reference parameters (for example `'{ability}-Probe'` with `{term:['abilities',key]}`, and `'{weapon}: Schaden'` with the **literal** stored `attack.name`);
+  - an unknown `kind` falls back to the server `result.label` as a literal with **no** `lang` (G1);
+  - `srdRollHistory` entries (`:1752-1758`, rendered at `:1621`, `:1628`) store descriptors (`kind`, `key`, numbers, `reason` code, literal server text), not resolved strings, so past entries switch too;
   - the server's table log is unchanged.
 - **`buildSrdSheet` (`:2000-2126`):**
   - species, background, alignment, class, subclass, spell, feat and skill names come from references;
   - `RW`/`SG`/`Grad`/`Paktmagie` and the note/link are bound;
-  - `armorClass.formula` goes to `lang="de"`;
+  - `armorClass.formula` stays literal with **no** `lang` (G1);
   - add `data-sheet-group="spellcasting"` and `"feats"` to the two subtitles.
 - **`buildSrdProvenance` (`:1968-1998`):**
   - bind the authored labels;
-  - server `value.label`/`part.label` stay German `lang="de"` (S5 maps them by `source.id` codes);
+  - server `value.label`/`part.label` stay literal with **no** `lang` (G1; S5 maps them by `source.id` codes);
   - rule-source names go through `{rule:id}` when `source.id` is canonical.
 - **`buildSrdOrigin`/`buildSrdOriginAction` (`:1896-1966`):** authored labels are bound into inner spans; homebrew values stay literal.
 - **`renderHomebrewOrigin` (`:2128-2180`):** labels and enum maps are bound; origin content stays literal.
@@ -360,7 +424,7 @@ The same rule decides `item.cost`: it is recomputed from catalog `costCp` with `
 
 **`sheet-feedback.js`**
 
-- `TABS`, tab buttons, `aria-label`, spell-panel labels, counts, wallet (`{abbr:['coins',code]}`) and loadout (`{item}`) are bound.
+- `TABS`, tab buttons, `aria-label`, spell-panel labels, counts and wallet (`{abbr:['coins',code]}` with the codes `KM…PM`, §2.6) are bound. Loadout item names stay the **literal** stored names (§4.4).
 - `compose` groups by `dataset.sheetGroup`; the text compare stays only as a legacy fallback.
 - The speed-cell text fallback (`:204-207`) stays a fallback only.
 - `updateDistance` numbers use the rules locale.
@@ -372,19 +436,15 @@ The same rule decides `item.cost`: it is recomputed from catalog `costCp` with `
 
 - Maps become source maps.
 - `kg()` becomes the `{number}` param plus `' kg'`.
-- `costText` uses `{abbr:['coins',…]}`.
-- Coin labels: `{abbr}` · `{term:['coins',code]}`, falling back to `payload.coinNames[code]` (`lang="de"`). Input IDs `srdCoin${code}` are unchanged.
+- `costText` (`:34-39`) is used only for catalog search results and becomes `{price: cp}`. Stored `item.cost` is never re-derived (§4.4).
+- Coin labels: `{abbr}` · `{term:['coins',code]}`, falling back to `{de: payload.coinNames[code]}`. Input IDs `srdCoin${code}` are unchanged.
 - Kinds, buttons and labelled spans are bound.
-- `itemRow` names, costs and summary follow §4.4; the summary stays `lang="de"` (S7).
-- Attacks:
-  - mastery uses `{term:['weaponMasteries',…]}`;
-  - properties map only exact keys;
-  - weapon `damageType` uses `{term:['damageTypes',…]}` where the key exists, else `lang="de"`;
-  - the damage label uses an authored source with params.
+- `itemRow` (`:214-227`): the stored name and the `Wert {cost}` value are literal; the `.srd-inv-reference` line follows §4.4; the summary is `{de: item.summary}` (S7).
+- Attacks (`:190-208`): as §4.4. The damage label `'Schaden {damage} {type}'` is a `label` with `{damage}` literal and `{type}` from the damage-type rule. The `Bonusquellen` labels stay literal (G1).
 - Search matches the display or canonical name, using the rules-locale lower-case form. The catalog `<option>`s bind text through `setText`, so they are not rebuilt on a switch.
 - `failureText` follows §4.3.
 - `current.notice`/`error` become descriptors.
-- `payload.notes` and `finding.message` stay German `lang="de"` (S5).
+- `payload.notes` and `finding.message` stay literal with **no** `lang` (S5).
 
 **`srd-progression-ui.js`**
 
@@ -393,12 +453,12 @@ The same rule decides `item.cost`: it is recomputed from catalog `costCp` with `
 - `numberText` uses the rules locale.
 - Raw literals are bound.
 - `SrdRulePreview.subclass(id, lvl, newOnly, R.literal, SrdRulesDisplay.entrySource)`.
-- `prerequisite`/`cost`/`reasons`/`grants.source`/`reason`/`blockers` stay German `lang="de"` (S5).
+- `prerequisite`/`cost`/`reasons`/`grants.source`/`reason`/`blockers` stay literal with **no** `lang` (G1, S5).
 - `localeCompare` uses `R.locale()`.
 
 **`srd-manage-ui.js`:** `FIELDS`/`ERRORS` become source maps; raw labels and buttons are bound; companion values stay literal.
 
-**`srd-rule-preview.js`:** additive only. Expose `wrap.srdReady` (the internal promise, including its catch) plus `wrap.dataset.subclassLevel` and `wrap.dataset.newOnly`, so the sheet can rebuild an island.
+**`srd-rule-preview.js`:** additive only. Expose `wrap.srdReady` (the internal promise, including its catch) plus `wrap.dataset.subclassLevel` and `wrap.dataset.newOnly`, so the sheet can rebuild an island. Mark the "later features" `<details>` (`:61`) with `data-feature-later`.
 
 ### 4.6 Live switch sequence and preservation contract
 
@@ -406,11 +466,16 @@ The same rule decides `item.cost`: it is recomputed from catalog `costCp` with `
 2. `vtt:displaychange`. If the rules locale is unchanged (a theme or unit change), only the cheap signature-skipped refresh has run. Otherwise `SrdRulesDisplay.load()` runs. When it resolves and is still current, `R.refresh()` runs; a stale response is ignored.
 3. **Rule-preview islands** (`[data-subclass-preview]`, whose content is fetched rule text):
    - For each island, build a replacement off-DOM with the new `entrySource`, then await `srdReady`.
-   - If the locale or seq changed in the meantime, discard the replacement.
-   - Otherwise swap atomically, but only if `!island.contains(document.activeElement)`. If the island holds focus, defer the swap to its first `focusout`.
-   - Copy `details.open` by `data-feature-level`, and compensate scroll by the island's top-delta when it is above the viewport.
+   - **Stale check:** discard the replacement if `contentLocale()` or the switch sequence changed, or the island is no longer connected.
+   - **Focus guard:** swap only if **no** descendant of the island is focused: `!island.contains(document.activeElement)`. Its `<summary>` elements are focusable.
+   - **Deferred swap.** If a descendant holds focus, the island keeps one pending replacement (a newer switch replaces it; the latest wins, so there are never two swaps). It listens for `focusout` on the island:
+     - if `event.relatedTarget` is inside the island, focus only moved to another descendant: keep waiting;
+     - otherwise, including `relatedTarget === null`, wait until focus settles (one `setTimeout(0)`, then one `requestAnimationFrame`) and **re-check** `island.isConnected`, `island.contains(document.activeElement)`, `contentLocale()` and the sequence;
+     - swap only if all pass. Still focused → keep waiting. Stale → discard.
+   - Copy `details.open` by `data-feature-level`, and for the "later features" `<details>` by a new `data-feature-later` marker (additive in `srd-rule-preview.js`).
+   - Scroll is preserved by §4.7. The swap does not compute its own compensation.
 4. **Never done on a switch:**
-   - any non-GET request;
+   - the switch **initiates no write** (no non-GET request). Requests that were already in flight when the switch happened were authorized before it and may complete normally into their current tokens;
    - `loadSheet`/`renderSheet`/`renderSrdSheet`/panel `render()`/`toggleSheetLock`;
    - changes to `sheetLoadSeq`, `srdRenderToken`, `previewToken`, `srdRollContextToken`, `current.wizard`, `state.confirm`, `pendingIdentityKind`, `pendingKey` or `activeTab`;
    - re-sorting existing lists (a moved node would lose focus). The new collation applies at the panel's next natural render.
@@ -420,11 +485,30 @@ The same rule decides `item.cost`: it is recomputed from catalog `costCp` with `
 - focus element and caret/selection range;
 - the selected file and in-flight upload;
 - the active sheet-feedback tab, `<details>` open state, open wizard and level-down/manage confirmations;
-- window and nested scroll positions;
+- window and nested scroll offsets, exactly as §4.7 defines;
 - character id/version/evaluation;
 - in-flight responses, which complete into their current tokens and render their text in the then-current locale.
 
-Pre-existing destructive panel redraws *after a data change* (for example an inventory PATCH) are unchanged and out of scope.
+Pre-existing destructive panel redraws *after a data change* (for example an inventory PATCH) are unchanged and out of scope. If such a write was in flight during a switch, its own completion redraw is that pre-existing behavior, not one caused by the switch.
+
+### 4.7 Scroll preservation contract (one rule)
+
+**Rule: numeric offsets are exact.** After a language switch settles, these equal their values from immediately before the switch, as rounded integer pixels:
+- `window.scrollX`/`scrollY`;
+- `scrollLeft`/`scrollTop` of every nested scroller inside the module scopes and the sheet-feedback panels (computed `overflow` `auto`/`scroll` with content larger than the box).
+
+The only allowed deviation is the browser's clamp when content became shorter than the old offset. The proof then asserts the clamped maximum. Visible content may move by the height change of text above the viewport. That is the stated consequence of this rule, not a hidden relaxation. No destructive render is used.
+
+**Mechanism** (in the sheet; the creator is untouched):
+1. **Record before any write.** `apply()` dispatches a new additive event `vtt:ruleslocalewillchange` **before** `translateAll()`, only when `contentLocale()` differs from the last applied value. The sheet records the window offsets and each nested scroller (element, left, top). The creator does not listen, so it is unchanged.
+2. **Neutralize browser scroll anchoring for the window.** Set inline `overflow-anchor: none` on `document.documentElement` and on each recorded scroller. Save the previous inline values and restore them when the window ends. Chrome/Firefox anchoring then cannot shift offsets between restores; Safari has none, and the explicit restore covers it.
+3. **Restore points** (`scrollTo` only, clamped by the browser):
+   - synchronously in the `vtt:displaychange` handler, in the same task as the leaf writes and before paint;
+   - after `await document.fonts.ready` plus two `requestAnimationFrame`s;
+   - after the overlay load resolves (or fails) and its `R.refresh()`, plus two frames;
+   - immediately after each immediate island swap.
+   The window ends after the last of these. A **deferred** island swap (§4.6) takes its own record immediately before the swap and restores immediately after it.
+4. **The user wins.** Any `wheel`, `touchstart`, `keydown` or `pointerdown` (window, capture phase) during the window cancels all of its pending restores.
 
 ---
 
@@ -432,7 +516,7 @@ Pre-existing destructive panel redraws *after a data change* (for example an inv
 
 | Slice | Content | Files (exclusive ownership during the slice) | Release |
 |---|---|---|---|
-| **S1 Foundation + sheet core** | §4.1 API, opt-out, refresh hook; §4.2 adapter; §4.3 `auth.js`; template scopes; inline sheet (§4.5 character-sheet bullets); `sheet-feedback.js` | `vtt/static/js/display-preferences.js`, `vtt/static/js/srd-rules-display.js` (new), `vtt/static/js/auth.js`, `vtt/templates/character-sheet.html`, `vtt/static/js/sheet-feedback.js`, `tools/i18n/tasks/fv01-sheet-language.json` (new), generated `vtt/static/js/ui-catalog.js` + `vtt/static/i18n/ui.{de,en}.json`, `tests/test_sheet_rules_locale_browser.py` (new), `tests/test_sheet_rules_locale_static.py` (new) | S1–S4 are released **together** as "FV01 sheet language", so no half-switched sheet is ever live. Each is a separately reviewable commit |
+| **S1 Foundation + sheet core** | §4.1 API, opt-out, refresh hook; §4.2 adapter; §4.3 `auth.js`; template scopes; inline sheet (§4.5 character-sheet bullets); `sheet-feedback.js` | `vtt/static/js/display-preferences.js`, `vtt/static/js/srd-rules-display.js` (new), `vtt/static/js/auth.js`, `vtt/templates/character-sheet.html`, `vtt/static/js/sheet-feedback.js`, `tools/i18n/tasks/fv01-sheet-language.json` (new), generated `vtt/static/js/ui-catalog.js` + `vtt/static/i18n/ui.{de,en}.json`, `tests/test_sheet_rules_locale_browser.py` (new) | S1–S4 form **one** release, "FV01 sheet language", so no half-switched sheet is ever live. Each slice is an internal, reviewable diff step in the assigned worktree. None is integrated or pushed on its own (§7) |
 | **S2 Inventory** | §4.4, inventory callsites | `vtt/static/js/srd-inventory-ui.js` (+ the S1 fragment and tests) | with S1 |
 | **S3 Progression + previews** | progression callsites, preview islands | `vtt/static/js/srd-progression-ui.js`, `vtt/static/js/srd-rule-preview.js` (additive) | with S1 |
 | **S4 Manage** | manage callsites | `vtt/static/js/srd-manage-ui.js` | with S1 |
@@ -469,36 +553,39 @@ Not touched by S1–S4:
 **Characters:**
 - K1 an existing SRD character created before the change, with stored German names, a spellcaster with a subclass, catalog, variant and custom inventory items, and a companion
 - K2 a legacy non-SRD character with a homebrew origin
+- K3 an **imported** character: K1 exported through the portable export, inventory edited in the JSON, then imported (`dnd5e_portable.py:169-187`). Rows: (a) a known `effects.srd.itemId` with the name **equal** to the canonical German name, (b) a known `itemId` with a different name and cost, (c) an unknown `itemId`
 
 | ID | Check | Where |
 |---|---|---|
 | A1 | Ribbon, badge, main nav, settings dialog and sheet-feedback theme/unit controls appear in the **site** language with `lang` = site | C1–C6 × V1 |
 | A2 | Title, titlebar, frame, every module label, button, placeholder, `aria-label`, status, empty/load state, tab and `confirm()` text appear in the **rules** language. Scope `lang` = rules locale | C1–C6 × V1–V4 |
-| A3 | In EN rules: species, class, subclass, background, alignment, ability, skill, spell, feat, weapon and armor names, masteries and coin abbreviations equal `creator-display.json` (`lang="en"`). In DE rules: canonical German | C2, C4, C6 vs C1, C3, C5 |
-| A4 | Unmapped canonical strings (formula, summary, prerequisite, unmapped damage type, server findings) are German, marked `lang="de"`, and the partial-coverage notice is visible. No invented English | C2, C4, C6 |
-| A5 | Custom item, companion fields, character name, homebrew origin/traits and campaign/session names stay byte-identical in every combination. A custom item literally named like a catalog item stays literal | C1–C6 |
-| A6 | Variant rows and rows whose stored name ≠ the current canonical name stay literal (`lang="de"` if identity-backed). Unmodified catalog rows switch | C2, C4 |
+| A3 | In EN rules, for the exact §2.6 keys: species, class, subclass, background, alignment, ability, skill, spell, feat, masteries, undecorated weapon properties, coin abbreviations and reference-line names/prices equal `creator-display.json` and carry `lang="en"`. Strings identical in both languages (`Charisma`, `Finesse`) still change `lang`. In DE rules: canonical German without `lang` | C2, C4, C6 vs C1, C3, C5 |
+| A4 | Proven-German strings (§2.6) carry `lang="de"` in EN rules. Unproven server text (G1) and every server `message` carry **no** `lang` of their own. The partial-coverage notice is visible. No invented English | C2, C4, C6 |
+| A5 | Custom items, companion fields, character name, homebrew origin/traits, campaign/session names and every K3 imported field stay byte-identical, with no `lang` of their own, in every combination. A custom item literally named like a catalog item stays literal | C1–C6 |
+| A6 | Stored names and costs of catalog, variant, custom and K3 rows are byte-identical in all combinations. K3 (a) and (b) and K1 catalog/variant rows show the reference line with the canonical name/price; K3 (c) and custom rows show none. No row's display depends on name equality | C1–C4 |
 | A7 | Overlay 503 / hash mismatch → German names with `lang="de"`, the fallback status is visible, and the sheet stays fully usable | C2, C4 |
 | A8 | Reload preserves the combination; K1 opens without a German flash in EN rules; stored data and evaluation are unchanged (API responses byte-equal before and after) | C1–C6 |
-| A9 | Live switch DE→EN→DE (in-page and cross-tab `storage`) preserves the full §4.6 contract. Proof: typed values with a caret mid-text, a focused element, an open wizard with choices, an open `<details>`, the active `inventory` tab, scroll offsets (±2 px), a selected file with its upload in flight, and a level-up preview in flight. The network log shows **no** non-GET and no `/characters/<id>`, `/sheet` or `/progression` refetch caused by the switch | C2↔C1, C4↔C3 × V1, V4 |
+| A9 | Live switch DE→EN→DE (in-page and cross-tab `storage`) preserves §4.6 and §4.7, proven in a **real browser**. Typed values keep `value` and `selectionStart/End`. A focused button and a focused `<select>` stay the same `document.activeElement`. Every `<select>` keeps `value`/`selectedIndex`, and every option keeps `value`. Also kept: an open wizard with choices, open `<details>`, the active `inventory` tab, a selected file, and a level-up preview GET in flight. Window and one nested scroller offsets are **exactly** equal (or the asserted clamp) after the window. **Write attribution:** a PATCH started and held by route interception **before** the switch, then released after it, completes exactly once with its pre-switch body. No request is **initiated** after the switch timestamp except GETs of `creator-display` and compendium entries, and the switch initiates no `/characters/<id>`, `/sheet` or `/progression` request | C2↔C1, C4↔C3 × V1, V4 |
 | A10 | Stale overlay: the `creator-display` response is delayed, and the user switches EN→DE before it arrives → German throughout, and the late response has no effect. At most one overlay GET per hash per page | C2 |
-| A11 | Error codes: a forced `not_enough_coins`, `level_conflict` and `draft_limit` give the authored text in the rules language; an unknown code gives the generic text plus German detail `lang="de"` (EN) or the German message (DE). Statuses, retry and validation are unchanged | C1–C4 |
+| A11 | Error codes: a forced `not_enough_coins`, `level_conflict` and `draft_limit` give the authored text in the rules language; an unknown code gives the generic text plus the server message literally, without `lang` on it (EN), or the message alone (DE). The fixtures include one German and one English server message. Statuses, retry and validation are unchanged | C1–C4 |
 | A12 | sheet-feedback tab grouping is identical in all combinations (spells discarded into the spell panel, feats in `features`) | C1–C6 |
-| A13 | Rule preview: subclass text EN with `lang="en"` or the German fallback note. A live switch swaps the island without stealing focus and keeps `details.open` | C2↔C1 |
+| A13 | Rule preview: subclass text EN with `lang="en"` or the German fallback note. Live switch with focus on a preview `<summary>`: no swap while focus moves between descendants (Tab to the next summary). The swap happens only after focus has left the island and settled. A swap made stale by a second switch is discarded. Both kinds of `details.open` are kept, and offsets follow §4.7 | C2↔C1 |
 | A14 | V2–V4 gain no edit controls or handlers through a switch; the server-authorized paths are unchanged | C1–C4 × V2–V4 |
 | A15 | K2: module labels follow the rules language; homebrew content stays literal | C2, C3 |
 | A16 | Creator regression: the existing creator browser tests and species/descriptions tests pass **unchanged** (`test_creator_rules_locale_browser.py`, `test_creator_content_browser.py`, `test_creator_equipment_browser.py`, `test_creator_species_browser.py`, `test_creator_species_descriptions_browser.py`) | — |
 | A17 | Existing sheet suites pass unchanged (`test_srd_sheet.py`, `test_character_sheet_resources.py`, `test_review_sheet_browser.py`). Any assertion that changes because of intended behavior is disclosed, never weakened | — |
 
-**T-static** (`tests/test_sheet_rules_locale_static.py`), for the owned files:
-- every literal source passed to `setText`/`setAttr`/`label` and every source map value is in the catalog with `de` and `en`;
-- no `globalThis.VTTUi(` remains outside the documented site-chrome allowlist (`sheet-feedback` controls, ribbon/badge, BookScene status);
-- the scope attributes sit exactly at §4.5's elements;
-- the fragment has no placeholder mismatch (the builder already enforces this).
+**Binding checks B1–B4** (behavioral, in `tests/test_sheet_rules_locale_browser.py`; there is no source-string test):
+- **B1** After DE→EN with the overlay ready, walk every bound slot on K1, K2 and K3. No slot still shows its German catalog value where the catalog has a different EN value. No element owns both `data-ui-key` and a bound `text` slot, or both `data-ui-<a>` and `attr:<a>`.
+- **B2** An icon-plus-text control keeps the **same** icon node after the switch, and its text span changes.
+- **B3** An `<option>` bound through the public API without an explicit `value` keeps its `value`, and `select.value` is unchanged.
+- **B4** The module scope `lang` equals the rules locale. `.sf-controls`, the ribbon and the settings dialog keep the site language.
+
+Catalog coverage and placeholder parity reuse the existing compiler checks (`tools/i18n/build_catalog.py`). No test mirrors helper names, source strings or template layout.
 
 **Verification gates (Codex):**
 - `tools/gauntlet.py --quick` while working;
-- the full gauntlet before integration; red means not done;
+- a fresh, completed **full** gauntlet verdict on the exact integrated fingerprint before any integration or push; red, partial or stale means not done;
 - live acceptance on `https://vtt.roll-drauf.de` through Characters → open character, for the owner and reader roles;
 - the coordinator's species browser/full gates run without interruption.
 
@@ -507,11 +594,11 @@ Not touched by S1–S4:
 ## 7. Rollout and rollback
 
 - **Rollout:**
-  - Rebase onto the coordinator's exact integration base, which must include the live numeric `afc9047b2` and whatever species/description candidate is accepted.
-  - Re-verify the §2 line references.
-  - Regenerate the catalog after the rebase, because the generated outputs conflict while fragments stay disjoint.
-  - Implement S1→S4 as four commits and release them together.
-  - Record the user journey, roles, source commit, image, checks, live proof (A1–A15 sampled live in C2 and C3, both views) and the rollback reference, as required by the Live Delivery Rule.
+  - Work on the coordinator's exact integration base, which must include live `5408db1e9` (numeric grid and six species descriptions). Reconcile the §2 line references against it (G4).
+  - Regenerate the catalog on that base, because the generated outputs conflict while fragments stay disjoint.
+  - Implement S1→S4 as internal, file-only steps in the assigned worktree. Each step is reviewable, but **nothing is integrated, committed to the integration branch or pushed** before the gate below. No step is claimed as delivered.
+  - **Gate:** Codex runs a fresh, completed full gauntlet on the exact integrated fingerprint of the whole S1–S4 change. Only a green full verdict allows integration and push.
+  - **Same cycle:** push, deploy and live verification of the whole slice happen together, with no half-switched sheet live in between. Record the user journey, roles, source commit, image, checks, live proof (A1–A15 sampled live in C2 and C3, owner and reader) and the rollback reference, as the Live Delivery Rule requires.
 - **Rollback:**
   - Redeploy the previous image.
   - There are no schema, data, preference-key or stored-text changes, so a rollback leaves characters, drafts and `vtt.display.v1` intact.
@@ -528,12 +615,14 @@ Not touched by S1–S4:
 | Medium | Live source differs from this worktree | Rebase plus re-verification of the references before editing |
 | Medium | Duplicated overlay lookup (creator vs adapter) could diverge | Both are tested against the same generated JSON (A3). Convergence is optional later |
 | Medium | `aria-live` regions announce again when their bound text switches | This is accepted: the announcement is in the new language and happens once, guarded by the signature skip. Deploy checks there is no repeated announcement loop |
-| Medium | Catalog gaps leave German sources in EN | T-static fails the build |
+| Medium | Catalog gaps leave German sources in EN | Existing compiler checks plus B1 |
 | Low | Lists keep their old collation after a live switch until the next render | Documented. It avoids focus loss from moving nodes |
 | Low | User text has no `lang` (it inherits the scope `lang`) | Consistent with the creator. `lang=""` could be revisited globally later |
 | Low | Rows stored under an older canonical name stay German | Honest under the identity rule. It never guesses |
 | Low | The overlay (847 names) is fetched once per hash on the sheet | `private, no-cache`, deduped per hash |
-| Low | `abilities` term IDs might not equal the sheet's `str…cha` keys (not verified) | Deploy verifies against `creator-data.json` and maps through `data.abilities` if they differ |
+| Low | The reference line adds one small line per identity-backed row, also in DE | Accepted. It keeps the DOM locale-independent (leaf-only switch) and avoids inferring intent from name equality (§2.4) |
+| Low | Exact numeric offsets let visible content move by the text-height change above the viewport | This is the stated §4.7 rule, measured by A9. It is not hidden |
+| Low | Text or attribute leaves that mix a German fallback name into EN words cannot be language-tagged per part (`<option>`, `<title>`, attributes) | Documented in §4.1. Sentences in normal elements use `label` with `<bdi>` parts |
 
 No medium-or-higher risk needs an owner decision to proceed. The Discover's open questions are resolved as routine Apply decisions:
 - **Q1** — localization is client-side and code-keyed, with the German server message as the marked fallback.
@@ -560,5 +649,23 @@ No medium-or-higher risk needs an owner decision to proceed. The Discover's open
   - touch creator files, builder, pins, overlay data, Python, schema or the register;
   - re-render on a language switch;
   - translate user, homebrew or server text by string match;
-  - claim delivery before the full gauntlet and live verification.
-- **Then:** S5 Apply addendum (code inventory), the S6 shared-page Discover, and the S7 content pins. FV01 stays partial until all of them and the six-description delivery are live and verified.
+  - integrate, commit to the integration branch or push any S1–S4 step before the full verdict on the integrated fingerprint (§7);
+  - claim delivery before the full gauntlet and same-cycle live verification;
+  - replace stored inventory names or costs, or assert a language for server, user or imported text.
+- **Then:** S5 Apply addendum (code inventory, G1), the S6 shared-page Discover (including anonymous-view permissions), and the S7 content pins (G2, G3). FV01 stays partial until all of them are live and verified. Table-log language and weight conversion (§9) are not added to this version.
+
+---
+
+## 11. Review resolution map
+
+| Review point | Resolution |
+|---|---|
+| 1 Binding slots | §4.1: `WeakMap<Element, Map<Slot, Descriptor>>`, independent `text`/`attr:*` slots, a signature over `[text, lang, parts]`, single ownership with `data-ui-*` rejected, `R.clear` |
+| 2 Options/leaf ownership | §4.1: implicit `<option>` values materialized before the first write, with the explicit-value callsites listed; mixed icon/text children are never overwritten; real-browser A9, B2, B3 |
+| 3 Preview focus | §4.6 step 3: `relatedTarget` inside the island keeps waiting; after settle, re-check `activeElement`, connection, locale and sequence; latest-wins pending swap; A13 |
+| 4 Scroll | §4.7: one rule, exact numeric offsets (clamp the only deviation), recorded before any write via `vtt:ruleslocalewillchange`, anchoring neutralized, restore points after fonts/layout/overlay/swaps, the user wins; A9 |
+| 5 Diagnostics language | §1, §2.6, §3.2, §4.3: `lang="de"` only for proven producers; server messages, unproven server text, user and imported text literal without `lang`; stored inventory text always literal (§4.4) |
+| 6 Verification | §6: behavioral A-checks and B1–B4; no source-string test; compiler checks reused; A9 attributes requests to the switch and lets a held pre-switch PATCH complete |
+| 7 Rollout | §5, §7, §10: internal steps only; full verdict on the integrated fingerprint before any integration or push; same-cycle live delivery |
+| 8 Source evidence | §2.6: exact overlay keys and consumer keys verified in source (abilities, coins, damage types, properties, masteries); remaining unknowns kept as acceptance gaps G1–G4 (§2.7), not delegated to Deploy; S6 rechecks shared-view permissions |
+| Coordinator inventory fact | §2.4 verified paths; §4.4 literal stored names/costs plus an identity-gated reference line; K3 fixture; A6 |

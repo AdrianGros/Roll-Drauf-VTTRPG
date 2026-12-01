@@ -1,0 +1,15 @@
+{
+  "exit_code": 0,
+  "verdict": {
+    "mode": "quick",
+    "green": true,
+    "fingerprint": "11ead2fdb47f7d8f5065c5976f905122084ed9f2155637c05975547caa86f9c3",
+    "base": "355d44cd4b48cce877103dff67bb2eb2680b48cc",
+    "new_failures": [],
+    "now_passing": [],
+    "known_red": 0,
+    "lint_green": true,
+    "at": "2026-11-30T23:03:29+0100"
+  },
+  "scope": "worker quick with normal selection, no PostgreSQL files selected; internal collector only, not modern/defaultfull/live"
+}
