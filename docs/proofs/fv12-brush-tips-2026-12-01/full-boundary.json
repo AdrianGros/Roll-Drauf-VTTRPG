@@ -1,0 +1,9 @@
+{
+  "status": "frozen default full running",
+  "fingerprint": "3ff8e52c2acf36ace6b0ada4a1bedabd9f16809643a2f7bae56d7b520febd9da",
+  "base": "0d4776d8c91d9ee7b760339af41e13ef262734ab",
+  "scope": "normal default selection/workers/assertions/deadlines/known-list; capture only; own disposable DB read-only sampling",
+  "browser_gate": "16plain modern passed",
+  "quick_gate": "GREEN57pass13known",
+  "other_browser_jobs": "none; isolated S1/r0 browser verification held until this full finishes"
+}

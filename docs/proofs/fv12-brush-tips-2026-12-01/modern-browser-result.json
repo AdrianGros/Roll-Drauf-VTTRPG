@@ -1,0 +1,38 @@
+{
+  "exit_code": 0,
+  "source_unchanged": true,
+  "source_hashes": {
+    "vtt/static/mapmaker/index.html": "4d2ee521756bd677a5d4af67813f8d9d118dda60c96aa63b280a439dcd913dfc",
+    "vtt/static/i18n/ui.de.json": "56382a4d370289f30f281f63ff7cde14ff19a7576df81730708472a1acbf5c41",
+    "tests/test_raster_png_browser.py": "1791d8fc9cdf086ecd7926a27c80f2de076bf594b019b2ade45c7e06dea7d68f",
+    "vtt/static/mapmaker/js/document.js": "9d1b01fe18e8919a909c9f06b3849b87c9bc7badaccb4c88a59efff2b7876f58",
+    "vtt/static/i18n/ui.en.json": "c5eeb91fa11abbdf6403ff88469880460fe861636b59f077074fb459c0a1bc24",
+    "vtt/static/js/ui-catalog.js": "ac459a7ed3864ab5a228eaa937eae5a442a5d74548a2ed55523a800dfa349ee4",
+    "vtt/static/mapmaker/js/brush.js": "71818b680146fa18cf2d0f053370b15339fa4b1b0a2ee07b9ec12e4ff0bc0fdf",
+    "tools/i18n/tasks/fv12-brush-tips.json": "cb188081b9b96faecad38c5822f0efddaa00138eca72569b64890c55edc89638",
+    "vtt/static/mapmaker/js/raster-png.js": "fc174b796a2636fda51a3e233ef5d0ff54448eace5a4ce187bb1e33399b38237",
+    "tests/test_mapmaker_browser.py": "aff870204294de1572dd838d51bb0488eb7fa7d349c028d3966bb6bfcf5dc868",
+    "vtt/static/mapmaker/js/ui.js": "6725c869bb95450ca80190add4565535bf48931c23aa59422edbbbcf5ff0f86b",
+    "vtt/static/mapmaker/js/app.js": "b3b4e467b9d85d93754829a082deb2cb0a8c0bf24b2a717a8eceabc1efbc9b33",
+    "tests/test_fv12_brush_tips_browser.py": "bb30cd1af1e7c3dd4b158e89c20dbe9ec8c4c3fe99118572b0bcc81a2ef98af3"
+  },
+  "selected": [
+    "tests/test_fv12_brush_tips_browser.py",
+    "tests/test_raster_png_browser.py",
+    "tests/test_mapmaker_browser.py::test_r1_r4_async_file_save_keeps_newer_edits_unsaved",
+    "tests/test_mapmaker_browser.py::test_r4_autosave_does_not_claim_saved_when_edits_arrive_during_encoding"
+  ],
+  "scope": "plain final modern14feature+2preserved async cases; assertions/timeouts unchanged; candidate16preserved pass and421runtimefiles equal; full/live still pending",
+  "suites": [
+    {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "16",
+      "time": "735.701",
+      "timestamp": "2026-12-01T07:51:35.678043+00:00",
+      "hostname": "vmd208406"
+    }
+  ]
+}

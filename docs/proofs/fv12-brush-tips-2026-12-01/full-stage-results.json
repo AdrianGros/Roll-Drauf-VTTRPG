@@ -1,0 +1,26 @@
+{
+  "unit": [
+    {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "43",
+      "skipped": "3",
+      "tests": "1963",
+      "time": "560.864",
+      "timestamp": "2026-12-01T08:04:43.886410+00:00",
+      "hostname": "vmd208406"
+    }
+  ],
+  "postgres": [
+    {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "12",
+      "skipped": "0",
+      "tests": "447",
+      "time": "1887.214",
+      "timestamp": "2026-12-01T08:05:11.270732+00:00",
+      "hostname": "vmd208406"
+    }
+  ]
+}

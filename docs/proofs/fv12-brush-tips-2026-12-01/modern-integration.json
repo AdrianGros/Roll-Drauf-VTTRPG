@@ -1,0 +1,57 @@
+{
+  "status": "guarded uncommitted modern candidate, no release",
+  "base": "57dc688628b7e5b831451c06b5dff7fa908f3772",
+  "candidate_source_files": {
+    "vtt/static/mapmaker/js/app.js": {
+      "before_sha256": "84fae86ff7e739490aa7d7a4041ceef624a6c5b31531156c43c4f2a7a4aa4aa4",
+      "after_sha256": "b3b4e467b9d85d93754829a082deb2cb0a8c0bf24b2a717a8eceabc1efbc9b33"
+    },
+    "vtt/static/mapmaker/js/ui.js": {
+      "before_sha256": "0ac161f859c5b479e866080aafb0ddcca9051deed2184db1674fda3595900baf",
+      "after_sha256": "6725c869bb95450ca80190add4565535bf48931c23aa59422edbbbcf5ff0f86b"
+    },
+    "vtt/static/mapmaker/js/brush.js": {
+      "before_sha256": "7188d6203c4be13422f8935e8d8f6d7a0b18d5f2fff159d17d82f525fa23da64",
+      "after_sha256": "71818b680146fa18cf2d0f053370b15339fa4b1b0a2ee07b9ec12e4ff0bc0fdf"
+    },
+    "vtt/static/mapmaker/index.html": {
+      "before_sha256": "eb49d40ca9ecbb966921b3c8c501f1c289ae8c76ccfd50f6d2d7f565c4ef6122",
+      "after_sha256": "4d2ee521756bd677a5d4af67813f8d9d118dda60c96aa63b280a439dcd913dfc"
+    },
+    "vtt/static/mapmaker/js/document.js": {
+      "before_sha256": "eda7e8a7b278394a75632bed385708b1f91461fe2da6459108778d4aac1406d5",
+      "after_sha256": "9d1b01fe18e8919a909c9f06b3849b87c9bc7badaccb4c88a59efff2b7876f58"
+    },
+    "vtt/static/mapmaker/js/raster-png.js": {
+      "before_sha256": null,
+      "after_sha256": "fc174b796a2636fda51a3e233ef5d0ff54448eace5a4ce187bb1e33399b38237"
+    },
+    "tests/test_fv12_brush_tips_browser.py": {
+      "before_sha256": null,
+      "after_sha256": "bb30cd1af1e7c3dd4b158e89c20dbe9ec8c4c3fe99118572b0bcc81a2ef98af3"
+    },
+    "tests/test_raster_png_browser.py": {
+      "before_sha256": null,
+      "after_sha256": "1791d8fc9cdf086ecd7926a27c80f2de076bf594b019b2ade45c7e06dea7d68f"
+    },
+    "tools/i18n/tasks/fv12-brush-tips.json": {
+      "before_sha256": null,
+      "after_sha256": "cb188081b9b96faecad38c5822f0efddaa00138eca72569b64890c55edc89638"
+    }
+  },
+  "adapter": {
+    "file": "tests/test_mapmaker_browser.py",
+    "before_sha256": "71776e93985dea5b1b23e49c2b26c610f3929b9edd3ff181f554da4ddde03eee",
+    "after_sha256": "aff870204294de1572dd838d51bb0488eb7fa7d349c028d3966bb6bfcf5dc868",
+    "all_functions_and_classes_byte_identical": true,
+    "owned": "only HOLD_TO_BLOB literal/comment",
+    "gate": "pending unchanged2cases+nativecontrol, not acceptance"
+  },
+  "all_prior_functions_and_assertions_preserved": true,
+  "catalog": "3905sources,all3902priorDE/ENentriesunchanged",
+  "worker_runtime_comparison": {
+    "checked": 421,
+    "differences": []
+  },
+  "full_and_live": "pending final modern gates"
+}

@@ -1,0 +1,18 @@
+{
+  "exit_code": 0,
+  "fingerprint": "3ff8e52c2acf36ace6b0ada4a1bedabd9f16809643a2f7bae56d7b520febd9da",
+  "source_unchanged": true,
+  "verdict": {
+    "mode": "full",
+    "green": true,
+    "fingerprint": "3ff8e52c2acf36ace6b0ada4a1bedabd9f16809643a2f7bae56d7b520febd9da",
+    "base": "0d4776d8c91d9ee7b760339af41e13ef262734ab",
+    "new_failures": [],
+    "now_passing": [],
+    "known_red": 55,
+    "lint_green": true,
+    "at": "2026-12-01T09:39:11+0100"
+  },
+  "capture": "/tmp/fv12-modern-full-capture-20261201",
+  "scope": "normal default selection/workers/assertions/deadlines/known-list; capture only; own disposable DB read-only sampling"
+}

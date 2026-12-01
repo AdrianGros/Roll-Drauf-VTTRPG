@@ -1,0 +1,49 @@
+{
+  "exit_code": 0,
+  "source_unchanged": true,
+  "source_hashes": {
+    "vtt/static/mapmaker/js/ui.js": "6725c869bb95450ca80190add4565535bf48931c23aa59422edbbbcf5ff0f86b",
+    "vtt/static/mapmaker/index.html": "4d2ee521756bd677a5d4af67813f8d9d118dda60c96aa63b280a439dcd913dfc",
+    "tests/test_mapmaker_browser.py": "aff870204294de1572dd838d51bb0488eb7fa7d349c028d3966bb6bfcf5dc868",
+    "vtt/static/mapmaker/js/document.js": "9d1b01fe18e8919a909c9f06b3849b87c9bc7badaccb4c88a59efff2b7876f58",
+    "vtt/static/mapmaker/js/raster-png.js": "fc174b796a2636fda51a3e233ef5d0ff54448eace5a4ce187bb1e33399b38237",
+    "vtt/static/mapmaker/js/brush.js": "71818b680146fa18cf2d0f053370b15339fa4b1b0a2ee07b9ec12e4ff0bc0fdf",
+    "tests/test_raster_png_browser.py": "1791d8fc9cdf086ecd7926a27c80f2de076bf594b019b2ade45c7e06dea7d68f",
+    "tests/test_c04_mapmaker_browser.py": "250b2200bc07522a961cd486691c84ac02ce8b2a79065498ddd5293012c8d923",
+    "tests/test_fv06_brush_controls_browser.py": "da0fca48c060b10a0036357b959925d1e948675db2534d8526200951276c56f2",
+    "tests/test_feedback_b06_browser.py": "030b78919eb6bf955014ca1133dbcf648f6bab2338290fb74de5e2bd80a1b725",
+    "vtt/static/mapmaker/js/app.js": "b3b4e467b9d85d93754829a082deb2cb0a8c0bf24b2a717a8eceabc1efbc9b33",
+    "tools/i18n/tasks/fv12-brush-tips.json": "cb188081b9b96faecad38c5822f0efddaa00138eca72569b64890c55edc89638",
+    "tests/test_fv12_brush_tips_browser.py": "bb30cd1af1e7c3dd4b158e89c20dbe9ec8c4c3fe99118572b0bcc81a2ef98af3"
+  },
+  "selected": [
+    "tests/test_mapmaker_browser.py::test_brush_stroke_undo_redo_restores_exact_pixels",
+    "tests/test_mapmaker_browser.py::test_brush_size_opacity_and_softness_change_the_result",
+    "tests/test_mapmaker_browser.py::test_pen_pressure_scales_the_dab",
+    "tests/test_mapmaker_browser.py::test_second_finger_cancels_the_stroke_and_pinch_zooms",
+    "tests/test_mapmaker_browser.py::test_eraser_on_land_layer_reveals_the_sea",
+    "tests/test_mapmaker_browser.py::test_json_round_trip_and_rejected_imports_keep_the_current_map",
+    "tests/test_mapmaker_browser.py::test_r1_serialize_snapshots_synchronously_and_cache_tracks_revisions",
+    "tests/test_mapmaker_browser.py::test_r3_raster_area_limit_and_2x_export_limit_on_a_4096_map",
+    "tests/test_c04_mapmaker_browser.py::test_history_preflight_refuses_without_clearing_earlier_undo",
+    "tests/test_c04_mapmaker_browser.py::test_mixed_layer_eraser_scopes_cancel_single_undo_stamp_grid_and_tile_variants",
+    "tests/test_feedback_b06_browser.py::test_raster_sources_survive_file_roundtrip_and_png_bundle",
+    "tests/test_feedback_b06_browser.py::test_brush_shapes_image_color_opacity_and_frozen_gesture",
+    "tests/test_feedback_b06_browser.py::test_independent_eraser_image_brush_coast_and_file_undo",
+    "tests/test_fv06_brush_controls_browser.py::test_recent_color_uses_captured_stroke_and_ignores_clipped_noop",
+    "tests/test_fv06_brush_controls_browser.py::test_opacity_and_wheel_shortcuts_keep_zoom_typing_and_brush_controls_consistent"
+  ],
+  "scope": "unchanged preserved brush/image/clip/gesture/history/resource/file regressions on candidate; no final modern/full/live claim",
+  "suites": [
+    {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "16",
+      "time": "519.134",
+      "timestamp": "2026-12-01T07:32:57.213633+00:00",
+      "hostname": "vmd208406"
+    }
+  ]
+}

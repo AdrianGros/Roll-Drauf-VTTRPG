@@ -1,0 +1,10 @@
+{
+  "status": "default full and separate browser gates green; ready for commit/push and guarded live delivery",
+  "fingerprint": "3ff8e52c2acf36ace6b0ada4a1bedabd9f16809643a2f7bae56d7b520febd9da",
+  "candidate": "16preservedbrowserpass519.51s;workingquick63pass13known",
+  "modern": "16plainfeature/asyncbrowserpass735.93s;quick57pass13known;421runtimefilesbyteequalcandidate;3905labelsall3902priorunchanged",
+  "full": "GREEN:1917unit+435PostgreSQLpass,55unchangedapprovedknown,3skip,74Pythonlintgreen;sourcefingerprintunchanged",
+  "live": "stilldf807a4bf/imagebcecad13,QAclean;newreleasehelperspreparednotexecuted",
+  "remaining": "commit/push,guarded9fileoverlaybackup/app-onlyactivation,2normalDMPlayerjourneys,source/publichashes/screenshots/cleanup/Monitor",
+  "whole_FV12": "fillandwavesopen;no packetclosure"
+}

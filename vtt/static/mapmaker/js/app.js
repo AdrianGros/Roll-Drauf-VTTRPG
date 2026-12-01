@@ -55,8 +55,8 @@ class Editor {
         this.cssSize = { w: 0, h: 0 };
         this.dpr = 1;
         this.tool = "brush";
-        this.paintBrush = { material: "forest", size: 64, opacity: 0.9, softness: 45, pressureEnabled: true, shape: 'round', texture: 1, colorEnabled: false, color: '#8ea566', image: null };
-        this.eraserBrush = { material: 'forest', size: 64, opacity: 1, softness: 0, pressureEnabled: true, shape: 'round' };
+        this.paintBrush = { material: "forest", size: 64, opacity: 0.9, softness: 45, pressureEnabled: true, shape: 'round', roughness: 0, texture: 1, colorEnabled: false, color: '#8ea566', image: null };
+        this.eraserBrush = { material: 'forest', size: 64, opacity: 1, softness: 0, pressureEnabled: true, shape: 'round', roughness: 0 };
         this.stampOpts = { asset: null, size: 88, rot: 0, flip: false, vary: false, scatter: false, area: false, grid: 0 };
         this.labelOpts = { named: true, style: "town", kind: "landmark", pin: true, symbol: null, symbolSize: 56, font: null };
         // Brush clip: alpha of a chosen lower raster layer or the occupied cells of a tile layer (never the sea).

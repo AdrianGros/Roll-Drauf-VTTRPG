@@ -2,6 +2,7 @@ globalThis.VTTUi ||= (source,parameters={}) => globalThis.VTTI18n?.literal(sourc
 globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Document model, limits and import validation for the rd-mapmaker v1 format.
 import { sha256Hex } from "./sha256.js";
+import { encodeRasterPng } from "./raster-png.js";
 
 export const FORMAT = "rd-mapmaker";
 export const VERSION = 1;
@@ -572,10 +573,14 @@ export async function materialize(validated) {
 
 // ---- serialization -------------------------------------------------------
 
-function canvasToBlob(canvas) {
-    return new Promise((resolve, reject) => {
-        canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error(globalThis.VTTUi("PNG-Kodierung fehlgeschlagen")))), "image/png");
-    });
+// Exact 8-bit sRGB RGBA of the snapshot (raster-png.js). The native canvas encoder is not a
+// fallback: its straight-alpha rounding changes low-alpha pixels in Firefox (FV18).
+async function canvasToBlob(canvas) {
+    try {
+        return await encodeRasterPng(canvas, { maxSide: LIMITS.maxSide, maxPixels: LIMITS.rasterArea });
+    } catch (error) {
+        throw new Error(globalThis.VTTUi("PNG-Kodierung fehlgeschlagen"), { cause: error });
+    }
 }
 
 // layer.canvas → {rev, bytes}; rev is the layer revision the bytes were captured at.

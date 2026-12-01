@@ -5,7 +5,7 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
 
 import { ASSET_PERSPECTIVES, ASSET_STYLES, LABEL_FAMILIES, LABEL_STYLES, LIMITS, PLACE_KINDS, cleanText, findItem, clamp, referencedAssetIds } from "./document.js";
 import { CUSTOM_PACK } from "./stamps.js";
-import { MATERIALS, StrokeEngine, materialTile } from "./brush.js";
+import { MATERIALS, PREVIEW_TIP_SEED, StrokeEngine, materialTile } from "./brush.js";
 import { itemBounds, labelBounds, pathBounds, replacedTitleLabel } from "./render.js";
 
 const $ = (id) => document.getElementById(id);
@@ -487,6 +487,7 @@ export class UI {
         this.brushSoftness = this.range("brushSoftness", "brushSoftnessOut", (v) => `${v} %`, (v) => { ed.brush.softness = v; this.drawBrushPreview(); });
         this.brushTexture = this.range('brushTexture', 'brushTextureOut', v => `${v} %`, v => { ed.paintBrush.texture = v / 100;this.drawBrushPreview(); });
         $('brushShape').addEventListener('change', e => { ed.brush.shape = e.target.value;this.syncBrush(); });
+        this.brushRoughness = this.range('brushRoughness', 'brushRoughnessOut', v => `${v} %`, v => { ed.brush.roughness = v;this.drawBrushPreview(); });
         $('brushColorEnabled').addEventListener('change', e => { ed.paintBrush.colorEnabled = e.target.checked;this.syncBrush(); });
         $('brushColor').addEventListener('input', e => { ed.paintBrush.color = e.target.value;this.drawBrushPreview(); });
         $('stampAsBrush').addEventListener('click', () => ed.useImageBrush(ed.stampOpts.asset, ed.stampOpts.crop));
@@ -663,6 +664,8 @@ export class UI {
         const b = this.ed.brush, image = !!b.image && b.shape === 'image';
         this.brushSize.set(b.size);this.brushOpacity.set(Math.round(b.opacity * 100));this.brushSoftness.set(b.softness);
         $('brushShape').value = b.shape || 'round';$('brushShape').querySelector('[value=image]').disabled = !b.image;
+        // Edge roughness follows the active brush/eraser and never applies to an image tip.
+        this.brushRoughness.set(b.roughness ?? 0);$('brushRoughness').disabled = !!b.image || b.shape === 'image';
         $('brushPressure').checked = b.pressureEnabled;
         $('brushColorEnabled').checked = !!b.colorEnabled;$('brushColor').value = b.color || '#8ea566';
         this.brushTexture.set(Math.round((b.texture ?? 1) * 100));
@@ -694,7 +697,7 @@ export class UI {
         const radius = Math.max(1, (brush.size / 2) * scale);
         const mask = document.createElement("canvas");mask.width = canvas.width;mask.height = canvas.height;
         const engine = new StrokeEngine(mask.width, mask.height);
-        engine.begin({canvas:mask,rev:0}, {...brush,size:radius*2,pressureEnabled:false,erase:false,
+        engine.begin({canvas:mask,rev:0}, {...brush,size:radius*2,pressureEnabled:false,erase:false,tipSeed:PREVIEW_TIP_SEED,
             ...(tool === 'eraser' ? {material:'river',colorEnabled:true,color:'#2f5d6e',texture:0,image:null} : {})});
         const step = Math.max(1, radius * 2 * 0.12);
         for (let x = 40; x <= canvas.width - 40; x += step) {

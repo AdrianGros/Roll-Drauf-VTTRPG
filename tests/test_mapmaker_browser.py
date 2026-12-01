@@ -258,7 +258,7 @@ def _wait_until(ed, expression, timeout=15.0, arg=None):
         ed.page.wait_for_timeout(50)
 
 
-# Holds every canvas.toBlob callback until released (deterministic async encoding).
+# Holds native PNG callbacks and streaming PNG results until released (deterministic async encoding).
 HOLD_TO_BLOB = """() => {
     const original = HTMLCanvasElement.prototype.toBlob;
     window.__held = [];
@@ -267,6 +267,22 @@ HOLD_TO_BLOB = """() => {
         if (!window.__hold) return original.call(this, callback, ...args);
         return original.call(this, (blob) => window.__held.push(() => callback(blob)), ...args);
     };
+    // Exact raster PNGs stream through CompressionStream instead of native canvas.toBlob.
+    // One gate per encoder keeps the same in-flight persistence barrier and release queue.
+    const NativeCompressionStream = globalThis.CompressionStream;
+    if (typeof NativeCompressionStream === 'function') {
+        globalThis.CompressionStream = class extends NativeCompressionStream {
+            constructor(...args) {
+                super(...args);
+                if (!window.__hold || args[0] !== 'deflate') return;
+                const gate = new Promise((resume) => window.__held.push(resume));
+                const readable = this.readable.pipeThrough(new TransformStream({
+                    async transform(chunk, controller) { await gate; controller.enqueue(chunk); },
+                }));
+                Object.defineProperty(this, 'readable', { value: readable });
+            }
+        };
+    }
     window.__release = () => {
         window.__hold = false;
         const held = window.__held.splice(0);

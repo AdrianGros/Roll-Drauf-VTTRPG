@@ -1,0 +1,14 @@
+{
+  "Dreieck": {
+    "de": "Dreieck",
+    "en": "Triangle"
+  },
+  "Zufälliges Vieleck": {
+    "de": "Zufälliges Vieleck",
+    "en": "Random polygon"
+  },
+  "Kantenrauheit": {
+    "de": "Kantenrauheit",
+    "en": "Edge roughness"
+  }
+}

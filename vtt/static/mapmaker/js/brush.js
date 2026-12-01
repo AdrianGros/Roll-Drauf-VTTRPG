@@ -169,10 +169,123 @@ export function brushMaterial(settings) {
     return tile;
 }
 
+// FV12 E05: triangle, seeded random polygon and edge roughness. A contour is a star-shaped
+// unit outline (at most TIP_SAMPLES vertices) generated once per shape/roughness/seed and only
+// scaled to the dab radius; roughness moves samples inward, never beyond the base outline.
+export const TIP_SAMPLES = 32;
+export const PREVIEW_TIP_SEED = 0x5eed12;
+const POLYGON_VERTICES = 6;
+const ROUGH_DEPTH = 0.5;
+const CONTOUR_SHAPES = new Set(['triangle', 'polygon']);
+const OUTLINE_SHAPES = new Set(['round', 'square', 'diamond', 'triangle', 'polygon']);
+const contourCache = new Map();
+
+/** Edge roughness as the integer percentage 0–100 (anything else becomes 0). */
+export function tipRoughness(value) {
+    const amount = Math.round(Number(value) || 0);
+    return Math.max(0, Math.min(100, amount));
+}
+
+/** Seed of one stroke, derived from its first dab, so all engines of one gesture share it. */
+export function strokeSeed(x, y) {
+    let h = Math.imul(Math.round(x * 2) | 0, 0x27d4eb2d) ^ Math.imul(Math.round(y * 2) | 0, 0x165667b1);
+    h = Math.imul(h ^ (h >>> 15), 0x85ebca6b);
+    return (h ^ (h >>> 13)) >>> 0;
+}
+
+function baseOutline(kind, seed) {
+    const turn = Math.PI * 2;
+    if (kind === 'square') return [[1, 1], [-1, 1], [-1, -1], [1, -1]];
+    if (kind === 'diamond') return [[0, -1], [1, 0], [0, 1], [-1, 0]];
+    const ring = (count) => Array.from({ length: count }, (_, k) => {
+        const angle = -Math.PI / 2 + k * turn / count;
+        return [Math.cos(angle), Math.sin(angle)];
+    });
+    if (kind === 'triangle') return ring(3); // upward apex, circumradius = dab radius
+    if (kind === 'polygon') {
+        const rand = rng(seed), step = turn / POLYGON_VERTICES, phase = rand() * step;
+        const angles = [], radii = [];
+        for (let k = 0; k < POLYGON_VERTICES; k++) {
+            angles.push(-Math.PI / 2 + phase + k * step + (rand() - 0.5) * step * 0.5);
+            radii.push(0.55 + rand() * 0.45);
+        }
+        const top = Math.max(...radii);
+        return angles.map((angle, k) => [Math.cos(angle) * radii[k] / top, Math.sin(angle) * radii[k] / top]);
+    }
+    return ring(TIP_SAMPLES);
+}
+
+/** Frozen unit contour for one shape/roughness/seed (bounded cache, no per-dab jitter). */
+export function tipContour(shape, roughness = 0, seed = 0) {
+    const rough = tipRoughness(roughness);
+    const kind = OUTLINE_SHAPES.has(shape) ? shape : 'round';
+    const used = kind === 'polygon' || rough ? (Number(seed) >>> 0) : 0;
+    const key = `${kind}|${rough}|${used}`;
+    if (contourCache.has(key)) return contourCache.get(key);
+    let points = baseOutline(kind, used);
+    if (rough) {
+        const per = Math.max(1, Math.floor(TIP_SAMPLES / points.length)), samples = [];
+        points.forEach(([x, y], index) => {
+            const [nx, ny] = points[(index + 1) % points.length];
+            for (let k = 0; k < per; k++) samples.push([x + (nx - x) * k / per, y + (ny - y) * k / per]);
+        });
+        const rand = rng((used ^ 0x9e3779b9) >>> 0), depth = ROUGH_DEPTH * rough / 100;
+        points = samples.map(([x, y]) => { const f = 1 - depth * rand(); return [x * f, y * f]; });
+    }
+    const angles = [], ex = [], ey = [], den = [];
+    points.forEach(([ax, ay], index) => {
+        const [bx, by] = points[(index + 1) % points.length];
+        let angle = Math.atan2(ay, ax);
+        if (index) while (angle <= angles[index - 1]) angle += Math.PI * 2;
+        angles.push(angle); ex.push(bx - ax); ey.push(by - ay); den.push(ax * by - ay * bx);
+    });
+    const contour = Object.freeze({ key, points: Object.freeze(points.map((point) => Object.freeze(point))),
+        angles: Object.freeze(angles), ex: Object.freeze(ex), ey: Object.freeze(ey), den: Object.freeze(den) });
+    if (contourCache.size >= 16) contourCache.delete(contourCache.keys().next().value);
+    contourCache.set(key, contour);
+    return contour;
+}
+
+function contourTip(r, soft, shape, rough, seed) {
+    const outline = tipContour(shape, rough, seed);
+    const key = `contour|${r}|${soft}|${outline.key}`;
+    if (tipCache.has(key)) return tipCache.get(key);
+    const dim = Math.ceil(r * 2) + 2;
+    const tip = createCanvas(dim, dim);
+    const ctx = tip.getContext("2d");
+    const c = dim / 2;
+    const hardness = 1 - soft / 100;
+    const data = ctx.createImageData(dim, dim);
+    const { angles, ex, ey, den } = outline, last = den.length - 1, start = angles[0], turn = Math.PI * 2;
+    for (let y = 0; y < dim; y++) for (let x = 0; x < dim; x++) {
+        const px = (x + .5 - c) / r, py = (y + .5 - c) / r;
+        let distance = 0;
+        if (px || py) {
+            let theta = Math.atan2(py, px);
+            while (theta < start) theta += turn;
+            while (theta >= start + turn) theta -= turn;
+            let lo = 0, hi = last;
+            while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (angles[mid] <= theta) lo = mid; else hi = mid - 1; }
+            // Gauge of the star-shaped contour in this sector: 1 exactly on its edge.
+            distance = (px * ey[lo] - py * ex[lo]) / den[lo];
+        }
+        const alpha = distance >= 1 ? 0 : distance <= hardness ? 1 : (1 - distance) / Math.max(.001, 1 - hardness);
+        const i = (y * dim + x) * 4;
+        data.data[i] = data.data[i + 1] = data.data[i + 2] = 255; data.data[i + 3] = Math.round(255 * alpha);
+    }
+    ctx.putImageData(data, 0, 0);
+    if (tipCache.size > 64) tipCache.delete(tipCache.keys().next().value);
+    const entry = { canvas: tip, offset: c };
+    tipCache.set(key, entry);
+    return entry;
+}
+
 /** White alpha tip of the given radius; softness 0 = hard edge, 100 = fully feathered. */
-export function brushTip(radius, softness, shape = 'round') {
+export function brushTip(radius, softness, shape = 'round', roughness = 0, seed = 0) {
     const r = Math.max(0.5, Math.round(radius * 2) / 2);
     const soft = Math.round(softness);
+    const rough = tipRoughness(roughness);
+    if (rough || CONTOUR_SHAPES.has(shape)) return contourTip(r, soft, shape, rough, seed);
     const key = `${r}|${soft}|${shape}`;
     if (tipCache.has(key)) return tipCache.get(key);
     const dim = Math.ceil(r * 2) + 2;
@@ -253,6 +366,9 @@ export class StrokeEngine {
         baseCtx.drawImage(layer.canvas, 0, 0);
         this.mask.getContext("2d").clearRect(0, 0, this.w, this.h);
         const frozen = { ...settings, clip: false };
+        // Mask settings are frozen with the gesture; the seed comes from the first dab unless given.
+        frozen.roughness = tipRoughness(frozen.roughness);
+        frozen.tipSeed = Number.isFinite(settings.tipSeed) ? settings.tipSeed >>> 0 : null;
         if (!frozen.erase && !frozen.image) frozen.materialCanvas = brushMaterial(frozen);
         if (clip && !frozen.erase) {
             if (!this.clip) this.clip = createCanvas(this.w, this.h);
@@ -300,11 +416,15 @@ export class StrokeEngine {
     }
 
     dab(x, y, radius, alpha) {
-        const a = this.active;
-        let tip = brushTip(radius, a.settings.softness, a.settings.shape);
+        const a = this.active, s = a.settings;
+        if (s.tipSeed === null) s.tipSeed = strokeSeed(x, y);
+        // Roughness never applies to image tips; image masks keep their previous identity.
+        const imageTip = s.shape === 'image' || (s.image && !s.erase);
+        let tip = brushTip(radius, s.softness, s.shape, imageTip ? 0 : s.roughness, s.tipSeed);
         if (a.settings.image && !a.settings.erase) {
             const source = a.settings.image;
-            const key = `image|${source.id}|${radius}|${a.settings.softness}`;
+            const outline = CONTOUR_SHAPES.has(s.shape) ? `|${s.shape}|${s.shape === 'polygon' ? s.tipSeed : 0}` : '';
+            const key = `image|${source.id}|${radius}|${a.settings.softness}${outline}`;
             if (!tipCache.has(key)) {
                 const canvas = createCanvas(tip.canvas.width, tip.canvas.height), c = canvas.width / 2;
                 const ctx = canvas.getContext('2d'), scale = radius * 2 / Math.max(source.canvas.width, source.canvas.height);
