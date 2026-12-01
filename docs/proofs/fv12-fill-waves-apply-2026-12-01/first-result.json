@@ -1,0 +1,32 @@
+{
+  "executor": "actual Claude CLI, existing subscription, no API/extra usage/provider fallback",
+  "result": {
+    "subtype": "success",
+    "is_error": false,
+    "num_turns": 45
+  },
+  "bytes": 50057,
+  "lines": 664,
+  "sha256": "d0b397f8a560b7b0127effef02f548f4f76401ffb5cff718227884456eb31208",
+  "writes": [
+    {
+      "tool": "Write",
+      "file": "/home/admin/projects/roll-drauf-vtt-fv09-undo-20261130/docs/DADM_APPLY_FV12_FILL_WAVES_DRAFT_2026-12-01.md"
+    },
+    {
+      "tool": "Edit",
+      "file": "/home/admin/projects/roll-drauf-vtt-fv09-undo-20261130/docs/DADM_APPLY_FV12_FILL_WAVES_DRAFT_2026-12-01.md"
+    }
+  ],
+  "tools": [
+    "Edit",
+    "Glob",
+    "Grep",
+    "Read",
+    "Write"
+  ],
+  "image_reads": [],
+  "runtime_files_preserved": 406,
+  "runtime_mismatches": [],
+  "scope": "design draft only, not accepted or implemented; six coordinator findings require bounded rework"
+}

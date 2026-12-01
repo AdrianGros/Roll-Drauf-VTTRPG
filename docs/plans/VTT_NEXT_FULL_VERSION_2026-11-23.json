@@ -696,7 +696,7 @@
         "FV15 review retained existing inconsistencies: new headmaster NULL quota, campaign creation routes lacking quota enforcement, and differing active-vs-profile count filters. Triage before full release; request/review feature does not silently alter these contracts.",
         "T25 historical full failure had no traceback. Current ec7 first full captured entered.wait(20) false before delivery callback:434 PostgreSQL pass/12 known plus1 unapproved failure. External traced isolated case passes with entry3.8s/whole workers7.8s. Fresh unchanged default full is GREEN:1917unit+435PostgreSQL pass,55 approved known,3skip. Read-only disposable-test-DB wait sampling used; no source/assertion/deadline/known-list change. Cause unconfirmed; green recheck is not a T25 fix.",
         "InitialFV05 worker20sstartup timeout remains untraced;later finalmodern20passed inone299.86s run. No timeout or assertion change.",
-        "FV12 raster dependency actualnewFirefoxdocument test rejects prior native encoder with101949changedchannels/max128;newcandidate14featurecases allpass across first+targetedretry. Twoexistingasyncsave tests now use a codec-aware pause adapter, all functions/assertions byte-identical;newencoder2pass,oldnativecontrol2pass. Finalmodernfull/live pending;no tolerance/deadline/knownlist changes."
+        "FV12 raster dependency actualnewFirefoxdocument test rejects prior native encoder with101949changedchannels/max128;newcandidate14featurecases allpass across first+targetedretry. Twoexistingasyncsave tests now use a codec-aware pause adapter, all functions/assertions byte-identical;newencoder2pass,oldnativecontrol2pass. Finalmodernfull/live completed under4f930b416; this remains a historical source/adapter observation. No tolerance/deadline/knownlist changes."
       ],
       "timing_discovery": "docs/DADM_DISCOVER_FV18_INTERACTION_TIMING_2026-11-24.md",
       "timing_discovery_review": "docs/proofs/fv18-interaction-timing-2026-11-24/discovery.json",
@@ -741,8 +741,7 @@
         "packets": [
           "FV12"
         ],
-        "note": "",
-        "notes": "Triangle/polygon/roughness delivered4f930b416; fill/waves remain open"
+        "note": "Triangle/polygon/roughness delivered4f930b416; fill/waves remain open"
       },
       "E06": {
         "status": "open",
@@ -1263,7 +1262,7 @@
     "A new billing system or automatic quota increases"
   ],
   "artifacts_retention": "permanent repository planning artifacts",
-  "next_step": "Hand actualClaude bounded fill/waves Apply after completed tips/PNG release. Codex reruns corrected S1test selectors and continues coherent sheet consumers; verify/fix R0native recovery retention and remaining approval enforcement/API/UI. Pending snap/publication-surface decisions affect only dependent scope.",
+  "next_step": "Verify F1 fill source candidate; integrate/verify R0 recovery onto delivered4f exact-PNG baseline; complete S1sheet gate and coherent S2-S4 consumers. Continue approvals and other retained packets. No whole-packet closure from candidate tests.",
   "current_delivery": {
     "source": "4f930b41630538657a98b2670f532cbe4e7ffc65",
     "image": "sha256:01e39729bb39612d0de5664815fe60ee50f77dc47b78f65da166c38108adc3c6",
@@ -1440,7 +1439,7 @@
   },
   "independent_claude_current": {
     "actor": "Actual ClaudeCode existing subscription,file tools only;no API/overage/provider fallback",
-    "status": "Prior R0 job hit subscription cap73turns/is_errortrue; reset12:50Europe/Berlin passed. New fill/waves design-only handoff prepared, not yet launched; Codex owns source integration/tests/live. Existing subscription only; no API/extra usage/provider fallback.",
+    "status": "Actual Claude F1pixel design-only review active, one named MD/source-tests read-only; implementation returned success91reportedturns. First strict Chromium engine gate RGBdev2>1 red; no weakened tolerance.",
     "worktrees": [
       "/home/admin/projects/roll-drauf-vtt-fv01-sheet-language-20261130",
       "/home/admin/projects/roll-drauf-vtt-fv09-undo-20261130",
@@ -1463,19 +1462,17 @@
       "FV09optionalpropertyUndo source df807a4bf",
       "FV12tips/FV18exactPNGsource4f930b416"
     ],
-    "current_tests": "Tips/PNGdelivered4f930b416;2352fullpass55known and modern16browserpass,2normalDMPlayerlivejourneys+cleanup. Schema/collector quick1335pass37known. S1test-selector-only recheck and R0native recovery/UI tests pending.",
-    "not_returned": [
-      "R0 implementation incomplete: no held-draft browser module or Deploy handoff from Claude; Codex wrote native/UI recovery tests, not run yet",
-      "FV12 fill/waves Apply: earlier cap0writes; no draft returned"
-    ],
+    "current_tests": "R0 recovery36browserPASS, capability2browserPASS,108serverPASS,10assignedbaseNodevalidator same; current4f C2fullbaseline20PASSbeforeintegration. S1fivecasesPASSthenFirefoxnative-openpreconditionfailed;2samplebaselinecomparison alsofails1/2delivered, candidate2/2pass;18gate not green. F1enginegate running with approved+/-1oracle. First fill gate1failed57.02s atapprovedRGBtolerance; remainingbrowsercases unrun. S1complete18plain gate nowrunning unchanged afterbaseline classification.",
+    "not_returned": [],
     "outcomes": "docs/proofs/claude-full-version-2026-11-30/current-outcomes.json"
   },
   "shared_map_format": {
     "draft": "docs/DADM_APPLY_MAP_FORMAT_FV05_FV09_FV10_DRAFT_2026-11-30.md",
     "actual_claude": "success/is_errorfalse44turns; one named document only",
     "review": "docs/DADM_APPLY_MAP_FORMAT_COORDINATOR_REVIEW_2026-12-01.md",
-    "status": "R0 isolated partial candidate, not integrated/deployed. ActualClaude hit subscription cap; Codex server messages now match accepted M1/M2/M3,108servercases pass with10C1legacyvalues/bytesunchanged. Recovery native/UI cases written but unrun; exact-record protection/discard/export review gaps remain; C2/quick/full/coherent live pending. Future token slices retain geometry/shaping rework.",
+    "status": "Isolated R0:108server/36recoverybrowser/2capabilitybrowserPASS,10Nodelegacyvalidator same. Currentdelivered4f C2control20PASS; postintegrationC2/quick/full/live pending. Truthful protected refusal for uncomparable malformed rawentries follows accepted conservative boundary. Futuregeometry/shaping/token-cache work remains.",
     "r0_acceptance": "docs/DADM_APPLY_MAP_FORMAT_R0_ACCEPTANCE_2026-12-01.md",
     "r0_baseline": "docs/proofs/map-format-r0-2026-12-01/baseline-capture.json"
-  }
+  },
+  "status_rundown": "docs/DADM_MONITOR_FULL_VERSION_STATUS_2026-12-01.md"
 }

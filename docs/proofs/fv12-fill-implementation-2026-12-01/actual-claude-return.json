@@ -1,0 +1,27 @@
+{
+  "type": "result",
+  "subtype": "success",
+  "is_error": false,
+  "num_turns": 91,
+  "tools": {
+    "Read": 31,
+    "Glob": 5,
+    "Grep": 17,
+    "Write": 4,
+    "Edit": 33
+  },
+  "writes": [
+    "/home/admin/projects/roll-drauf-vtt-fv09-undo-20261130/docs/DADM_DEPLOY_FV12_FILL_2026-12-01.md",
+    "/home/admin/projects/roll-drauf-vtt-fv09-undo-20261130/tests/test_fv12_fill_browser.py",
+    "/home/admin/projects/roll-drauf-vtt-fv09-undo-20261130/tools/i18n/tasks/fv12-fill.json",
+    "/home/admin/projects/roll-drauf-vtt-fv09-undo-20261130/vtt/static/mapmaker/index.html",
+    "/home/admin/projects/roll-drauf-vtt-fv09-undo-20261130/vtt/static/mapmaker/js/app.js",
+    "/home/admin/projects/roll-drauf-vtt-fv09-undo-20261130/vtt/static/mapmaker/js/fill.js",
+    "/home/admin/projects/roll-drauf-vtt-fv09-undo-20261130/vtt/static/mapmaker/js/tools.js",
+    "/home/admin/projects/roll-drauf-vtt-fv09-undo-20261130/vtt/static/mapmaker/js/ui.js",
+    "/home/admin/projects/roll-drauf-vtt-fv09-undo-20261130/vtt/static/mapmaker/mapmaker.css"
+  ],
+  "image_reads": [],
+  "archive": "/srv/migration/2026-12-01/fv12-fill-first-source-candidate/",
+  "status": "Source-only actual Claude candidate; root restored approved RGB +/-1, fixed port cleanup and2lint findings; first engine gate pending"
+}

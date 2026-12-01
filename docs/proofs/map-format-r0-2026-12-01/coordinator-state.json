@@ -1,9 +1,14 @@
 {
-  "status": "isolated partialR0source,not integrated/deployed",
+  "status": "Isolated R0 source candidate, not integrated/deployed",
   "actualClaude": "subscriptioncap73turns/12ownedpaths,is_errortrue;no paidfallback",
   "root_correction": "newM1M2M3messagesmatchaccepteddesign;actual2M2casesfailbefore,passafter;3functionlintrefactor,B905fixed;existingnormalizerC901countunchanged;lint3green",
   "server": "108passed37.885s=57newR0cases+21unchangedreviewmap+30unchangedlibrary;10legacyC1valuesandencodedbytesunchanged",
-  "remaining": "native/UI tests written by Codex unrun; C2baseline,localegeneration,quick/full/live pending. Review findings: held-slot discard can clear unrelated ordinary-record protection; uncomparable malformed record discard/recovery path incomplete; array extra-property export needs refusal.",
-  "browser_hold": "primary full finishedGREEN; retain browser hold during live tips/PNG QA",
-  "root_storage_corrections": "pureNode __proto__ regression fails before/passes after Object.create(null). Hold exactEqual-null now protects ordinary record instead of permitting autosave; native before/after control pending."
+  "remaining": "Genuine two-tab UI/transient-read failure/versionchange evidence, integration onto delivered4f preserving exact PNG, final C2/quick/full/live and rollout/static-cache notes.",
+  "browser_hold": "Capability2browserPASS after recovery36PASS.",
+  "root_storage_corrections": "Native before6red/aftergreen pending-hold/generation/CAS retry protection; __proto__/non-JSON exports preserved; exactEqual-null protected. Truthful refusal to delete uncomparable entries per acceptedR0; no invented stable-wrapper protocol.",
+  "storage_sha256": "06f5df84fafa25a9d31801944bb51f8f547360d00a521538503d423df2a9a45c",
+  "fast_logic_control": "3 archived-before cases red,3 current cases green using real methods/in-memory transaction adapter; native IndexedDB/UI acceptance still pending",
+  "browser_final": "36PASS606.844s,0errors,source unchanged;32native/UI prior contract cases plus4truthful-comparability cases.",
+  "capability_browser": "2PASS26.98s, shared fixtures both real client engines; unchanged source.",
+  "C2": "10Nodevalidator cases accepted by old assignedbase and R0,0differences. Current4f full-browser baseline20PASS(exact UTF8/PNG/pixels); frozen shared clock input; not post-R0 integration proof. First unfrozen-clock harness red retained as invalid baseline, modified timestamp naturally differed."
 }

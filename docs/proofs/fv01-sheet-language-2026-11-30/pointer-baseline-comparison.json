@@ -1,0 +1,53 @@
+{
+  "status": "diagnostic complete",
+  "results": [
+    {
+      "variant": "delivered",
+      "exit_code": 1,
+      "source_unchanged": true,
+      "source_hashes": {
+        "vtt/templates/character-sheet.html": "b1bb7464587dc854d894b81295c7488df8b9f9db11166e1206125274a960f399",
+        "vtt/static/js/sheet-feedback.js": "e8bea16b99f67b1005ab98dc5b30bb690766ce1c85fc21903b9ad576c6949ad8",
+        "vtt/static/js/display-preferences.js": "2b181736932768b5dac7fda434b090d2017b69020e4673899c10852051fef7d4",
+        "vtt/static/js/auth.js": "61395e5ef3cec58cedc88d7c76124d3ee27de7c95c97663a21fa6bd22ced3e82"
+      },
+      "scope": "2Firefox first-pointer-click diagnostic samples, exact same UI recipe/5s positive open check, no observers/response/continuation changes; not a language acceptance gate",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "1",
+          "skipped": "0",
+          "tests": "2",
+          "time": "126.029",
+          "timestamp": "2026-12-01T13:40:41.103778+00:00",
+          "hostname": "vmd208406"
+        }
+      ]
+    },
+    {
+      "variant": "candidate",
+      "exit_code": 0,
+      "source_unchanged": true,
+      "source_hashes": {
+        "vtt/templates/character-sheet.html": "d33bc26a75e505e37c699b302204325e3eebebfb9f373a64f67f3fd9ef30d482",
+        "vtt/static/js/sheet-feedback.js": "23581f48a348a98d2d5dabf5bdf9c17b4dfa7da13e4a4b280b7f5ea93c3ee32b",
+        "vtt/static/js/display-preferences.js": "951463238315605725369ce35c65b15532d632ba3f274a8d29bca7163c81bfe9",
+        "vtt/static/js/auth.js": "338ed16333ee1ca0e1eb8549519dd4627d5377c0c06a1bde9322be4af1ec9d68"
+      },
+      "scope": "2Firefox first-pointer-click diagnostic samples, exact same UI recipe/5s positive open check, no observers/response/continuation changes; not a language acceptance gate",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "0",
+          "tests": "2",
+          "time": "128.727",
+          "timestamp": "2026-12-01T13:42:53.247846+00:00",
+          "hostname": "vmd208406"
+        }
+      ]
+    }
+  ]
+}

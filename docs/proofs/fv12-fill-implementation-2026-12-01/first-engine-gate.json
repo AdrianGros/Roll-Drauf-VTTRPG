@@ -1,0 +1,26 @@
+{
+  "exit_code": 1,
+  "source_unchanged": true,
+  "source_hashes": {
+    "tests/test_fv12_fill_browser.py": "3fd6ad4efa7725caae942560b0f1b8417722f1bc91b7a7b2e852472be41c69f2",
+    "vtt/static/mapmaker/js/fill.js": "f53330adc48b8b49a647eface4f61036e853d788a70bc45331f5a20c823635d7",
+    "vtt/static/mapmaker/js/app.js": "1acada54117969351ba5179d397428235bcaeca1014c5fd70086b1f4d404aeb1",
+    "vtt/static/mapmaker/js/tools.js": "4432f7c3e4b3337121e1a2ccd85b05589ef3ca064cb2b7391dfa25a60103c8d8",
+    "vtt/static/mapmaker/js/ui.js": "cebf5d9426fb4fb438f0cc00dad1d25ee8896ae3585615352a3ce6fb7a693ac5",
+    "vtt/static/mapmaker/index.html": "1bc7e6d392590f582280e9b3a7122d141b0d45250c7e3bbec2e52671811f9921",
+    "vtt/static/mapmaker/mapmaker.css": "85b972ff30cfb80fea9d717fbece33bd7e06d25eb3814f6519f55a11cc377c87"
+  },
+  "scope": "F1 first engine pixel/reference gate across2browsers; approved RGB/alpha \u00b11, unshipped actual Claude candidate after root port cleanup/lint fixes; passive report capture, no final acceptance claim",
+  "suites": [
+    {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "1",
+      "skipped": "0",
+      "tests": "1",
+      "time": "56.822",
+      "timestamp": "2026-12-01T13:47:56.114544+00:00",
+      "hostname": "vmd208406"
+    }
+  ]
+}

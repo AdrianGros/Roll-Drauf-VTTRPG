@@ -19,3 +19,15 @@ Only the new tests/test_sheet_core_rules_locale_browser.py is owned by this corr
 existing test, product source, expected label/state/value, assertion count, timeout, skip or
 known-failure entry changes. No app capability is claimed fixed. Rerun all18 plain cases after
 the current primary brush/PNG browser gate; retain any new failures for separate diagnosis.
+
+
+Follow-up: the data-dashboard-route correction alone still targeted a collapsed Characters
+link. The clean first-failure trace is empty innerText versus expected Charaktere. Existing
+vtt-main-nav.js134–161 renders the Play/Characters details/summary and a[href=/characters]
+child. The new test now opens that normal visible group, verifies the SAME Characters
+label in the site language, and closes it. No expected label/value/deadline or assertion
+count changes. Archive `/srv/migration/2026-12-01/fv01-sheet-core-test-menu-addon/` captures
+before38b42446/after9e43c6b8 and56assertions. The initial corrected run was interrupted in
+fixture setup, causing a pytest cleanup error and incomplete summary; the clean diagnostic
+supplies the actual assertion. All18cases are now rerunning without interruption; current
+failures remain untriaged until the complete report. No sheet/runtime fix is claimed.

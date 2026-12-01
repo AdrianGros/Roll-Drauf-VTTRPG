@@ -1,0 +1,235 @@
+{
+  "status": "pass",
+  "control_source": "4f930b41630538657a98b2670f532cbe4e7ffc65",
+  "control_sha256": "9d1b01fe18e8919a909c9f06b3849b87c9bc7badaccb4c88a59efff2b7876f58",
+  "after_sha256": "9d1b01fe18e8919a909c9f06b3849b87c9bc7badaccb4c88a59efff2b7876f58",
+  "scope": "current-delivered4f client control via local-only module route vs actual primary document.js;10same legacy fixtures per browser, exact v1serialized UTF8/PNG values and full materialized raster RGBA; no production response override",
+  "engines": [
+    {
+      "engine": "chromium",
+      "status": "pass",
+      "cases": [
+        {
+          "id": "legacy-minimal",
+          "same_file": true,
+          "same_pixels": true,
+          "file_before_sha256": "066378717214950eeaa59ef6e27e343c31335e2f979a87616ddd7961b5a80912",
+          "file_after_sha256": "066378717214950eeaa59ef6e27e343c31335e2f979a87616ddd7961b5a80912",
+          "file_bytes": 688,
+          "raster": [],
+          "input_unchanged": true
+        },
+        {
+          "id": "legacy-empty-assets",
+          "same_file": true,
+          "same_pixels": true,
+          "file_before_sha256": "066378717214950eeaa59ef6e27e343c31335e2f979a87616ddd7961b5a80912",
+          "file_after_sha256": "066378717214950eeaa59ef6e27e343c31335e2f979a87616ddd7961b5a80912",
+          "file_bytes": 688,
+          "raster": [],
+          "input_unchanged": true
+        },
+        {
+          "id": "legacy-library-mixed",
+          "same_file": true,
+          "same_pixels": true,
+          "file_before_sha256": "5243e43b19fe75351a6f075f5336539f558951679a646b23cfd66ab3b0ecfb0c",
+          "file_after_sha256": "5243e43b19fe75351a6f075f5336539f558951679a646b23cfd66ab3b0ecfb0c",
+          "file_bytes": 2185,
+          "raster": [
+            {
+              "id": "r",
+              "bytes": 262144,
+              "sha256": "9cf040c3aa219f9a5fadacb3b1e03f94711656c811c0122b6963fcfbe996d06f"
+            }
+          ],
+          "input_unchanged": true
+        },
+        {
+          "id": "legacy-own-image-all-uses",
+          "same_file": true,
+          "same_pixels": true,
+          "file_before_sha256": "2f8c4c7e25eb0e25707ff04ea0007a536ee545f1925f84f609c432ac062ec9b7",
+          "file_after_sha256": "2f8c4c7e25eb0e25707ff04ea0007a536ee545f1925f84f609c432ac062ec9b7",
+          "file_bytes": 1544,
+          "raster": [],
+          "input_unchanged": true
+        },
+        {
+          "id": "legacy-named-path-font-false",
+          "same_file": true,
+          "same_pixels": true,
+          "file_before_sha256": "cba23ca58d96b1507f2b78df7ce48c128e662f34ce9a15c30537d4b8fd4e4ec3",
+          "file_after_sha256": "cba23ca58d96b1507f2b78df7ce48c128e662f34ce9a15c30537d4b8fd4e4ec3",
+          "file_bytes": 762,
+          "raster": [],
+          "input_unchanged": true
+        },
+        {
+          "id": "legacy-named-path-font-true",
+          "same_file": true,
+          "same_pixels": true,
+          "file_before_sha256": "a6b25b9dccec13e0472daca93064ee2d3fe81509d98c85d30db4b54f175e8557",
+          "file_after_sha256": "a6b25b9dccec13e0472daca93064ee2d3fe81509d98c85d30db4b54f175e8557",
+          "file_bytes": 761,
+          "raster": [],
+          "input_unchanged": true
+        },
+        {
+          "id": "legacy-grid-8",
+          "same_file": true,
+          "same_pixels": true,
+          "file_before_sha256": "210e5896712e7eb4e1237aadf19608e881fc8660a0b3d31a7a98e0955f3ded4d",
+          "file_after_sha256": "210e5896712e7eb4e1237aadf19608e881fc8660a0b3d31a7a98e0955f3ded4d",
+          "file_bytes": 1244,
+          "raster": [],
+          "input_unchanged": true
+        },
+        {
+          "id": "legacy-grid-256",
+          "same_file": true,
+          "same_pixels": true,
+          "file_before_sha256": "5480692b62f6b33bb64ecc5eccfae3170988bb251e79537800d5390483fcb9ad",
+          "file_after_sha256": "5480692b62f6b33bb64ecc5eccfae3170988bb251e79537800d5390483fcb9ad",
+          "file_bytes": 1246,
+          "raster": [],
+          "input_unchanged": true
+        },
+        {
+          "id": "legacy-unknown-key-drop",
+          "same_file": true,
+          "same_pixels": true,
+          "file_before_sha256": "066378717214950eeaa59ef6e27e343c31335e2f979a87616ddd7961b5a80912",
+          "file_after_sha256": "066378717214950eeaa59ef6e27e343c31335e2f979a87616ddd7961b5a80912",
+          "file_bytes": 688,
+          "raster": [],
+          "input_unchanged": true
+        },
+        {
+          "id": "legacy-metadata-normalization",
+          "same_file": true,
+          "same_pixels": true,
+          "file_before_sha256": "9c3711832677a5701808781f9c7876ee367e1d61ea548990e615554fac372246",
+          "file_after_sha256": "9c3711832677a5701808781f9c7876ee367e1d61ea548990e615554fac372246",
+          "file_bytes": 1348,
+          "raster": [],
+          "input_unchanged": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "engine": "firefox",
+      "status": "pass",
+      "cases": [
+        {
+          "id": "legacy-minimal",
+          "same_file": true,
+          "same_pixels": true,
+          "file_before_sha256": "066378717214950eeaa59ef6e27e343c31335e2f979a87616ddd7961b5a80912",
+          "file_after_sha256": "066378717214950eeaa59ef6e27e343c31335e2f979a87616ddd7961b5a80912",
+          "file_bytes": 688,
+          "raster": [],
+          "input_unchanged": true
+        },
+        {
+          "id": "legacy-empty-assets",
+          "same_file": true,
+          "same_pixels": true,
+          "file_before_sha256": "066378717214950eeaa59ef6e27e343c31335e2f979a87616ddd7961b5a80912",
+          "file_after_sha256": "066378717214950eeaa59ef6e27e343c31335e2f979a87616ddd7961b5a80912",
+          "file_bytes": 688,
+          "raster": [],
+          "input_unchanged": true
+        },
+        {
+          "id": "legacy-library-mixed",
+          "same_file": true,
+          "same_pixels": true,
+          "file_before_sha256": "409664dbe1fedb31a65f9643cab6825e2a41a5cc079f55af5abc33545a4d8327",
+          "file_after_sha256": "409664dbe1fedb31a65f9643cab6825e2a41a5cc079f55af5abc33545a4d8327",
+          "file_bytes": 3321,
+          "raster": [
+            {
+              "id": "r",
+              "bytes": 262144,
+              "sha256": "9cf040c3aa219f9a5fadacb3b1e03f94711656c811c0122b6963fcfbe996d06f"
+            }
+          ],
+          "input_unchanged": true
+        },
+        {
+          "id": "legacy-own-image-all-uses",
+          "same_file": true,
+          "same_pixels": true,
+          "file_before_sha256": "2f8c4c7e25eb0e25707ff04ea0007a536ee545f1925f84f609c432ac062ec9b7",
+          "file_after_sha256": "2f8c4c7e25eb0e25707ff04ea0007a536ee545f1925f84f609c432ac062ec9b7",
+          "file_bytes": 1544,
+          "raster": [],
+          "input_unchanged": true
+        },
+        {
+          "id": "legacy-named-path-font-false",
+          "same_file": true,
+          "same_pixels": true,
+          "file_before_sha256": "cba23ca58d96b1507f2b78df7ce48c128e662f34ce9a15c30537d4b8fd4e4ec3",
+          "file_after_sha256": "cba23ca58d96b1507f2b78df7ce48c128e662f34ce9a15c30537d4b8fd4e4ec3",
+          "file_bytes": 762,
+          "raster": [],
+          "input_unchanged": true
+        },
+        {
+          "id": "legacy-named-path-font-true",
+          "same_file": true,
+          "same_pixels": true,
+          "file_before_sha256": "a6b25b9dccec13e0472daca93064ee2d3fe81509d98c85d30db4b54f175e8557",
+          "file_after_sha256": "a6b25b9dccec13e0472daca93064ee2d3fe81509d98c85d30db4b54f175e8557",
+          "file_bytes": 761,
+          "raster": [],
+          "input_unchanged": true
+        },
+        {
+          "id": "legacy-grid-8",
+          "same_file": true,
+          "same_pixels": true,
+          "file_before_sha256": "210e5896712e7eb4e1237aadf19608e881fc8660a0b3d31a7a98e0955f3ded4d",
+          "file_after_sha256": "210e5896712e7eb4e1237aadf19608e881fc8660a0b3d31a7a98e0955f3ded4d",
+          "file_bytes": 1244,
+          "raster": [],
+          "input_unchanged": true
+        },
+        {
+          "id": "legacy-grid-256",
+          "same_file": true,
+          "same_pixels": true,
+          "file_before_sha256": "5480692b62f6b33bb64ecc5eccfae3170988bb251e79537800d5390483fcb9ad",
+          "file_after_sha256": "5480692b62f6b33bb64ecc5eccfae3170988bb251e79537800d5390483fcb9ad",
+          "file_bytes": 1246,
+          "raster": [],
+          "input_unchanged": true
+        },
+        {
+          "id": "legacy-unknown-key-drop",
+          "same_file": true,
+          "same_pixels": true,
+          "file_before_sha256": "066378717214950eeaa59ef6e27e343c31335e2f979a87616ddd7961b5a80912",
+          "file_after_sha256": "066378717214950eeaa59ef6e27e343c31335e2f979a87616ddd7961b5a80912",
+          "file_bytes": 688,
+          "raster": [],
+          "input_unchanged": true
+        },
+        {
+          "id": "legacy-metadata-normalization",
+          "same_file": true,
+          "same_pixels": true,
+          "file_before_sha256": "9c3711832677a5701808781f9c7876ee367e1d61ea548990e615554fac372246",
+          "file_after_sha256": "9c3711832677a5701808781f9c7876ee367e1d61ea548990e615554fac372246",
+          "file_bytes": 1348,
+          "raster": [],
+          "input_unchanged": true
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

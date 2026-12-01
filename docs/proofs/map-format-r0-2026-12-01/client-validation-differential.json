@@ -1,0 +1,136 @@
+{
+  "status": "pass",
+  "scope": "Partial C2: actual archived pre-R0/current client validator, normalized typed values/key order/PNG byte leaves, real referenced asset dimensions, no input mutation. No browser materialize/serialize/encoded-file/pixel proof claimed.",
+  "base": "fdf1d37ea",
+  "module_sha256": {
+    "before": "eda7e8a7b278394a75632bed385708b1f91461fe2da6459108778d4aac1406d5",
+    "after": "925d6f75239e6f583c434e84de0438eb5c4e86b1f1fe8b55117aff4bdde0a5e0"
+  },
+  "cases": [
+    {
+      "id": "legacy-minimal",
+      "before": {
+        "accepted": true,
+        "sha256": "de09bda46c42f24baefdc0f42dd6f7dd4c671becab3b126f0f27215448dc77e8"
+      },
+      "after": {
+        "accepted": true,
+        "sha256": "de09bda46c42f24baefdc0f42dd6f7dd4c671becab3b126f0f27215448dc77e8"
+      },
+      "identical": true
+    },
+    {
+      "id": "legacy-empty-assets",
+      "before": {
+        "accepted": true,
+        "sha256": "de09bda46c42f24baefdc0f42dd6f7dd4c671becab3b126f0f27215448dc77e8"
+      },
+      "after": {
+        "accepted": true,
+        "sha256": "de09bda46c42f24baefdc0f42dd6f7dd4c671becab3b126f0f27215448dc77e8"
+      },
+      "identical": true
+    },
+    {
+      "id": "legacy-library-mixed",
+      "before": {
+        "accepted": true,
+        "sha256": "1d36278de2fd5d9c65b0c3e64af86f870498cc9fab3a36d67bcac67b87ac59f4"
+      },
+      "after": {
+        "accepted": true,
+        "sha256": "1d36278de2fd5d9c65b0c3e64af86f870498cc9fab3a36d67bcac67b87ac59f4"
+      },
+      "identical": true
+    },
+    {
+      "id": "legacy-own-image-all-uses",
+      "before": {
+        "accepted": true,
+        "sha256": "939c58710000fd622cc425e535843cafd47569dab110aa57fdbf4208d7e36410"
+      },
+      "after": {
+        "accepted": true,
+        "sha256": "939c58710000fd622cc425e535843cafd47569dab110aa57fdbf4208d7e36410"
+      },
+      "identical": true
+    },
+    {
+      "id": "legacy-named-path-font-false",
+      "before": {
+        "accepted": true,
+        "sha256": "d1beffb7264eaa16e3d0d56209d9173e8a0439d3d79b24411632d0286a4af5f7"
+      },
+      "after": {
+        "accepted": true,
+        "sha256": "d1beffb7264eaa16e3d0d56209d9173e8a0439d3d79b24411632d0286a4af5f7"
+      },
+      "identical": true
+    },
+    {
+      "id": "legacy-named-path-font-true",
+      "before": {
+        "accepted": true,
+        "sha256": "5b5525ef808c011b8cb7cd06f485e482ce018eda46f45180ba784a61791eee5c"
+      },
+      "after": {
+        "accepted": true,
+        "sha256": "5b5525ef808c011b8cb7cd06f485e482ce018eda46f45180ba784a61791eee5c"
+      },
+      "identical": true
+    },
+    {
+      "id": "legacy-grid-8",
+      "before": {
+        "accepted": true,
+        "sha256": "417b6c30e3b4655943ea1b3d74565cce7518e3a35726a7d91132ee1d6ec09a56"
+      },
+      "after": {
+        "accepted": true,
+        "sha256": "417b6c30e3b4655943ea1b3d74565cce7518e3a35726a7d91132ee1d6ec09a56"
+      },
+      "identical": true
+    },
+    {
+      "id": "legacy-grid-256",
+      "before": {
+        "accepted": true,
+        "sha256": "45f1f6e84f583fad94808b866464e3c2af899a2166911d667a1d9445f1ee3a85"
+      },
+      "after": {
+        "accepted": true,
+        "sha256": "45f1f6e84f583fad94808b866464e3c2af899a2166911d667a1d9445f1ee3a85"
+      },
+      "identical": true
+    },
+    {
+      "id": "legacy-unknown-key-drop",
+      "before": {
+        "accepted": true,
+        "sha256": "de09bda46c42f24baefdc0f42dd6f7dd4c671becab3b126f0f27215448dc77e8"
+      },
+      "after": {
+        "accepted": true,
+        "sha256": "de09bda46c42f24baefdc0f42dd6f7dd4c671becab3b126f0f27215448dc77e8"
+      },
+      "identical": true
+    },
+    {
+      "id": "legacy-metadata-normalization",
+      "before": {
+        "accepted": true,
+        "sha256": "8bc67edcc1de43e792ef2b4fc0efaf8eedcb4d3543901d2f290c8f8dc97faf2e"
+      },
+      "after": {
+        "accepted": true,
+        "sha256": "8bc67edcc1de43e792ef2b4fc0efaf8eedcb4d3543901d2f290c8f8dc97faf2e"
+      },
+      "identical": true
+    }
+  ],
+  "dependency_sha256": {
+    "vtt/static/mapmaker/js/sha256.js": "6f3b61b854879e951af8053a4982b481e6cbade66c1e41ab67ab2518c9869b04"
+  },
+  "archived_document_source_verified": true,
+  "initial_probe": "invalid harness expected version on internal model; actual model omits header until serialize. Retained separately, not a validation rejection/acceptance proof."
+}

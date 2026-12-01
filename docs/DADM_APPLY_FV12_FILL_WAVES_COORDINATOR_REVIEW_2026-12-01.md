@@ -1,0 +1,23 @@
+# FV12 fill/waves draft: coordinator review and bounded rework
+
+Status: first actualClaude draft45turnsuccess,664lines/50057bytes; design only, not accepted for implementation. Only its assigned document was written; all406shipped source/rule hashes in the worker still match the delivered tips/PNG source. No image reads, commands, tests or runtime changes by Claude. Existing subscription only.
+
+Retain two independent slices, strict selected visible raster target, closed-component/edge refusal default, one Undo with unchanged64MiB/60step limits and preserved history on refusal, actual coast-aligned waves, old absent-field appearance, and future R0/stale-reader/client-server dependencies. F2 gap/edge enhancements are optional proposals outside required F1, not new full-version obligations or owner permission gates.
+
+Six medium findings require design rework before acceptance:
+
+1. F1 memory accounting: the retained alpha needed for a(q)>=a(p) is not represented in the state/stack table after RGBA is dropped. Define exact array encodings/lifetimes and include every alpha/state/depth/queue buffer. Current StrokeEngine.begin also lazily allocates a full-size clip canvas when clipping (brush.js373–385), an additional64MiB at4096². Count it explicitly even if reused. Separate new/transient allocations from existing canvases; do not claim20.3MiB without a complete representation. An accepted rectangle is area-bounded, not necessarily ≤2896 in each dimension; justify touched-tile bounds for arbitrary aspect/alignment. No project/history cap increase.
+
+2. F1 atomic commit: compose currently precedes engine.end snapshots. end clears active before either getImageData allocation (brush.js495–504); an allocation/readback error after mutation can leave changed pixels without Undo, and cancel cannot then restore. Define allocation/rollback/cleanup order that preserves exact pixels/history/generation on deterministic injected snapshot/composite failures. Recompute peak memory if retaining before earlier; avoid duplicate before/after buffers. A bounded compatible helper/interface addition is allowed if required, with existing stroke/E05 behavior unchanged. Numerical canFit alone does not guarantee allocation success.
+
+3. F1 stale/cancel ownership: layer.rev and active membership alone do not fence other document/clip/structural changes while yielding. Capture the document generation and the exact fill-job/engine-active identity. Revalidate at commit; an older completion/finally must never clear a newer fill/stroke after cancel. Add cancellation-then-new-stroke and intervening clip/layer/property mutation acceptance. Pan/zoom remains available.
+
+4. W1 save fidelity: dropping all wave keys whenever waves is false loses previously configured count/spacing/colour after save/reload. Preserve explicit configured keys while off. Their presence requires the future capability even when invisible; old documents with all four keys absent remain byte-equivalent v1. Undo/removal of all explicit wave keys may return to v1 only when no other feature requires v2. Avoid materializing defaults into untouched old maps. Update validators/writer/fixtures together.
+
+5. W1 capability detection: R0 has no shipped generic nested-field mechanism or stable CAPABILITIES API. W1 must explicitly own bounded client/server detection of the four real raster effects keys and their strict values; a registry row alone is not proof of detection. Retain the empty R0 registry and first-token fence dependency, and keep source-backed facts separate from future contracts. Reject Python boolean-as-integer count/spacing values too.
+
+6. W1 scratch cleanup: snapshot.js135–137 only zeroes renderer.composite/sea/paper and layer canvases. A new renderer wave scratch canvas is not covered. Define its explicit lifecycle/cleanup on snapshot success/failure/stale paths and live document replacement; extend the bounded file list as needed. Do not claim existing cleanup releases a new property automatically. Include repeated/stale/failed thumbnail/export cleanup acceptance.
+
+Keep accepted exact64MiB+512history arithmetic, bounded EDT extent<64, actual render consumer inventory and measured performance gates. Alpha-climb semantics need a deterministic representation/queue order; any visual claims beyond the defined monotone graph should be qualified, particularly translucent plateaus and very soft outlines. Do not claim the unmeasured EDT can meet8ms per live frame.
+
+Rework only the named draft. Codex will review it before source implementation; root sheet/recovery work continues independently. No architecture approval question, new dependency, permissions/schema/publication/artwork change is introduced.

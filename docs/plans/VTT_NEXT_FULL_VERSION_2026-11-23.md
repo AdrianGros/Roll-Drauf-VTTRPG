@@ -34,6 +34,8 @@ FV02 [creator view clarity is delivered](../DADM_DEPLOY_MONITOR_FV02_CREATOR_VIE
 
 FV06 [brush controls and quick palette are delivered](../DADM_DEPLOY_MONITOR_FV06_BRUSH_CONTROLS_2026-11-24.md): recent colors, opacity/size/material shortcuts and the temporary tools/colors palette pass DM/Player live journeys and scoped cleanup. FV15 [quota extension requests are delivered and live verified](../DADM_DEPLOY_MONITOR_FV15_CAMPAIGN_QUOTA_2026-11-24.md), including role/context refusal and scoped cleanup. Actual Claude uses the existing subscription and file tools only; Codex retains review, testing, integration and delivery.
 
+Current remaining work for every packet: [1 December status and evidence](../DADM_MONITOR_FULL_VERSION_STATUS_2026-12-01.md). Seven packets are closed; five are partly live. R0 recovery has36passing browser cases but is not delivered; actual Claude has returned the F1fill source candidate for verification.
+
 ## Already delivered
 
 - Reliable solo session creation/start, scheduled/ready handling, double-click protection, retry visibility and explicit authorized DM entry.

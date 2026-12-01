@@ -1,0 +1,32 @@
+{
+  "exit_code": 1,
+  "source_unchanged": true,
+  "source_hashes": {
+    "vtt/static/mapmaker/js/storage.js": "6610c2bff4555bfd43c28659ecad7c4b89d1897f0fc74d796cf3945f41864aee",
+    "vtt/static/mapmaker/js/app.js": "14a829ad8ecccb78b4429c6b8c8045c8bf49cb78b2dd569613ed2108a5352695",
+    "tests/test_mapmaker_held_draft_browser.py": "e75eb82d4d8bd46773be69a4489cc21667d5e6069959b297ff04f5e5bb028b01"
+  },
+  "scope": "two native before-controls, expected stale-vs-protected diagnostic mismatch; raw bytes should already remain intact; no acceptance claim",
+  "suites": [
+    {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "2",
+      "skipped": "0",
+      "tests": "2",
+      "time": "25.625",
+      "timestamp": "2026-12-01T13:15:45.060434+00:00",
+      "hostname": "vmd208406"
+    }
+  ],
+  "failures": [
+    {
+      "case": "test_uncomparable_discard_reports_protection_and_keeps_each_raw_value[chromium]",
+      "failure": "draft_page = <Page url='http://127.0.0.1:41695/mapmaker/js/sha256.js'>\n\n    def test_uncomparable_discard_reports_protection_and_keeps_each_raw_value(draft_page):\n        result = draft_page.evaluate(\"\"\"async () => {\n            const {S, raw, record} = __r0, results = [];\n            for (const slot of ['draft', 'held']) {\n                const store = new S.DraftStore('user:7'), value = record('opaque raw value', 1);\n                value.opaque = new Blob([Uint8Array.of(17, 23, 31)]);\n                const key = slot === 'draft' ? store.key : store.heldKey;\n                await raw('put', key, value); store.protect('transient');\n                const observed = await raw('get', key);\n                const discarded = slot === 'draft' ? await store.discardDraft(observed) : await store.discardHeld(observed);\n                const kept = await raw('get', key);\n                results.push({slot, outcome: discarded.outcome, title: kept.doc.meta.title,\n                    bytes: Array.from(new Uint8Array(await kept.opaque.arrayBuffer())), reason: store.protectedReason});\n            }\n            return results;\n        }\"\"\")\n>       assert result == [{'slot': slot, 'outcome': 'protected', 'title': 'opaque raw value',\n                           'bytes': [17, 23, 31], 'reason': 'transient'} for slot in ['draft', 'held']]\nE       AssertionError: assert [{'bytes': [1... 'held', ...}] == [{'bytes': [1... 'held', ...}]\nE         \nE         At index 0 diff: {'slot': 'draft', 'outcome': 'stale', 'title': 'opaque raw value', 'bytes': [17, 23, 31], 'reason': 'transient'} != {'slot': 'draft', 'outcome': 'protected', 'title': 'opaque raw value', 'bytes': [17, 23, 31], 'reason': 'transient'}\nE         Use -v to get more diff\n\ntests/test_mapmaker_held_draft_browser.py:323: AssertionError"
+    },
+    {
+      "case": "test_uncomparable_discard_reports_protection_and_keeps_each_raw_value[firefox]",
+      "failure": "draft_page = <Page url='http://127.0.0.1:41695/mapmaker/js/sha256.js'>\n\n    def test_uncomparable_discard_reports_protection_and_keeps_each_raw_value(draft_page):\n        result = draft_page.evaluate(\"\"\"async () => {\n            const {S, raw, record} = __r0, results = [];\n            for (const slot of ['draft', 'held']) {\n                const store = new S.DraftStore('user:7'), value = record('opaque raw value', 1);\n                value.opaque = new Blob([Uint8Array.of(17, 23, 31)]);\n                const key = slot === 'draft' ? store.key : store.heldKey;\n                await raw('put', key, value); store.protect('transient');\n                const observed = await raw('get', key);\n                const discarded = slot === 'draft' ? await store.discardDraft(observed) : await store.discardHeld(observed);\n                const kept = await raw('get', key);\n                results.push({slot, outcome: discarded.outcome, title: kept.doc.meta.title,\n                    bytes: Array.from(new Uint8Array(await kept.opaque.arrayBuffer())), reason: store.protectedReason});\n            }\n            return results;\n        }\"\"\")\n>       assert result == [{'slot': slot, 'outcome': 'protected', 'title': 'opaque raw value',\n                           'bytes': [17, 23, 31], 'reason': 'transient'} for slot in ['draft', 'held']]\nE       AssertionError: assert [{'bytes': [1... 'held', ...}] == [{'bytes': [1... 'held', ...}]\nE         \nE         At index 0 diff: {'slot': 'draft', 'outcome': 'stale', 'title': 'opaque raw value', 'bytes': [17, 23, 31], 'reason': 'transient'} != {'slot': 'draft', 'outcome': 'protected', 'title': 'opaque raw value', 'bytes': [17, 23, 31], 'reason': 'transient'}\nE         Use -v to get more diff\n\ntests/test_mapmaker_held_draft_browser.py:323: AssertionError"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "status": "red diagnostic, first unchanged failure captured cleanly",
+  "cases": [
+    {
+      "case": "test_site_and_rules_language_are_independent_on_the_real_sheet[chromium-de-en]",
+      "failure": "sheet = <function sheet.<locals>.open_sheet at 0x76579c4d0180>\nsite_language = 'de', rules = 'en'\n\n    @pytest.mark.parametrize('site_language,rules', [('de', 'en'), ('en', 'de')])\n    def test_site_and_rules_language_are_independent_on_the_real_sheet(sheet, site_language, rules):\n        page, _ = sheet(language=site_language, content=rules)\n        page.wait_for_function(\"(l) => (l === 'de' ? SrdRulesDisplay.state() === 'canonical' : SrdRulesDisplay.state() === 'ready')\", arg=rules)\n        for selector in ('.book-shell-frame', '.book-dashboard-titlebar'):\n            assert page.locator(selector).get_attribute('lang') == rules, selector\n        assert page.locator('.sf-controls').get_attribute('lang') == site_language\n        assert page.locator('#sfTab-play').inner_text() == ui(page, 'Spielen', rules)\n>       assert page.locator('.book-dashboard-ribbon [data-dashboard-route=\"/characters\"]').inner_text().strip() == ui(page, 'Charaktere', site_language)\nE       AssertionError: assert '' == 'Charaktere'\nE         \nE         - Charaktere\n\ntests/test_sheet_core_rules_locale_browser.py:107: AssertionError"
+    }
+  ],
+  "incomplete_prior_run": "SIGINT during next fixture setup caused pytest tmp_path stash KeyError; progress FF.. is not a complete gate. Source unchanged.",
+  "correction": "Open existing visible Play/Characters menu then verify same Characters child label;56assertions and all expected values/deadlines unchanged; normal full18case rerun active"
+}

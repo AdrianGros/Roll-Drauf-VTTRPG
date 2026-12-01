@@ -1,0 +1,26 @@
+{
+  "exit_code": 0,
+  "source_unchanged": true,
+  "source_hashes": {
+    "tests/test_mapmaker_held_draft_browser.py": "e75eb82d4d8bd46773be69a4489cc21667d5e6069959b297ff04f5e5bb028b01",
+    "vtt/static/mapmaker/js/storage.js": "06f5df84fafa25a9d31801944bb51f8f547360d00a521538503d423df2a9a45c",
+    "vtt/static/mapmaker/js/app.js": "d9c55834bf1d495b39e03731e47820e8bd62f2551256b0d80e4d1fde7f912b6d",
+    "vtt/static/mapmaker/js/document.js": "925d6f75239e6f583c434e84de0438eb5c4e86b1f1fe8b55117aff4bdde0a5e0",
+    "vtt/static/mapmaker/js/ui.js": "dcbc03510f9f70095567a4fecf4e8939cc0a83acb1a698f0eb8bfc0d0fd6ebf3",
+    "vtt/static/mapmaker/index.html": "99eea4bc2bc2d6b603a6a5c484bc75eec9deb99cc68eeea88166e51b92787942",
+    "tools/i18n/tasks/map-format-r0.json": "986baf16693516a4f8200d8f6239a72770098546eaed8ea8401c21d224dd41be"
+  },
+  "scope": "complete R0storage/native UI module, fail-fast if red; unchanged assertions/deadlines, passive pytest reports only. Truthful uncomparable refusal plus prior28native+4UIcases; isolated/unshipped, compat/C2/quick/full/live still pending",
+  "suites": [
+    {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "36",
+      "time": "606.844",
+      "timestamp": "2026-12-01T13:17:41.742666+00:00",
+      "hostname": "vmd208406"
+    }
+  ]
+}
