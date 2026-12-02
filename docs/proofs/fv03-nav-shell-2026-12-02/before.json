@@ -1,0 +1,88 @@
+{
+  "phase": "before",
+  "status": "pass",
+  "cases": [
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "theme": "paper",
+      "language": "de",
+      "surface": "archive",
+      "state": {
+        "background": "rgb(255, 250, 241)",
+        "image": "none",
+        "shadow": "rgba(58, 50, 44, 0.12) 0px 1px 0px 0px",
+        "position": "sticky",
+        "backdrop": "none",
+        "left": 155.59375,
+        "right": 1284.390625,
+        "width": 1128.796875,
+        "viewport": 1440
+      },
+      "screenshot": "before-chromium-1440-paper-archive.png"
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "theme": "paper",
+      "language": "de",
+      "surface": "sheet",
+      "state": {
+        "background": "rgb(255, 250, 241)",
+        "image": "none",
+        "shadow": "rgba(58, 50, 44, 0.12) 0px 1px 0px 0px",
+        "position": "sticky",
+        "backdrop": "none",
+        "left": 155.59375,
+        "right": 1284.390625,
+        "width": 1128.796875,
+        "viewport": 1440
+      },
+      "screenshot": "before-chromium-1440-paper-sheet.png"
+    },
+    {
+      "engine": "firefox",
+      "width": 390,
+      "theme": "night",
+      "language": "en",
+      "surface": "archive",
+      "state": {
+        "background": "rgb(28, 28, 28)",
+        "image": "none",
+        "shadow": "rgba(58, 50, 44, 0.12) 0px 1px 0px 0px",
+        "position": "sticky",
+        "backdrop": "none",
+        "left": 34.399993896484375,
+        "right": 355.6000061035156,
+        "width": 321.20001220703125,
+        "viewport": 390
+      },
+      "screenshot": "before-firefox-390-night-archive.png"
+    },
+    {
+      "engine": "firefox",
+      "width": 390,
+      "theme": "night",
+      "language": "en",
+      "surface": "sheet",
+      "state": {
+        "background": "rgb(28, 28, 28)",
+        "image": "none",
+        "shadow": "rgba(58, 50, 44, 0.12) 0px 1px 0px 0px",
+        "position": "sticky",
+        "backdrop": "none",
+        "left": 26.399993896484375,
+        "right": 363.6000061035156,
+        "width": 337.20001220703125,
+        "viewport": 390
+      },
+      "screenshot": "before-firefox-390-night-sheet.png"
+    }
+  ],
+  "source_hashes": {
+    "vtt/static/css/book-scene.css": "d359b4dafcf6c0140936497bd8ecadec4d7143934b268e5919423fdbebb3f4c1",
+    "vtt/static/css/display-preferences.css": "fe17ec9b782d33fa7f201d224fa129f794f6c1fbca05d59049521894d63bc62d"
+  },
+  "scope": "real authenticated character archive/sheet, production CSS, no response overrides or app-state mutations",
+  "source_unchanged": true
+}

@@ -2626,9 +2626,9 @@ body.has-reduced-motion .book-dashboard-topbar {
 }
 
 .book-dashboard-topbar {
-    background: var(--vtt-paper-panel);
+    background: transparent;
     backdrop-filter: none;
-    box-shadow: 0 1px 0 rgba(58, 50, 44, 0.12);
+    box-shadow: none;
 }
 
 .book-running-head {

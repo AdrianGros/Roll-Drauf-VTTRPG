@@ -1,0 +1,316 @@
+{
+  "phase": "after",
+  "status": "pass",
+  "cases": [
+    {
+      "engine": "chromium",
+      "width": 390,
+      "theme": "paper",
+      "language": "en",
+      "surface": "archive",
+      "state": {
+        "background": "rgba(0, 0, 0, 0)",
+        "image": "none",
+        "shadow": "none",
+        "position": "sticky",
+        "backdrop": "none",
+        "left": 34.390625,
+        "right": 355.609375,
+        "width": 321.21875,
+        "viewport": 390
+      },
+      "screenshot": "after-chromium-390-paper-archive.png"
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "theme": "paper",
+      "language": "en",
+      "surface": "sheet",
+      "state": {
+        "background": "rgba(0, 0, 0, 0)",
+        "image": "none",
+        "shadow": "none",
+        "position": "sticky",
+        "backdrop": "none",
+        "left": 26.390625,
+        "right": 363.609375,
+        "width": 337.21875,
+        "viewport": 390
+      },
+      "screenshot": "after-chromium-390-paper-sheet.png"
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "theme": "night",
+      "language": "en",
+      "surface": "archive",
+      "state": {
+        "background": "rgba(0, 0, 0, 0)",
+        "image": "none",
+        "shadow": "none",
+        "position": "sticky",
+        "backdrop": "none",
+        "left": 34.390625,
+        "right": 355.609375,
+        "width": 321.21875,
+        "viewport": 390
+      },
+      "screenshot": "after-chromium-390-night-archive.png"
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "theme": "night",
+      "language": "en",
+      "surface": "sheet",
+      "state": {
+        "background": "rgba(0, 0, 0, 0)",
+        "image": "none",
+        "shadow": "none",
+        "position": "sticky",
+        "backdrop": "none",
+        "left": 26.390625,
+        "right": 363.609375,
+        "width": 337.21875,
+        "viewport": 390
+      },
+      "screenshot": "after-chromium-390-night-sheet.png"
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "theme": "paper",
+      "language": "de",
+      "surface": "archive",
+      "state": {
+        "background": "rgba(0, 0, 0, 0)",
+        "image": "none",
+        "shadow": "none",
+        "position": "sticky",
+        "backdrop": "none",
+        "left": 155.59375,
+        "right": 1284.390625,
+        "width": 1128.796875,
+        "viewport": 1440
+      },
+      "screenshot": "after-chromium-1440-paper-archive.png"
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "theme": "paper",
+      "language": "de",
+      "surface": "sheet",
+      "state": {
+        "background": "rgba(0, 0, 0, 0)",
+        "image": "none",
+        "shadow": "none",
+        "position": "sticky",
+        "backdrop": "none",
+        "left": 155.59375,
+        "right": 1284.390625,
+        "width": 1128.796875,
+        "viewport": 1440
+      },
+      "screenshot": "after-chromium-1440-paper-sheet.png"
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "theme": "night",
+      "language": "de",
+      "surface": "archive",
+      "state": {
+        "background": "rgba(0, 0, 0, 0)",
+        "image": "none",
+        "shadow": "none",
+        "position": "sticky",
+        "backdrop": "none",
+        "left": 155.59375,
+        "right": 1284.390625,
+        "width": 1128.796875,
+        "viewport": 1440
+      },
+      "screenshot": "after-chromium-1440-night-archive.png"
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "theme": "night",
+      "language": "de",
+      "surface": "sheet",
+      "state": {
+        "background": "rgba(0, 0, 0, 0)",
+        "image": "none",
+        "shadow": "none",
+        "position": "sticky",
+        "backdrop": "none",
+        "left": 155.59375,
+        "right": 1284.390625,
+        "width": 1128.796875,
+        "viewport": 1440
+      },
+      "screenshot": "after-chromium-1440-night-sheet.png"
+    },
+    {
+      "engine": "firefox",
+      "width": 390,
+      "theme": "paper",
+      "language": "en",
+      "surface": "archive",
+      "state": {
+        "background": "rgba(0, 0, 0, 0)",
+        "image": "none",
+        "shadow": "none",
+        "position": "sticky",
+        "backdrop": "none",
+        "left": 34.399993896484375,
+        "right": 355.6000061035156,
+        "width": 321.20001220703125,
+        "viewport": 390
+      },
+      "screenshot": "after-firefox-390-paper-archive.png"
+    },
+    {
+      "engine": "firefox",
+      "width": 390,
+      "theme": "paper",
+      "language": "en",
+      "surface": "sheet",
+      "state": {
+        "background": "rgba(0, 0, 0, 0)",
+        "image": "none",
+        "shadow": "none",
+        "position": "sticky",
+        "backdrop": "none",
+        "left": 26.399993896484375,
+        "right": 363.6000061035156,
+        "width": 337.20001220703125,
+        "viewport": 390
+      },
+      "screenshot": "after-firefox-390-paper-sheet.png"
+    },
+    {
+      "engine": "firefox",
+      "width": 390,
+      "theme": "night",
+      "language": "en",
+      "surface": "archive",
+      "state": {
+        "background": "rgba(0, 0, 0, 0)",
+        "image": "none",
+        "shadow": "none",
+        "position": "sticky",
+        "backdrop": "none",
+        "left": 34.399993896484375,
+        "right": 355.6000061035156,
+        "width": 321.20001220703125,
+        "viewport": 390
+      },
+      "screenshot": "after-firefox-390-night-archive.png"
+    },
+    {
+      "engine": "firefox",
+      "width": 390,
+      "theme": "night",
+      "language": "en",
+      "surface": "sheet",
+      "state": {
+        "background": "rgba(0, 0, 0, 0)",
+        "image": "none",
+        "shadow": "none",
+        "position": "sticky",
+        "backdrop": "none",
+        "left": 26.399993896484375,
+        "right": 363.6000061035156,
+        "width": 337.20001220703125,
+        "viewport": 390
+      },
+      "screenshot": "after-firefox-390-night-sheet.png"
+    },
+    {
+      "engine": "firefox",
+      "width": 1440,
+      "theme": "paper",
+      "language": "de",
+      "surface": "archive",
+      "state": {
+        "background": "rgba(0, 0, 0, 0)",
+        "image": "none",
+        "shadow": "none",
+        "position": "sticky",
+        "backdrop": "none",
+        "left": 155.60000610351562,
+        "right": 1284.4000549316406,
+        "width": 1128.800048828125,
+        "viewport": 1440
+      },
+      "screenshot": "after-firefox-1440-paper-archive.png"
+    },
+    {
+      "engine": "firefox",
+      "width": 1440,
+      "theme": "paper",
+      "language": "de",
+      "surface": "sheet",
+      "state": {
+        "background": "rgba(0, 0, 0, 0)",
+        "image": "none",
+        "shadow": "none",
+        "position": "sticky",
+        "backdrop": "none",
+        "left": 155.60000610351562,
+        "right": 1284.4000549316406,
+        "width": 1128.800048828125,
+        "viewport": 1440
+      },
+      "screenshot": "after-firefox-1440-paper-sheet.png"
+    },
+    {
+      "engine": "firefox",
+      "width": 1440,
+      "theme": "night",
+      "language": "de",
+      "surface": "archive",
+      "state": {
+        "background": "rgba(0, 0, 0, 0)",
+        "image": "none",
+        "shadow": "none",
+        "position": "sticky",
+        "backdrop": "none",
+        "left": 155.60000610351562,
+        "right": 1284.4000549316406,
+        "width": 1128.800048828125,
+        "viewport": 1440
+      },
+      "screenshot": "after-firefox-1440-night-archive.png"
+    },
+    {
+      "engine": "firefox",
+      "width": 1440,
+      "theme": "night",
+      "language": "de",
+      "surface": "sheet",
+      "state": {
+        "background": "rgba(0, 0, 0, 0)",
+        "image": "none",
+        "shadow": "none",
+        "position": "sticky",
+        "backdrop": "none",
+        "left": 155.60000610351562,
+        "right": 1284.4000549316406,
+        "width": 1128.800048828125,
+        "viewport": 1440
+      },
+      "screenshot": "after-firefox-1440-night-sheet.png"
+    }
+  ],
+  "source_hashes": {
+    "vtt/static/css/book-scene.css": "85dbbaf1ab94499a4d5460aab6acde51d792851ff001712d5fdb0699e968839b",
+    "vtt/static/css/display-preferences.css": "fe3e5bc1c6a404e5c49248a943b21abe63c59b13b646824bc57030fa6c09dfe2"
+  },
+  "scope": "real authenticated character archive/sheet, production CSS, no response overrides or app-state mutations",
+  "source_unchanged": true
+}

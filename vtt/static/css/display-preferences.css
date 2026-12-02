@@ -120,7 +120,7 @@ html[data-vtt-theme] :is(.book-scene-panel-kicker,.book-dashboard-eyebrow,.book-
 html[data-vtt-theme] :is(.book-dashboard-ribbon-btn.is-active,.book-dashboard-ribbon-btn[aria-current=page]) {font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em;}
 html[data-vtt-theme] .vtt-account-memo .vtt-account-action {background:var(--ui-soft);color:var(--ui-ink);border-color:var(--ui-line);}
 html[data-vtt-theme] .sheet-load-state[data-state=error] p {color:var(--ui-danger);}
-html[data-vtt-theme=night] :is(.book-dashboard-topbar,.book-running-head) {background:var(--ui-paper);background-image:none;}
+html[data-vtt-theme=night] .book-running-head {background:var(--ui-paper);background-image:none;}
 html[data-vtt-theme=night] :is(.book-spread-page,.book-spread-footer,.book-scene-panel,.book-home-hero,.book-home-feed-item,.book-toc,.play-launch-box,.book-dashboard-ribbon,.vtt-map-nav,.mm-global-nav) {
   background:var(--ui-panel);background-image:none;border-color:var(--ui-line);color:var(--ui-ink);
 }
