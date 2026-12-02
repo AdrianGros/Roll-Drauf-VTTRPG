@@ -141,7 +141,8 @@
         "Book pages and the login fit 320-1440 px screens without horizontal scrolling (character archive, login, register, signup overflowed by 2-128 px); live verified in six browser/width/language/palette combinations.",
         "N20 header doubling not reproduced: direct entry, slow API, navigation and Back/Forward never showed more than one header.",
         "Night palette reaches the flattened phone book (#book edges, spine, right edge) and the remaining parchment surfaces (login Discord card, register/signup notes and password rules, calendar days, character sheet identity cards, profile button); failing night text contrasts on six pages 146 -> 4 (emoji); paper unchanged; live verified.",
-        "Optional account memo body rejection handled inside existing catch; no global suppression or auth change. ec390f2cb live verified in4 Player/DM Chromium/Firefox390/1440 DE/EN paper/night journeys, profile/history/reload/direct entry, publichash and scoped QA cleanup. Controlled body rejection red before;69focused auth/browser cases and finalfull gauntlet green against unchanged55approved baseline failures."
+        "Optional account memo body rejection handled inside existing catch; no global suppression or auth change. ec390f2cb live verified in4 Player/DM Chromium/Firefox390/1440 DE/EN paper/night journeys, profile/history/reload/direct entry, publichash and scoped QA cleanup. Controlled body rejection red before;69focused auth/browser cases and finalfull gauntlet green against unchanged55approved baseline failures.",
+        "Owner-reported white outer navigation rectangle removed in both themes, source d12e2acba:2CSSfiles only,16real-local browser checks, quick/defaultfullGREEN2352pass55unchangedknown3skip,2normal liveDM/Player journeys,406running+3publichashes and all6temporaryaccount/character/session cleanups. Other responsive/layout findings remain."
       ],
       "remaining": [
         "N10 map editor long dropdowns (Brave): separate native popup width from page reflow",
@@ -155,6 +156,11 @@
         "source": "ec390f2cb75eefaaead7d4c23d1c34fdfbabd716",
         "image": "sha256:2f91b4f62ce46fcfe69c9872faf4b1366a1275cb05f4ab39086ccd1f1f4f8334",
         "monitor": "docs/DADM_DEPLOY_MONITOR_FV03_MEMO_RESPONSE_ERRORS_2026-11-30.md"
+      },
+      "navigation_surround_delivery": {
+        "source": "d12e2acba2f2198800bb1438e8dda3112a567067",
+        "image": "sha256:c50a4d427782e88d029004fd77abd59dbb4ac74294a7070d218c3287938cfa80",
+        "monitor": "docs/DADM_DEPLOY_MONITOR_FV03_NAV_SHELL_2026-12-02.md"
       }
     },
     {
@@ -688,7 +694,8 @@
         "Collection-time malformed-auth test data corrected to one execution anchor, preserving13cases and asserting exact reasons; no production auth change. Fresh default full green on506877f3 after59auth+10memo quick cases; unchanged55approved known failures. Navigation release live verified and QA cleaned.",
         "FV05 numeric controls finalmodern20browser,quick/defaultfull and4normal live DM/Player journeys passed;all405running+5publicsourcehashesmatch;QA cleaned. Proof boundaryclick corrected using observed FirefoxCSS rounding;no app/test assertion/timeout change.",
         "Six FV01 species descriptions: frozen87a09414 defaultfull green with2352passed/55approvedbaseline/3skip,26focusedbrowsers,2normal live DM/Player journeys,405running+7publichashes and scoped QA cleanup. Source5408db1e9/imagefdff3c27; wholeFV01/FV18 remain open.",
-        "FV09optionalpropertyUndo source df807a4bf/imagebcecad13:9focusedbrowsers,quick/defaultfull,2normalDMPlayerlivejourneys,405running+8publichashes,backup/rollback andQA185/186cleanup. PriorT25entrytimeoutretained;unchangedrecheckgreen isnotclaimedfix."
+        "FV09optionalpropertyUndo source df807a4bf/imagebcecad13:9focusedbrowsers,quick/defaultfull,2normalDMPlayerlivejourneys,405running+8publichashes,backup/rollback andQA185/186cleanup. PriorT25entrytimeoutretained;unchangedrecheckgreen isnotclaimedfix.",
+        "FV03navigation surround delivery d12e2acba passed frozen e284877a defaultfull with2352pass/55unchangedknown/3skip;16local browser checks,2normal liveDM/Player journeys,406running/3publichashes and scoped QAcleanup. Original invalid/detached-header and wrong-selector QA attempts retained; QA-only corrections preserve featureassertions/deadlines."
       ],
       "remaining_observations": [
         "One creator DE-site/EN-rules home-startup test exceeded the5-second assertion and passed unchanged on retry; retain timing/stability follow-up before full release.",
@@ -1262,13 +1269,13 @@
     "A new billing system or automatic quota increases"
   ],
   "artifacts_retention": "permanent repository planning artifacts",
-  "next_step": "Verify F1 fill source candidate; integrate/verify R0 recovery onto delivered4f exact-PNG baseline; complete S1sheet gate and coherent S2-S4 consumers. Continue approvals and other retained packets. No whole-packet closure from candidate tests.",
+  "next_step": "Navigation surround fix delivered. Finish modern R0recovery52browser gate, quick/defaultfull and live release after proven backing-buffer/read-abort loss corrections; resume coherent sheet consumers and approvals. Review returned FV11Apply. Full FV01-FV18 scope retained.",
   "current_delivery": {
-    "source": "4f930b41630538657a98b2670f532cbe4e7ffc65",
-    "image": "sha256:01e39729bb39612d0de5664815fe60ee50f77dc47b78f65da166c38108adc3c6",
-    "monitor": "docs/DADM_DEPLOY_MONITOR_FV12_TIPS_EXACT_PNG_2026-12-01.md"
+    "source": "d12e2acba2f2198800bb1438e8dda3112a567067",
+    "image": "sha256:c50a4d427782e88d029004fd77abd59dbb4ac74294a7070d218c3287938cfa80",
+    "monitor": "docs/DADM_DEPLOY_MONITOR_FV03_NAV_SHELL_2026-12-02.md"
   },
-  "last_updated": "2026-12-01",
+  "last_updated": "2026-12-02",
   "delivery_history": [
     {
       "source": "207c8e9fc8a465168c23d5528836ae3c95f3a619",
@@ -1439,7 +1446,7 @@
   },
   "independent_claude_current": {
     "actor": "Actual ClaudeCode existing subscription,file tools only;no API/overage/provider fallback",
-    "status": "Actual Claude F1pixel design-only review active, one named MD/source-tests read-only; implementation returned success91reportedturns. First strict Chromium engine gate RGBdev2>1 red; no weakened tolerance.",
+    "status": "Actual Claude Dec2FV11Apply returned success56reportedturns, oneMD only; no active job; unreviewed/no implementation accepted. F1pixel review unmeasured proposed oracle-unit change remains unaccepted.",
     "worktrees": [
       "/home/admin/projects/roll-drauf-vtt-fv01-sheet-language-20261130",
       "/home/admin/projects/roll-drauf-vtt-fv09-undo-20261130",
@@ -1462,7 +1469,7 @@
       "FV09optionalpropertyUndo source df807a4bf",
       "FV12tips/FV18exactPNGsource4f930b416"
     ],
-    "current_tests": "R0 recovery36browserPASS, capability2browserPASS,108serverPASS,10assignedbaseNodevalidator same; current4f C2fullbaseline20PASSbeforeintegration. S1fivecasesPASSthenFirefoxnative-openpreconditionfailed;2samplebaselinecomparison alsofails1/2delivered, candidate2/2pass;18gate not green. F1enginegate running with approved+/-1oracle. First fill gate1failed57.02s atapprovedRGBtolerance; remainingbrowsercases unrun. S1complete18plain gate nowrunning unchanged afterbaseline classification.",
+    "current_tests": "R0modernquickGREEN177unit+3PGpass,13known,lint5green. S1complete18cases13pass5fail,sourceunchanged; classselectorauthoring correction retainsassertions/expectations/deadlines, rerunpending. FV03nav2CSScandidate16browserPASS andquickGREEN, defaultfullrunning; no live claim. FV03navigation fix delivered source d12e2acba and cleanup complete; no R0/sourcecandidate bundled.",
     "not_returned": [],
     "outcomes": "docs/proofs/claude-full-version-2026-11-30/current-outcomes.json"
   },
@@ -1474,5 +1481,5 @@
     "r0_acceptance": "docs/DADM_APPLY_MAP_FORMAT_R0_ACCEPTANCE_2026-12-01.md",
     "r0_baseline": "docs/proofs/map-format-r0-2026-12-01/baseline-capture.json"
   },
-  "status_rundown": "docs/DADM_MONITOR_FULL_VERSION_STATUS_2026-12-01.md"
+  "status_rundown": "docs/DADM_MONITOR_FULL_VERSION_STATUS_2026-12-02.md"
 }

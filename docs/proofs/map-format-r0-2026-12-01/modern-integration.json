@@ -1,0 +1,31 @@
+{
+  "status": "local integration candidate, not committed/deployed",
+  "base_live_source": "4f930b41630538657a98b2670f532cbe4e7ffc65",
+  "preserved_runtime_files": 396,
+  "changed_runtime_files": [
+    "vtt/mapmaker_document.py",
+    "vtt/static/i18n/ui.de.json",
+    "vtt/static/i18n/ui.en.json",
+    "vtt/static/js/ui-catalog.js",
+    "vtt/static/mapmaker/index.html",
+    "vtt/static/mapmaker/js/app.js",
+    "vtt/static/mapmaker/js/document.js",
+    "vtt/static/mapmaker/js/library.js",
+    "vtt/static/mapmaker/js/storage.js",
+    "vtt/static/mapmaker/js/ui.js"
+  ],
+  "source_hashes": {
+    "vtt/static/i18n/ui.en.json": "7f20aeb58cb365e81791721c12648482b1fc4a01755475548fa072e405474c16",
+    "vtt/static/i18n/ui.de.json": "04d57296d959c2c62e156076ae45073a909ae63a073a2d88e91bf9d659a45688",
+    "vtt/static/js/ui-catalog.js": "8bad38705cf35a029773d4595cd1414811d38d8754b40c0cab89ea0fb181d1b5",
+    "vtt/mapmaker_document.py": "9a5df19cbe38a688b8d8214794b79e0bee8de931cdd1a1ac6173374d39c1176f",
+    "vtt/static/mapmaker/js/ui.js": "3e0fb75b51b364a663ad709c067dbfbc2c2609d58aa4320b30bedf3e070280cc",
+    "vtt/static/mapmaker/index.html": "a1d05f4a1e10d64ef6fb8256189b545aa3789fe74b43f2ac484dd7e68e808d53",
+    "vtt/static/mapmaker/js/app.js": "f1bf0653f6f8caedd1e7ae2a59852c3162957bc2b9b0cd498bf0ab6460ebafe8",
+    "vtt/static/mapmaker/js/storage.js": "06f5df84fafa25a9d31801944bb51f8f547360d00a521538503d423df2a9a45c",
+    "vtt/static/mapmaker/js/document.js": "97985976f83def66cbe6dfdd64d261ada9e70e896ee2911fef3e9b107368f1d7",
+    "vtt/static/mapmaker/js/library.js": "b599ac8cd39a6264f2e3c2857624cd2d577a059f7ecb54c28b3919130547c73e"
+  },
+  "catalogs": "3940 entries, all3905 delivered DE/EN entries unchanged",
+  "accepted": "R0 only: registry empty/v1writes; no future feature tokens, newschema or artwork"
+}

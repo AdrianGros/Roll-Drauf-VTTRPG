@@ -1,0 +1,26 @@
+{
+  "exit_code": 1,
+  "source_unchanged": true,
+  "source_hashes": {
+    "tests/test_mapmaker_held_draft_browser.py": "12150a5dfff6138dfc6343b2378826179ee47bf3556f33d05cacaba41f52aa82",
+    "vtt/static/mapmaker/js/storage.js": "06f5df84fafa25a9d31801944bb51f8f547360d00a521538503d423df2a9a45c",
+    "vtt/static/mapmaker/js/app.js": "f1bf0653f6f8caedd1e7ae2a59852c3162957bc2b9b0cd498bf0ab6460ebafe8",
+    "vtt/static/mapmaker/js/document.js": "97985976f83def66cbe6dfdd64d261ada9e70e896ee2911fef3e9b107368f1d7",
+    "vtt/static/mapmaker/js/ui.js": "3e0fb75b51b364a663ad709c067dbfbc2c2609d58aa4320b30bedf3e070280cc",
+    "vtt/static/mapmaker/index.html": "a1d05f4a1e10d64ef6fb8256189b545aa3789fe74b43f2ac484dd7e68e808d53",
+    "tools/i18n/tasks/map-format-r0.json": "986baf16693516a4f8200d8f6239a72770098546eaed8ea8401c21d224dd41be"
+  },
+  "scope": "Native before control for exact identity of typed-array backing bytes; expect2failures before correction; no production DB or source writes; not an acceptance pass",
+  "suites": [
+    {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "2",
+      "skipped": "0",
+      "tests": "2",
+      "time": "22.112",
+      "timestamp": "2026-12-02T07:40:03.220990+00:00",
+      "hostname": "vmd208406"
+    }
+  ]
+}

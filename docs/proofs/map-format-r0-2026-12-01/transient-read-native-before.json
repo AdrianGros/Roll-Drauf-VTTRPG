@@ -1,0 +1,26 @@
+{
+  "exit_code": 1,
+  "source_unchanged": true,
+  "source_hashes": {
+    "tests/test_mapmaker_recovery_tabs_browser.py": "5481eac2fad65b9bc43545c25922640b115bd987ef29f646e576e722ea67ee15",
+    "vtt/static/mapmaker/js/storage.js": "a65fa520ead53920c57d9879839cf5706f375093fcd382152d3b436acd283a80",
+    "vtt/static/mapmaker/js/app.js": "f1bf0653f6f8caedd1e7ae2a59852c3162957bc2b9b0cd498bf0ab6460ebafe8",
+    "vtt/static/mapmaker/js/document.js": "97985976f83def66cbe6dfdd64d261ada9e70e896ee2911fef3e9b107368f1d7",
+    "vtt/static/mapmaker/js/ui.js": "3e0fb75b51b364a663ad709c067dbfbc2c2609d58aa4320b30bedf3e070280cc",
+    "vtt/static/mapmaker/index.html": "a1d05f4a1e10d64ef6fb8256189b545aa3789fe74b43f2ac484dd7e68e808d53",
+    "tools/i18n/tasks/map-format-r0.json": "986baf16693516a4f8200d8f6239a72770098546eaed8ea8401c21d224dd41be"
+  },
+  "scope": "Native read-abort before control in both engines: actual readonly transaction aborted once, then real editor edit/autosave; expect retention failure on old controller. No source mutation during run, disposable test data only.",
+  "suites": [
+    {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "2",
+      "skipped": "0",
+      "tests": "2",
+      "time": "85.202",
+      "timestamp": "2026-12-02T07:50:26.725900+00:00",
+      "hostname": "vmd208406"
+    }
+  ]
+}

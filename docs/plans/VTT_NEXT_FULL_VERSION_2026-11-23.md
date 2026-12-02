@@ -36,6 +36,10 @@ FV06 [brush controls and quick palette are delivered](../DADM_DEPLOY_MONITOR_FV0
 
 Current remaining work for every packet: [1 December status and evidence](../DADM_MONITOR_FULL_VERSION_STATUS_2026-12-01.md). Seven packets are closed; five are partly live. R0 recovery has36passing browser cases but is not delivered; actual Claude has returned the F1fill source candidate for verification.
 
+2 December: [the white outer navigation surround is removed and live verified](../DADM_DEPLOY_MONITOR_FV03_NAV_SHELL_2026-12-02.md). Two CSS files only;16local browser checks, defaultfullGREEN2352pass/55unchangedknown/3skip,2normal liveDM/Player journeys,406running+3publichashes and scoped QAcleanup. FV03 remains partial and7/18whole packets remain closed.
+
+Current per-Paket remainder and verification state: [2 December status](../DADM_MONITOR_FULL_VERSION_STATUS_2026-12-02.md).
+
 ## Already delivered
 
 - Reliable solo session creation/start, scheduled/ready handling, double-click protection, retry visibility and explicit authorized DM entry.

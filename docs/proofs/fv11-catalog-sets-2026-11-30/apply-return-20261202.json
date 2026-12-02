@@ -1,0 +1,16 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "num_turns": 56,
+  "tools": {
+    "Read": 30,
+    "Glob": 4,
+    "Grep": 20,
+    "Write": 1
+  },
+  "writes": [
+    "/home/admin/projects/roll-drauf-vtt-fv09-undo-20261130/docs/DADM_APPLY_FV11_CATALOG_SETS_DRAFT_2026-12-02.md"
+  ],
+  "draft_sha256": "a45e9b221b1ee075dce775120af789922b288370be9f6240c355d5edf0fce34d",
+  "status": "returned design draft only, root review not yet performed; no source/tests/integration/delivery"
+}

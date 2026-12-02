@@ -1,11 +1,11 @@
 {
-  "status": "Actual Claude bounded F1pixel design-only review active; one named output MD, source/tests read-only. Source implementation returned success91reportedturns; first strict Chromium engine gate red withRGBdev2>1. Existing subscription/file tools only, no API/extra usage/provider fallback.",
+  "status": "No active Claude work. Dec2 FV11Apply success56reportedturns, oneMD only; runtime/tests unchanged, design draft unreviewed. Existing subscription/file tools only; no API/extra usage/provider fallback.",
   "foundation_rework": "success/is_errorfalse; archived source unchanged;147terms/11abbr Node pass;38plainbrowsercases passed747.11s and normal quickgreen with browser cases deselected",
   "fv11": "error_max_turns,is_errortrue,46reportedturns;one real304lineDiscover written,reviewed byCodex with metadata parse;not CLI success",
   "shared_map_format": "subscriptionlimit,is_errortrue,36turns;0Write/Edit;no draft delivered",
   "fv12_fill_waves": "subscriptionlimit,is_errortrue,1turn;0Write/Edit;no draft delivered",
   "scope_metadata_correction": "two generic copied runner result scope strings mentioned foundation; their actual prompts/tooltraces show design-only/no writes. This record supplies correct task scope; original logs/results retained.",
-  "next": "Codex tests/reviews F1, integrates R0exacthunksonto4f then modern compatibility/gauntlet/live; sheet S1baselinefirstclickpreexisting intermittent with final18acceptance still pending, S2-S4 retained.",
+  "next": "Navigation source d12e2acba delivered, all6synthetic account/character/session cleanups complete. R0postintegrationC2client20PASS; backing-buffer and native read-abort loss controls corrected locally,52case modern gate running beforequick/defaultfull/live. S1remaining core failures and coherentS2-S4 retained. F1stored-unit oracle hypothesis unaccepted pending measurements.",
   "shared_map_format_retry": {
     "status": "success/is_errorfalse44turns",
     "draft": "DADM_APPLY_MAP_FORMAT_FV05_FV09_FV10_DRAFT_2026-11-30.md",
@@ -28,5 +28,7 @@
     "log": "/tmp/map-format-claude-r0-implementation-20261201.jsonl"
   },
   "fv12_fill_waves_after_reset": "Apply1success45turns; coordinator6mediumfindings;revision2success28turns; F1accepted with overriding acceptance. W1notreleaseaccepted;3.0newfieldnumeric parity and first-token cache gate retained.",
-  "fv12_fill_implementation": "Success91reportedturns;9ownedpaths only, noimageReads/command/networktools;immutablearchive. All nonowned basefiles unchanged; root restored +/-1oracle,2lintcorrections and closes both MessageChannel ports. Engine tests pending."
+  "fv12_fill_implementation": "Success91reportedturns;9ownedpaths only, noimageReads/command/networktools;immutablearchive. All nonowned basefiles unchanged; root restored +/-1oracle,2lintcorrections and closes both MessageChannel ports. Engine tests pending.",
+  "fv12_fill_pixel_review": "docs/DADM_APPLY_FV12_FILL_PIXEL_REVIEW_2026-12-02.md; inferred premultiplication hypothesis, unmeasured worstpixel; proposed oracle representation change unaccepted pending M1-M4 and explicit coordinator decision.",
+  "fv11_apply": "DADM_APPLY_FV11_CATALOG_SETS_DRAFT_2026-12-02.md returned: local account-scoped hides/sets plus tile unknown filters; Atlas exclusion and own-image enum/test/format change gates require coordinator review, no implementation accepted."
 }

@@ -1,0 +1,17 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "num_turns": 29,
+  "tools": {
+    "Read": 16,
+    "Grep": 7,
+    "Glob": 3,
+    "Write": 1,
+    "Edit": 1
+  },
+  "writes": [
+    "/home/admin/projects/roll-drauf-vtt-fv09-undo-20261130/docs/DADM_APPLY_FV12_FILL_PIXEL_REVIEW_2026-12-02.md"
+  ],
+  "review_sha256": "7bed2f5dd4f6cf546ed5eb6e826c2127928d24b07cc01d32672d376e515ee0db",
+  "status": "Design-only review returned; product/test source unchanged. Proposed stored-premultiplied oracle is NOT accepted as gate; native worst-pixel/operand measurements and explicit coordinator Apply disposition required. Original straight-RGBA +/-1 red retained. No paid fallback."
+}

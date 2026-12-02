@@ -1,14 +1,18 @@
 {
-  "status": "Isolated R0 source candidate, not integrated/deployed",
+  "status": "Modern primary R0candidate after delivered navigation d12e2acba; source not committed/deployed",
   "actualClaude": "subscriptioncap73turns/12ownedpaths,is_errortrue;no paidfallback",
   "root_correction": "newM1M2M3messagesmatchaccepteddesign;actual2M2casesfailbefore,passafter;3functionlintrefactor,B905fixed;existingnormalizerC901countunchanged;lint3green",
   "server": "108passed37.885s=57newR0cases+21unchangedreviewmap+30unchangedlibrary;10legacyC1valuesandencodedbytesunchanged",
-  "remaining": "Genuine two-tab UI/transient-read failure/versionchange evidence, integration onto delivered4f preserving exact PNG, final C2/quick/full/live and rollout/static-cache notes.",
+  "remaining": "Finish52case modern gate after strict backing-buffer and native read-abort corrections; quick/defaultfull, normal library/Atlas regression checks/rollout notes and live release. C2client compatibility20PASS.",
   "browser_hold": "Capability2browserPASS after recovery36PASS.",
   "root_storage_corrections": "Native before6red/aftergreen pending-hold/generation/CAS retry protection; __proto__/non-JSON exports preserved; exactEqual-null protected. Truthful refusal to delete uncomparable entries per acceptedR0; no invented stable-wrapper protocol.",
-  "storage_sha256": "06f5df84fafa25a9d31801944bb51f8f547360d00a521538503d423df2a9a45c",
+  "storage_sha256": "a65fa520ead53920c57d9879839cf5706f375093fcd382152d3b436acd283a80",
   "fast_logic_control": "3 archived-before cases red,3 current cases green using real methods/in-memory transaction adapter; native IndexedDB/UI acceptance still pending",
   "browser_final": "36PASS606.844s,0errors,source unchanged;32native/UI prior contract cases plus4truthful-comparability cases.",
   "capability_browser": "2PASS26.98s, shared fixtures both real client engines; unchanged source.",
-  "C2": "10Nodevalidator cases accepted by old assignedbase and R0,0differences. Current4f full-browser baseline20PASS(exact UTF8/PNG/pixels); frozen shared clock input; not post-R0 integration proof. First unfrozen-clock harness red retained as invalid baseline, modified timestamp naturally differed."
+  "C2": "20real-browser exact legacy file/pixel comparisons pass against frozen delivered4f encoder/control on modern R0document.js; doc source unchanged by storage/read corrections.",
+  "app_sha256": "ba6bdb6be1dd245194e65988e1b8f07db59e2d9d8f227dd43168f0d9d475a4bb",
+  "latest_browser": "50case gate43PASS then1failure from new-test wrong top-modal order; corrected normal chooser-before-error-close, no assertion/deadline weakening. Typed backing-byte/shape/shared-alias native cases already passed bothengines. Fresh52case gate running with read-abort coverage.",
+  "binary_view": "Node before incorrectly equal; native before2FAIL proved wrong dedup deleting differing ordinary raw backing bytes. Full-buffer/view-shape/alias correction implemented per boundedApply; Nodeafterfalse, bothnativecases pass in50case run.",
+  "transient_read": "Native readonly-abort before2FAIL at whole-record retention after actual editor edit/autosave. Startup controller now protects unread scope and shows existing translated pause message; original unavailable branch retained. Fresh52gate pending."
 }

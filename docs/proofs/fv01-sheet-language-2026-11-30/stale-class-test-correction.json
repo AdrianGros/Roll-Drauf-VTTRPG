@@ -1,0 +1,7 @@
+{
+  "path": "tests/test_sheet_core_rules_locale_browser.py",
+  "before_sha256": "b197f9e4c4680140c91cf007ff2fefff4f374213c5552e26198ae9a2025058f9",
+  "after_sha256": "beb985bdab70296e5b903f6011a1ffadcfabb4b3d0f155cb2ad881b2dcc32996",
+  "correction": "The stale-overlay class assertion used the first fact value (Halfling) instead of the Class row. Reuse semantic class_value helper; preserve all assertions, expected values, deadlines and app source.",
+  "status": "new-test authoring correction only; no rerun yet; complete prior gate13passed5failed retained"
+}
