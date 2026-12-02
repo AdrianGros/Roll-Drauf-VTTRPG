@@ -8,11 +8,11 @@ Complete, integrate, deploy and verify all retained outstanding packets below as
 
 All retained outstanding packets from the two 2026-11-23 reviews, the older explicitly open feedback items, and current release-quality findings. Formerly lower-priority terrain, radial palette and curved-text requests remain in this version goal.
 
-The goal baseline is `7e0a3c859`, with evidence `8a4dca5ed`. The current live application is `d12e2acba`, image `sha256:c50a4d427782e88d029004fd77abd59dbb4ac74294a7070d218c3287938cfa80`. The working milestone is **v1prototype**, with no deadline assigned. Each functional slice is delivered separately; this register preserves the full release goal.
+The goal baseline is `7e0a3c859`, with evidence `8a4dca5ed`. The current live application is `5016dacba`, image `sha256:1ff5c0432f87a395b83cac82b70f41c8653621305705528d355a4bdf4518ab60`. The working milestone is **v1prototype**, with no deadline assigned. Each functional slice is delivered separately; this register preserves the full release goal.
 
 ## Current packet progress
 
-2December: **7/18closed**, with the complete [per-packet remainder](../DADM_MONITOR_FULL_VERSION_STATUS_2026-12-02.md). The navigation surround fix is live. R0map recovery is a local candidate with targeted compatibility/recovery/browser checks passed; its prototype gate is being verified. The former full-suite T04timeout stays recorded and deferred under the new owner policy. No unrun test is called passed.
+2December: **7/18closed**, with the complete [per-packet remainder](../DADM_MONITOR_FULL_VERSION_STATUS_2026-12-02.md). The navigation surround fix is live. [R0map recovery is delivered](../DADM_DEPLOY_MONITOR_MAP_FORMAT_R0_2026-12-02.md) with prototypeGREEN221passes and2normalDM/Player journeys. The former full-suite T04timeout stays recorded and deferred under the new owner policy. No unrun test is called passed.
 
 The prototype release gate is `tools/gauntlet.py --prototype`, based on the last delivered source, plus focused feature and normal-role UI acceptance. Keep useful behavior, private data, permissions, saved work and relevant migrations correct. Defer exhaustive matrices, architectural polish and broad optimization until v1works. Then inventory the entire repository and consolidate/simplify it. Existing functional packets, content deferments and art restrictions remain unchanged.
 

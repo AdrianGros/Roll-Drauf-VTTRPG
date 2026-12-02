@@ -1,9 +1,9 @@
 {
-  "status": "Modern primary R0candidate after delivered navigation d12e2acba; source not committed/deployed",
+  "status": "Deliveredandverifiedunderownerprototypepolicy",
   "actualClaude": "subscriptioncap73turns/12ownedpaths,is_errortrue;no paidfallback",
   "root_correction": "newM1M2M3messagesmatchaccepteddesign;actual2M2casesfailbefore,passafter;3functionlintrefactor,B905fixed;existingnormalizerC901countunchanged;lint3green",
   "server": "108passed37.885s=57newR0cases+21unchangedreviewmap+30unchangedlibrary;10legacyC1valuesandencodedbytesunchanged",
-  "remaining": "Commit/push reviewed R0source; prepare/backup/app-onlyactivation; normal DM/Player recovery journeys and Monitor. Broad fullred stays deferred to post-v1.",
+  "remaining": "R0slicecomplete. MinorENstaticheading/help polish retained; firstfuture-tokenwriter needs focusedstale-reader/cachefence. FullsuiteT04red deferredpost-v1, not cleared.",
   "browser_hold": "Capability2browserPASS after recovery36PASS.",
   "root_storage_corrections": "Native before6red/aftergreen pending-hold/generation/CAS retry protection; __proto__/non-JSON exports preserved; exactEqual-null protected. Truthful refusal to delete uncomparable entries per acceptedR0; no invented stable-wrapper protocol.",
   "storage_sha256": "a65fa520ead53920c57d9879839cf5706f375093fcd382152d3b436acd283a80",
@@ -25,5 +25,13 @@
     "known_unchanged": 13,
     "critical_checks": "allpassed",
     "decision": "docs/decisions/PROTOTYPE_FIRST_2026-12-02.md"
+  },
+  "delivery": {
+    "source": "5016dacbaaf6d1480d4116455d2d1ea5b5df29ac",
+    "image": "sha256:1ff5c0432f87a395b83cac82b70f41c8653621305705528d355a4bdf4518ab60",
+    "prototype_gate": "GREEN221passes13knownallcriticalpassed",
+    "live": "2normalDM/PlayerjourneysPASS",
+    "cleanup": "2QAusers+2sessionsremoved;credentialsremoved;healthOK",
+    "source_verification": "406running+9publicmatch;64pins;otherVTTunchanged"
   }
 }

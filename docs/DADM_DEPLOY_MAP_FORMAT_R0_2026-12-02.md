@@ -1,6 +1,6 @@
 # R0 map compatibility and kept-draft recovery: release candidate
 
-Status: local candidate awaiting the owner-authorized prototype gate and normal UI delivery. Prior full red retained as deferred hardening; it is not called green. Durable Deploy artifact. This record implements the accepted R0 Apply and its retention addenda, without enabling any future format feature. It is not a full-version completion claim.
+Status: delivered and live verified under owner-authorized prototype policy. See DADM_DEPLOY_MONITOR_MAP_FORMAT_R0_2026-12-02.md; prior fullred remains deferred, not called green. Durable Deploy artifact. This record implements the accepted R0 Apply and its retention addenda, without enabling any future format feature. It is not a full-version completion claim.
 
 ## Implementation and boundary
 
@@ -28,11 +28,11 @@ Proofs: `docs/proofs/map-format-r0-2026-12-01/`. Exact retained gate receipts id
 - [x] Before controls and bounded retention corrections; unchanged catalog entries/placeholders.
 - [x] Corrected-file-DB 12 affected recovery UI cases (645.93s) and 14 preserved workflows (792.83s).
 - [x] Owner-authorized prototype gate GREEN on frozen881ff290:209unit+12PostgreSQLpasses,13unchangedknown, allcriticalchecks passed. Fullred remains deferred.
-- [ ] Commit and push only this bounded source/test slice and its durable evidence.
-- [ ] Guard current navigation image/source/Compose and all shipped source plus 64 pinned rules inputs.
-- [ ] Build ten-file overlay, readable backup and no-schema check; preserve recoverable prior image.
-- [ ] Activate app only; normal live DM/Player recovery/download/restore/delete/import-refusal journeys.
-- [ ] Public/running source hashes, other services unchanged, cleanup, health and Monitor record.
+- [x] Commit and push only this bounded source/test slice and its durable evidence.
+- [x] Guard current navigation image/source/Compose and all shipped source plus 64 pinned rules inputs.
+- [x] Build ten-file overlay, readable backup and no-schema check; preserve recoverable prior image.
+- [x] Activate app only; normal live DM/Player recovery/download/restore/delete/import-refusal journeys.
+- [x] Public/running source hashes, other services unchanged, cleanup, health and Monitor record.
 
 ## Rollout, residuals and next step
 

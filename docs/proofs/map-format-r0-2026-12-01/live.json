@@ -1,0 +1,32 @@
+{
+  "status": "pass",
+  "scope": "two normal live DM/Player Maps/recovery/restore/file-refusal journeys",
+  "journeys": [
+    {
+      "role": "dm",
+      "engine": "chromium",
+      "width": 1440,
+      "language": "de",
+      "theme": "night",
+      "future_download_exact": true,
+      "ordinary_restore_precedence": true,
+      "conditional_delete": true,
+      "unsupported_file_refused_without_change": true,
+      "page_errors": [],
+      "status": "pass"
+    },
+    {
+      "role": "player",
+      "engine": "firefox",
+      "width": 390,
+      "language": "en",
+      "theme": "paper",
+      "future_download_exact": true,
+      "ordinary_restore_precedence": true,
+      "conditional_delete": true,
+      "unsupported_file_refused_without_change": true,
+      "page_errors": [],
+      "status": "pass"
+    }
+  ]
+}

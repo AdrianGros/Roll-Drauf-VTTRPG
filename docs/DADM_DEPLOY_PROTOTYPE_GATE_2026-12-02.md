@@ -27,3 +27,7 @@ Decision/rules: `docs/decisions/PROTOTYPE_FIRST_2026-12-02.md`, `AGENTS.md`, `CL
 `docs/GAUNTLET.md`. Updating the profile's delivered baseline follows normal verified
 releases. The workflow tool itself needs no VTT app activation. Next: finish R0delivery,
 then coherent features; perform the repository-wide inventory/simplification after v1.
+
+After verified R0 delivery, the configured baseline advanced to5016dacba. Its metadata-only
+prototype recheck passed42unit+9tool/PostgreSQL-stage tests (51total), test stages29seconds,
+no known/new failures selected. The earlier full red remains a separate record.

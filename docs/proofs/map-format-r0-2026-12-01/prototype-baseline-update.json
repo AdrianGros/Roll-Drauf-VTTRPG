@@ -1,0 +1,6 @@
+{
+  "status": "pass",
+  "base": "5016dacbaaf6d1480d4116455d2d1ea5b5df29ac",
+  "matches_running_source_and_image": true,
+  "meaning": "metadata reference update after verified delivery; prior scoped verdict retained in immutable release record"
+}

@@ -2,7 +2,7 @@
 
 Seven of eighteen packets are closed: six delivered and FV17 closed by the owner. Five are partly live. This count is not an estimate of weighted engineering completion. FV18 now provides focused prototype acceptance; broad hardening follows v1 under the [2December owner policy](decisions/PROTOTYPE_FIRST_2026-12-02.md).
 
-The latest functional delivery is [the navigation surround correction](DADM_DEPLOY_MONITOR_FV03_NAV_SHELL_2026-12-02.md), source `d12e2acba`, image `c50a4d427782`:2CSSfiles only,16real-local browser checks, defaultfullGREEN2352passed/55unchangedknown/3skipped and2normal liveDM/Player journeys. All406running source/rules files and3publicassets match; all6temporaryaccounts/characters/sessions across QA attempts removed. Tips/roughness and pixel-exact raster/map saves from `4f930b416` remain delivered.
+The latest delivery is [R0map recovery](DADM_DEPLOY_MONITOR_MAP_FORMAT_R0_2026-12-02.md), source `5016dacba`, image `1ff5c0432f87`. PrototypeGREEN221passes/13unchangedknown/allcriticalchecks and2normalDM/Player recovery journeys passed;406running+9publichashes match, cleanup/healthpassed. Navigation surround correction and earlier tips/PNG remain delivered. The broad T04full-suite failure remains deferred under the owner policy. No additional whole packet is closed by this foundation slice.
 
 | Paket | Current state | Work remaining |
 | --- | --- | --- |
@@ -35,3 +35,5 @@ New evidence this cycle:
 Pending owner answers affect only their dependent scope: FV05 snap centers/intersections versus half-grid; FV16 the exact sharing surfaces for AI labels. Earlier unanswered questions remain unanswered. Routine technical work continues independently.
 
 Owner update2December: the mandatory full-per-change gate is superseded by `--prototype` plus focused acceptance. The second broad R0recheck was stopped and its own temporary database removed. Its partial output is not a verdict; the earlier full red remains recorded. Codebase inventory, simplification and broad matrix testing are post-v1 work.
+
+R0is now delivered under the prototype policy; older candidate/full-gate notes above are history. The current prototype baseline is5016dacba. Static recovery heading/help in ENmode still need UIcopy polish; actions/errors and normal workflows pass.

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "active": true,
-  "base": "d12e2acba2f2198800bb1438e8dda3112a567067",
+  "base": "5016dacbaaf6d1480d4116455d2d1ea5b5df29ac",
   "decision": "docs/decisions/PROTOTYPE_FIRST_2026-12-02.md",
   "critical": [
     "tests/test_auth_lifetime.py::test_token_types_are_not_interchangeable",
@@ -16,12 +16,23 @@
   ],
   "rules": [
     {
-      "prefixes": ["tools/gauntlet.py", "tools/gauntlet/"],
-      "tests": ["tests/test_gauntlet.py", "tests/test_prototype_gauntlet.py"]
+      "prefixes": [
+        "tools/gauntlet.py",
+        "tools/gauntlet/"
+      ],
+      "tests": [
+        "tests/test_gauntlet.py",
+        "tests/test_prototype_gauntlet.py"
+      ]
     },
     {
-      "prefixes": ["vtt/creation_engine/", "vtt/models/ce_"],
-      "tests": ["tests/creation_engine/test_ce_kernel.py::test_t04_two_processes_contend_for_one_charge"]
+      "prefixes": [
+        "vtt/creation_engine/",
+        "vtt/models/ce_"
+      ],
+      "tests": [
+        "tests/creation_engine/test_ce_kernel.py::test_t04_two_processes_contend_for_one_charge"
+      ]
     }
   ]
 }
