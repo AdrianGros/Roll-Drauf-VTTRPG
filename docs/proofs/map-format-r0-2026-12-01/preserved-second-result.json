@@ -1,0 +1,26 @@
+{
+  "exit_code": 1,
+  "source_unchanged": true,
+  "source_hashes": {
+    "tests/test_mapmaker_held_draft_browser.py": "1c2cc3932ab5fb005d2908b75095031948efd20d3cac72dbe0570269264f8c53",
+    "vtt/static/mapmaker/js/storage.js": "a65fa520ead53920c57d9879839cf5706f375093fcd382152d3b436acd283a80",
+    "vtt/static/mapmaker/js/app.js": "ba6bdb6be1dd245194e65988e1b8f07db59e2d9d8f227dd43168f0d9d475a4bb",
+    "vtt/static/mapmaker/js/document.js": "97985976f83def66cbe6dfdd64d261ada9e70e896ee2911fef3e9b107368f1d7",
+    "vtt/static/mapmaker/js/ui.js": "3e0fb75b51b364a663ad709c067dbfbc2c2609d58aa4320b30bedf3e070280cc",
+    "vtt/static/mapmaker/index.html": "a1d05f4a1e10d64ef6fb8256189b545aa3789fe74b43f2ac484dd7e68e808d53",
+    "tools/i18n/tasks/map-format-r0.json": "986baf16693516a4f8200d8f6239a72770098546eaed8ea8401c21d224dd41be"
+  },
+  "scope": "14preserved behavioral browser cases: library roundtrip/stale/account/quota/inflight, autosave restore/unavailable/asyncsnapshot,4tips/eraser/file journeys and full3map/author/editor/ReaderAtlas publication/revocation. Every existing function/assertion/deadline unchanged; initial first-tip library-copy waiter failure retained, no app/test change; failure-only passive observation; no test-side overrides except existing controlled transports; R0unshipped, finalquick/full/live pending.",
+  "suites": [
+    {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "1",
+      "skipped": "0",
+      "tests": "13",
+      "time": "537.906",
+      "timestamp": "2026-12-02T08:21:34.559909+00:00",
+      "hostname": "vmd208406"
+    }
+  ]
+}

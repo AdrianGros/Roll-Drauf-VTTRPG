@@ -1,0 +1,28 @@
+{
+  "exit_code": 0,
+  "source_unchanged": true,
+  "source_hashes": {
+    "tests/test_mapmaker_recovery_tabs_browser.py": "5481eac2fad65b9bc43545c25922640b115bd987ef29f646e576e722ea67ee15",
+    "tests/test_map_format_compat_browser.py": "6a6c464d4769c6205e4539d6a20cfe6d201bfaed39a158de6056140a19799a24",
+    "tests/test_mapmaker_held_draft_browser.py": "1c2cc3932ab5fb005d2908b75095031948efd20d3cac72dbe0570269264f8c53",
+    "vtt/static/mapmaker/js/storage.js": "a65fa520ead53920c57d9879839cf5706f375093fcd382152d3b436acd283a80",
+    "vtt/static/mapmaker/js/app.js": "ba6bdb6be1dd245194e65988e1b8f07db59e2d9d8f227dd43168f0d9d475a4bb",
+    "vtt/static/mapmaker/js/document.js": "97985976f83def66cbe6dfdd64d261ada9e70e896ee2911fef3e9b107368f1d7",
+    "vtt/static/mapmaker/js/ui.js": "3e0fb75b51b364a663ad709c067dbfbc2c2609d58aa4320b30bedf3e070280cc",
+    "vtt/static/mapmaker/index.html": "a1d05f4a1e10d64ef6fb8256189b545aa3789fe74b43f2ac484dd7e68e808d53",
+    "tools/i18n/tasks/map-format-r0.json": "986baf16693516a4f8200d8f6239a72770098546eaed8ea8401c21d224dd41be"
+  },
+  "scope": "Modern R0complete52case gate:40native/recovery UI incl exact backing bytes/shape/shared alias,10sibling-tab/transient/versionchange/read-abort and2shared-capability cases; fail-fast on red; sourcefrozen after approved exact-binary and native read-abort protection corrections; normal top-modal ordering in newtest corrected, passive report capture only. C2already20PASS, quick/defaultfull/live still pending after storage fix; no deployed R0claim",
+  "suites": [
+    {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "52",
+      "time": "464.469",
+      "timestamp": "2026-12-02T07:53:40.103102+00:00",
+      "hostname": "vmd208406"
+    }
+  ]
+}

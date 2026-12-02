@@ -1,0 +1,17 @@
+{
+  "before_sha256": "2ec7f7ed63a92f552d532827a204b0f1beebbef3086ce28f50a19fd0d13736df",
+  "after_sha256": "fd2729768b4d8fa9b2a174197bd5e7ac70634635b32e85630b9618f815489025",
+  "unchanged_function_asts": [
+    "clean",
+    "save",
+    "summary",
+    "test_account_change_blocks_save_and_scopes_drafts",
+    "test_editable_map_roundtrip_other_device_copy_and_delete",
+    "test_edits_during_save_remain_unsaved",
+    "test_labelled_actions_receive_real_clicks_with_main_navigation",
+    "test_quota_error_and_local_file_backup",
+    "test_stale_tab_conflict_then_save_as_copy",
+    "test_start_choices_and_responsive_library"
+  ],
+  "authority": "DADM_APPLY_FV18_LIBRARY_FIXTURE_TRANSACTIONS_2026-12-02.md"
+}

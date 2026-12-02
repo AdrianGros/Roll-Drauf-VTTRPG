@@ -1,0 +1,42 @@
+{
+  "status": "unavailable; no completed verdict",
+  "known_boundary": {
+    "status": "frozen unchanged default full running",
+    "fingerprint": "617f351bd53991808edd74be4ff813e140338b10003af933e2375581761944e0",
+    "base": "0d4776d8c91d9ee7b760339af41e13ef262734ab",
+    "scope": "default full selection/workers/assertions/deadlines/known-list; stage logs/JUnit retained",
+    "browser": "52recovery+2Atlas positive; affected12serverUI rerun on isolated fileDB +14preserved, no concurrent browser gate",
+    "quick": {
+      "mode": "quick",
+      "green": true,
+      "fingerprint": "617f351bd53991808edd74be4ff813e140338b10003af933e2375581761944e0",
+      "base": "aa6c4384625b0d0dab9830328f59965a301f8390",
+      "new_failures": [],
+      "now_passing": [],
+      "known_red": 13,
+      "lint_green": true,
+      "at": "2026-12-02T10:10:41+0100"
+    }
+  },
+  "stage_capture_files": [],
+  "driver_session": "absent when status was resumed at13:05UTC; exact termination cause unconfirmed",
+  "orphan_throwaway_postgres": {
+    "name": "/vtt-gauntlet-pg-f1a6265b",
+    "image": "postgres:16-alpine",
+    "created": "2026-12-02T09:10:48.422892846Z",
+    "ports": {
+      "5432/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "55495"
+        },
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "55432"
+        }
+      ]
+    },
+    "mounts": null
+  },
+  "cleanup": "remove only this exact verified gauntlet container before unchanged fresh restart"
+}

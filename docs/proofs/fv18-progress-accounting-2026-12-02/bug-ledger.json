@@ -1,0 +1,107 @@
+{
+  "method": "Conservative deduplicated retrospective audit since gauntlet introduction25Nov. A root-cause class counts once across browsers/widths and repeated tests. Eight live product fixes; five defects found in unshipped recovery implementation, not five shipped product fixes; one fixture defect. This is a verified minimum, not a complete historical incident tracker. Numeric grid, source-backed descriptions and new tips are features and excluded from bug counts. New-test selector/modal/clock/oracle errors and unconfirmed timing sightings are excluded. Existing55 known failing test cases are not55 new distinct bugs.",
+  "total_verified_minimum": 14,
+  "live_product_fixes": 8,
+  "unshipped_recovery_implementation_defects": 5,
+  "test_fixture_defects": 1,
+  "bugs": [
+    {
+      "id": "LIVE-01",
+      "kind": "live product",
+      "description": "Creator click lost during autosave rebuild",
+      "evidence": "docs/DADM_DEPLOY_MONITOR_FV18_CREATOR_CLICK_TIMING_2026-11-25.md",
+      "delivered_commit": "78f565bc1"
+    },
+    {
+      "id": "LIVE-02",
+      "kind": "live product",
+      "description": "Table writes depended on whether a read or write happened first",
+      "evidence": "docs/DADM_DEPLOY_MONITOR_TABLE_SEAT_ORDER_2026-11-27.md",
+      "delivered_commit": "4c70a0ee6"
+    },
+    {
+      "id": "LIVE-03",
+      "kind": "live product",
+      "description": "Book/login frames overflowed narrow screens",
+      "evidence": "docs/DADM_DEPLOY_MONITOR_FV03_BOOK_WIDTH_2026-11-27.md",
+      "delivered_commit": "4736d3399"
+    },
+    {
+      "id": "LIVE-04",
+      "kind": "live product",
+      "description": "Night theme left light parchment surfaces and unreadable text",
+      "evidence": "docs/DADM_DEPLOY_MONITOR_NIGHT_BOOK_SURFACES_2026-11-27.md",
+      "delivered_commit": "641ff6419"
+    },
+    {
+      "id": "LIVE-05",
+      "kind": "live product",
+      "description": "Optional account memo body rejection escaped its fallback",
+      "evidence": "docs/DADM_DEPLOY_MONITOR_FV03_MEMO_RESPONSE_ERRORS_2026-11-30.md",
+      "delivered_commit": "ec390f2cb"
+    },
+    {
+      "id": "LIVE-06",
+      "kind": "live product",
+      "description": "Undo retained optional properties absent in the original snapshot",
+      "evidence": "docs/DADM_DEPLOY_MONITOR_FV09_OPTIONAL_UNDO_2026-11-30.md",
+      "delivered_commit": "df807a4bf"
+    },
+    {
+      "id": "LIVE-07",
+      "kind": "live product",
+      "description": "Native PNG serialization changed saved raster channels in Firefox",
+      "evidence": "docs/DADM_DEPLOY_MONITOR_FV12_TIPS_EXACT_PNG_2026-12-01.md",
+      "delivered_commit": "4f930b416"
+    },
+    {
+      "id": "LIVE-08",
+      "kind": "live product",
+      "description": "Opaque white surround violated navigation palette rules",
+      "evidence": "docs/DADM_DEPLOY_MONITOR_FV03_NAV_SHELL_2026-12-02.md",
+      "delivered_commit": "d12e2acba"
+    },
+    {
+      "id": "CANDIDATE-01",
+      "kind": "unshipped recovery implementation",
+      "description": "Protection/pending-hold state could resume writes after an unrelated discard or stale queued save",
+      "evidence": "docs/proofs/map-format-r0-2026-12-01/pending-hold-logic-control.json",
+      "delivered_commit": null
+    },
+    {
+      "id": "CANDIDATE-02",
+      "kind": "unshipped recovery implementation",
+      "description": "Recovery JSON export silently dropped non-index array properties",
+      "evidence": "docs/proofs/map-format-r0-2026-12-01/recovery-array-export-before.json",
+      "delivered_commit": null
+    },
+    {
+      "id": "CANDIDATE-03",
+      "kind": "unshipped recovery implementation",
+      "description": "Uncomparable protected recovery records were incorrectly reported as stale",
+      "evidence": "docs/proofs/map-format-r0-2026-12-01/comparability-native-before.json",
+      "delivered_commit": null
+    },
+    {
+      "id": "CANDIDATE-04",
+      "kind": "unshipped recovery implementation",
+      "description": "Typed-array equality ignored different retained backing bytes and could deduplicate a different draft",
+      "evidence": "docs/proofs/map-format-r0-2026-12-01/binary-view-native-before.json",
+      "delivered_commit": null
+    },
+    {
+      "id": "CANDIDATE-05",
+      "kind": "unshipped recovery implementation",
+      "description": "Failed startup draft read could be followed by overwriting that unread draft",
+      "evidence": "docs/proofs/map-format-r0-2026-12-01/transient-read-native-before.json",
+      "delivered_commit": null
+    },
+    {
+      "id": "FIXTURE-01",
+      "kind": "test infrastructure",
+      "description": "In-memory StaticPool reader cleanup rolled back a concurrent HTTP writer",
+      "evidence": "docs/proofs/map-format-r0-2026-12-01/fixture-transaction-control.json",
+      "delivered_commit": null
+    }
+  ]
+}

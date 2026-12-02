@@ -1,0 +1,6348 @@
+{
+  "method": "Git numstat net snapshot changes, not repeated commit churn. Application code = vtt/app.py Python/JS/CSS/HTML/shell/SQL, generated UI catalogs separate. Tests, tools, docs, assets counted separately; not a line-coverage or bug count. Untracked primary files added once. Isolated candidates reported separately, never counted approved.",
+  "baselines": {
+    "whole_plan": "7e0a3c8595c161eb7ca3442b2d3c7b777366c116",
+    "gauntlet_introduced": "e6495c14955e3d07fbdad0e9821b62d41b52ef0e",
+    "live_full_approved": "d12e2acba2f2198800bb1438e8dda3112a567067"
+  },
+  "whole_plan_live": {
+    "categories": {
+      "other_config_data_assets": {
+        "added": 10531,
+        "removed": 0,
+        "files": 20,
+        "binary_files": 0,
+        "net": 10531
+      },
+      "documentation_and_proofs": {
+        "added": 48651,
+        "removed": 14,
+        "files": 562,
+        "binary_files": 81,
+        "net": 48637
+      },
+      "test_code": {
+        "added": 5376,
+        "removed": 132,
+        "files": 60,
+        "binary_files": 0,
+        "net": 5244
+      },
+      "tool_code": {
+        "added": 662,
+        "removed": 0,
+        "files": 2,
+        "binary_files": 0,
+        "net": 662
+      },
+      "application_code": {
+        "added": 3154,
+        "removed": 491,
+        "files": 41,
+        "binary_files": 0,
+        "net": 2663
+      },
+      "generated_ui_catalogs": {
+        "added": 317,
+        "removed": 1,
+        "files": 3,
+        "binary_files": 0,
+        "net": 316
+      }
+    },
+    "files": [
+      {
+        "path": ".claude/settings.json",
+        "added": 15,
+        "removed": 0,
+        "category": "other_config_data_assets"
+      },
+      {
+        "path": ".codex/hooks.json",
+        "added": 15,
+        "removed": 0,
+        "category": "other_config_data_assets"
+      },
+      {
+        "path": ".gitignore",
+        "added": 3,
+        "removed": 0,
+        "category": "other_config_data_assets"
+      },
+      {
+        "path": "AGENTS.md",
+        "added": 5,
+        "removed": 0,
+        "category": "other_config_data_assets"
+      },
+      {
+        "path": "CLAUDE.md",
+        "added": 7,
+        "removed": 0,
+        "category": "other_config_data_assets"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV01_REMAINING_GAPS_2026-11-29.md",
+        "added": 7,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV01_SHEET_CORE_2026-12-01.md",
+        "added": 55,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV01_SHEET_FOUNDATION_REWORK_2026-11-30.md",
+        "added": 5,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV01_SHEET_LANGUAGE_DRAFT_2026-11-30.md",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV01_SHEET_LANGUAGE_FOUNDATION_2026-11-30.md",
+        "added": 19,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV01_SHEET_LANGUAGE_REWORK_2026-11-30.md",
+        "added": 9,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV03_FIREFOX_DISCOVERY_2026-11-29.md",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV03_HISTORY_AUTH_DISCOVERY_2026-11-29.md",
+        "added": 9,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV03_MEMO_IMPLEMENTATION_2026-11-29.md",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV05_DISCOVERY_2026-11-29.md",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV05_NUMERIC_GRID_2026-11-29.md",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV09_DISCOVERY_2026-11-30.md",
+        "added": 5,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV10_DISCOVERY_2026-11-30.md",
+        "added": 6,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV11_CATALOG_SETS_DISCOVERY_2026-11-30.md",
+        "added": 7,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV12_DISCOVERY_2026-11-30.md",
+        "added": 5,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV12_FILL_IMPLEMENTATION_2026-12-01.md",
+        "added": 7,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV12_FILL_PIXEL_REVIEW_2026-12-01.md",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV12_FILL_WAVES_APPLY_2026-12-01.md",
+        "added": 17,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV12_FILL_WAVES_APPLY_DRAFT_2026-11-30.md",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV12_FILL_WAVES_REWORK_2026-12-01.md",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV14_CAMPAIGN_APPROVALS_DRAFT_2026-11-30.md",
+        "added": 9,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV14_CAMPAIGN_APPROVALS_REWORK_2026-11-30.md",
+        "added": 7,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV14_DISCOVERY_2026-11-30.md",
+        "added": 5,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV15_2026-11-24.md",
+        "added": 32,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV16_DISCOVERY_2026-11-29.md",
+        "added": 7,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV16_PRIVATE_IMAGE_DECLARATIONS_2026-11-30.md",
+        "added": 41,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV18_EXACT_RASTER_PNG_2026-11-30.md",
+        "added": 10,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV18_TIMING_2026-11-24.md",
+        "added": 14,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_MAP_FORMAT_APPLY_DRAFT_2026-11-30.md",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_MAP_FORMAT_R0_2026-12-01.md",
+        "added": 60,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_DEPLOY_FV03_NAV_SHELL_2026-12-02.md",
+        "added": 15,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FULL_VERSION_LAYERS_2026-11-23.md",
+        "added": 43,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV01_CHARACTER_LANGUAGE_2026-11-23.md",
+        "added": 194,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV01_CREATOR_CONTENT_2026-11-24.md",
+        "added": 37,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV01_CREATOR_EQUIPMENT_2026-11-24.md",
+        "added": 27,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV01_CREATOR_LABELS_2026-11-24.md",
+        "added": 25,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV01_SHEET_LANGUAGE_ACCEPTANCE_2026-11-30.md",
+        "added": 63,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV01_SHEET_LANGUAGE_DRAFT_2026-11-30.md",
+        "added": 671,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV01_SHEET_LANGUAGE_REVIEW_2026-11-30.md",
+        "added": 56,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV01_SPECIES_DESCRIPTIONS_2026-11-30.md",
+        "added": 104,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV01_SPECIES_LABELS_2026-11-24.md",
+        "added": 23,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV02_CREATOR_VIEWS_2026-11-24.md",
+        "added": 13,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV03_MEMO_RESPONSE_ERRORS_2026-11-29.md",
+        "added": 25,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV05_NUMERIC_GRID_2026-11-29.md",
+        "added": 87,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV06_BRUSH_QUICK_PALETTE_2026-11-24.md",
+        "added": 33,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV07_FV08_MAPMAKER_2026-11-24.md",
+        "added": 90,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV09_OPTIONAL_UNDO_2026-11-30.md",
+        "added": 53,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV12_BRUSH_TIPS_2026-11-30.md",
+        "added": 79,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV12_FILL_ACCEPTANCE_2026-12-01.md",
+        "added": 16,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV12_FILL_WAVES_COORDINATOR_REVIEW_2026-12-01.md",
+        "added": 23,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV12_FILL_WAVES_DRAFT_2026-12-01.md",
+        "added": 943,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV12_FILL_YIELD_REVIEW_2026-12-01.md",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV14_CAMPAIGN_APPROVALS_ACCEPTANCE_2026-11-30.md",
+        "added": 65,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV14_CAMPAIGN_APPROVALS_DRAFT_2026-11-30.md",
+        "added": 837,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV14_CAMPAIGN_APPROVALS_REVIEW_2026-11-30.md",
+        "added": 69,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV15_CAMPAIGN_QUOTA_2026-11-24.md",
+        "added": 54,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV16_PRIVATE_IMAGE_DECLARATIONS_2026-11-30.md",
+        "added": 133,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV18_ASYNC_ENCODER_TEST_GATE_2026-11-30.md",
+        "added": 42,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV18_AUTH_TEST_CLOCK_2026-11-29.md",
+        "added": 44,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV18_EXACT_RASTER_PNG_2026-11-30.md",
+        "added": 90,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV18_MAP_TEST_BASELINES_2026-11-24.md",
+        "added": 13,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_MAP_FORMAT_COORDINATOR_REVIEW_2026-12-01.md",
+        "added": 57,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_MAP_FORMAT_FV05_FV09_FV10_DRAFT_2026-11-30.md",
+        "added": 798,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_MAP_FORMAT_R0_ACCEPTANCE_2026-12-01.md",
+        "added": 118,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_MAP_FORMAT_R0_COMPARABILITY_REFUSAL_2026-12-01.md",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_MAP_FORMAT_R0_DRAFT_2026-12-01.md",
+        "added": 415,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_MAP_FORMAT_R0_PROTECTION_AFTER_DISCARD_2026-12-01.md",
+        "added": 30,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FEEDBACK_HARNESS_2026-11-23.md",
+        "added": 2,
+        "removed": 2,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FULL_VERSION_LAYERS_2026-11-23.md",
+        "added": 30,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FV01_CREATOR_LABELS_2026-11-24.md",
+        "added": 17,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FV01_SHEET_CORE_2026-12-01.md",
+        "added": 166,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FV01_SHEET_CORE_TEST_SELECTORS_2026-12-01.md",
+        "added": 33,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FV01_SHEET_LANGUAGE_FOUNDATION_2026-11-30.md",
+        "added": 307,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FV01_SHEET_LANGUAGE_FOUNDATION_REVIEW_2026-11-30.md",
+        "added": 36,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FV01_SPECIES_DESCRIPTIONS_2026-11-30.md",
+        "added": 150,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FV03_MEMO_RESPONSE_ERRORS_2026-11-29.md",
+        "added": 144,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FV05_NUMERIC_GRID_2026-11-29.md",
+        "added": 200,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FV07_FV08_MAPMAKER_2026-11-24.md",
+        "added": 77,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FV09_OPTIONAL_UNDO_2026-11-30.md",
+        "added": 160,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FV12_BRUSH_TIPS_2026-11-30.md",
+        "added": 189,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FV14_OCCURRENCE_FOUNDATION_2026-11-30.md",
+        "added": 29,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FV14_OCCURRENCE_FOUNDATION_BOUNDARY_2026-11-30.md",
+        "added": 25,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FV14_SCHEMA_FOUNDATION_2026-12-01.md",
+        "added": 60,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FV14_SCHEMA_FOUNDATION_BOUNDARY_2026-12-01.md",
+        "added": 27,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FV15_CAMPAIGN_QUOTA_2026-11-24.md",
+        "added": 213,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FV16_PRIVATE_IMAGE_DECLARATIONS_2026-11-30.md",
+        "added": 245,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FV18_AUTH_TEST_CLOCK_2026-11-29.md",
+        "added": 56,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FV18_EXACT_RASTER_PNG_2026-11-30.md",
+        "added": 234,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_MONITOR_FV01_CREATOR_CONTENT_2026-11-24.md",
+        "added": 38,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_MONITOR_FV01_CREATOR_EQUIPMENT_2026-11-24.md",
+        "added": 25,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_MONITOR_FV01_SPECIES_DESCRIPTIONS_2026-11-30.md",
+        "added": 76,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_MONITOR_FV01_SPECIES_LABELS_2026-11-24.md",
+        "added": 19,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_MONITOR_FV02_CREATOR_VIEWS_2026-11-24.md",
+        "added": 13,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_MONITOR_FV03_BOOK_WIDTH_2026-11-27.md",
+        "added": 52,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_MONITOR_FV03_MEMO_RESPONSE_ERRORS_2026-11-30.md",
+        "added": 82,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_MONITOR_FV05_NUMERIC_GRID_2026-11-30.md",
+        "added": 87,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_MONITOR_FV06_BRUSH_CONTROLS_2026-11-24.md",
+        "added": 15,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_MONITOR_FV07_FV08_2026-11-24.md",
+        "added": 19,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_MONITOR_FV09_OPTIONAL_UNDO_2026-11-30.md",
+        "added": 80,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_MONITOR_FV12_TIPS_EXACT_PNG_2026-12-01.md",
+        "added": 75,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_MONITOR_FV15_CAMPAIGN_QUOTA_2026-11-24.md",
+        "added": 27,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_MONITOR_FV18_CREATOR_CLICK_TIMING_2026-11-25.md",
+        "added": 36,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_MONITOR_NIGHT_BOOK_SURFACES_2026-11-27.md",
+        "added": 52,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_MONITOR_TABLE_SEAT_ORDER_2026-11-27.md",
+        "added": 47,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_DUCKY_ASSETS_2026-11-24.md",
+        "added": 28,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV01_REMAINING_GAPS_2026-11-29.md",
+        "added": 126,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV03_FIREFOX_NAVIGATION_2026-11-29.md",
+        "added": 118,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV03_HISTORY_AUTH_SETTLEMENT_2026-11-29.md",
+        "added": 223,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV05_GRID_TILE_ROTATION_2026-11-29.md",
+        "added": 207,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV09_LINE_TEXT_CONSUMERS_2026-11-30.md",
+        "added": 275,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV09_OPTIONAL_UNDO_2026-11-30.md",
+        "added": 27,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV10_ASSET_PACKAGE_CONSUMERS_2026-11-30.md",
+        "added": 286,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV11_CATALOG_SETS_2026-11-30.md",
+        "added": 304,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV11_CATALOG_SETS_COORDINATOR_REVIEW_2026-11-30.md",
+        "added": 49,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV12_COORDINATOR_REVIEW_2026-11-30.md",
+        "added": 24,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV12_TERRAIN_FILL_2026-11-30.md",
+        "added": 169,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV14_COORDINATOR_REVIEW_2026-11-30.md",
+        "added": 39,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV14_HOMEBREW_APPROVALS_2026-11-30.md",
+        "added": 255,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV16_CONTENT_SOURCES_2026-11-24.md",
+        "added": 13,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV16_IMAGE_PUBLICATION_2026-11-29.md",
+        "added": 93,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV16_PROVENANCE_CONSUMERS_2026-11-29.md",
+        "added": 240,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV18_FIREFOX_RASTER_ROUNDTRIP_2026-11-30.md",
+        "added": 61,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV18_INTERACTION_TIMING_2026-11-24.md",
+        "added": 199,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV18_MAPMAKER_STARTUP_2026-11-30.md",
+        "added": 63,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV18_T25_CONCURRENCY_2026-11-30.md",
+        "added": 99,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_GAUNTLET_STAGE0_2026-11-25.md",
+        "added": 162,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_MONITOR_FEEDBACK_HARNESS_2026-11-23.md",
+        "added": 43,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_MONITOR_FULL_VERSION_LAYERS_2026-11-23.md",
+        "added": 47,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_MONITOR_FULL_VERSION_STATUS_2026-12-01.md",
+        "added": 35,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_MONITOR_FV01_CREATOR_LABELS_2026-11-24.md",
+        "added": 39,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/GAUNTLET.md",
+        "added": 65,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/plans/FEEDBACK_IMPLEMENTATION_2026-11-13.md",
+        "added": 6,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/plans/VTT_NEXT_FULL_VERSION_2026-11-23.json",
+        "added": 1478,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/plans/VTT_NEXT_FULL_VERSION_2026-11-23.md",
+        "added": 515,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/claude-full-version-2026-11-30/current-outcomes.json",
+        "added": 32,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/claude-full-version-2026-11-30/map-format-apply-result.json",
+        "added": 14,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/claude-full-version-2026-11-30/r0-apply-result.json",
+        "added": 13,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/ducky-asset-discovery-2026-11-24/rules-source-summary.json",
+        "added": 16,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/ducky-asset-discovery-2026-11-24/summary.json",
+        "added": 58,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/feedback-harness-2026-11-23/claude-review.md",
+        "added": 55,
+        "removed": 4,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/feedback-harness-2026-11-23/claude-runs.json",
+        "added": 33,
+        "removed": 1,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/feedback-harness-2026-11-23/delivery.json",
+        "added": 75,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/feedback-harness-2026-11-23/final-health.json",
+        "added": 16,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/feedback-harness-2026-11-23/live-first-attempt.json",
+        "added": 68,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/feedback-harness-2026-11-23/live-journey.py",
+        "added": 1,
+        "removed": 1,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/feedback-harness-2026-11-23/live-source-verification.json",
+        "added": 6,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/feedback-harness-2026-11-23/live.json",
+        "added": 75,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/feedback-harness-2026-11-23/qa-cleanup.json",
+        "added": 20,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/feedback-harness-2026-11-23/resumed-preflight.json",
+        "added": 6,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/feedback-harness-2026-11-23/verification.json",
+        "added": 17,
+        "removed": 6,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/full-version-layers-2026-11-23/claude-review-final.md",
+        "added": 44,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/full-version-layers-2026-11-23/claude-review-initial.md",
+        "added": 69,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/full-version-layers-2026-11-23/delivery.json",
+        "added": 72,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/full-version-layers-2026-11-23/fv01-claude-run.json",
+        "added": 18,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/full-version-layers-2026-11-23/fv01-inventory.py",
+        "added": 48,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/full-version-layers-2026-11-23/fv01-spell-candidates.json",
+        "added": 3819,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/full-version-layers-2026-11-23/live-journey.py",
+        "added": 146,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/full-version-layers-2026-11-23/live-source-health.json",
+        "added": 15,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/full-version-layers-2026-11-23/live.json",
+        "added": 45,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/full-version-layers-2026-11-23/prepare.py",
+        "added": 104,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/full-version-layers-2026-11-23/qa-cleanup.json",
+        "added": 18,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/full-version-layers-2026-11-23/verification.json",
+        "added": 71,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-creator-content-2026-11-24/README.md",
+        "added": 7,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-creator-content-2026-11-24/baseline-rule-sources.json",
+        "added": 6,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-creator-content-2026-11-24/delivery.json",
+        "added": 80,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-creator-content-2026-11-24/identity-candidates.jsonl",
+        "added": 663,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-creator-content-2026-11-24/identity-review.json",
+        "added": 8,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-creator-content-2026-11-24/live-journey.py",
+        "added": 81,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-creator-content-2026-11-24/live-source-health.json",
+        "added": 15,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-creator-content-2026-11-24/live.json",
+        "added": 41,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-creator-content-2026-11-24/prepare.py",
+        "added": 109,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-creator-content-2026-11-24/qa-cleanup.json",
+        "added": 19,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-creator-content-2026-11-24/source-review-initial.json",
+        "added": 7,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-creator-content-2026-11-24/source-review-reworked.json",
+        "added": 7,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-creator-content-2026-11-24/term-candidates.json",
+        "added": 353,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-creator-content-2026-11-24/verification.json",
+        "added": 68,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-creator-labels-2026-11-24/delivery.json",
+        "added": 78,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-creator-labels-2026-11-24/live-journey.py",
+        "added": 80,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-creator-labels-2026-11-24/live-source-health.json",
+        "added": 14,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-creator-labels-2026-11-24/live.json",
+        "added": 41,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-creator-labels-2026-11-24/prepare.py",
+        "added": 104,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-creator-labels-2026-11-24/qa-cleanup.json",
+        "added": 19,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-creator-labels-2026-11-24/review-initial.json",
+        "added": 6,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-creator-labels-2026-11-24/review-reworked.json",
+        "added": 6,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-creator-labels-2026-11-24/verification.json",
+        "added": 55,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-remaining-language-2026-11-24/delivery.json",
+        "added": 69,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-remaining-language-2026-11-24/equipment-candidates.json",
+        "added": 8006,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-remaining-language-2026-11-24/equipment-identity-review.json",
+        "added": 22,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-remaining-language-2026-11-24/live-journey.py",
+        "added": 95,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-remaining-language-2026-11-24/live-source-health.json",
+        "added": 16,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-remaining-language-2026-11-24/live.json",
+        "added": 43,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-remaining-language-2026-11-24/prepare.py",
+        "added": 109,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-remaining-language-2026-11-24/qa-cleanup.json",
+        "added": 19,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-remaining-language-2026-11-24/qa-created.json",
+        "added": 13,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-remaining-language-2026-11-24/review.json",
+        "added": 17,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-remaining-language-2026-11-24/verification.json",
+        "added": 25,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-sheet-language-2026-11-30/foundation-browser-counts.json",
+        "added": 15,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-sheet-language-2026-11-30/foundation-browser-result.json",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-sheet-language-2026-11-30/foundation-candidate.json",
+        "added": 15,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-sheet-language-2026-11-30/foundation-quick-result.json",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-sheet-language-2026-11-30/native-click-trace-diagnostic.json",
+        "added": 16,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-sheet-language-2026-11-30/pointer-baseline-comparison.json",
+        "added": 53,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-sheet-language-2026-11-30/provenance-steps-diagnostic.json",
+        "added": 16,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-sheet-language-2026-11-30/resolver-pure-result.json",
+        "added": 10,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-sheet-language-2026-11-30/sheet-core-candidate.json",
+        "added": 20,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-sheet-language-2026-11-30/sheet-core-clean-first-failure.json",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-sheet-language-2026-11-30/sheet-core-first-browser-result.json",
+        "added": 31,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-sheet-language-2026-11-30/sheet-core-menu-recheck-failures.json",
+        "added": 42,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-sheet-language-2026-11-30/sheet-core-menu-recheck-result.json",
+        "added": 31,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-sheet-language-2026-11-30/sheet-core-precondition-recheck.json",
+        "added": 31,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-sheet-language-2026-11-30/sheet-core-preparation.json",
+        "added": 9,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-sheet-language-2026-11-30/sheet-core-prepared-candidate.json",
+        "added": 25,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-sheet-language-2026-11-30/sheet-core-selector-recheck-incomplete.json",
+        "added": 31,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/browser-result.json",
+        "added": 5,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/builder-api-result.json",
+        "added": 6,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/cleanup.json",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/execution-state.json",
+        "added": 85,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/fixture-create.json",
+        "added": 8,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/full-result.json",
+        "added": 18,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/full-stage-results.json",
+        "added": 24,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/interrupted-full-20261130.json",
+        "added": 19,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/live-fixture.py",
+        "added": 81,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/live-journey.py",
+        "added": 129,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/live-release.json",
+        "added": 77,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/live.json",
+        "added": 119,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/modern-browser-result.json",
+        "added": 8,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/modern-integration.json",
+        "added": 17,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/modern-quick-result.json",
+        "added": 17,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/post-cleanup-health.json",
+        "added": 6,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/prepare.py",
+        "added": 125,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/running-source.json",
+        "added": 452,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/worker-quick-result.json",
+        "added": 17,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-labels-2026-11-24/delivery.json",
+        "added": 69,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-labels-2026-11-24/label-review.json",
+        "added": 599,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-labels-2026-11-24/live-journey.py",
+        "added": 103,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-labels-2026-11-24/live-source-health.json",
+        "added": 16,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-labels-2026-11-24/live.json",
+        "added": 43,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-labels-2026-11-24/prepare.py",
+        "added": 109,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-labels-2026-11-24/qa-cleanup.json",
+        "added": 19,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-labels-2026-11-24/qa-created.json",
+        "added": 13,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-labels-2026-11-24/verification.json",
+        "added": 47,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv02-creator-views-2026-11-24/delivery.json",
+        "added": 69,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv02-creator-views-2026-11-24/live-journey.py",
+        "added": 52,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv02-creator-views-2026-11-24/live-source-health.json",
+        "added": 16,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv02-creator-views-2026-11-24/live.json",
+        "added": 40,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv02-creator-views-2026-11-24/prepare.py",
+        "added": 109,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv02-creator-views-2026-11-24/qa-cleanup.json",
+        "added": 19,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv02-creator-views-2026-11-24/qa-created.json",
+        "added": 13,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv02-creator-views-2026-11-24/verification.json",
+        "added": 38,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-book-width-2026-11-27/live-fixture.py",
+        "added": 80,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-book-width-2026-11-27/live-journey.py",
+        "added": 59,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-book-width-2026-11-27/live.json",
+        "added": 108,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-book-width-2026-11-27/prepare.py",
+        "added": 109,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-book-width-2026-11-27/qa-cleanup.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-book-width-2026-11-27/release.json",
+        "added": 41,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-nav-shell-2026-12-02/before.json",
+        "added": 88,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-nav-shell-2026-12-02/browser.json",
+        "added": 316,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-nav-shell-2026-12-02/full.json",
+        "added": 18,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-nav-shell-2026-12-02/live-fixture.py",
+        "added": 106,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-nav-shell-2026-12-02/live-journey.py",
+        "added": 107,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-nav-shell-2026-12-02/prepare.py",
+        "added": 124,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-nav-shell-2026-12-02/quick.json",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/auth-actual-delay-after.json",
+        "added": 5,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/auth-actual-delay-before.json",
+        "added": 5,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/auth-collection-clock-probe.json",
+        "added": 8,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/baseline-gauntlet.json",
+        "added": 16,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/body-rejection-before.json",
+        "added": 52,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/captured-full-green-20261130.json",
+        "added": 18,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/captured-full-unit-20261130.json",
+        "added": 7,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/cleanup.json",
+        "added": 10,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/discovery-review.json",
+        "added": 15,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/execution-state.json",
+        "added": 238,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/final-quick-gauntlet.json",
+        "added": 17,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/first-final-full-stopped.json",
+        "added": 13,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/first-final-full-unit-failure.json",
+        "added": 28,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/initial-current-browser-result.json",
+        "added": 7,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/initial-quick-lint-red.json",
+        "added": 17,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/live-fixture.py",
+        "added": 81,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/live-journey.py",
+        "added": 115,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/live-release.json",
+        "added": 27,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/live.json",
+        "added": 207,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/pg-t25-isolated-result.json",
+        "added": 6,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/prepare.py",
+        "added": 121,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/rapid-history-before.json",
+        "added": 121,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/release-gates.json",
+        "added": 37,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/reworked-full-red.json",
+        "added": 20,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/reworked-quick-gauntlet.json",
+        "added": 17,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/streamed-body-before.json",
+        "added": 71,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/t25-queue-observation-probe.json",
+        "added": 14,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/verification-preparation.json",
+        "added": 29,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/before-ui-probe.json",
+        "added": 18,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/cleanup.json",
+        "added": 10,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/execution-state.json",
+        "added": 76,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/first-worker-test-result.json",
+        "added": 7,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/full-unit-interim.json",
+        "added": 8,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/grid-dm-chromium-1440-de-night.rdmap.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/grid-dm-firefox-1440-en-paper.rdmap.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/grid-player-chromium-390-de-night.rdmap.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/grid-player-firefox-390-en-paper.rdmap.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/live-first-attempt-result.json",
+        "added": 5,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/live-first-attempt.json",
+        "added": 27,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/live-fixture.py",
+        "added": 81,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/live-journey.py",
+        "added": 148,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/live-proof-coordinate-correction.json",
+        "added": 8,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/live-release.json",
+        "added": 54,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/live.json",
+        "added": 84,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/mobile-boundary-probe.json",
+        "added": 64,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/modern-browser-result.json",
+        "added": 8,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/modern-full-green.json",
+        "added": 18,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/modern-integration.json",
+        "added": 19,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/modern-quick-result.json",
+        "added": 17,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/prepare.py",
+        "added": 125,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/release-gates.json",
+        "added": 30,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/review-default-before-source.json",
+        "added": 4,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/review-default-before.json",
+        "added": 5,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/unchanged-startup-retry.json",
+        "added": 6,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv06-brush-controls-2026-11-24/delivery.json",
+        "added": 71,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv06-brush-controls-2026-11-24/live-journey.py",
+        "added": 57,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv06-brush-controls-2026-11-24/live-source-health.json",
+        "added": 16,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv06-brush-controls-2026-11-24/live.json",
+        "added": 45,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv06-brush-controls-2026-11-24/prepare.py",
+        "added": 109,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv06-brush-controls-2026-11-24/qa-cleanup.json",
+        "added": 18,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv06-brush-controls-2026-11-24/qa-created.json",
+        "added": 13,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv06-brush-controls-2026-11-24/review.json",
+        "added": 16,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv06-brush-controls-2026-11-24/verification.json",
+        "added": 37,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv07-fv08-integration-2026-11-24/creator-overlay-preserved.json",
+        "added": 5,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv07-fv08-integration-2026-11-24/delivery.json",
+        "added": 73,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv07-fv08-integration-2026-11-24/live-journey.py",
+        "added": 126,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv07-fv08-integration-2026-11-24/live-run-history.json",
+        "added": 19,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv07-fv08-integration-2026-11-24/live-source-health.json",
+        "added": 17,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv07-fv08-integration-2026-11-24/live.json",
+        "added": 46,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv07-fv08-integration-2026-11-24/prepare.py",
+        "added": 109,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv07-fv08-integration-2026-11-24/qa-cleanup.json",
+        "added": 18,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv07-fv08-integration-2026-11-24/qa-created.json",
+        "added": 13,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv07-fv08-integration-2026-11-24/verification.json",
+        "added": 53,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/before-result.json",
+        "added": 5,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/cleanup.json",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/evening-verification-boundary.json",
+        "added": 9,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/execution-state.json",
+        "added": 64,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/full-first-result.json",
+        "added": 20,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/full-result.json",
+        "added": 18,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/full-stage-results.json",
+        "added": 22,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/full-unit-stage.json",
+        "added": 20,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/label-before.json",
+        "added": 61,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/live-fixture.py",
+        "added": 81,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/live-journey.py",
+        "added": 152,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/live-release.json",
+        "added": 75,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/live.json",
+        "added": 42,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/modern-browser-result.json",
+        "added": 17,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/modern-first-browser-result.json",
+        "added": 17,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/modern-integration.json",
+        "added": 9,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/modern-quick-result.json",
+        "added": 17,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/modern-retry-boundary.json",
+        "added": 7,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/new-test-before-explanation.json",
+        "added": 6,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/new-test-before.json",
+        "added": 5,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/path-before.json",
+        "added": 67,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/post-cleanup-health.json",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/prepare.py",
+        "added": 124,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/preserved-browser-result.json",
+        "added": 12,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/running-source.json",
+        "added": 459,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/startup-profile-20261130.json",
+        "added": 774,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/undo-dm-chromium-1440-de-night.rdmap.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/undo-player-firefox-390-en-paper.rdmap.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/worker-after.json",
+        "added": 7,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/worker-quick.json",
+        "added": 17,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv11-catalog-sets-2026-11-30/metadata-audit.json",
+        "added": 385,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-11-30/adapted-async-result.json",
+        "added": 6,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-11-30/async-adapter-lint.json",
+        "added": 8,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-11-30/exact-raster-candidate-retry-summary.json",
+        "added": 54,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-11-30/exact-raster-four-retry-result.json",
+        "added": 36,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-11-30/exact-raster-static-result.json",
+        "added": 4,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-11-30/execution-state.json",
+        "added": 60,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-11-30/fv12-pixel-probe-polygon-20261130.json",
+        "added": 131,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-11-30/fv12-pixel-probe-round-20261130.json",
+        "added": 131,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-11-30/fv12-pixel-probe-v4-20261130-result.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-11-30/fv18-alpha-encode-analysis-20261130.json",
+        "added": 116,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-11-30/fv18-alpha-native-alternatives-20261130.json",
+        "added": 949,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-11-30/fv18-alpha-probe-20261130.json",
+        "added": 684,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-11-30/fv18-alpha-probe-v2-20261130.json",
+        "added": 790,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-11-30/fv18-alpha-reference-probe-20261130.json",
+        "added": 23,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-11-30/native-async-compat-result.json",
+        "added": 29,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-11-30/native-document-before-result.json",
+        "added": 29,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/before-dm-chromium-1440-de-night.rdmap.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/cleanup.json",
+        "added": 18,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/execution-state.json",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/fixture-created.json",
+        "added": 8,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/fixture-session-refresh.json",
+        "added": 8,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/full-boundary.json",
+        "added": 9,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/full-result.json",
+        "added": 18,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/full-stage-results.json",
+        "added": 26,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/live-first-attempt-result.json",
+        "added": 8,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/live-first-attempt.json",
+        "added": 28,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/live-fixture.py",
+        "added": 81,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/live-fresh-session-readiness-result.json",
+        "added": 9,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/live-journey.py",
+        "added": 167,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/live-navigation-synchronization.json",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/live-player-expired-session-result.json",
+        "added": 5,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/live-player-navigation-recheck/before-player-firefox-390-en-paper.rdmap.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/live-player-navigation-recheck/live.json",
+        "added": 28,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/live-player-navigation-recheck/tips-player-firefox-390-en-paper.rdmap.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/live-release.json",
+        "added": 108,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/live.json",
+        "added": 48,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/modern-browser-result.json",
+        "added": 38,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/modern-integration.json",
+        "added": 57,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/modern-quick-result.json",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/player-startup-diagnostic.json",
+        "added": 971,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/prepare.py",
+        "added": 127,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/preserved-browser-result.json",
+        "added": 49,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/running-source.json",
+        "added": 466,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/tips-dm-chromium-1440-de-night.rdmap.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/worker-quick-result.json",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-fill-implementation-2026-12-01/actual-claude-return.json",
+        "added": 27,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-fill-implementation-2026-12-01/assigned-base.json",
+        "added": 419,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-fill-implementation-2026-12-01/first-engine-gate.json",
+        "added": 26,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-fill-waves-apply-2026-12-01/first-result.json",
+        "added": 32,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-fill-waves-apply-2026-12-01/revised-result.json",
+        "added": 19,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv14-campaign-approvals-2026-11-30/occurrence-candidate.json",
+        "added": 14,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv14-campaign-approvals-2026-11-30/occurrence-quick-result.json",
+        "added": 15,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv14-campaign-approvals-2026-11-30/occurrence-targeted-result.json",
+        "added": 9,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv14-campaign-approvals-2026-12-01/quick-first-interrupted.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv14-campaign-approvals-2026-12-01/schema-candidate.json",
+        "added": 45,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv14-campaign-approvals-2026-12-01/schema-first-result.json",
+        "added": 27,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv14-campaign-approvals-2026-12-01/schema-quick-counts.json",
+        "added": 36,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv14-campaign-approvals-2026-12-01/schema-quick-result.json",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv14-campaign-approvals-2026-12-01/schema-reviewed-candidate.json",
+        "added": 40,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv14-campaign-approvals-2026-12-01/schema-targeted-result.json",
+        "added": 27,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv14-homebrew-discovery-2026-11-30/feature-choice-source-review.json",
+        "added": 17,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv14-homebrew-discovery-2026-11-30/live-flags.json",
+        "added": 10,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv15-campaign-quota-2026-11-24/delivery.json",
+        "added": 76,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv15-campaign-quota-2026-11-24/live-database.json",
+        "added": 21,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv15-campaign-quota-2026-11-24/live-fixture.py",
+        "added": 155,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv15-campaign-quota-2026-11-24/live-journey.py",
+        "added": 123,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv15-campaign-quota-2026-11-24/live-source-health.json",
+        "added": 16,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv15-campaign-quota-2026-11-24/live.json",
+        "added": 64,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv15-campaign-quota-2026-11-24/prepare.py",
+        "added": 109,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv15-campaign-quota-2026-11-24/qa-cleanup.json",
+        "added": 20,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv15-campaign-quota-2026-11-24/qa-created.json",
+        "added": 15,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv15-campaign-quota-2026-11-24/schema-constraints.json",
+        "added": 12,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv15-campaign-quota-2026-11-24/verification.json",
+        "added": 97,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv15-campaign-quota-2026-11-24/verify-schema.py",
+        "added": 25,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv15-claude-handoff-2026-11-24/assignment.json",
+        "added": 41,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv16-private-image-declarations-2026-11-30/execution-state.json",
+        "added": 31,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv16-private-image-declarations-2026-11-30/passive-menu-diagnostic.json",
+        "added": 447,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv18-creator-click-timing-2026-11-25/live-fixture.py",
+        "added": 81,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv18-creator-click-timing-2026-11-25/live-journey.py",
+        "added": 121,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv18-creator-click-timing-2026-11-25/live.json",
+        "added": 32,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv18-creator-click-timing-2026-11-25/prepare.py",
+        "added": 109,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv18-creator-click-timing-2026-11-25/qa-cleanup-stale.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv18-creator-click-timing-2026-11-25/qa-cleanup.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv18-creator-click-timing-2026-11-25/release.json",
+        "added": 49,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv18-interaction-timing-2026-11-24/discovery.json",
+        "added": 25,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv18-t25-concurrency-2026-11-30/startup-diagnostic-result.json",
+        "added": 9,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv18-t25-concurrency-2026-11-30/startup-milestones.json",
+        "added": 69,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/baseline-capture.json",
+        "added": 19,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/capabilities-browser.json",
+        "added": 26,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/client-validation-differential.json",
+        "added": 136,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/comparability-native-before.json",
+        "added": 32,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/coordinator-state.json",
+        "added": 14,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/current-delivered-client-baseline.json",
+        "added": 235,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/message-before-result.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/partial-candidate.json",
+        "added": 31,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/pending-hold-logic-control.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/recovery-array-export-before.json",
+        "added": 23,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/recovery-array-export-correction.json",
+        "added": 43,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/recovery-final-browser.json",
+        "added": 26,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/server-first-result.json",
+        "added": 24,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/server-recheck-result.json",
+        "added": 24,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/night-book-surfaces-2026-11-27/live-fixture.py",
+        "added": 80,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/night-book-surfaces-2026-11-27/live-journey.py",
+        "added": 73,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/night-book-surfaces-2026-11-27/live.json",
+        "added": 156,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/night-book-surfaces-2026-11-27/prepare.py",
+        "added": 109,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/night-book-surfaces-2026-11-27/qa-cleanup.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/night-book-surfaces-2026-11-27/release.json",
+        "added": 39,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/table-seat-order-2026-11-27/live-database.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/table-seat-order-2026-11-27/live-fixture.py",
+        "added": 156,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/table-seat-order-2026-11-27/live-journey.py",
+        "added": 92,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/table-seat-order-2026-11-27/live.json",
+        "added": 62,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/table-seat-order-2026-11-27/prepare.py",
+        "added": 109,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/table-seat-order-2026-11-27/qa-cleanup-attempt1.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/table-seat-order-2026-11-27/qa-cleanup.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/table-seat-order-2026-11-27/release.json",
+        "added": 39,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "tests/conftest.py",
+        "added": 46,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/play_shared.py",
+        "added": 16,
+        "removed": 2,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_auth_lifetime.py",
+        "added": 38,
+        "removed": 8,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_book_routes_narrow_width_browser.py",
+        "added": 51,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_book_shell_ux_stabilization.py",
+        "added": 1,
+        "removed": 1,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_c04_mapmaker_browser.py",
+        "added": 3,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_c27_mapmaker_browser.py",
+        "added": 2,
+        "removed": 1,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_campaign_membership_controls.py",
+        "added": 15,
+        "removed": 5,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_campaign_quota.py",
+        "added": 603,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_campaign_quota_browser.py",
+        "added": 278,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_campaigns.py",
+        "added": 6,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_chat_api.py",
+        "added": 15,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_combat_realtime.py",
+        "added": 8,
+        "removed": 4,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_community_realtime.py",
+        "added": 7,
+        "removed": 4,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_creator_content_browser.py",
+        "added": 132,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_creator_display.py",
+        "added": 211,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_creator_equipment_browser.py",
+        "added": 48,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_creator_rules_locale_browser.py",
+        "added": 137,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_creator_species_browser.py",
+        "added": 73,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_creator_species_descriptions_browser.py",
+        "added": 172,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_direct_character_session_assignment_productization.py",
+        "added": 6,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_feedback_navigation_browser.py",
+        "added": 8,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_full_version_layers_browser.py",
+        "added": 281,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_fv03_navigation_response_errors_browser.py",
+        "added": 338,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_fv05_numeric_grid_browser.py",
+        "added": 432,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_fv06_brush_controls_browser.py",
+        "added": 121,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_fv07_fv08_mapmaker_browser.py",
+        "added": 380,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_fv09_optional_property_undo_browser.py",
+        "added": 245,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_fv12_brush_tips_browser.py",
+        "added": 523,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_fv18_creator_click_timing_browser.py",
+        "added": 106,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_gauntlet.py",
+        "added": 125,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_journey_nav_cta_cleanup.py",
+        "added": 1,
+        "removed": 1,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_landmass.py",
+        "added": 3,
+        "removed": 1,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_layer_add_flow.py",
+        "added": 2,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_login_form_contract.py",
+        "added": 5,
+        "removed": 2,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_mapmaker_browser.py",
+        "added": 36,
+        "removed": 4,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_mapmaker_static.py",
+        "added": 16,
+        "removed": 3,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_moderation_actions.py",
+        "added": 2,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_night_book_surfaces_browser.py",
+        "added": 57,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_play_bootstrap_api.py",
+        "added": 5,
+        "removed": 1,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_play_permissions.py",
+        "added": 6,
+        "removed": 1,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_play_rejoin_socket.py",
+        "added": 8,
+        "removed": 5,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_play_table_chat_and_gating.py",
+        "added": 28,
+        "removed": 18,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_playtable_audit_fixes.py",
+        "added": 16,
+        "removed": 14,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_public_surface_and_playtable_contract.py",
+        "added": 12,
+        "removed": 4,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_raster_png_browser.py",
+        "added": 575,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_ready_check.py",
+        "added": 3,
+        "removed": 1,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_regelwerk_books.py",
+        "added": 4,
+        "removed": 3,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_reports_api.py",
+        "added": 3,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_review_calendar_postgres.py",
+        "added": 5,
+        "removed": 2,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_review_maps_browser.py",
+        "added": 1,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_review_web.py",
+        "added": 2,
+        "removed": 2,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_schabernacks_trap.py",
+        "added": 6,
+        "removed": 2,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_session_state.py",
+        "added": 7,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_session_state_machine.py",
+        "added": 6,
+        "removed": 1,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_socket_hardening_2026_09_04.py",
+        "added": 9,
+        "removed": 6,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_srd_creator_browser.py",
+        "added": 1,
+        "removed": 1,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_srd_rolls.py",
+        "added": 33,
+        "removed": 15,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_table_seat_outside_play_browser.py",
+        "added": 60,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_tokens_realtime.py",
+        "added": 37,
+        "removed": 20,
+        "category": "test_code"
+      },
+      {
+        "path": "tools/build_creator_locale.py",
+        "added": 230,
+        "removed": 0,
+        "category": "tool_code"
+      },
+      {
+        "path": "tools/creator_locale/descriptions.json",
+        "added": 51,
+        "removed": 0,
+        "category": "other_config_data_assets"
+      },
+      {
+        "path": "tools/creator_locale/pins.json",
+        "added": 2650,
+        "removed": 0,
+        "category": "other_config_data_assets"
+      },
+      {
+        "path": "tools/creator_locale/terms.json",
+        "added": 954,
+        "removed": 0,
+        "category": "other_config_data_assets"
+      },
+      {
+        "path": "tools/gauntlet.py",
+        "added": 432,
+        "removed": 0,
+        "category": "tool_code"
+      },
+      {
+        "path": "tools/gauntlet/base_ref.txt",
+        "added": 1,
+        "removed": 0,
+        "category": "other_config_data_assets"
+      },
+      {
+        "path": "tools/gauntlet/known_failures.txt",
+        "added": 62,
+        "removed": 0,
+        "category": "other_config_data_assets"
+      },
+      {
+        "path": "tools/i18n/tasks/full-version-layers.json",
+        "added": 102,
+        "removed": 0,
+        "category": "other_config_data_assets"
+      },
+      {
+        "path": "tools/i18n/tasks/fv01-character-module.json",
+        "added": 102,
+        "removed": 0,
+        "category": "other_config_data_assets"
+      },
+      {
+        "path": "tools/i18n/tasks/fv01-species-labels.json",
+        "added": 6,
+        "removed": 0,
+        "category": "other_config_data_assets"
+      },
+      {
+        "path": "tools/i18n/tasks/fv02-creator-views.json",
+        "added": 30,
+        "removed": 0,
+        "category": "other_config_data_assets"
+      },
+      {
+        "path": "tools/i18n/tasks/fv05-numeric-grid.json",
+        "added": 14,
+        "removed": 0,
+        "category": "other_config_data_assets"
+      },
+      {
+        "path": "tools/i18n/tasks/fv06-brush-quick-palette.json",
+        "added": 38,
+        "removed": 0,
+        "category": "other_config_data_assets"
+      },
+      {
+        "path": "tools/i18n/tasks/fv07-fv08-mapmaker.json",
+        "added": 122,
+        "removed": 0,
+        "category": "other_config_data_assets"
+      },
+      {
+        "path": "tools/i18n/tasks/fv12-brush-tips.json",
+        "added": 14,
+        "removed": 0,
+        "category": "other_config_data_assets"
+      },
+      {
+        "path": "tools/i18n/tasks/fv15-campaign-quota.json",
+        "added": 226,
+        "removed": 0,
+        "category": "other_config_data_assets"
+      },
+      {
+        "path": "vtt/__init__.py",
+        "added": 2,
+        "removed": 0,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/campaign_quota.py",
+        "added": 434,
+        "removed": 0,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/characters/srd_creator.py",
+        "added": 23,
+        "removed": 0,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/models/__init__.py",
+        "added": 1,
+        "removed": 0,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/models/campaign_quota_request.py",
+        "added": 54,
+        "removed": 0,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/review_web.py",
+        "added": 1,
+        "removed": 0,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/rules_content/creator_locale.py",
+        "added": 44,
+        "removed": 0,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/rules_content/srd-5.2.1-en/generated/creator-display.json",
+        "added": 6114,
+        "removed": 0,
+        "category": "other_config_data_assets"
+      },
+      {
+        "path": "vtt/static/css/book-scene.css",
+        "added": 16,
+        "removed": 2,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/css/campaign-quota.css",
+        "added": 29,
+        "removed": 0,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/css/display-preferences.css",
+        "added": 25,
+        "removed": 1,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/css/srd-creator.css",
+        "added": 9,
+        "removed": 0,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/i18n/ui.de.json",
+        "added": 158,
+        "removed": 0,
+        "category": "generated_ui_catalogs"
+      },
+      {
+        "path": "vtt/static/i18n/ui.en.json",
+        "added": 158,
+        "removed": 0,
+        "category": "generated_ui_catalogs"
+      },
+      {
+        "path": "vtt/static/js/auth.js",
+        "added": 27,
+        "removed": 6,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/js/campaign-quota-ui.js",
+        "added": 428,
+        "removed": 0,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/js/display-preferences.js",
+        "added": 24,
+        "removed": 6,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/js/srd-creator-locale.js",
+        "added": 110,
+        "removed": 0,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/js/srd-creator-steps.js",
+        "added": 213,
+        "removed": 196,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/js/srd-creator.js",
+        "added": 214,
+        "removed": 86,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/js/srd-rule-preview.js",
+        "added": 25,
+        "removed": 14,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/js/ui-catalog.js",
+        "added": 1,
+        "removed": 1,
+        "category": "generated_ui_catalogs"
+      },
+      {
+        "path": "vtt/static/js/vtt-main-nav.js",
+        "added": 23,
+        "removed": 1,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/mapmaker/index.html",
+        "added": 136,
+        "removed": 65,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/mapmaker/js/app.js",
+        "added": 127,
+        "removed": 34,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/mapmaker/js/brush.js",
+        "added": 124,
+        "removed": 4,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/mapmaker/js/document.js",
+        "added": 9,
+        "removed": 4,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/mapmaker/js/raster-png.js",
+        "added": 165,
+        "removed": 0,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/mapmaker/js/render.js",
+        "added": 1,
+        "removed": 1,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/mapmaker/js/selection.js",
+        "added": 8,
+        "removed": 6,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/mapmaker/js/tools.js",
+        "added": 144,
+        "removed": 6,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/mapmaker/js/ui.js",
+        "added": 636,
+        "removed": 44,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/mapmaker/mapmaker.css",
+        "added": 68,
+        "removed": 0,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/templates/atlas.html",
+        "added": 1,
+        "removed": 0,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/templates/beyond20.html",
+        "added": 1,
+        "removed": 0,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/templates/campaigns.html",
+        "added": 0,
+        "removed": 5,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/templates/conversations.html",
+        "added": 1,
+        "removed": 0,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/templates/login.html",
+        "added": 9,
+        "removed": 0,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/templates/mapmaker.html",
+        "added": 1,
+        "removed": 0,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/templates/party.html",
+        "added": 1,
+        "removed": 0,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/templates/regelwerk-compendium.html",
+        "added": 1,
+        "removed": 0,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/templates/regelwerk-en.html",
+        "added": 1,
+        "removed": 0,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/templates/regelwerk.html",
+        "added": 1,
+        "removed": 0,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/templates/shared-sheet.html",
+        "added": 1,
+        "removed": 0,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/templates/srd-creator.html",
+        "added": 16,
+        "removed": 10,
+        "category": "application_code"
+      }
+    ]
+  },
+  "since_gauntlet_live": {
+    "categories": {
+      "documentation_and_proofs": {
+        "added": 27038,
+        "removed": 47,
+        "files": 400,
+        "binary_files": 61,
+        "net": 26991
+      },
+      "test_code": {
+        "added": 2723,
+        "removed": 12,
+        "files": 15,
+        "binary_files": 0,
+        "net": 2711
+      },
+      "tool_code": {
+        "added": 53,
+        "removed": 8,
+        "files": 2,
+        "binary_files": 0,
+        "net": 45
+      },
+      "other_config_data_assets": {
+        "added": 123,
+        "removed": 1,
+        "files": 4,
+        "binary_files": 0,
+        "net": 122
+      },
+      "application_code": {
+        "added": 543,
+        "removed": 50,
+        "files": 15,
+        "binary_files": 0,
+        "net": 493
+      },
+      "generated_ui_catalogs": {
+        "added": 13,
+        "removed": 1,
+        "files": 3,
+        "binary_files": 0,
+        "net": 12
+      }
+    },
+    "files": [
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV01_REMAINING_GAPS_2026-11-29.md",
+        "added": 7,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV01_SHEET_CORE_2026-12-01.md",
+        "added": 55,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV01_SHEET_FOUNDATION_REWORK_2026-11-30.md",
+        "added": 5,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV01_SHEET_LANGUAGE_DRAFT_2026-11-30.md",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV01_SHEET_LANGUAGE_FOUNDATION_2026-11-30.md",
+        "added": 19,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV01_SHEET_LANGUAGE_REWORK_2026-11-30.md",
+        "added": 9,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV03_FIREFOX_DISCOVERY_2026-11-29.md",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV03_HISTORY_AUTH_DISCOVERY_2026-11-29.md",
+        "added": 9,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV03_MEMO_IMPLEMENTATION_2026-11-29.md",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV05_DISCOVERY_2026-11-29.md",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV05_NUMERIC_GRID_2026-11-29.md",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV09_DISCOVERY_2026-11-30.md",
+        "added": 5,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV10_DISCOVERY_2026-11-30.md",
+        "added": 6,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV11_CATALOG_SETS_DISCOVERY_2026-11-30.md",
+        "added": 7,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV12_DISCOVERY_2026-11-30.md",
+        "added": 5,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV12_FILL_IMPLEMENTATION_2026-12-01.md",
+        "added": 7,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV12_FILL_PIXEL_REVIEW_2026-12-01.md",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV12_FILL_WAVES_APPLY_2026-12-01.md",
+        "added": 17,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV12_FILL_WAVES_APPLY_DRAFT_2026-11-30.md",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV12_FILL_WAVES_REWORK_2026-12-01.md",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV14_CAMPAIGN_APPROVALS_DRAFT_2026-11-30.md",
+        "added": 9,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV14_CAMPAIGN_APPROVALS_REWORK_2026-11-30.md",
+        "added": 7,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV14_DISCOVERY_2026-11-30.md",
+        "added": 5,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV16_DISCOVERY_2026-11-29.md",
+        "added": 7,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV16_PRIVATE_IMAGE_DECLARATIONS_2026-11-30.md",
+        "added": 41,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV18_EXACT_RASTER_PNG_2026-11-30.md",
+        "added": 10,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_MAP_FORMAT_APPLY_DRAFT_2026-11-30.md",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_MAP_FORMAT_R0_2026-12-01.md",
+        "added": 60,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_DEPLOY_FV03_NAV_SHELL_2026-12-02.md",
+        "added": 15,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV01_SHEET_LANGUAGE_ACCEPTANCE_2026-11-30.md",
+        "added": 63,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV01_SHEET_LANGUAGE_DRAFT_2026-11-30.md",
+        "added": 671,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV01_SHEET_LANGUAGE_REVIEW_2026-11-30.md",
+        "added": 56,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV01_SPECIES_DESCRIPTIONS_2026-11-30.md",
+        "added": 104,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV03_MEMO_RESPONSE_ERRORS_2026-11-29.md",
+        "added": 25,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV05_NUMERIC_GRID_2026-11-29.md",
+        "added": 87,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV09_OPTIONAL_UNDO_2026-11-30.md",
+        "added": 53,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV12_BRUSH_TIPS_2026-11-30.md",
+        "added": 79,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV12_FILL_ACCEPTANCE_2026-12-01.md",
+        "added": 16,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV12_FILL_WAVES_COORDINATOR_REVIEW_2026-12-01.md",
+        "added": 23,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV12_FILL_WAVES_DRAFT_2026-12-01.md",
+        "added": 943,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV12_FILL_YIELD_REVIEW_2026-12-01.md",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV14_CAMPAIGN_APPROVALS_ACCEPTANCE_2026-11-30.md",
+        "added": 65,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV14_CAMPAIGN_APPROVALS_DRAFT_2026-11-30.md",
+        "added": 837,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV14_CAMPAIGN_APPROVALS_REVIEW_2026-11-30.md",
+        "added": 69,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV16_PRIVATE_IMAGE_DECLARATIONS_2026-11-30.md",
+        "added": 133,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV18_ASYNC_ENCODER_TEST_GATE_2026-11-30.md",
+        "added": 42,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV18_AUTH_TEST_CLOCK_2026-11-29.md",
+        "added": 44,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_FV18_EXACT_RASTER_PNG_2026-11-30.md",
+        "added": 90,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_MAP_FORMAT_COORDINATOR_REVIEW_2026-12-01.md",
+        "added": 57,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_MAP_FORMAT_FV05_FV09_FV10_DRAFT_2026-11-30.md",
+        "added": 798,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_MAP_FORMAT_R0_ACCEPTANCE_2026-12-01.md",
+        "added": 118,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_MAP_FORMAT_R0_COMPARABILITY_REFUSAL_2026-12-01.md",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_MAP_FORMAT_R0_DRAFT_2026-12-01.md",
+        "added": 415,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_APPLY_MAP_FORMAT_R0_PROTECTION_AFTER_DISCARD_2026-12-01.md",
+        "added": 30,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FV01_SHEET_CORE_2026-12-01.md",
+        "added": 166,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FV01_SHEET_CORE_TEST_SELECTORS_2026-12-01.md",
+        "added": 33,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FV01_SHEET_LANGUAGE_FOUNDATION_2026-11-30.md",
+        "added": 307,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FV01_SHEET_LANGUAGE_FOUNDATION_REVIEW_2026-11-30.md",
+        "added": 36,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FV01_SPECIES_DESCRIPTIONS_2026-11-30.md",
+        "added": 150,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FV03_MEMO_RESPONSE_ERRORS_2026-11-29.md",
+        "added": 144,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FV05_NUMERIC_GRID_2026-11-29.md",
+        "added": 200,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FV09_OPTIONAL_UNDO_2026-11-30.md",
+        "added": 160,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FV12_BRUSH_TIPS_2026-11-30.md",
+        "added": 189,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FV14_OCCURRENCE_FOUNDATION_2026-11-30.md",
+        "added": 29,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FV14_OCCURRENCE_FOUNDATION_BOUNDARY_2026-11-30.md",
+        "added": 25,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FV14_SCHEMA_FOUNDATION_2026-12-01.md",
+        "added": 60,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FV14_SCHEMA_FOUNDATION_BOUNDARY_2026-12-01.md",
+        "added": 27,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FV16_PRIVATE_IMAGE_DECLARATIONS_2026-11-30.md",
+        "added": 245,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FV18_AUTH_TEST_CLOCK_2026-11-29.md",
+        "added": 56,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_FV18_EXACT_RASTER_PNG_2026-11-30.md",
+        "added": 234,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_MONITOR_FV01_SPECIES_DESCRIPTIONS_2026-11-30.md",
+        "added": 76,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_MONITOR_FV03_BOOK_WIDTH_2026-11-27.md",
+        "added": 52,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_MONITOR_FV03_MEMO_RESPONSE_ERRORS_2026-11-30.md",
+        "added": 82,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_MONITOR_FV05_NUMERIC_GRID_2026-11-30.md",
+        "added": 87,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_MONITOR_FV09_OPTIONAL_UNDO_2026-11-30.md",
+        "added": 80,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_MONITOR_FV12_TIPS_EXACT_PNG_2026-12-01.md",
+        "added": 75,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_MONITOR_FV18_CREATOR_CLICK_TIMING_2026-11-25.md",
+        "added": 36,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_MONITOR_NIGHT_BOOK_SURFACES_2026-11-27.md",
+        "added": 52,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DEPLOY_MONITOR_TABLE_SEAT_ORDER_2026-11-27.md",
+        "added": 47,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV01_REMAINING_GAPS_2026-11-29.md",
+        "added": 126,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV03_FIREFOX_NAVIGATION_2026-11-29.md",
+        "added": 118,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV03_HISTORY_AUTH_SETTLEMENT_2026-11-29.md",
+        "added": 223,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV05_GRID_TILE_ROTATION_2026-11-29.md",
+        "added": 207,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV09_LINE_TEXT_CONSUMERS_2026-11-30.md",
+        "added": 275,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV09_OPTIONAL_UNDO_2026-11-30.md",
+        "added": 27,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV10_ASSET_PACKAGE_CONSUMERS_2026-11-30.md",
+        "added": 286,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV11_CATALOG_SETS_2026-11-30.md",
+        "added": 304,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV11_CATALOG_SETS_COORDINATOR_REVIEW_2026-11-30.md",
+        "added": 49,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV12_COORDINATOR_REVIEW_2026-11-30.md",
+        "added": 24,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV12_TERRAIN_FILL_2026-11-30.md",
+        "added": 169,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV14_COORDINATOR_REVIEW_2026-11-30.md",
+        "added": 39,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV14_HOMEBREW_APPROVALS_2026-11-30.md",
+        "added": 255,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV16_IMAGE_PUBLICATION_2026-11-29.md",
+        "added": 93,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV16_PROVENANCE_CONSUMERS_2026-11-29.md",
+        "added": 240,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV18_FIREFOX_RASTER_ROUNDTRIP_2026-11-30.md",
+        "added": 61,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV18_MAPMAKER_STARTUP_2026-11-30.md",
+        "added": 63,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_DISCOVER_FV18_T25_CONCURRENCY_2026-11-30.md",
+        "added": 99,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_GAUNTLET_STAGE0_2026-11-25.md",
+        "added": 3,
+        "removed": 2,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/DADM_MONITOR_FULL_VERSION_STATUS_2026-12-01.md",
+        "added": 35,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/plans/VTT_NEXT_FULL_VERSION_2026-11-23.json",
+        "added": 287,
+        "removed": 32,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/plans/VTT_NEXT_FULL_VERSION_2026-11-23.md",
+        "added": 35,
+        "removed": 13,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/claude-full-version-2026-11-30/current-outcomes.json",
+        "added": 32,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/claude-full-version-2026-11-30/map-format-apply-result.json",
+        "added": 14,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/claude-full-version-2026-11-30/r0-apply-result.json",
+        "added": 13,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-sheet-language-2026-11-30/foundation-browser-counts.json",
+        "added": 15,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-sheet-language-2026-11-30/foundation-browser-result.json",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-sheet-language-2026-11-30/foundation-candidate.json",
+        "added": 15,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-sheet-language-2026-11-30/foundation-quick-result.json",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-sheet-language-2026-11-30/native-click-trace-diagnostic.json",
+        "added": 16,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-sheet-language-2026-11-30/pointer-baseline-comparison.json",
+        "added": 53,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-sheet-language-2026-11-30/provenance-steps-diagnostic.json",
+        "added": 16,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-sheet-language-2026-11-30/resolver-pure-result.json",
+        "added": 10,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-sheet-language-2026-11-30/sheet-core-candidate.json",
+        "added": 20,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-sheet-language-2026-11-30/sheet-core-clean-first-failure.json",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-sheet-language-2026-11-30/sheet-core-first-browser-result.json",
+        "added": 31,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-sheet-language-2026-11-30/sheet-core-menu-recheck-failures.json",
+        "added": 42,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-sheet-language-2026-11-30/sheet-core-menu-recheck-result.json",
+        "added": 31,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-sheet-language-2026-11-30/sheet-core-precondition-recheck.json",
+        "added": 31,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-sheet-language-2026-11-30/sheet-core-preparation.json",
+        "added": 9,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-sheet-language-2026-11-30/sheet-core-prepared-candidate.json",
+        "added": 25,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-sheet-language-2026-11-30/sheet-core-selector-recheck-incomplete.json",
+        "added": 31,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/browser-result.json",
+        "added": 5,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/builder-api-result.json",
+        "added": 6,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/cleanup.json",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/execution-state.json",
+        "added": 85,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/fixture-create.json",
+        "added": 8,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/full-result.json",
+        "added": 18,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/full-stage-results.json",
+        "added": 24,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/interrupted-full-20261130.json",
+        "added": 19,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/live-fixture.py",
+        "added": 81,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/live-journey.py",
+        "added": 129,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/live-release.json",
+        "added": 77,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/live.json",
+        "added": 119,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/modern-browser-result.json",
+        "added": 8,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/modern-integration.json",
+        "added": 17,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/modern-quick-result.json",
+        "added": 17,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/post-cleanup-health.json",
+        "added": 6,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/prepare.py",
+        "added": 125,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/running-source.json",
+        "added": 452,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv01-species-descriptions-2026-11-30/worker-quick-result.json",
+        "added": 17,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-book-width-2026-11-27/live-fixture.py",
+        "added": 80,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-book-width-2026-11-27/live-journey.py",
+        "added": 59,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-book-width-2026-11-27/live.json",
+        "added": 108,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-book-width-2026-11-27/prepare.py",
+        "added": 109,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-book-width-2026-11-27/qa-cleanup.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-book-width-2026-11-27/release.json",
+        "added": 41,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-nav-shell-2026-12-02/before.json",
+        "added": 88,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-nav-shell-2026-12-02/browser.json",
+        "added": 316,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-nav-shell-2026-12-02/full.json",
+        "added": 18,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-nav-shell-2026-12-02/live-fixture.py",
+        "added": 106,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-nav-shell-2026-12-02/live-journey.py",
+        "added": 107,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-nav-shell-2026-12-02/prepare.py",
+        "added": 124,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-nav-shell-2026-12-02/quick.json",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/auth-actual-delay-after.json",
+        "added": 5,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/auth-actual-delay-before.json",
+        "added": 5,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/auth-collection-clock-probe.json",
+        "added": 8,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/baseline-gauntlet.json",
+        "added": 16,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/body-rejection-before.json",
+        "added": 52,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/captured-full-green-20261130.json",
+        "added": 18,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/captured-full-unit-20261130.json",
+        "added": 7,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/cleanup.json",
+        "added": 10,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/discovery-review.json",
+        "added": 15,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/execution-state.json",
+        "added": 238,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/final-quick-gauntlet.json",
+        "added": 17,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/first-final-full-stopped.json",
+        "added": 13,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/first-final-full-unit-failure.json",
+        "added": 28,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/initial-current-browser-result.json",
+        "added": 7,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/initial-quick-lint-red.json",
+        "added": 17,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/live-fixture.py",
+        "added": 81,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/live-journey.py",
+        "added": 115,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/live-release.json",
+        "added": 27,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/live.json",
+        "added": 207,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/pg-t25-isolated-result.json",
+        "added": 6,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/prepare.py",
+        "added": 121,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/rapid-history-before.json",
+        "added": 121,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/release-gates.json",
+        "added": 37,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/reworked-full-red.json",
+        "added": 20,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/reworked-quick-gauntlet.json",
+        "added": 17,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/streamed-body-before.json",
+        "added": 71,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/t25-queue-observation-probe.json",
+        "added": 14,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv03-navigation-errors-2026-11-29/verification-preparation.json",
+        "added": 29,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/before-ui-probe.json",
+        "added": 18,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/cleanup.json",
+        "added": 10,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/execution-state.json",
+        "added": 76,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/first-worker-test-result.json",
+        "added": 7,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/full-unit-interim.json",
+        "added": 8,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/grid-dm-chromium-1440-de-night.rdmap.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/grid-dm-firefox-1440-en-paper.rdmap.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/grid-player-chromium-390-de-night.rdmap.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/grid-player-firefox-390-en-paper.rdmap.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/live-first-attempt-result.json",
+        "added": 5,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/live-first-attempt.json",
+        "added": 27,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/live-fixture.py",
+        "added": 81,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/live-journey.py",
+        "added": 148,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/live-proof-coordinate-correction.json",
+        "added": 8,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/live-release.json",
+        "added": 54,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/live.json",
+        "added": 84,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/mobile-boundary-probe.json",
+        "added": 64,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/modern-browser-result.json",
+        "added": 8,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/modern-full-green.json",
+        "added": 18,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/modern-integration.json",
+        "added": 19,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/modern-quick-result.json",
+        "added": 17,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/prepare.py",
+        "added": 125,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/release-gates.json",
+        "added": 30,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/review-default-before-source.json",
+        "added": 4,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/review-default-before.json",
+        "added": 5,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv05-numeric-grid-2026-11-29/unchanged-startup-retry.json",
+        "added": 6,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/before-result.json",
+        "added": 5,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/cleanup.json",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/evening-verification-boundary.json",
+        "added": 9,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/execution-state.json",
+        "added": 64,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/full-first-result.json",
+        "added": 20,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/full-result.json",
+        "added": 18,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/full-stage-results.json",
+        "added": 22,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/full-unit-stage.json",
+        "added": 20,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/label-before.json",
+        "added": 61,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/live-fixture.py",
+        "added": 81,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/live-journey.py",
+        "added": 152,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/live-release.json",
+        "added": 75,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/live.json",
+        "added": 42,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/modern-browser-result.json",
+        "added": 17,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/modern-first-browser-result.json",
+        "added": 17,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/modern-integration.json",
+        "added": 9,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/modern-quick-result.json",
+        "added": 17,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/modern-retry-boundary.json",
+        "added": 7,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/new-test-before-explanation.json",
+        "added": 6,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/new-test-before.json",
+        "added": 5,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/path-before.json",
+        "added": 67,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/post-cleanup-health.json",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/prepare.py",
+        "added": 124,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/preserved-browser-result.json",
+        "added": 12,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/running-source.json",
+        "added": 459,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/startup-profile-20261130.json",
+        "added": 774,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/undo-dm-chromium-1440-de-night.rdmap.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/undo-player-firefox-390-en-paper.rdmap.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/worker-after.json",
+        "added": 7,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv09-optional-undo-2026-11-30/worker-quick.json",
+        "added": 17,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv11-catalog-sets-2026-11-30/metadata-audit.json",
+        "added": 385,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-11-30/adapted-async-result.json",
+        "added": 6,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-11-30/async-adapter-lint.json",
+        "added": 8,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-11-30/exact-raster-candidate-retry-summary.json",
+        "added": 54,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-11-30/exact-raster-four-retry-result.json",
+        "added": 36,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-11-30/exact-raster-static-result.json",
+        "added": 4,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-11-30/execution-state.json",
+        "added": 60,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-11-30/fv12-pixel-probe-polygon-20261130.json",
+        "added": 131,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-11-30/fv12-pixel-probe-round-20261130.json",
+        "added": 131,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-11-30/fv12-pixel-probe-v4-20261130-result.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-11-30/fv18-alpha-encode-analysis-20261130.json",
+        "added": 116,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-11-30/fv18-alpha-native-alternatives-20261130.json",
+        "added": 949,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-11-30/fv18-alpha-probe-20261130.json",
+        "added": 684,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-11-30/fv18-alpha-probe-v2-20261130.json",
+        "added": 790,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-11-30/fv18-alpha-reference-probe-20261130.json",
+        "added": 23,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-11-30/native-async-compat-result.json",
+        "added": 29,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-11-30/native-document-before-result.json",
+        "added": 29,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/before-dm-chromium-1440-de-night.rdmap.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/cleanup.json",
+        "added": 18,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/execution-state.json",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/fixture-created.json",
+        "added": 8,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/fixture-session-refresh.json",
+        "added": 8,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/full-boundary.json",
+        "added": 9,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/full-result.json",
+        "added": 18,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/full-stage-results.json",
+        "added": 26,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/live-first-attempt-result.json",
+        "added": 8,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/live-first-attempt.json",
+        "added": 28,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/live-fixture.py",
+        "added": 81,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/live-fresh-session-readiness-result.json",
+        "added": 9,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/live-journey.py",
+        "added": 167,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/live-navigation-synchronization.json",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/live-player-expired-session-result.json",
+        "added": 5,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/live-player-navigation-recheck/before-player-firefox-390-en-paper.rdmap.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/live-player-navigation-recheck/live.json",
+        "added": 28,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/live-player-navigation-recheck/tips-player-firefox-390-en-paper.rdmap.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/live-release.json",
+        "added": 108,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/live.json",
+        "added": 48,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/modern-browser-result.json",
+        "added": 38,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/modern-integration.json",
+        "added": 57,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/modern-quick-result.json",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/player-startup-diagnostic.json",
+        "added": 971,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/prepare.py",
+        "added": 127,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/preserved-browser-result.json",
+        "added": 49,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/running-source.json",
+        "added": 466,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/tips-dm-chromium-1440-de-night.rdmap.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-brush-tips-2026-12-01/worker-quick-result.json",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-fill-implementation-2026-12-01/actual-claude-return.json",
+        "added": 27,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-fill-implementation-2026-12-01/assigned-base.json",
+        "added": 419,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-fill-implementation-2026-12-01/first-engine-gate.json",
+        "added": 26,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-fill-waves-apply-2026-12-01/first-result.json",
+        "added": 32,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv12-fill-waves-apply-2026-12-01/revised-result.json",
+        "added": 19,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv14-campaign-approvals-2026-11-30/occurrence-candidate.json",
+        "added": 14,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv14-campaign-approvals-2026-11-30/occurrence-quick-result.json",
+        "added": 15,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv14-campaign-approvals-2026-11-30/occurrence-targeted-result.json",
+        "added": 9,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv14-campaign-approvals-2026-12-01/quick-first-interrupted.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv14-campaign-approvals-2026-12-01/schema-candidate.json",
+        "added": 45,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv14-campaign-approvals-2026-12-01/schema-first-result.json",
+        "added": 27,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv14-campaign-approvals-2026-12-01/schema-quick-counts.json",
+        "added": 36,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv14-campaign-approvals-2026-12-01/schema-quick-result.json",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv14-campaign-approvals-2026-12-01/schema-reviewed-candidate.json",
+        "added": 40,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv14-campaign-approvals-2026-12-01/schema-targeted-result.json",
+        "added": 27,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv14-homebrew-discovery-2026-11-30/feature-choice-source-review.json",
+        "added": 17,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv14-homebrew-discovery-2026-11-30/live-flags.json",
+        "added": 10,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv16-private-image-declarations-2026-11-30/execution-state.json",
+        "added": 31,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv16-private-image-declarations-2026-11-30/passive-menu-diagnostic.json",
+        "added": 447,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv18-creator-click-timing-2026-11-25/live-fixture.py",
+        "added": 81,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv18-creator-click-timing-2026-11-25/live-journey.py",
+        "added": 121,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv18-creator-click-timing-2026-11-25/live.json",
+        "added": 32,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv18-creator-click-timing-2026-11-25/prepare.py",
+        "added": 109,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv18-creator-click-timing-2026-11-25/qa-cleanup-stale.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv18-creator-click-timing-2026-11-25/qa-cleanup.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv18-creator-click-timing-2026-11-25/release.json",
+        "added": 49,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv18-t25-concurrency-2026-11-30/startup-diagnostic-result.json",
+        "added": 9,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/fv18-t25-concurrency-2026-11-30/startup-milestones.json",
+        "added": 69,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/baseline-capture.json",
+        "added": 19,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/capabilities-browser.json",
+        "added": 26,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/client-validation-differential.json",
+        "added": 136,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/comparability-native-before.json",
+        "added": 32,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/coordinator-state.json",
+        "added": 14,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/current-delivered-client-baseline.json",
+        "added": 235,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/message-before-result.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/partial-candidate.json",
+        "added": 31,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/pending-hold-logic-control.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/recovery-array-export-before.json",
+        "added": 23,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/recovery-array-export-correction.json",
+        "added": 43,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/recovery-final-browser.json",
+        "added": 26,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/server-first-result.json",
+        "added": 24,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/server-recheck-result.json",
+        "added": 24,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/night-book-surfaces-2026-11-27/live-fixture.py",
+        "added": 80,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/night-book-surfaces-2026-11-27/live-journey.py",
+        "added": 73,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/night-book-surfaces-2026-11-27/live.json",
+        "added": 156,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/night-book-surfaces-2026-11-27/prepare.py",
+        "added": 109,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/night-book-surfaces-2026-11-27/qa-cleanup.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/night-book-surfaces-2026-11-27/release.json",
+        "added": 39,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/table-seat-order-2026-11-27/live-database.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/table-seat-order-2026-11-27/live-fixture.py",
+        "added": 156,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/table-seat-order-2026-11-27/live-journey.py",
+        "added": 92,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/table-seat-order-2026-11-27/live.json",
+        "added": 62,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/table-seat-order-2026-11-27/prepare.py",
+        "added": 109,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/table-seat-order-2026-11-27/qa-cleanup-attempt1.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/table-seat-order-2026-11-27/qa-cleanup.json",
+        "added": 1,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/table-seat-order-2026-11-27/release.json",
+        "added": 39,
+        "removed": 0,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "tests/test_auth_lifetime.py",
+        "added": 38,
+        "removed": 8,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_book_routes_narrow_width_browser.py",
+        "added": 51,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_creator_display.py",
+        "added": 81,
+        "removed": 1,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_creator_species_browser.py",
+        "added": 7,
+        "removed": 2,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_creator_species_descriptions_browser.py",
+        "added": 172,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_fv03_navigation_response_errors_browser.py",
+        "added": 338,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_fv05_numeric_grid_browser.py",
+        "added": 432,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_fv09_optional_property_undo_browser.py",
+        "added": 245,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_fv12_brush_tips_browser.py",
+        "added": 523,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_fv18_creator_click_timing_browser.py",
+        "added": 106,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_gauntlet.py",
+        "added": 21,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_mapmaker_browser.py",
+        "added": 17,
+        "removed": 1,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_night_book_surfaces_browser.py",
+        "added": 57,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_raster_png_browser.py",
+        "added": 575,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tests/test_table_seat_outside_play_browser.py",
+        "added": 60,
+        "removed": 0,
+        "category": "test_code"
+      },
+      {
+        "path": "tools/build_creator_locale.py",
+        "added": 48,
+        "removed": 3,
+        "category": "tool_code"
+      },
+      {
+        "path": "tools/creator_locale/descriptions.json",
+        "added": 51,
+        "removed": 0,
+        "category": "other_config_data_assets"
+      },
+      {
+        "path": "tools/gauntlet.py",
+        "added": 5,
+        "removed": 5,
+        "category": "tool_code"
+      },
+      {
+        "path": "tools/i18n/tasks/fv05-numeric-grid.json",
+        "added": 14,
+        "removed": 0,
+        "category": "other_config_data_assets"
+      },
+      {
+        "path": "tools/i18n/tasks/fv12-brush-tips.json",
+        "added": 14,
+        "removed": 0,
+        "category": "other_config_data_assets"
+      },
+      {
+        "path": "vtt/rules_content/srd-5.2.1-en/generated/creator-display.json",
+        "added": 44,
+        "removed": 1,
+        "category": "other_config_data_assets"
+      },
+      {
+        "path": "vtt/static/css/book-scene.css",
+        "added": 16,
+        "removed": 2,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/css/display-preferences.css",
+        "added": 25,
+        "removed": 1,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/i18n/ui.de.json",
+        "added": 6,
+        "removed": 0,
+        "category": "generated_ui_catalogs"
+      },
+      {
+        "path": "vtt/static/i18n/ui.en.json",
+        "added": 6,
+        "removed": 0,
+        "category": "generated_ui_catalogs"
+      },
+      {
+        "path": "vtt/static/js/auth.js",
+        "added": 27,
+        "removed": 6,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/js/srd-creator-locale.js",
+        "added": 8,
+        "removed": 0,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/js/srd-creator-steps.js",
+        "added": 4,
+        "removed": 3,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/js/srd-creator.js",
+        "added": 27,
+        "removed": 4,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/js/ui-catalog.js",
+        "added": 1,
+        "removed": 1,
+        "category": "generated_ui_catalogs"
+      },
+      {
+        "path": "vtt/static/js/vtt-main-nav.js",
+        "added": 2,
+        "removed": 1,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/mapmaker/index.html",
+        "added": 4,
+        "removed": 1,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/mapmaker/js/app.js",
+        "added": 11,
+        "removed": 3,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/mapmaker/js/brush.js",
+        "added": 124,
+        "removed": 4,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/mapmaker/js/document.js",
+        "added": 9,
+        "removed": 4,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/mapmaker/js/raster-png.js",
+        "added": 165,
+        "removed": 0,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/mapmaker/js/ui.js",
+        "added": 112,
+        "removed": 16,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/templates/campaigns.html",
+        "added": 0,
+        "removed": 5,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/templates/login.html",
+        "added": 9,
+        "removed": 0,
+        "category": "application_code"
+      }
+    ]
+  },
+  "primary_uncommitted": {
+    "categories": {
+      "documentation_and_proofs": {
+        "added": 781,
+        "removed": 5,
+        "files": 22,
+        "binary_files": 0,
+        "net": 776
+      },
+      "test_code": {
+        "added": 1143,
+        "removed": 1,
+        "files": 6,
+        "binary_files": 0,
+        "net": 1142
+      },
+      "application_code": {
+        "added": 919,
+        "removed": 28,
+        "files": 7,
+        "binary_files": 0,
+        "net": 891
+      },
+      "generated_ui_catalogs": {
+        "added": 71,
+        "removed": 1,
+        "files": 3,
+        "binary_files": 0,
+        "net": 70
+      },
+      "other_config_data_assets": {
+        "added": 2002,
+        "removed": 0,
+        "files": 4,
+        "binary_files": 0,
+        "net": 2002
+      }
+    },
+    "files": [
+      {
+        "path": "docs/DADM_MONITOR_FULL_VERSION_STATUS_2026-12-02.md",
+        "added": 2,
+        "removed": 2,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/coordinator-state.json",
+        "added": 4,
+        "removed": 3,
+        "category": "documentation_and_proofs"
+      },
+      {
+        "path": "tests/test_mapmaker_library_browser.py",
+        "added": 5,
+        "removed": 1,
+        "category": "test_code"
+      },
+      {
+        "path": "vtt/mapmaker_document.py",
+        "added": 114,
+        "removed": 5,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/i18n/ui.de.json",
+        "added": 35,
+        "removed": 0,
+        "category": "generated_ui_catalogs"
+      },
+      {
+        "path": "vtt/static/i18n/ui.en.json",
+        "added": 35,
+        "removed": 0,
+        "category": "generated_ui_catalogs"
+      },
+      {
+        "path": "vtt/static/js/ui-catalog.js",
+        "added": 1,
+        "removed": 1,
+        "category": "generated_ui_catalogs"
+      },
+      {
+        "path": "vtt/static/mapmaker/index.html",
+        "added": 15,
+        "removed": 0,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/mapmaker/js/app.js",
+        "added": 205,
+        "removed": 10,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/mapmaker/js/document.js",
+        "added": 96,
+        "removed": 5,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/mapmaker/js/library.js",
+        "added": 1,
+        "removed": 0,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/mapmaker/js/storage.js",
+        "added": 398,
+        "removed": 8,
+        "category": "application_code"
+      },
+      {
+        "path": "vtt/static/mapmaker/js/ui.js",
+        "added": 90,
+        "removed": 0,
+        "category": "application_code"
+      },
+      {
+        "path": "docs/CLAUDE_HANDOFF_FV01_SHEET_INVENTORY_2026-12-02.md",
+        "added": 14,
+        "removed": 0,
+        "category": "documentation_and_proofs",
+        "untracked": true
+      },
+      {
+        "path": "docs/DADM_APPLY_FV11_CATALOG_SETS_COORDINATOR_REVIEW_2026-12-02.md",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs",
+        "untracked": true
+      },
+      {
+        "path": "docs/DADM_APPLY_FV12_FILL_PIXEL_MEASUREMENT_2026-12-02.md",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs",
+        "untracked": true
+      },
+      {
+        "path": "docs/DADM_APPLY_FV18_LIBRARY_FIXTURE_TRANSACTIONS_2026-12-02.md",
+        "added": 11,
+        "removed": 0,
+        "category": "documentation_and_proofs",
+        "untracked": true
+      },
+      {
+        "path": "docs/DADM_DEPLOY_MAP_FORMAT_R0_2026-12-02.md",
+        "added": 45,
+        "removed": 0,
+        "category": "documentation_and_proofs",
+        "untracked": true
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/atlas-first-test-oracle.json",
+        "added": 26,
+        "removed": 0,
+        "category": "documentation_and_proofs",
+        "untracked": true
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/final-catalog-check.json",
+        "added": 16,
+        "removed": 0,
+        "category": "documentation_and_proofs",
+        "untracked": true
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/fixture-transaction-control.json",
+        "added": 16,
+        "removed": 0,
+        "category": "documentation_and_proofs",
+        "untracked": true
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/fixture-transaction-correction.json",
+        "added": 17,
+        "removed": 0,
+        "category": "documentation_and_proofs",
+        "untracked": true
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/full-interrupted.json",
+        "added": 42,
+        "removed": 0,
+        "category": "documentation_and_proofs",
+        "untracked": true
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/live-fixture.py",
+        "added": 81,
+        "removed": 0,
+        "category": "documentation_and_proofs",
+        "untracked": true
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/live-journey.py",
+        "added": 142,
+        "removed": 0,
+        "category": "documentation_and_proofs",
+        "untracked": true
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/modern-atlas-browser.json",
+        "added": 26,
+        "removed": 0,
+        "category": "documentation_and_proofs",
+        "untracked": true
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/modern-preserved-filedb-browser.json",
+        "added": 28,
+        "removed": 0,
+        "category": "documentation_and_proofs",
+        "untracked": true
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/modern-recovery-52-browser.json",
+        "added": 28,
+        "removed": 0,
+        "category": "documentation_and_proofs",
+        "untracked": true
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/modern-server-ui-filedb-browser.json",
+        "added": 28,
+        "removed": 0,
+        "category": "documentation_and_proofs",
+        "untracked": true
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/prepare.py",
+        "added": 124,
+        "removed": 0,
+        "category": "documentation_and_proofs",
+        "untracked": true
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/preserved-first-result.json",
+        "added": 26,
+        "removed": 0,
+        "category": "documentation_and_proofs",
+        "untracked": true
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/preserved-second-result.json",
+        "added": 26,
+        "removed": 0,
+        "category": "documentation_and_proofs",
+        "untracked": true
+      },
+      {
+        "path": "docs/proofs/map-format-r0-2026-12-01/verify-live.py",
+        "added": 57,
+        "removed": 0,
+        "category": "documentation_and_proofs",
+        "untracked": true
+      },
+      {
+        "path": "tests/fixtures/map_format/capabilities.json",
+        "added": 1,
+        "removed": 0,
+        "category": "other_config_data_assets",
+        "untracked": true
+      },
+      {
+        "path": "tests/fixtures/map_format/compat_cases.json",
+        "added": 63,
+        "removed": 0,
+        "category": "other_config_data_assets",
+        "untracked": true
+      },
+      {
+        "path": "tests/fixtures/map_format/legacy/assigned-base.json",
+        "added": 1792,
+        "removed": 0,
+        "category": "other_config_data_assets",
+        "untracked": true
+      },
+      {
+        "path": "tests/test_map_format_compat_browser.py",
+        "added": 112,
+        "removed": 0,
+        "category": "test_code",
+        "untracked": true
+      },
+      {
+        "path": "tests/test_map_format_compat_server.py",
+        "added": 173,
+        "removed": 0,
+        "category": "test_code",
+        "untracked": true
+      },
+      {
+        "path": "tests/test_mapmaker_held_draft_browser.py",
+        "added": 517,
+        "removed": 0,
+        "category": "test_code",
+        "untracked": true
+      },
+      {
+        "path": "tests/test_mapmaker_recovery_atlas_browser.py",
+        "added": 97,
+        "removed": 0,
+        "category": "test_code",
+        "untracked": true
+      },
+      {
+        "path": "tests/test_mapmaker_recovery_tabs_browser.py",
+        "added": 239,
+        "removed": 0,
+        "category": "test_code",
+        "untracked": true
+      },
+      {
+        "path": "tools/i18n/tasks/map-format-r0.json",
+        "added": 146,
+        "removed": 0,
+        "category": "other_config_data_assets",
+        "untracked": true
+      }
+    ]
+  },
+  "runtime_commits_since_gauntlet": [
+    "78f565bc17775736736af9992f82ff42f3f0fa2d 2026-11-25T14:57:39+01:00 fix(creator): keep a click that lands while an autosave response rebuilds",
+    "4c70a0ee65db286153b95da0894de9ee087aaf68 2026-11-27T18:24:35+01:00 fix(auth): let a write outside the table take the seat it needs",
+    "4736d3399d0edc97edc1efbee2ec5a1343eb528d 2026-11-27T19:35:14+01:00 fix(ui): fit the book pages and the login on phone screens",
+    "641ff6419d8a0eb8a6f55cf1296f818788004b7d 2026-11-27T20:30:22+01:00 fix(ui): carry the night palette onto the book and its parchment surfaces",
+    "ec390f2cb75eefaaead7d4c23d1c34fdfbabd716 2026-11-30T06:30:00+01:00 fix(nav): contain optional account memo body failures",
+    "afc9047b2422ffd49c0e98c2e3f2c2da43b3b881 2026-11-30T07:15:20+01:00 feat(mapmaker): accept precise numeric tile grid sizes",
+    "5408db1e9027c810128cb052825023b5f6fb42e6 2026-11-30T12:25:18+01:00 feat(creator): show source-backed species descriptions",
+    "df807a4bf4a292f8de09644ce3f84afa564c4847 2026-11-30T23:06:14+01:00 fix(mapmaker): restore absent optional properties on Undo",
+    "4f930b41630538657a98b2670f532cbe4e7ffc65 2026-12-01T09:48:29+01:00 feat(mapmaker): add manual brush tips and exact RGBA PNG saves",
+    "d12e2acba2f2198800bb1438e8dda3112a567067 2026-12-02T08:22:58+01:00 fix(ui): remove opaque surround from book navigation"
+  ]
+}

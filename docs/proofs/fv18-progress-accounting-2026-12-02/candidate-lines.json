@@ -1,0 +1,441 @@
+{
+  "method": "Current isolated candidate patches against their explicit owned implementation base; delivered changes inherited by workers are excluded. Additions/removals are patch totals, not a merged build or repeated commit churn. Only named source/test paths; no generated catalogs or metadata. No candidate has a completed modern integration full approval. Partial S2 source is counted as unverified, not completed.",
+  "candidates": [
+    {
+      "packet": "R0 recovery",
+      "worker": "/home/admin/projects/roll-drauf-vtt-full-version-20261129",
+      "base": "aa6c4384625b0d0dab9830328f59965a301f8390",
+      "totals": {
+        "application_code": {
+          "added": 919,
+          "removed": 28,
+          "net": 891
+        },
+        "test_code": {
+          "added": 1143,
+          "removed": 1,
+          "net": 1142
+        }
+      },
+      "missing_unwritten_paths": [],
+      "files": [
+        {
+          "path": "vtt/mapmaker_document.py",
+          "added": 114,
+          "removed": 5,
+          "category": "application_code",
+          "sha256": "9a5df19cbe38a688b8d8214794b79e0bee8de931cdd1a1ac6173374d39c1176f"
+        },
+        {
+          "path": "vtt/static/mapmaker/js/app.js",
+          "added": 205,
+          "removed": 10,
+          "category": "application_code",
+          "sha256": "ba6bdb6be1dd245194e65988e1b8f07db59e2d9d8f227dd43168f0d9d475a4bb"
+        },
+        {
+          "path": "vtt/static/mapmaker/js/document.js",
+          "added": 96,
+          "removed": 5,
+          "category": "application_code",
+          "sha256": "97985976f83def66cbe6dfdd64d261ada9e70e896ee2911fef3e9b107368f1d7"
+        },
+        {
+          "path": "vtt/static/mapmaker/js/library.js",
+          "added": 1,
+          "removed": 0,
+          "category": "application_code",
+          "sha256": "b599ac8cd39a6264f2e3c2857624cd2d577a059f7ecb54c28b3919130547c73e"
+        },
+        {
+          "path": "vtt/static/mapmaker/js/storage.js",
+          "added": 398,
+          "removed": 8,
+          "category": "application_code",
+          "sha256": "a65fa520ead53920c57d9879839cf5706f375093fcd382152d3b436acd283a80"
+        },
+        {
+          "path": "vtt/static/mapmaker/js/ui.js",
+          "added": 90,
+          "removed": 0,
+          "category": "application_code",
+          "sha256": "3e0fb75b51b364a663ad709c067dbfbc2c2609d58aa4320b30bedf3e070280cc"
+        },
+        {
+          "path": "vtt/static/mapmaker/index.html",
+          "added": 15,
+          "removed": 0,
+          "category": "application_code",
+          "sha256": "a1d05f4a1e10d64ef6fb8256189b545aa3789fe74b43f2ac484dd7e68e808d53"
+        },
+        {
+          "path": "tests/test_mapmaker_library_browser.py",
+          "added": 5,
+          "removed": 1,
+          "category": "test_code",
+          "sha256": "fd2729768b4d8fa9b2a174197bd5e7ac70634635b32e85630b9618f815489025"
+        },
+        {
+          "path": "tests/test_map_format_compat_server.py",
+          "added": 173,
+          "removed": 0,
+          "category": "test_code",
+          "sha256": "83d8c7fdba3c080a829aad6b00f6f6d04059fe9f90b3e334d9c88946e4f76d9a"
+        },
+        {
+          "path": "tests/test_map_format_compat_browser.py",
+          "added": 112,
+          "removed": 0,
+          "category": "test_code",
+          "sha256": "6a6c464d4769c6205e4539d6a20cfe6d201bfaed39a158de6056140a19799a24"
+        },
+        {
+          "path": "tests/test_mapmaker_held_draft_browser.py",
+          "added": 517,
+          "removed": 0,
+          "category": "test_code",
+          "sha256": "1c2cc3932ab5fb005d2908b75095031948efd20d3cac72dbe0570269264f8c53"
+        },
+        {
+          "path": "tests/test_mapmaker_recovery_tabs_browser.py",
+          "added": 239,
+          "removed": 0,
+          "category": "test_code",
+          "sha256": "5481eac2fad65b9bc43545c25922640b115bd987ef29f646e576e722ea67ee15"
+        },
+        {
+          "path": "tests/test_mapmaker_recovery_atlas_browser.py",
+          "added": 97,
+          "removed": 0,
+          "category": "test_code",
+          "sha256": "bbacc2c8694f9f39c195950091f9f1a30631fd358634cd964321797d6e216961"
+        }
+      ]
+    },
+    {
+      "packet": "FV01 sheet foundation/core + partial inventory",
+      "worker": "/home/admin/projects/roll-drauf-vtt-fv01-sheet-language-20261130",
+      "base": "355d44cd4b48cce877103dff67bb2eb2680b48cc",
+      "totals": {
+        "application_code": {
+          "added": 1501,
+          "removed": 395,
+          "net": 1106
+        },
+        "test_code": {
+          "added": 1110,
+          "removed": 0,
+          "net": 1110
+        }
+      },
+      "missing_unwritten_paths": [
+        "tests/test_sheet_inventory_rules_locale_browser.py"
+      ],
+      "files": [
+        {
+          "path": "vtt/static/js/display-preferences.js",
+          "added": 178,
+          "removed": 4,
+          "category": "application_code",
+          "sha256": "951463238315605725369ce35c65b15532d632ba3f274a8d29bca7163c81bfe9"
+        },
+        {
+          "path": "vtt/static/js/srd-rules-display.js",
+          "added": 167,
+          "removed": 0,
+          "category": "application_code",
+          "sha256": "65039b1ae810921edbb881b31c60dfd2887fdb20f0b0db14a97697b47377512d"
+        },
+        {
+          "path": "vtt/static/js/auth.js",
+          "added": 2,
+          "removed": 0,
+          "category": "application_code",
+          "sha256": "338ed16333ee1ca0e1eb8549519dd4627d5377c0c06a1bde9322be4af1ec9d68"
+        },
+        {
+          "path": "vtt/static/js/sheet-feedback.js",
+          "added": 175,
+          "removed": 46,
+          "category": "application_code",
+          "sha256": "23581f48a348a98d2d5dabf5bdf9c17b4dfa7da13e4a4b280b7f5ea93c3ee32b"
+        },
+        {
+          "path": "vtt/static/js/srd-inventory-ui.js",
+          "added": 314,
+          "removed": 91,
+          "category": "application_code",
+          "sha256": "2af7864349e9c0e2aae21ebf5a04b3f232a4b5a5487189a54c78577b68ed0e0f"
+        },
+        {
+          "path": "vtt/templates/character-sheet.html",
+          "added": 665,
+          "removed": 254,
+          "category": "application_code",
+          "sha256": "d33bc26a75e505e37c699b302204325e3eebebfb9f373a64f67f3fd9ef30d482"
+        },
+        {
+          "path": "tests/test_sheet_rules_bindings_browser.py",
+          "added": 787,
+          "removed": 0,
+          "category": "test_code",
+          "sha256": "fc7e872ea34eb1c72a1dabbaf2a9241d01dcf827d150b61118ae1b9edb98a68f"
+        },
+        {
+          "path": "tests/test_sheet_core_rules_locale_browser.py",
+          "added": 323,
+          "removed": 0,
+          "category": "test_code",
+          "sha256": "beb985bdab70296e5b903f6011a1ffadcfabb4b3d0f155cb2ad881b2dcc32996"
+        }
+      ]
+    },
+    {
+      "packet": "FV12 outline fill",
+      "worker": "/home/admin/projects/roll-drauf-vtt-fv09-undo-20261130",
+      "base": "4f930b41630538657a98b2670f532cbe4e7ffc65",
+      "totals": {
+        "application_code": {
+          "added": 698,
+          "removed": 3,
+          "net": 695
+        },
+        "test_code": {
+          "added": 879,
+          "removed": 0,
+          "net": 879
+        }
+      },
+      "missing_unwritten_paths": [],
+      "files": [
+        {
+          "path": "vtt/static/mapmaker/js/fill.js",
+          "added": 408,
+          "removed": 0,
+          "category": "application_code",
+          "sha256": "f53330adc48b8b49a647eface4f61036e853d788a70bc45331f5a20c823635d7"
+        },
+        {
+          "path": "vtt/static/mapmaker/js/app.js",
+          "added": 214,
+          "removed": 3,
+          "category": "application_code",
+          "sha256": "1acada54117969351ba5179d397428235bcaeca1014c5fd70086b1f4d404aeb1"
+        },
+        {
+          "path": "vtt/static/mapmaker/js/tools.js",
+          "added": 15,
+          "removed": 0,
+          "category": "application_code",
+          "sha256": "4432f7c3e4b3337121e1a2ccd85b05589ef3ca064cb2b7391dfa25a60103c8d8"
+        },
+        {
+          "path": "vtt/static/mapmaker/js/ui.js",
+          "added": 46,
+          "removed": 0,
+          "category": "application_code",
+          "sha256": "cebf5d9426fb4fb438f0cc00dad1d25ee8896ae3585615352a3ce6fb7a693ac5"
+        },
+        {
+          "path": "vtt/static/mapmaker/index.html",
+          "added": 9,
+          "removed": 0,
+          "category": "application_code",
+          "sha256": "1bc7e6d392590f582280e9b3a7122d141b0d45250c7e3bbec2e52671811f9921"
+        },
+        {
+          "path": "vtt/static/mapmaker/mapmaker.css",
+          "added": 6,
+          "removed": 0,
+          "category": "application_code",
+          "sha256": "85b972ff30cfb80fea9d717fbece33bd7e06d25eb3814f6519f55a11cc377c87"
+        },
+        {
+          "path": "tests/test_fv12_fill_browser.py",
+          "added": 879,
+          "removed": 0,
+          "category": "test_code",
+          "sha256": "3fd6ad4efa7725caae942560b0f1b8417722f1bc91b7a7b2e852472be41c69f2"
+        }
+      ]
+    },
+    {
+      "packet": "FV14 approval foundations",
+      "worker": "/home/admin/projects/roll-drauf-vtt-fv14-approvals-20261130",
+      "base": "355d44cd4b48cce877103dff67bb2eb2680b48cc",
+      "totals": {
+        "application_code": {
+          "added": 67,
+          "removed": 14,
+          "net": 53
+        },
+        "tool_and_schema": {
+          "added": 131,
+          "removed": 0,
+          "net": 131
+        },
+        "test_code": {
+          "added": 368,
+          "removed": 0,
+          "net": 368
+        }
+      },
+      "missing_unwritten_paths": [],
+      "files": [
+        {
+          "path": "vtt/models/__init__.py",
+          "added": 2,
+          "removed": 0,
+          "category": "application_code",
+          "sha256": "96474eafeac6017f72b308f706dc2587cd0292cc7ac443c070bc0e4c9ba03588"
+        },
+        {
+          "path": "vtt/models/campaign_srd_rules.py",
+          "added": 1,
+          "removed": 0,
+          "category": "application_code",
+          "sha256": "4734ac41d1520578287b7b6bc265a25bc03390c7bc7c7d4692ceceb934be1cbb"
+        },
+        {
+          "path": "vtt/models/srd_creator_draft.py",
+          "added": 2,
+          "removed": 0,
+          "category": "application_code",
+          "sha256": "9afe2ab88728da3fab719327cfc3285684c5be9822ac79ec6c3b7c4d71c2fe40"
+        },
+        {
+          "path": "vtt/rules_content/origin_profiles.py",
+          "added": 38,
+          "removed": 14,
+          "category": "application_code",
+          "sha256": "e640a434f1562c35e2b646d56ce0866724e0bc795f390737033cd58fba746afe"
+        },
+        {
+          "path": "vtt/models/campaign_homebrew_approval.py",
+          "added": 24,
+          "removed": 0,
+          "category": "application_code",
+          "sha256": "df6c4f8f9387561ec6f56a1fd83c1e4948b0f70b4773c8bd6672488b09311d03"
+        },
+        {
+          "path": "tools/migrate_fv14_campaign_homebrew_approvals.py",
+          "added": 114,
+          "removed": 0,
+          "category": "tool_and_schema",
+          "sha256": "430caefba6d8176221b814e716458945f98a2e87beee05dd1b60ce27f7896003"
+        },
+        {
+          "path": "migrations/migration_m82_campaign_homebrew_approvals.sql",
+          "added": 17,
+          "removed": 0,
+          "category": "tool_and_schema",
+          "sha256": "d301dfb40698c4f5baab6bb15c9c6de2af6f2ab2e350db0ff616915f2fc9f8ca"
+        },
+        {
+          "path": "tests/test_campaign_homebrew_migration.py",
+          "added": 243,
+          "removed": 0,
+          "category": "test_code",
+          "sha256": "d12e5ff0515a30264d15708945027b31fc9b5acefdf69cadf77a132444b8dc2c"
+        },
+        {
+          "path": "tests/test_campaign_homebrew_occurrences.py",
+          "added": 125,
+          "removed": 0,
+          "category": "test_code",
+          "sha256": "89129ad8f18663816a46a5f9b14226bca6d0895db47cc16ac72061d6669cfdf7"
+        }
+      ]
+    },
+    {
+      "packet": "FV16 private image declarations",
+      "worker": "/home/admin/projects/roll-drauf-vtt-fv16-declarations-20261130",
+      "base": "e5c3182cfdadde9232de65281342b6464cea824e",
+      "totals": {
+        "application_code": {
+          "added": 101,
+          "removed": 21,
+          "net": 80
+        },
+        "test_code": {
+          "added": 698,
+          "removed": 0,
+          "net": 698
+        }
+      },
+      "missing_unwritten_paths": [],
+      "files": [
+        {
+          "path": "vtt/mapmaker_document.py",
+          "added": 16,
+          "removed": 1,
+          "category": "application_code",
+          "sha256": "881af26e445a6579b2317b163aaedce7877cbf42dfb19d27093612f3b0875f99"
+        },
+        {
+          "path": "vtt/static/mapmaker/js/app.js",
+          "added": 6,
+          "removed": 4,
+          "category": "application_code",
+          "sha256": "b973c87a83c981462ef7043c1f8678cc152275c89b6c4f1399f423c0a5b170ff"
+        },
+        {
+          "path": "vtt/static/mapmaker/js/asset-dialogs.js",
+          "added": 44,
+          "removed": 15,
+          "category": "application_code",
+          "sha256": "b50112c55a640fd4054bf1ec89bce7c8a0becd4a51c4a74551d9e5579f14b3d7"
+        },
+        {
+          "path": "vtt/static/mapmaker/js/credits.js",
+          "added": 5,
+          "removed": 0,
+          "category": "application_code",
+          "sha256": "c507987b275592892ba9576616cf3fa9b3a1a76dc4a883344432b1f274fbb8d5"
+        },
+        {
+          "path": "vtt/static/mapmaker/js/document.js",
+          "added": 19,
+          "removed": 0,
+          "category": "application_code",
+          "sha256": "80b902b2cac8d4fd3ca2561bad9c32029880c33809b9c61588128fbefe5f1424"
+        },
+        {
+          "path": "vtt/static/mapmaker/js/ui.js",
+          "added": 10,
+          "removed": 0,
+          "category": "application_code",
+          "sha256": "019f41af9f5cf4b4d301dbd86ec3219dc05f15fced8ecef2e58e2fa757e6418e"
+        },
+        {
+          "path": "vtt/static/mapmaker/mapmaker.css",
+          "added": 1,
+          "removed": 1,
+          "category": "application_code",
+          "sha256": "c0e28da741933978814882b6383b9981aea573efaba41974b38084be77c4f7b7"
+        },
+        {
+          "path": "tests/test_review_maps_browser.py",
+          "added": 2,
+          "removed": 0,
+          "category": "test_code",
+          "sha256": "aed9b4df25e6fbd7c09a9c9f6d5729a4b54d04e0befd4b22d200b9c2e5ba9ba0"
+        },
+        {
+          "path": "tests/test_fv16_image_declarations.py",
+          "added": 188,
+          "removed": 0,
+          "category": "test_code",
+          "sha256": "383533a4bfa7561225ab5493baf9954a5396e7d4f7191d6ae65edfd76e6f1494"
+        },
+        {
+          "path": "tests/test_fv16_image_declarations_browser.py",
+          "added": 508,
+          "removed": 0,
+          "category": "test_code",
+          "sha256": "ae2a018a2338801f0c66efa68e93a0341ae7c282ca956e01a70af2cdc70ee2b6"
+        }
+      ]
+    }
+  ]
+}

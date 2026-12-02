@@ -1,0 +1,30 @@
+import json,subprocess,hashlib
+from pathlib import Path
+code={'.py','.js','.cjs','.mjs','.css','.html','.sh','.sql'}
+items=[
+ ('R0 recovery',Path.cwd(),'HEAD',['vtt/mapmaker_document.py','vtt/static/mapmaker/js/app.js','vtt/static/mapmaker/js/document.js','vtt/static/mapmaker/js/library.js','vtt/static/mapmaker/js/storage.js','vtt/static/mapmaker/js/ui.js','vtt/static/mapmaker/index.html','tests/test_mapmaker_library_browser.py','tests/test_map_format_compat_server.py','tests/test_map_format_compat_browser.py','tests/test_mapmaker_held_draft_browser.py','tests/test_mapmaker_recovery_tabs_browser.py','tests/test_mapmaker_recovery_atlas_browser.py']),
+ ('FV01 sheet foundation/core + partial inventory',Path('/home/admin/projects/roll-drauf-vtt-fv01-sheet-language-20261130'),'355d44cd4',['vtt/static/js/display-preferences.js','vtt/static/js/srd-rules-display.js','vtt/static/js/auth.js','vtt/static/js/sheet-feedback.js','vtt/static/js/srd-inventory-ui.js','vtt/templates/character-sheet.html','tests/test_sheet_rules_bindings_browser.py','tests/test_sheet_core_rules_locale_browser.py','tests/test_sheet_inventory_rules_locale_browser.py']),
+ ('FV12 outline fill',Path('/home/admin/projects/roll-drauf-vtt-fv09-undo-20261130'),'4f930b416',['vtt/static/mapmaker/js/fill.js','vtt/static/mapmaker/js/app.js','vtt/static/mapmaker/js/tools.js','vtt/static/mapmaker/js/ui.js','vtt/static/mapmaker/index.html','vtt/static/mapmaker/mapmaker.css','tests/test_fv12_fill_browser.py']),
+ ('FV14 approval foundations',Path('/home/admin/projects/roll-drauf-vtt-fv14-approvals-20261130'),'HEAD',['vtt/models/__init__.py','vtt/models/campaign_srd_rules.py','vtt/models/srd_creator_draft.py','vtt/rules_content/origin_profiles.py','vtt/models/campaign_homebrew_approval.py','tools/migrate_fv14_campaign_homebrew_approvals.py','migrations/migration_m82_campaign_homebrew_approvals.sql','tests/test_campaign_homebrew_migration.py','tests/test_campaign_homebrew_occurrences.py']),
+ ('FV16 private image declarations',Path('/home/admin/projects/roll-drauf-vtt-fv16-declarations-20261130'),'HEAD',['vtt/mapmaker_document.py','vtt/static/mapmaker/js/app.js','vtt/static/mapmaker/js/asset-dialogs.js','vtt/static/mapmaker/js/credits.js','vtt/static/mapmaker/js/document.js','vtt/static/mapmaker/js/ui.js','vtt/static/mapmaker/mapmaker.css','tests/test_review_maps_browser.py','tests/test_fv16_image_declarations.py','tests/test_fv16_image_declarations_browser.py'])]
+record={'method':'Current isolated candidate patches against their explicit owned implementation base; delivered changes inherited by workers are excluded. Additions/removals are patch totals, not a merged build or repeated commit churn. Only named source/test paths; no generated catalogs or metadata. No candidate has a completed modern integration full approval. Partial S2 source is counted as unverified, not completed.','candidates':[]}
+for label,worker,base,paths in items:
+ head=subprocess.check_output(['git','rev-parse',base],cwd=worker,text=True).strip();rows=[];missing=[]
+ for p in paths:
+  path=worker/p
+  if not path.is_file():missing.append(p);continue
+  old=subprocess.run(['git','show',head+':'+p],cwd=worker,capture_output=True)
+  if old.returncode:
+   a=len(path.read_text().splitlines());d=0
+  else:
+   out=subprocess.check_output(['git','diff','--numstat',head,'--',p],cwd=worker,text=True).splitlines()
+   if not out:continue
+   a,d,_=out[0].split('\t',2);a=int(a);d=int(d)
+  category='test_code' if p.startswith('tests/') else 'tool_and_schema' if p.startswith(('tools/','migrations/')) else 'application_code'
+  rows.append({'path':p,'added':a,'removed':d,'category':category,'sha256':hashlib.sha256(path.read_bytes()).hexdigest()})
+ totals={}
+ for x in rows:
+  t=totals.setdefault(x['category'],{'added':0,'removed':0,'net':0});t['added']+=x['added'];t['removed']+=x['removed'];t['net']+=x['added']-x['removed']
+ record['candidates'].append({'packet':label,'worker':str(worker),'base':head,'totals':totals,'missing_unwritten_paths':missing,'files':rows})
+ print(label,json.dumps(totals),'not written',missing)
+out=Path('docs/proofs/fv18-progress-accounting-2026-12-02');(out/'candidate-lines.json').write_text(json.dumps(record,indent=2)+'\n')

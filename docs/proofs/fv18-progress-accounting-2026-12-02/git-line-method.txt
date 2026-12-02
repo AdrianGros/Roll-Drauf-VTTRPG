@@ -1,0 +1,37 @@
+import json,subprocess,collections
+from pathlib import Path
+repo=Path.cwd()
+base='7e0a3c8595c161eb7ca3442b2d3c7b777366c116';intro='e6495c149';live='d12e2acba2f2198800bb1438e8dda3112a567067'
+code={'.py','.js','.cjs','.mjs','.css','.html','.sh','.sql'}
+
+def group(p):
+ if p=='vtt/static/js/ui-catalog.js' or p.startswith('vtt/static/i18n/'):return 'generated_ui_catalogs'
+ if (p.startswith('vtt/') or p in ['app.py','config.py']) and Path(p).suffix in code:return 'application_code'
+ if p.startswith('tests/') and Path(p).suffix in code:return 'test_code'
+ if p.startswith('tools/') and Path(p).suffix in code:return 'tool_code'
+ if p.startswith('docs/') or p.startswith('dadm/'):return 'documentation_and_proofs'
+ return 'other_config_data_assets'
+
+def measure(a,b=None):
+ args=['git','diff','--numstat','--no-ext-diff',a]+([b] if b else [])
+ rows=subprocess.check_output(args,text=True).splitlines();result=collections.defaultdict(lambda:{'added':0,'removed':0,'files':0,'binary_files':0});files=[]
+ for row in rows:
+  x,y,p=row.split('\t',2);g=group(p);result[g]['files']+=1
+  if x=='-' or y=='-':result[g]['binary_files']+=1;continue
+  x=int(x);y=int(y);result[g]['added']+=x;result[g]['removed']+=y;files.append({'path':p,'added':x,'removed':y,'category':g})
+ for v in result.values():v['net']=v['added']-v['removed']
+ return {'categories':dict(result),'files':files}
+result={'method':'Git numstat net snapshot changes, not repeated commit churn. Application code = vtt/app.py Python/JS/CSS/HTML/shell/SQL, generated UI catalogs separate. Tests, tools, docs, assets counted separately; not a line-coverage or bug count. Untracked primary files added once. Isolated candidates reported separately, never counted approved.','baselines':{'whole_plan':base,'gauntlet_introduced':subprocess.check_output(['git','rev-parse',intro],text=True).strip(),'live_full_approved':live},'whole_plan_live':measure(base,live),'since_gauntlet_live':measure(intro,live),'primary_uncommitted':measure('HEAD')}
+# numstat excludes untracked files; account explicitly, once, in local candidates only.
+for p in subprocess.check_output(['git','ls-files','--others','--exclude-standard'],text=True).splitlines():
+ path=repo/p
+ if not path.is_file():continue
+ try:content=path.read_text()
+ except (UnicodeDecodeError,OSError):continue
+ n=len(content.splitlines());g=group(p);x=result['primary_uncommitted']['categories'].setdefault(g,{'added':0,'removed':0,'files':0,'binary_files':0,'net':0});x['added']+=n;x['net']+=n;x['files']+=1
+ result['primary_uncommitted']['files'].append({'path':p,'added':n,'removed':0,'category':g,'untracked':True})
+result['runtime_commits_since_gauntlet']=subprocess.check_output(['git','log','--reverse','--format=%H %aI %s',intro+'..'+live,'--','vtt','app.py'],text=True).splitlines()
+out=Path('docs/proofs/fv18-progress-accounting-2026-12-02');out.mkdir(exist_ok=True)
+(out/'git-lines.json').write_text(json.dumps(result,indent=2)+'\n')
+for k in ['whole_plan_live','since_gauntlet_live','primary_uncommitted']:print(k,json.dumps(result[k]['categories']))
+print('runtime commits since gauntlet',len(result['runtime_commits_since_gauntlet']))

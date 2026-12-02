@@ -1,0 +1,16 @@
+{
+  "catalogs": {
+    "vtt/static/i18n/ui.de.json": {
+      "delivered_entries": 3905,
+      "candidate_entries": 3940,
+      "existing_unchanged": true
+    },
+    "vtt/static/i18n/ui.en.json": {
+      "delivered_entries": 3905,
+      "candidate_entries": 3940,
+      "existing_unchanged": true
+    }
+  },
+  "generator_check": "passed; placeholders and generated output verified by build_catalog.py --check",
+  "task_sha256": "986baf16693516a4f8200d8f6239a72770098546eaed8ea8401c21d224dd41be"
+}

@@ -1,0 +1,37 @@
+{
+  "status": "Actual Claude design-only revision returned; slice A accepted separately, B corrections below required, C retained blocked. No implementation/full/live claim.",
+  "draft_sha256": "ca37aecd89102e263b1ca7d3bc1992ad8554266a639bca9da538327dd130c250",
+  "jobs": [
+    {
+      "stream": "fv11-claude-catalog-sets-rework-20261202",
+      "tools": {
+        "Read": 38,
+        "Glob": 3,
+        "Grep": 26
+      },
+      "writes": [],
+      "result": {
+        "subtype": "error_max_turns",
+        "is_error": true,
+        "num_turns": 36
+      }
+    },
+    {
+      "stream": "fv11-claude-catalog-sets-rework-resume-20261202",
+      "tools": {
+        "Write": 1,
+        "Edit": 1
+      },
+      "writes": [
+        "/home/admin/projects/roll-drauf-vtt-fv09-undo-20261130/docs/DADM_APPLY_FV11_CATALOG_SETS_REVISED_2026-12-02.md",
+        "/home/admin/projects/roll-drauf-vtt-fv09-undo-20261130/docs/DADM_APPLY_FV11_CATALOG_SETS_REVISED_2026-12-02.md"
+      ],
+      "result": {
+        "subtype": "success",
+        "is_error": false,
+        "num_turns": 3
+      }
+    }
+  ],
+  "archive": "/srv/migration/2026-12-02/fv11-catalog-sets-rework"
+}
