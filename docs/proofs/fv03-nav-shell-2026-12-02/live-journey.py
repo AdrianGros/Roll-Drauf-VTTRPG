@@ -18,11 +18,17 @@ def header(page):
     bar = page.locator('.book-dashboard-topbar:visible').first
     expect(bar).to_be_visible()
     expect(bar.locator('.vtt-account-memo')).to_be_visible()
-    state = bar.evaluate("""node => {
+    # Dashboard hydration may replace a previously visible header. Read one connected,
+    # laid-out header atomically; the feature assertions and 30s readiness deadline stay unchanged.
+    state = page.wait_for_function("""() => {
+        const node=[...document.querySelectorAll('.book-dashboard-topbar')]
+            .find(n => n.isConnected && n.getClientRects().length && n.getBoundingClientRect().width > 0);
+        if (!node) return false;
         const s=getComputedStyle(node), r=node.getBoundingClientRect();
+        if (!s.backgroundColor) return false;
         return {background:s.backgroundColor,image:s.backgroundImage,shadow:s.boxShadow,
             position:s.position,backdrop:s.backdropFilter,left:r.left,right:r.right,viewport:innerWidth};
-    }""")
+    }""", timeout=30000).json_value()
     assert state['background'] == 'rgba(0, 0, 0, 0)' and state['image'] == 'none', state
     assert state['shadow'] == 'none' and state['backdrop'] == 'none' and state['position'] == 'sticky', state
     assert state['left'] >= -1 and state['right'] <= state['viewport'] + 1, state
@@ -60,7 +66,7 @@ def journey(playwright, fixture, combo):
         page.locator('.book-dashboard-ribbon:visible .vtt-nav-play a[href="/characters"]').click()
         page.wait_for_url('**/characters')
         states['archive'] = header(page)
-        link = page.locator(f'a[href*="character-sheet?id={auth["character_id"]}"]:visible').first
+        link = page.locator(f'button[data-dashboard-href="/character-sheet?id={auth["character_id"]}"]:visible').first
         expect(link).to_be_visible()
         link.click()
         page.wait_for_url('**/character-sheet?*')

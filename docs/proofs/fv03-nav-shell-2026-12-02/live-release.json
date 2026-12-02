@@ -1,0 +1,96 @@
+{
+  "commit": "d12e2acba2f2198800bb1438e8dda3112a567067",
+  "base_source": "4f930b41630538657a98b2670f532cbe4e7ffc65",
+  "running_revision_label": "4f930b41630538657a98b2670f532cbe4e7ffc65",
+  "image": "roll-drauf-vtt-app:fv03-nav-shell-20261202-d12e2acba",
+  "base_image_id": "sha256:01e39729bb39612d0de5664815fe60ee50f77dc47b78f65da166c38108adc3c6",
+  "prior_image": "roll-drauf-vtt-app:fv03-nav-shell-rollback-01e39729bb39",
+  "overlay_manifest": {
+    "vtt/static/css/book-scene.css": "85dbbaf1ab94499a4d5460aab6acde51d792851ff001712d5fdb0699e968839b",
+    "vtt/static/css/display-preferences.css": "fe3e5bc1c6a404e5c49248a943b21abe63c59b13b646824bc57030fa6c09dfe2"
+  },
+  "compose_project": "migration-production",
+  "compose_files": [
+    "/srv/migration/2026-10-07/setup/production.compose.json",
+    "/srv/migration/2026-10-07/setup/production.duck-species.override.yml"
+  ],
+  "other_services_before": {
+    "/roll-drauf-vtt-mailserver-1": {
+      "id": "d17377aeced889c1b8f7179bac736196c8985f3440036ea09568b8c7db088743",
+      "started_at": "2026-11-10T16:17:34.845940374Z"
+    },
+    "/roll-drauf-vtt-db-1": {
+      "id": "75d0b239cd1d6a8f2f791e78028aa6c42142a55f679cf663a49c0a731be62a49",
+      "started_at": "2026-11-10T16:17:34.827250527Z"
+    },
+    "/roll-drauf-vtt-redis-1": {
+      "id": "37ac298892f547099b3844172945475c17e206996b6596d68a3189fd240ead4c",
+      "started_at": "2026-11-10T16:17:34.8087529Z"
+    }
+  },
+  "prepared_at": "2026-12-02T07:23:29.111469+00:00",
+  "full_gauntlet": {
+    "mode": "full",
+    "green": true,
+    "fingerprint": "e284877a5b5775a318cf69536e8e3f1ac68598ae16ed07197d51017d8ea835a6",
+    "base": "0d4776d8c91d9ee7b760339af41e13ef262734ab",
+    "new_failures": [],
+    "now_passing": [],
+    "known_red": 55,
+    "lint_green": true,
+    "at": "2026-12-02T08:22:38+0100"
+  },
+  "verification_scope": "all shipped Python/JS/CSS/HTML, app.py, requirements.txt, 64 pinned rules inputs and creator overlay; artwork inherited unchanged",
+  "baseline_source_verification": {
+    "checked": 406,
+    "mismatches": []
+  },
+  "built_source_verification": {
+    "checked": 406,
+    "mismatches": []
+  },
+  "image_id": "sha256:c50a4d427782e88d029004fd77abd59dbb4ac74294a7070d218c3287938cfa80",
+  "database_backup": {
+    "path": "/srv/migration/2026-12-02/fv03-nav-shell/d12e2acba/database-before.dump",
+    "bytes": 546410,
+    "archive_readable": true,
+    "restore_exercised": false
+  },
+  "schema_migration": {
+    "status": "pass",
+    "tables": [],
+    "previously_present": [],
+    "columns_verified": true
+  },
+  "deployed_at": "2026-12-02T07:24:42.425240601Z",
+  "health": {
+    "now": "2026-12-02T07:24:51.473732",
+    "service": "roll_drauf_vtt",
+    "started_at": "2026-12-02T07:24:47.220105",
+    "status": "ok"
+  },
+  "other_services_unchanged": true,
+  "rollback": "/srv/migration/2026-12-02/fv03-nav-shell/d12e2acba/rollback.sh",
+  "rollback_syntax_checked": true,
+  "rollback_executed": false,
+  "qa_cleanup": {
+    "status": "pass",
+    "scope": "only the two qa_feedback_fv03nav_ users and rows they own",
+    "removed": {
+      "characters": 2,
+      "sessions": 2,
+      "users": 2
+    },
+    "container_credentials_removed": true,
+    "host_credentials_removed": true,
+    "host_private_directory_removed": true,
+    "post_cleanup_health": {
+      "now": "2026-12-02T07:31:32.861924",
+      "service": "roll_drauf_vtt",
+      "started_at": "2026-12-02T07:24:47.220105",
+      "status": "ok"
+    }
+  },
+  "live_journeys": "2 normal DM/Player navigation/owned-sheet/settings/reload journeys passed after QA-only connected-header and actual button-selector corrections; original attempts and all6account cleanups retained",
+  "live_source_verification": "all406 running files and3public assets match;64pinned rules preserved"
+}

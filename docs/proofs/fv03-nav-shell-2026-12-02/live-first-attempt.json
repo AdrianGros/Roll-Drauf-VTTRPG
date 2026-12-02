@@ -1,0 +1,6 @@
+{
+  "status": "red",
+  "scope": "two normal live DM/Player navigation journeys, no response overrides",
+  "journeys": [],
+  "failure": "{'background': '', 'image': '', 'shadow': '', 'position': '', 'backdrop': '', 'left': 0, 'right': 0, 'viewport': 1440}"
+}

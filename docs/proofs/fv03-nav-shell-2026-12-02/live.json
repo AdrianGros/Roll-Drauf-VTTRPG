@@ -1,0 +1,110 @@
+{
+  "status": "pass",
+  "scope": "two normal live DM/Player navigation journeys, no response overrides",
+  "journeys": [
+    {
+      "role": "dm",
+      "engine": "chromium",
+      "width": 1440,
+      "language": "de",
+      "theme": "night",
+      "states": {
+        "dashboard": {
+          "background": "rgba(0, 0, 0, 0)",
+          "image": "none",
+          "shadow": "none",
+          "position": "sticky",
+          "backdrop": "none",
+          "left": 164.140625,
+          "right": 1275.84375,
+          "viewport": 1440
+        },
+        "archive": {
+          "background": "rgba(0, 0, 0, 0)",
+          "image": "none",
+          "shadow": "none",
+          "position": "sticky",
+          "backdrop": "none",
+          "left": 164.140625,
+          "right": 1275.84375,
+          "viewport": 1440
+        },
+        "sheet": {
+          "background": "rgba(0, 0, 0, 0)",
+          "image": "none",
+          "shadow": "none",
+          "position": "sticky",
+          "backdrop": "none",
+          "left": 164.140625,
+          "right": 1275.84375,
+          "viewport": 1440
+        },
+        "reload": {
+          "background": "rgba(0, 0, 0, 0)",
+          "image": "none",
+          "shadow": "none",
+          "position": "sticky",
+          "backdrop": "none",
+          "left": 164.140625,
+          "right": 1275.84375,
+          "viewport": 1440
+        }
+      },
+      "canonical_character_unchanged": true,
+      "page_errors": [],
+      "status": "pass"
+    },
+    {
+      "role": "player",
+      "engine": "firefox",
+      "width": 390,
+      "language": "en",
+      "theme": "paper",
+      "states": {
+        "dashboard": {
+          "background": "rgba(0, 0, 0, 0)",
+          "image": "none",
+          "shadow": "none",
+          "position": "sticky",
+          "backdrop": "none",
+          "left": 42.399993896484375,
+          "right": 347.6000061035156,
+          "viewport": 390
+        },
+        "archive": {
+          "background": "rgba(0, 0, 0, 0)",
+          "image": "none",
+          "shadow": "none",
+          "position": "sticky",
+          "backdrop": "none",
+          "left": 42.399993896484375,
+          "right": 347.6000061035156,
+          "viewport": 390
+        },
+        "sheet": {
+          "background": "rgba(0, 0, 0, 0)",
+          "image": "none",
+          "shadow": "none",
+          "position": "sticky",
+          "backdrop": "none",
+          "left": 34.399993896484375,
+          "right": 355.6000061035156,
+          "viewport": 390
+        },
+        "reload": {
+          "background": "rgba(0, 0, 0, 0)",
+          "image": "none",
+          "shadow": "none",
+          "position": "sticky",
+          "backdrop": "none",
+          "left": 34.399993896484375,
+          "right": 355.6000061035156,
+          "viewport": 390
+        }
+      },
+      "canonical_character_unchanged": true,
+      "page_errors": [],
+      "status": "pass"
+    }
+  ]
+}
