@@ -11,9 +11,9 @@
     "live_image": "sha256:fd604eee0ca2481eddad4658262a32cc112327a60db847b4a18a02893abc1af7",
     "target": "https://vtt.roll-drauf.de"
   },
-  "goal": "Complete, integrate, deploy and verify all retained outstanding packets below as the next full VTT version. Preserve delivered functionality, private data and server-enforced Player/DM separation. A packet closes only with delivery evidence or an explicit owner scope decision.",
+  "goal": "Complete, integrate, deliver and verify the retained functional FV01-FV18 scope as the working v1 VTT prototype. Preserve delivered behavior, private data and server-enforced Player/DM separation. After v1, inventory and simplify the codebase and run broad hardening. Packet closure still requires delivered behavior or an explicit owner scope decision.",
   "current_turn_boundary": "The original scope-definition turn was planning only. Subsequent authorized goal continuations execute bounded packet Apply, Deploy and Monitor work; current delivery and packet statuses record actual progress. Unresolved product decisions still gate only the affected scope.",
-  "release_name": "Next full version; no numeric version or deadline assigned",
+  "release_name": "v1 prototype",
   "sources": [
     "docs/DADM_MONITOR_FEEDBACK_HARNESS_2026-11-23.md",
     "docs/DADM_DISCOVER_MAPMAKER_REVIEW_2026-11-23.md",
@@ -1231,12 +1231,12 @@
     }
   ],
   "release_requirements": [
-    "Complete packet Apply with contracts, permissions, exact base/file ownership, limits, acceptance and rollout before implementation.",
+    "Use a short feature contract and focused checks. Reserve separate design work for genuine ambiguity or permission/data/schema risks; defer architecture polish until after v1.",
     "Keep source/image/backups/schema/rollback and normal live UI journeys per functional slice.",
     "Preserve all delivered map, role, camera, scene, window, calendar, chat, companion and floor behavior.",
     "Do not silently defer a packet, claim an unavailable input implemented, restore superseded G1, or change a real user quota for testing.",
     "Keep Claude collaboration within the existing subscription and explicit file ownership; no extra usage/provider fallback; Codex owns integration, verification and delivery.",
-    "Full version closes only after retained required packets and the final acceptance checklist are complete; blocking inputs need an explicit owner resolution or scope decision."
+    "V1 prototype closes when retained functional packets and focused intended-role acceptance work. Broad matrices, optimization and repository-wide simplification follow v1. Missing inputs retain explicit owner decisions."
   ],
   "risks_and_assumptions": [
     {
@@ -1269,7 +1269,7 @@
     "A new billing system or automatic quota increases"
   ],
   "artifacts_retention": "permanent repository planning artifacts",
-  "next_step": "R0 remains uncommitted/unreleased: new T04worker25s timeout in default full, both original variants passed isolated without source/assertion/deadline changes. One bounded fullrecheck on frozen617f351b is running, priorRED retained. Require completeddefaultfullGREEN, then guarded normal live delivery/Monitor. Keep all retained packets and unanswered owner choices.",
+  "next_step": "Complete the prototype gate for the current modern R0candidate, then commit/push and deliver through normal DM/Player Maps recovery journeys. The prior full red/T04timeout stays deferred in the record and does not become a prototype-wide prerequisite. Finish coherent packets; inventory/simplify and broaden testing after v1.",
   "current_delivery": {
     "source": "d12e2acba2f2198800bb1438e8dda3112a567067",
     "image": "sha256:c50a4d427782e88d029004fd77abd59dbb4ac74294a7070d218c3287938cfa80",
@@ -1491,5 +1491,14 @@
       "cause": "unconfirmed"
     }
   },
-  "status_rundown": "docs/DADM_MONITOR_FULL_VERSION_STATUS_2026-12-02.md"
+  "status_rundown": "docs/DADM_MONITOR_FULL_VERSION_STATUS_2026-12-02.md",
+  "prototype_policy": {
+    "owner_decision": "docs/decisions/PROTOTYPE_FIRST_2026-12-02.md",
+    "phase": "build_v1_then_inventory_simplify_harden",
+    "release_gate": "tools/gauntlet.py --prototype plus focused feature and intended-role UI acceptance",
+    "broad_suite": "deferred to post-v1; prior red results retained, not relabeled green",
+    "blocking": "useful feature behavior, permissions/privacy, preserving saved work, applicable migrations",
+    "compression": "inventory everything, consolidate duplicates/proven dead code and simplify after v1; no minification/code golf",
+    "scope": "retained functional packets unchanged; unavailable rules and Ducky restrictions preserved"
+  }
 }

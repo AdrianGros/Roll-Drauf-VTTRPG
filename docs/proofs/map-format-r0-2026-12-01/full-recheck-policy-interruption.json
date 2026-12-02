@@ -1,0 +1,19 @@
+{
+  "status": "stopped by owner-authorized prototype policy; partial broad run is not a verdict",
+  "reason": "Owner2Dec: build v1prototype first, meaningful focused/quickchecks now, broad testing and codebase inventory/optimization afterv1",
+  "prior_full_red_retained": "docs/proofs/map-format-r0-2026-12-01/modern-final-full-red.json",
+  "completed_stages": [
+    {
+      "path": "/tmp/r0-modern-final-full-recheck-capture-20261202/unit.log",
+      "bytes": 203377
+    },
+    {
+      "path": "/tmp/r0-modern-final-full-recheck-capture-20261202/unit.xml",
+      "bytes": 4548906
+    }
+  ],
+  "stopped_process_group": 2313366,
+  "removed_own_throwaway_containers": [
+    "vtt-gauntlet-pg-bb8f0faa"
+  ]
+}

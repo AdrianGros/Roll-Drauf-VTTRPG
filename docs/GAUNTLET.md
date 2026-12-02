@@ -1,65 +1,76 @@
-# Test gauntlet
+# Prototype and full test gauntlets
 
-One deterministic verdict on whether a change may count as done, for people, Claude and Codex
-alike. The agent that wrote the code does not decide that its work passes; `tools/gauntlet.py`
-does, by exit code. Background: the owner's request of 2026-11-25 after Robert C. Martin's
-"run the gauntlet" practice (deterministic checks judge agent-written code).
+The owner changed the release policy on 2 December 2026: build the working v1 prototype
+first, then inventory, simplify and harden the codebase. The [owner decision](decisions/PROTOTYPE_FIRST_2026-12-02.md)
+supersedes the November requirement for a full run before every functional commit/release.
 
-## Run it
+## Normal prototype workflow
 
 ```sh
-GAUNTLET_PY=/home/admin/.venvs/vtt-gauntlet/bin/python   # Python 3.12, as in production
-$GAUNTLET_PY tools/gauntlet.py            # full: before a commit is integrated, pushed or deployed
-$GAUNTLET_PY tools/gauntlet.py --quick    # the changed files' related tests, while working
-$GAUNTLET_PY tools/gauntlet.py --browser  # full plus the Playwright browser tests
+/home/admin/.venvs/vtt-gauntlet/bin/python tools/gauntlet.py --prototype
+# Add specific feature checks where import/name matching is insufficient:
+/home/admin/.venvs/vtt-gauntlet/bin/python tools/gauntlet.py --prototype --test tests/test_mapmaker_library.py
+# With the existing Playwright dependencies available, select a focused UI case:
+/home/admin/.venvs/vtt-gauntlet/bin/python tools/gauntlet.py --prototype --browser-test tests/test_fv05_numeric_grid_browser.py
 ```
 
-The venv holds `requirements.txt` plus `pytest-xdist`, `coverage`, `diff-cover` and `ruff`.
-Rebuild it with `python3.12 -m venv … && pip install -r requirements.txt pytest-xdist coverage diff-cover ruff`.
+The prototype profile is `tools/gauntlet/prototype.json`. Its base is the last delivered
+source, updated after verified delivery. `--base` can support working comparisons, but a
+release verdict must match the configured delivered base and current source fingerprint.
 
-| Exit | Meaning |
-|---|---|
-| 0 | green |
-| 1 | red: a new test failure, a new lint finding in a changed file, or a known failure that passes again |
-| 2 | unavailable: the gauntlet could not judge (missing docker, git error, pytest could not start) |
+The gate runs:
 
-## What it checks
+- Related tests for changed files, plus explicitly requested `--test` checks.
+- A small critical set for authentication, Player/DM separation, private project ownership,
+  save/load round trips and refusing stale/failed saves. Every selected parameter must pass;
+  missing, skipped or known-red critical checks block the prototype.
+- Sensitive checks when their subsystem changes, including charge contention for kernel work.
+- Bug-finding lint (`E9,F,B`; tests `E9,F`) on changed Python. Complexity/architecture polish
+  is deferred until the post-v1 inventory.
+- Disposable PostgreSQL only for selected database tests. Live/lane DB environment variables
+  are scrubbed, UTC is used, and the temporary database is removed afterwards.
+- Only explicitly selected `--browser-test` cases, serially after the other stages. Without
+  those, the verdict says browsers were not run; focused browser/live acceptance stays a
+  separate required part of feature delivery.
 
-1. **Lint ratchet.** `ruff` with `E9,F,B,C901` (tests: `E9,F`) on every changed Python file,
-   compared with the same file at the base commit. Old findings are tolerated; a file may not
-   get worse. The base is the merge base with `tools/gauntlet/base_ref.txt` (or `$GAUNTLET_BASE`).
-2. **Unit tests** in parallel (`-n 6`, `-m "not postgres and not browser"`), in `TZ=UTC` like
-   production, with `DATABASE_URL`, `REDIS_URL` and every test database variable removed.
-3. **PostgreSQL tests** (serial, alongside the unit stage, ~30 min) against a throwaway `postgres:16-alpine` container on `127.0.0.1:55495` and `:55432`
-   with its data on tmpfs, removed afterwards. It never uses the host instance on 5432.
-4. **Browser tests** (marked automatically by `tests/conftest.py`) only with `--browser`. They need Chromium's system libraries; until the
-   browser stage is set up they report as unavailable rather than red.
+Choose checks for useful behavior: the changed flow and a consequential refusal/error;
+round-trip preservation for save/import work; both authorized and unauthorized roles for
+permission changes; applicable forward/repeatable migration checks for schema changes. An
+ordinary UI change needs a practical browser journey, not the entire engine/theme/width
+matrix. Reuse unchanged evidence by its affected source hashes; do not rerun it for paperwork.
 
-The verdict is written to `.gauntlet/last-{full,quick}.json` (untracked).
+`--prototype --no-postgres` is refused. Use `--browser-test` rather than the broad `--browser`
+flag with this mode. If a changed subsystem needs coverage beyond name matching, add its
+explicit tests or a small profile rule. The selected files/nodes are recorded in the verdict.
 
-## Known failures
+## Verdicts and failure history
 
-`tools/gauntlet/known_failures.txt` lists the tests that were red on the baseline, each with
-its reason. They keep running. The gauntlet is red when
+Exit 0 = green for the named scope; 1 = red; 2 = unavailable. A release must have a current
+accepted verdict from `tools.gauntlet.release_verdict()`, plus its relevant UI acceptance.
+Agent Stop hooks use the prototype policy while the profile is active.
 
-- any test fails that is **not** on the list, or
-- a listed test **passes** again; then delete its line (the list only shrinks).
+`.gauntlet/last-prototype.json` is separate from `last-full.json` and `last-quick.json`.
+A prototype green does not turn a red or unrun full suite green. The earlier R0 full red and
+T04 worker timeout remain recorded; they are deferred broad-suite work for this Mapmaker
+slice, not claimed fixed. Kernel changes still select the relevant contention checks.
 
-Adding a line needs the owner's approval. It is never a way to make a change green.
+Existing test assertions and `tools/gauntlet/known_failures.txt` stay intact. Selected new
+failures block. Known passes are recorded for later list cleanup without blocking a
+prototype; the historical full/quick modes retain their existing healed-entry ratchet.
+Never change an assertion or hide a result merely to obtain green.
 
-## Rules for agents
+## Broad hardening after v1
 
-- Do not report work as done, integrated or deployable while the full gauntlet is red.
-  Say what is red instead.
-- Never weaken, skip, delete or rewrite a test only to get green. When a test contradicts a
-  deliberate behaviour change, update it and name the commit or owner decision in a comment,
-  and keep the original invariant (for example, which actor is refused and why).
-- Prefer behavioural assertions over source-text matching (`'... ' in script`); several known
-  failures are exactly such checks that broke on a redesign.
-- A test that is green for the wrong reason is a defect too: assert the refusal's reason, not
-  only its status code (`table_context_required` versus the rule the test is about).
-- The Stop hooks (`.claude/settings.json` for Claude Code, `.codex/hooks.json` for Codex) run
-  `tools/gauntlet.py hook-stop`: when relevant files changed and the quick gauntlet is red, the
-  agent is sent back to work. If nothing changed since the last block it may stop, but it must
-  report the red state. Codex runs repository hooks only after they are trusted once with
-  `/hooks`. Hooks can be bypassed, so the full gauntlet before integration stays the authority.
+```sh
+/home/admin/.venvs/vtt-gauntlet/bin/python tools/gauntlet.py
+/home/admin/.venvs/vtt-gauntlet/bin/python tools/gauntlet.py --browser
+```
+
+The full runner remains available, with its normal lint ratchet, all unit tests and serial
+PostgreSQL tests. It is not the routine prototype release gate. `--quick --base HEAD` also
+remains available as a working diagnostic.
+
+After v1: inventory the repository and delivered behavior; consolidate duplicates and proven
+dead code; investigate deferred failures; repair obsolete test contracts while keeping their
+valid invariants; run broader role/browser/regression, precision and performance checks.
+Keep the rules in `AGENTS.md` and the owner's original art/content decisions throughout.

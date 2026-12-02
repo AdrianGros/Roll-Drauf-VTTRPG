@@ -25,19 +25,15 @@ overlay = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(overlay)
 
 
-def full_verdict():
+def release_verdict():
     sys.path.insert(0, str(REPO))
     from tools import gauntlet
 
-    verdict = json.loads((REPO / ".gauntlet/last-full.json").read_text())
-    assert verdict["green"] and verdict["mode"] == "full", "Full gauntlet must be green"
-    assert verdict["base"] == gauntlet.base_commit(), "Use the default full-gauntlet base"
-    assert verdict["fingerprint"] == gauntlet.fingerprint(), "Relevant source changed after the verdict"
-    return verdict
+    return gauntlet.release_verdict()
 
 
 def checked_inputs():
-    verdict = full_verdict()
+    verdict = release_verdict()
     assert not overlay.output(["git", "status", "--porcelain", "--", "vtt", "app.py", "requirements.txt"]).strip()
     app = overlay.inspect("roll-drauf-vtt-app-1")
     assert app["Image"] == BASE_IMAGE, "Running image changed; reconcile first"
@@ -108,7 +104,7 @@ def main():
               "image": image, "base_image_id": BASE_IMAGE, "prior_image": prior, "overlay_manifest": manifest,
               "compose_project": app["Config"]["Labels"]["com.docker.compose.project"],
               "compose_files": compose_files, "other_services_before": other_services(),
-              "prepared_at": datetime.now(timezone.utc).isoformat(), "full_gauntlet": verdict,
+              "prepared_at": datetime.now(timezone.utc).isoformat(), "release_gate": verdict,
               "verification_scope": "all shipped Python/JS/CSS/HTML, app.py, requirements.txt, 64 pinned rules inputs and creator overlay; artwork inherited unchanged",
               "baseline_source_verification": {"checked": len(baseline), "mismatches": []}}
     overlay.save(directory, record)

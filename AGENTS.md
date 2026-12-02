@@ -154,10 +154,21 @@ Custom agents in this repo:
 
 - Run the smallest relevant verification for the change
 - If verification cannot run, say why and record the gap
-- The test gauntlet (`docs/GAUNTLET.md`, owner decision 2026-11-25) is the verdict, not the
-  implementing agent: `tools/gauntlet.py --quick` while working, the full gauntlet before a
-  commit is integrated, pushed or deployed. Red means not done. Known failures change only
-  with owner approval; a test is never weakened, skipped or deleted to get green
+- **Prototype-first policy (owner decision 2026-12-02)** supersedes the earlier requirement
+  for a full gauntlet before each functional commit or release. Build the v1 prototype with
+  `tools/gauntlet.py --prototype`: related tests against the last delivered source, a small
+  critical smoke set, and bug-finding lint. Run focused browser checks for the changed flow
+  and verify it through the established UI. A prototype verdict is not a full-suite verdict.
+- Keep permissions/private data, save/load integrity and relevant migration checks blocking.
+  Defer broad regression matrices, architecture/complexity polish and optimization to after
+  v1. Preserve existing tests and failure records; change the selected scope explicitly,
+  never change an assertion or hide a result just to obtain green.
+- Finish coherent features rather than opening more partial packets. Use one short decision/
+  delivery record where sufficient; avoid repeated paperwork and unchanged verification.
+- After v1, inventory features, source, dependencies, storage/schema, assets and tests, then
+  simplify duplicates/dead code and run the broader hardening suite. "Compression" means
+  simplification and consolidation, not minification or code golf.
+- See `docs/decisions/PROTOTYPE_FIRST_2026-12-02.md` and `docs/GAUNTLET.md`.
 - For OpenAI or Codex product behavior, verify against official OpenAI docs before changing repo guidance
 
 ## Working Constraints
@@ -167,7 +178,12 @@ Custom agents in this repo:
 - Preserve unrelated work already in the tree
 - Use file references and concrete evidence when summarizing findings
 
-## VTT Live Delivery Rule (owner decision, 2026-11-01)
+## VTT Prototype Delivery Rule (owner clarification, 2026-12-02)
+
+- The owner classifies this milestone as a non-production v1 prototype. The established VTT
+  remains its acceptance/delivery target; older "production" terminology in commands or
+  runbooks does not restore the superseded full-per-change quality gate. Other services
+  and projects on this machine are outside this policy.
 
 - The existing production VTT is the user acceptance environment. Do not make
   a separate development or staging environment a prerequisite for delivery.
@@ -224,6 +240,7 @@ A task is done only when:
 
 - the current phase output is complete
 - the requested repo changes are applied
-- the full test gauntlet is green, or its red result is reported as such
+- the prototype gate and relevant functional acceptance pass, or their red result is reported;
+  deferred broad-suite failures remain visible and are never relabeled as passing
 - verification status is explicit
 - remaining risks or follow-ups are clearly named

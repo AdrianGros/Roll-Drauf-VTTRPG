@@ -2,14 +2,16 @@
 
     python tools/gauntlet.py              # full: lint ratchet, all unit tests, disposable PostgreSQL tests
     python tools/gauntlet.py --quick      # lint ratchet and the tests related to the changed files
-    python tools/gauntlet.py hook-stop    # agent Stop hook: quick gauntlet when relevant files changed
+    python tools/gauntlet.py --prototype  # v1 gate: related tests plus critical smoke checks
+    python tools/gauntlet.py hook-stop    # agent Stop hook: current prototype/quick policy
 
-Exit codes: 0 green, 1 red (new failures, new lint findings or a stale known-failure entry),
+Exit codes: 0 green for the named scope, 1 red (failed checks),
 2 the environment cannot run the gauntlet (nothing was judged).
 
 Rules the verdict enforces (docs/GAUNTLET.md):
 - A failing test is red unless it is listed in tools/gauntlet/known_failures.txt with a reason.
-  A listed test that passes again is red too, until its line is removed: the list only shrinks.
+  Critical prototype checks must pass. Healed known entries remain visible; only the full/quick
+  historical modes block on their cleanup. Full testing is deferred during the v1 prototype.
 - Lint findings may not increase in a changed Python file (ratchet against the base commit).
 - Tests never see a lane or live database: DATABASE_URL and friends are removed from the
   environment, and PostgreSQL tests get their own throwaway container on 127.0.0.1.
@@ -34,6 +36,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "tools" / "gauntlet"
 KNOWN_FAILURES = CONFIG / "known_failures.txt"
 BASE_REF_FILE = CONFIG / "base_ref.txt"
+PROTOTYPE_FILE = CONFIG / "prototype.json"
 STATE = ROOT / ".gauntlet"
 RELEVANT = ("vtt/", "tests/", "tools/", "app.py", "config.py", "pytest.ini", "requirements.txt")
 SCRUBBED_ENV = ("DATABASE_URL", "SQLALCHEMY_DATABASE_URI", "REDIS_URL", "CE_TEST_DATABASE_URL",
@@ -89,13 +92,13 @@ def fingerprint():
 
 # ----- lint ratchet -------------------------------------------------------------------------
 
-def ruff_counts(paths, cwd):
+def ruff_counts(paths, cwd, source_rules=None):
     counts = Counter()
     for rules, group in (("tests", [p for p in paths if p.startswith("tests/")]),
                          ("source", [p for p in paths if not p.startswith("tests/")])):
         if not group:
             continue
-        select = TEST_LINT_RULES if rules == "tests" else LINT_RULES
+        select = TEST_LINT_RULES if rules == "tests" else (source_rules or LINT_RULES)
         result = subprocess.run([sys.executable, "-m", "ruff", "check", "--no-cache", "--isolated",
                                  "--select", select, "--output-format", "json", *group],
                                 cwd=cwd, capture_output=True, text=True)
@@ -107,12 +110,13 @@ def ruff_counts(paths, cwd):
     return counts
 
 
-def lint_ratchet(base, changed):
+def lint_ratchet(base, changed, *, prototype=False):
     python = [name for name in changed if name.endswith(".py")]
     if not python:
         say("lint     no changed Python files")
         return True
-    now = ruff_counts(python, ROOT)
+    rules = "E9,F,B" if prototype else LINT_RULES
+    now = ruff_counts(python, ROOT, rules)
     with tempfile.TemporaryDirectory(prefix="gauntlet-base-") as tmp:
         existing = []
         for name in python:
@@ -122,15 +126,15 @@ def lint_ratchet(base, changed):
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(content.stdout)
                 existing.append(name)
-        before = ruff_counts(existing, tmp) if existing else Counter()
+        before = ruff_counts(existing, tmp, rules) if existing else Counter()
     worse = {key: (before[key], count) for key, count in now.items() if count > before[key]}
     if not worse:
         say(f"lint     green: no new findings in {len(python)} changed Python files")
         return True
-    say(f"lint     RED: new findings in changed files (rules {LINT_RULES}; tests {TEST_LINT_RULES})")
+    say(f"lint     RED: new findings in changed files (rules {rules}; tests {TEST_LINT_RULES})")
     for (name, code), (old, new) in sorted(worse.items()):
         say(f"         {name}: {code} {old} -> {new}")
-    say(f"         details: {sys.executable} -m ruff check --select {LINT_RULES} <file>")
+    say(f"         details: {sys.executable} -m ruff check --select {rules} <file>")
     return False
 
 
@@ -168,6 +172,89 @@ def related_tests(changed, candidates):
         if any(needle in body for needle in needles):
             related.add(candidate)
     return sorted(related)
+
+
+def prototype_active():
+    return PROTOTYPE_FILE.exists() and load_prototype()["active"]
+
+
+def validate_selectors(selectors):
+    for selector in selectors:
+        if not isinstance(selector, str):
+            raise GauntletUnavailable("Prototype test selectors must be strings")
+        path = Path(selector.split("::", 1)[0])
+        if (not selector.startswith("tests/") or ".." in path.parts or path.suffix != ".py"
+                or not (ROOT / path).is_file()):
+            raise GauntletUnavailable(f"Invalid or missing prototype test: {selector}")
+    return selectors
+
+
+def load_prototype():
+    try:
+        profile = json.loads(PROTOTYPE_FILE.read_text())
+    except (OSError, ValueError) as error:
+        raise GauntletUnavailable(f"Cannot read prototype profile: {error}") from error
+    if not isinstance(profile, dict) or profile.get("schema") != 1 or type(profile.get("active")) is not bool:
+        raise GauntletUnavailable("Invalid prototype profile schema/active flag")
+    base = profile.get("base", "")
+    if not isinstance(base, str) or len(base) != 40 or set(base) - set("0123456789abcdef"):
+        raise GauntletUnavailable("Prototype base must be the full last-delivered source commit")
+    if not isinstance(profile.get("critical"), list) or not profile["critical"]:
+        raise GauntletUnavailable("Prototype profile must retain critical checks")
+    validate_selectors(profile["critical"])
+    rules = profile.get("rules", [])
+    if not isinstance(rules, list):
+        raise GauntletUnavailable("Prototype rules must be a list")
+    for rule in rules:
+        if (not isinstance(rule, dict) or not isinstance(rule.get("prefixes"), list)
+                or not rule["prefixes"] or not all(isinstance(p, str) and p for p in rule["prefixes"])
+                or not isinstance(rule.get("tests"), list)):
+            raise GauntletUnavailable("Invalid prototype test-selection rule")
+        validate_selectors(rule["tests"])
+    return profile
+
+
+def prototype_selection(args, changed, files, profile):
+    wanted = related_tests(changed, files) + profile["critical"] + args.test
+    for rule in profile.get("rules", []):
+        if any(name.startswith(tuple(rule["prefixes"])) for name in changed):
+            wanted += rule["tests"]
+    validate_selectors(wanted)
+    validate_selectors(args.browser_test)
+    whole_files = {node for node in wanted if "::" not in node}
+    wanted = sorted({node for node in wanted if node in whole_files or node.split("::", 1)[0] not in whole_files})
+    _, pg_files = classify(sorted({node.split("::", 1)[0] for node in wanted}))
+    postgres = [node for node in wanted if node.split("::", 1)[0] in pg_files]
+    return [node for node in wanted if node not in postgres], postgres, sorted(set(args.browser_test))
+
+
+def required_failures(selectors, outcomes):
+    """Required smoke/explicit checks must actually run and pass, including every parameter."""
+    failed = []
+    for selector in selectors:
+        prefix = selector + ("[" if "::" in selector else "::")
+        hits = [value for node, value in outcomes.items() if node == selector or node.startswith(prefix)]
+        if not hits or any(value != "passed" for value in hits):
+            failed.append(selector)
+    return sorted(set(failed))
+
+
+def release_verdict():
+    """Validate the release gate without relabeling historical full/quick results."""
+    active = prototype_active()
+    current = fingerprint()
+    for mode in (["prototype", "full"] if active else ["full"]):
+        path = STATE / f"last-{mode}.json"
+        if not path.exists():
+            continue
+        verdict = json.loads(path.read_text())
+        if not verdict.get("green") or verdict.get("mode") != mode or verdict.get("fingerprint") != current:
+            continue
+        base = base_commit(load_prototype()["base"] if mode == "prototype" else None)
+        if (verdict.get("base") == base and verdict.get("postgres_enabled", True)
+                and not verdict.get("critical_failures")):
+            return verdict
+    raise GauntletUnavailable("No green release verdict for the current source and approved scope")
 
 
 # ----- running tests ------------------------------------------------------------------------
@@ -300,9 +387,11 @@ class DisposablePostgres:
 
 # ----- the run ------------------------------------------------------------------------------
 
-def select_tests(args, changed):
+def select_tests(args, changed, profile=None):
     files = test_files()
     unit, postgres = classify(files)
+    if profile is not None:
+        return prototype_selection(args, changed, files, profile)
     browser = files if args.browser else []
     if args.no_postgres:
         # Their non-PostgreSQL tests still run; the guarded PostgreSQL ones skip themselves.
@@ -337,7 +426,9 @@ def run_stages(args, unit, postgres, browser):
                 runs.append((label, count, future.result()))
         if browser:
             runs.append(("browser", len(browser),
-                         run_pytest(browser, Path(tmp) / "browser.xml", min(args.workers, 3), clean_env(), "browser")))
+                         run_pytest(browser, Path(tmp) / "browser.xml",
+                                    1 if getattr(args, "prototype", False) else min(args.workers, 3),
+                                    clean_env(), "browser")))
         for _, _, result in runs:
             outcomes.update(junit_outcomes(result["junit"]))
     return outcomes, runs
@@ -345,14 +436,17 @@ def run_stages(args, unit, postgres, browser):
 
 def run(args):
     STATE.mkdir(exist_ok=True)
-    base = base_commit(args.base)
+    profile = load_prototype() if args.prototype else None
+    if profile is not None and (not profile["active"] or args.no_postgres or args.browser):
+        raise GauntletUnavailable("Use the active prototype profile; select focused --browser-test checks, keep required database tests")
+    base = base_commit(args.base or (profile["base"] if profile else None))
     changed = changed_files(base)
-    mode = "quick" if args.quick else "full"
+    mode = "prototype" if profile else "quick" if args.quick else "full"
     say(f"gauntlet {mode} | base {base[:9]} | {len(changed)} changed files | python {sys.version.split()[0]}")
     known = load_known()
-    lint_green = lint_ratchet(base, changed)
+    lint_green = lint_ratchet(base, changed, prototype=True) if profile else lint_ratchet(base, changed)
 
-    unit, postgres, browser = select_tests(args, changed)
+    unit, postgres, browser = select_tests(args, changed, profile)
     outcomes, runs = run_stages(args, unit, postgres, browser)
     for label, count, result in runs:
         say(f"{label:<8} {count} files, {result['seconds']} s: {result['summary']}")
@@ -368,12 +462,20 @@ def run(args):
         say(f"NOW PASSING  {node}  -> remove it from tools/gauntlet/known_failures.txt")
     if still:
         say(f"known    {len(still)} listed failures still red (tools/gauntlet/known_failures.txt)")
-    green = lint_green and not new and not healed
+    required = profile["critical"] + args.test + args.browser_test if profile else []
+    critical_failures = required_failures(required, outcomes)
+    for selector in critical_failures:
+        say(f"CRITICAL CHECK NOT PASSED  {selector}")
+    green = lint_green and not new and (profile is not None or not healed) and not critical_failures
     verdict = {"mode": mode, "green": green, "fingerprint": fingerprint(), "base": base,
                "new_failures": new, "now_passing": healed, "known_red": len(still),
-               "lint_green": lint_green, "at": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
+               "lint_green": lint_green, "at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+               "postgres_enabled": not args.no_postgres, "critical_failures": critical_failures,
+               "selection": {"unit": unit, "postgres": postgres, "browser": browser}}
+    if profile:
+        verdict["full_suite_deferred"] = "Owner prototype-first decision 2026-12-02; prior full failures remain recorded"
     (STATE / f"last-{mode}.json").write_text(json.dumps(verdict, indent=2) + "\n")
-    say("GAUNTLET GREEN" if green else "GAUNTLET RED")
+    say(("PROTOTYPE GATE" if profile else "GAUNTLET") + (" GREEN" if green else " RED"))
     return 0 if green else 1
 
 
@@ -385,7 +487,8 @@ def hook_stop(args):
         payload = {}
     STATE.mkdir(exist_ok=True)
     current = fingerprint()
-    for mode in ("full", "quick"):
+    prototype = prototype_active()
+    for mode in (("prototype", "full") if prototype else ("full", "quick")):
         last = STATE / f"last-{mode}.json"
         if last.exists():
             verdict = json.loads(last.read_text())
@@ -400,13 +503,14 @@ def hook_stop(args):
         print("The gauntlet is still RED for this working state. Report that the work is not verified; "
               "do not describe it as done.", file=sys.stderr)
         return 0
-    output = subprocess.run([sys.executable, str(Path(__file__)), "--quick", "--workers", str(args.workers)],
+    output = subprocess.run([sys.executable, str(Path(__file__)), "--prototype" if prototype else "--quick",
+                             "--workers", str(args.workers)],
                             cwd=ROOT, capture_output=True, text=True)
     if output.returncode == 0:
         failed_marker.unlink(missing_ok=True)
         return 0
     failed_marker.write_text(current)
-    print("The quick test gauntlet is red, so this work is not done yet. Fix the cause (never weaken, skip "
+    print("The active test gate is red, so this work is not done yet. Fix the cause (never weaken, skip "
           "or delete a test to get green; known_failures.txt changes need the owner's approval):\n"
           + output.stdout[-6000:] + output.stderr[-2000:], file=sys.stderr)
     return 2
@@ -415,12 +519,18 @@ def hook_stop(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("command", nargs="?", default="run", choices=["run", "hook-stop"])
-    parser.add_argument("--quick", action="store_true", help="only tests related to the changed files")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--quick", action="store_true", help="only tests related to the changed files")
+    scope.add_argument("--prototype", action="store_true", help="v1 prototype: related tests plus critical smoke checks")
+    parser.add_argument("--test", action="append", default=[], help="additional required prototype test file/node")
+    parser.add_argument("--browser-test", action="append", default=[], help="focused required prototype browser file/node")
     parser.add_argument("--base", help="base ref (default: tools/gauntlet/base_ref.txt or $GAUNTLET_BASE)")
     parser.add_argument("--workers", type=int, default=int(os.environ.get("GAUNTLET_WORKERS", "6")))
     parser.add_argument("--no-postgres", action="store_true", help="skip the disposable PostgreSQL stage")
     parser.add_argument("--browser", action="store_true", help="also run the Playwright browser tests")
     args = parser.parse_args()
+    if (args.test or args.browser_test) and not args.prototype:
+        parser.error("--test/--browser-test require --prototype")
     try:
         return hook_stop(args) if args.command == "hook-stop" else run(args)
     except GauntletUnavailable as error:

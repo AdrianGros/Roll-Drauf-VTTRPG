@@ -3,6 +3,13 @@
 Read `AGENTS.md` before work; it remains the durable repository rule source.
 Use the smallest DAD-M runtime profile and the route card for the assigned phase.
 
+Owner update (2026-12-02): prototype first. `docs/decisions/PROTOTYPE_FIRST_2026-12-02.md`
+supersedes older full-gauntlet-before-every-release clauses in historical handoffs. Build
+working features with focused tests and the prototype gate; preserve permissions and saved
+data. Full hardening, repository inventory and code simplification follow the v1 prototype.
+Use short records and finish coherent features. Codex still owns execution and delivery;
+do not claim a deferred or unrun test passed.
+
 Active handoff (2026-11-23):
 - `docs/plans/VTT_NEXT_FULL_VERSION_2026-11-23.md` and its JSON register are the
   active next-version scope: the owner assigned all retained outstanding work

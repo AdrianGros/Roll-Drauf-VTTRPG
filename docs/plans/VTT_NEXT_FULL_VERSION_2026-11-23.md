@@ -1,6 +1,6 @@
-# Roll Drauf VTT next full version
+# Roll Drauf VTT v1 prototype
 
-Status: the owner defined this full-version goal on 23 November 2026; delivery remains outstanding. Phase: bounded packet Apply, Deploy and Monitor within the retained release scope. Completed work forms the baseline; all remaining packets below belong to the next full version.
+Status: retained functional scope from23November; owner changed delivery policy on2December to a working v1prototype first, then repository inventory, simplification and broad hardening. See [the authoritative owner decision](../decisions/PROTOTYPE_FIRST_2026-12-02.md).
 
 ## Full version goal
 
@@ -8,17 +8,13 @@ Complete, integrate, deploy and verify all retained outstanding packets below as
 
 All retained outstanding packets from the two 2026-11-23 reviews, the older explicitly open feedback items, and current release-quality findings. Formerly lower-priority terrain, radial palette and curved-text requests remain in this version goal.
 
-The goal baseline is `7e0a3c859`, with evidence `8a4dca5ed`. The current live application is `4f930b416`, image `sha256:01e39729bb39612d0de5664815fe60ee50f77dc47b78f65da166c38108adc3c6`. The working release name is **next full version**; no version number or deadline has been assigned. Each functional slice is delivered separately; this register preserves the full release goal.
+The goal baseline is `7e0a3c859`, with evidence `8a4dca5ed`. The current live application is `d12e2acba`, image `sha256:c50a4d427782e88d029004fd77abd59dbb4ac74294a7070d218c3287938cfa80`. The working milestone is **v1prototype**, with no deadline assigned. Each functional slice is delivered separately; this register preserves the full release goal.
 
 ## Current packet progress
 
-1 December: [triangle/polygon tips, roughness and exact RGBA PNG saves are delivered](../DADM_DEPLOY_MONITOR_FV12_TIPS_EXACT_PNG_2026-12-01.md) at `4f930b416`/`01e39729`. Default full2352passed/55unchangedapprovedknown/3skips,16modernfocused+16preservedbrowsercases,2normalDMPlayerlivejourneys,406running+9publichashes,backup/no-schema/rollback and scoped QA cleanup pass. Final Player QA synchronizes the real editor document after the wrapper redirect; original30s readiness failures and passive startup evidence remain FV18 follow-ups. No startup runtime fix is claimed. E05delivered; E01fill/E06waves remain open.
+2December: **7/18closed**, with the complete [per-packet remainder](../DADM_MONITOR_FULL_VERSION_STATUS_2026-12-02.md). The navigation surround fix is live. R0map recovery is a local candidate with targeted compatibility/recovery/browser checks passed; its prototype gate is being verified. The former full-suite T04timeout stays recorded and deferred under the new owner policy. No unrun test is called passed.
 
-**7/18 packets closed:** FV02/FV04/FV06/FV07/FV08/FV15 delivered, FV17 closed by owner scope decision. FV01/FV03/FV05/FV09/FV12 are partly live; FV10/FV11/FV13/FV14/FV16 remain open; FV18 is ongoing. This count is not a weighted engineering estimate. Numeric grid, optional-property Undo, species descriptions, phone-width/night-book/memo fixes and all prior deliveries are preserved.
-
-Sheet foundation:147terms/11abbreviations and38plainbrowsercases pass; quickgreen. ActualClaude S1core/feedback returned94turnsuccess; first new-test run exposed five selector errors, corrected without changing56assertions/expected values/deadlines. Plain rerun and coherent S2–S4 consumers/full/live remain pending. No sheet change is delivered. Campaign schema/collector:64targeted pass and broadquick1335pass37approvedknown, isolated and unshipped; enforcement/API/UI/races remain open.
-
-R0 format/recovery: accepted exact-record/every-save design, partial source from actualClaude before subscription cap; Codex server108cases pass with10legacy values/encoded bytes unchanged. Native recovery/UI tests are written but unrun, retention/export review gaps remain, and no R0 code is integrated/live. The12:50Europe/Berlin subscription reset has passed; a bounded fill/waves Apply handoff is prepared for independent Claude work. No API/extra usage/provider fallback. FV16 private declarations retain their server/quick proofs and unresolved final plain menu gate; publication enforcement remains open. Missing rules additions remain owner-deferred, with no generated artwork or generative use of Ducky assets.
+The prototype release gate is `tools/gauntlet.py --prototype`, based on the last delivered source, plus focused feature and normal-role UI acceptance. Keep useful behavior, private data, permissions, saved work and relevant migrations correct. Defer exhaustive matrices, architectural polish and broad optimization until v1works. Then inventory the entire repository and consolidate/simplify it. Existing functional packets, content deferments and art restrictions remain unchanged.
 
 Owner assignment, 24 November: Claude implements FV07 and FV08 in `/home/admin/projects/roll-drauf-vtt-fv07-fv08-20261124` (branch `feat/mapmaker-fv07-fv08-20261124`). Both are now integrated, corrected, committed/pushed, deployed and live verified by Codex; see [delivery Monitor](../DADM_DEPLOY_MONITOR_FV07_FV08_2026-11-24.md). The handoff worktree is preserved.
 

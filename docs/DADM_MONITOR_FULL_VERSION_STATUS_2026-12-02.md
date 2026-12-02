@@ -1,6 +1,6 @@
 # Full-version status, 2 December 2026
 
-Seven of eighteen packets are closed: six delivered and FV17 closed by the owner. Five are partly live. This count is not an estimate of weighted engineering completion. FV18 remains the integrated release gate.
+Seven of eighteen packets are closed: six delivered and FV17 closed by the owner. Five are partly live. This count is not an estimate of weighted engineering completion. FV18 now provides focused prototype acceptance; broad hardening follows v1 under the [2December owner policy](decisions/PROTOTYPE_FIRST_2026-12-02.md).
 
 The latest functional delivery is [the navigation surround correction](DADM_DEPLOY_MONITOR_FV03_NAV_SHELL_2026-12-02.md), source `d12e2acba`, image `c50a4d427782`:2CSSfiles only,16real-local browser checks, defaultfullGREEN2352passed/55unchangedknown/3skipped and2normal liveDM/Player journeys. All406running source/rules files and3publicassets match; all6temporaryaccounts/characters/sessions across QA attempts removed. Tips/roughness and pixel-exact raster/map saves from `4f930b416` remain delivered.
 
@@ -33,3 +33,5 @@ New evidence this cycle:
 - Actual Claude returned the F1pixel design review29turnsuccess and the FV11catalog/personalsets Apply56turnsuccess. Each wrote only its named document, read no images and ran no commands/network/tests. Root review and measured acceptance remain required; no stored-unit oracle change or FV11implementation is accepted yet. The FV11draft root review requires bounded design rework; actual Claude is revising its one named document. No runtime source assigned to that job. Actual Claude also has accepted S2inventory implementation in the separate sheet worker; S1source/tests frozen and S1-S4 coherent-release gate retained.
 
 Pending owner answers affect only their dependent scope: FV05 snap centers/intersections versus half-grid; FV16 the exact sharing surfaces for AI labels. Earlier unanswered questions remain unanswered. Routine technical work continues independently.
+
+Owner update2December: the mandatory full-per-change gate is superseded by `--prototype` plus focused acceptance. The second broad R0recheck was stopped and its own temporary database removed. Its partial output is not a verdict; the earlier full red remains recorded. Codebase inventory, simplification and broad matrix testing are post-v1 work.
