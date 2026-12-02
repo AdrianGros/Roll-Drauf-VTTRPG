@@ -1,0 +1,3855 @@
+{
+  "status": "measured",
+  "scope": "additive synthetic engine diagnostics; original \u00b11 readback metric retained, no acceptance changes",
+  "source_hashes": {
+    "tests/test_fv12_fill_browser.py": "3fd6ad4efa7725caae942560b0f1b8417722f1bc91b7a7b2e852472be41c69f2",
+    "vtt/static/mapmaker/js/fill.js": "f53330adc48b8b49a647eface4f61036e853d788a70bc45331f5a20c823635d7",
+    "vtt/static/mapmaker/js/brush.js": "71818b680146fa18cf2d0f053370b15339fa4b1b0a2ee07b9ec12e4ff0bc0fdf",
+    "vtt/static/mapmaker/js/document.js": "9d1b01fe18e8919a909c9f06b3849b87c9bc7badaccb4c88a59efff2b7876f58"
+  },
+  "engines": {
+    "chromium": {
+      "baseline": {
+        "T": 64,
+        "rings": {
+          "hard": {
+            "name": "hard",
+            "status": "ok",
+            "refStatus": "ok",
+            "rect": {
+              "x": 88,
+              "y": 88,
+              "w": 336,
+              "h": 336
+            },
+            "r": 64857,
+            "e": 706,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 1,
+            "rgbDev": 2,
+            "inM": 65563,
+            "changedInM": 65563,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 540343,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 693,
+              "slices": 13
+            }
+          },
+          "soft": {
+            "name": "soft",
+            "status": "ok",
+            "refStatus": "ok",
+            "rect": {
+              "x": 93,
+              "y": 93,
+              "w": 326,
+              "h": 326
+            },
+            "r": 60444,
+            "e": 3476,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 1,
+            "rgbDev": 2,
+            "inM": 63920,
+            "changedInM": 63920,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 514852,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 796,
+              "slices": 12
+            }
+          },
+          "pressure": {
+            "name": "pressure",
+            "status": "ok",
+            "refStatus": "ok",
+            "rect": {
+              "x": 87,
+              "y": 87,
+              "w": 338,
+              "h": 338
+            },
+            "r": 62602,
+            "e": 4410,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 1,
+            "rgbDev": 2,
+            "inM": 67012,
+            "changedInM": 67012,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 540522,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 797,
+              "slices": 13
+            }
+          },
+          "plateau": {
+            "name": "plateau",
+            "status": "ok",
+            "refStatus": "ok",
+            "rect": {
+              "x": 100,
+              "y": 100,
+              "w": 312,
+              "h": 312
+            },
+            "r": 54593,
+            "e": 12279,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 1,
+            "rgbDev": 2,
+            "inM": 66872,
+            "changedInM": 66872,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 501491,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 796,
+              "slices": 12
+            }
+          },
+          "rough": {
+            "name": "rough",
+            "status": "ok",
+            "refStatus": "ok",
+            "rect": {
+              "x": 90,
+              "y": 91,
+              "w": 330,
+              "h": 330
+            },
+            "r": 62571,
+            "e": 2343,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 1,
+            "rgbDev": 2,
+            "inM": 64914,
+            "changedInM": 64914,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 527495,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 844,
+              "slices": 13
+            }
+          }
+        },
+        "barrier": "barrier",
+        "edge": {
+          "name": "edge",
+          "status": "open",
+          "refStatus": "open"
+        },
+        "gap": {
+          "high": {
+            "name": "gap25",
+            "status": "open",
+            "refStatus": "open"
+          },
+          "low": {
+            "name": "gap5",
+            "status": "ok",
+            "refStatus": "ok",
+            "rect": {
+              "x": 88,
+              "y": 88,
+              "w": 335,
+              "h": 336
+            },
+            "r": 64627,
+            "e": 992,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 1,
+            "rgbDev": 2,
+            "inM": 65619,
+            "changedInM": 65619,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 539589,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 800,
+              "slices": 13
+            }
+          },
+          "gapAlpha": 30,
+          "tLow": 13
+        },
+        "holes": {
+          "annulus": {
+            "name": "annulus",
+            "status": "ok",
+            "refStatus": "ok",
+            "rect": {
+              "x": 58,
+              "y": 58,
+              "w": 396,
+              "h": 396
+            },
+            "r": 80930,
+            "e": 1184,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 1,
+            "rgbDev": 2,
+            "inM": 82114,
+            "changedInM": 82114,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 693324,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 1181,
+              "slices": 14
+            }
+          },
+          "lake": {
+            "name": "lake",
+            "status": "ok",
+            "refStatus": "ok",
+            "rect": {
+              "x": 178,
+              "y": 178,
+              "w": 156,
+              "h": 156
+            },
+            "r": 9112,
+            "e": 244,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 1,
+            "rgbDev": 2,
+            "inM": 9356,
+            "changedInM": 9356,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 76640,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 236,
+              "slices": 6
+            }
+          },
+          "pocketInAnnulus": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "pocketBefore": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "markAfter": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "markBefore": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "annulusInLake": false
+        },
+        "clip": {
+          "raster": {
+            "name": "clipRaster",
+            "status": "ok",
+            "refStatus": "ok",
+            "rect": {
+              "x": 88,
+              "y": 88,
+              "w": 336,
+              "h": 336
+            },
+            "r": 64857,
+            "e": 706,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 0,
+            "rgbDev": 0,
+            "inM": 65563,
+            "changedInM": 32784,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 540343,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 693,
+              "slices": 13
+            }
+          },
+          "tiles": {
+            "name": "clipTiles",
+            "status": "ok",
+            "refStatus": "ok",
+            "rect": {
+              "x": 88,
+              "y": 88,
+              "w": 336,
+              "h": 336
+            },
+            "r": 64857,
+            "e": 706,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 0,
+            "rgbDev": 0,
+            "inM": 65563,
+            "changedInM": 29812,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 540343,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 693,
+              "slices": 13
+            }
+          },
+          "none": {
+            "name": "clipNone",
+            "status": "ok",
+            "refStatus": "ok",
+            "rect": {
+              "x": 88,
+              "y": 88,
+              "w": 336,
+              "h": 336
+            },
+            "r": 64857,
+            "e": 706,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 0,
+            "rgbDev": 0,
+            "inM": 65563,
+            "changedInM": 0,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 540343,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 693,
+              "slices": 13
+            }
+          },
+          "rasterLeft": true,
+          "rasterRight": false,
+          "tileIn": true,
+          "tileOut": false
+        },
+        "parity": [
+          {
+            "material": "land",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "land",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "land",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "land",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "meadow",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "meadow",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "meadow",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "meadow",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "forest",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "forest",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "forest",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "forest",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "steppe",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "steppe",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "steppe",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "steppe",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "desert",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "desert",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "desert",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "desert",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "snow",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "snow",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "snow",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "snow",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "swamp",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "swamp",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "swamp",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "swamp",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "rock",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "rock",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "rock",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "rock",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "ash",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "ash",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "ash",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "ash",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "basalt",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "basalt",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "basalt",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "basalt",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "lava",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "lava",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "lava",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "lava",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "shallow",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "shallow",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "shallow",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "shallow",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "river",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "river",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "river",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "river",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "road",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "road",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "road",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "road",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          }
+        ],
+        "materials": 14
+      },
+      "measured": {
+        "T": 64,
+        "rings": {
+          "hard": {
+            "name": "hard",
+            "status": "ok",
+            "refStatus": "ok",
+            "measurement": {
+              "worstReadback": {
+                "x": 249,
+                "y": 112,
+                "channel": 1,
+                "dev": 2,
+                "expected": 120,
+                "before": [
+                  30,
+                  47,
+                  64,
+                  92
+                ],
+                "fill": [
+                  142,
+                  164,
+                  102,
+                  230
+                ],
+                "after": [
+                  99,
+                  118,
+                  86,
+                  239
+                ],
+                "paint": [
+                  142,
+                  165,
+                  102,
+                  255
+                ],
+                "inR": false,
+                "depth": 1
+              },
+              "fillAlpha": {
+                "min": 230,
+                "max": 230
+              },
+              "pmRgbDev": 0.9882352941176435,
+              "pmAlphaDev": 0.8823529411764639,
+              "operandDev": 0.9607843137254832,
+              "interiorDiff": 0,
+              "interiorCount": 64547,
+              "reprDev": 0.5
+            },
+            "rect": {
+              "x": 88,
+              "y": 88,
+              "w": 336,
+              "h": 336
+            },
+            "r": 64857,
+            "e": 706,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 1,
+            "rgbDev": 2,
+            "inM": 65563,
+            "changedInM": 65563,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 540343,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 693,
+              "slices": 13
+            }
+          },
+          "soft": {
+            "name": "soft",
+            "status": "ok",
+            "refStatus": "ok",
+            "measurement": {
+              "worstReadback": {
+                "x": 259,
+                "y": 115,
+                "channel": 2,
+                "dev": 2,
+                "expected": 122,
+                "before": [
+                  157,
+                  147,
+                  125,
+                  221
+                ],
+                "fill": [
+                  136,
+                  160,
+                  96,
+                  230
+                ],
+                "after": [
+                  154,
+                  148,
+                  120,
+                  252
+                ],
+                "paint": [
+                  137,
+                  160,
+                  97,
+                  255
+                ],
+                "inR": false,
+                "depth": 2
+              },
+              "fillAlpha": {
+                "min": 230,
+                "max": 230
+              },
+              "pmRgbDev": 0.9882352941176435,
+              "pmAlphaDev": 0.8823529411764639,
+              "operandDev": 0.9607843137254832,
+              "interiorDiff": 0,
+              "interiorCount": 59382,
+              "reprDev": 0.5
+            },
+            "rect": {
+              "x": 93,
+              "y": 93,
+              "w": 326,
+              "h": 326
+            },
+            "r": 60444,
+            "e": 3476,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 1,
+            "rgbDev": 2,
+            "inM": 63920,
+            "changedInM": 63920,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 514852,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 796,
+              "slices": 12
+            }
+          },
+          "pressure": {
+            "name": "pressure",
+            "status": "ok",
+            "refStatus": "ok",
+            "measurement": {
+              "worstReadback": {
+                "x": 250,
+                "y": 111,
+                "channel": 1,
+                "dev": 2,
+                "expected": 166,
+                "before": [
+                  178,
+                  170,
+                  144,
+                  30
+                ],
+                "fill": [
+                  142,
+                  164,
+                  102,
+                  230
+                ],
+                "after": [
+                  147,
+                  164,
+                  107,
+                  233
+                ],
+                "paint": [
+                  142,
+                  165,
+                  102,
+                  255
+                ],
+                "inR": true,
+                "depth": 0
+              },
+              "fillAlpha": {
+                "min": 230,
+                "max": 230
+              },
+              "pmRgbDev": 0.9882352941176435,
+              "pmAlphaDev": 0.8823529411764639,
+              "operandDev": 0.9607843137254832,
+              "interiorDiff": 0,
+              "interiorCount": 61653,
+              "reprDev": 0.5
+            },
+            "rect": {
+              "x": 87,
+              "y": 87,
+              "w": 338,
+              "h": 338
+            },
+            "r": 62602,
+            "e": 4410,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 1,
+            "rgbDev": 2,
+            "inM": 67012,
+            "changedInM": 67012,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 540522,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 797,
+              "slices": 13
+            }
+          },
+          "plateau": {
+            "name": "plateau",
+            "status": "ok",
+            "refStatus": "ok",
+            "measurement": {
+              "worstReadback": {
+                "x": 278,
+                "y": 117,
+                "channel": 0,
+                "dev": 2,
+                "expected": 64,
+                "before": [
+                  32,
+                  48,
+                  63,
+                  153
+                ],
+                "fill": [
+                  115,
+                  140,
+                  80,
+                  230
+                ],
+                "after": [
+                  62,
+                  82,
+                  69,
+                  245
+                ],
+                "paint": [
+                  116,
+                  140,
+                  80,
+                  255
+                ],
+                "inR": false,
+                "depth": 9
+              },
+              "fillAlpha": {
+                "min": 230,
+                "max": 230
+              },
+              "pmRgbDev": 0.9882352941176435,
+              "pmAlphaDev": 0.8823529411764639,
+              "operandDev": 0.9607843137254832,
+              "interiorDiff": 0,
+              "interiorCount": 54168,
+              "reprDev": 0.5
+            },
+            "rect": {
+              "x": 100,
+              "y": 100,
+              "w": 312,
+              "h": 312
+            },
+            "r": 54593,
+            "e": 12279,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 1,
+            "rgbDev": 2,
+            "inM": 66872,
+            "changedInM": 66872,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 501491,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 796,
+              "slices": 12
+            }
+          },
+          "rough": {
+            "name": "rough",
+            "status": "ok",
+            "refStatus": "ok",
+            "measurement": {
+              "worstReadback": {
+                "x": 243,
+                "y": 114,
+                "channel": 1,
+                "dev": 2,
+                "expected": 163,
+                "before": [
+                  173,
+                  162,
+                  140,
+                  180
+                ],
+                "fill": [
+                  141,
+                  163,
+                  100,
+                  230
+                ],
+                "after": [
+                  163,
+                  161,
+                  129,
+                  248
+                ],
+                "paint": [
+                  141,
+                  164,
+                  100,
+                  255
+                ],
+                "inR": false,
+                "depth": 2
+              },
+              "fillAlpha": {
+                "min": 230,
+                "max": 230
+              },
+              "pmRgbDev": 0.9764705882352871,
+              "pmAlphaDev": 0.8823529411764639,
+              "operandDev": 0.9607843137254832,
+              "interiorDiff": 0,
+              "interiorCount": 61457,
+              "reprDev": 0.5
+            },
+            "rect": {
+              "x": 90,
+              "y": 91,
+              "w": 330,
+              "h": 330
+            },
+            "r": 62571,
+            "e": 2343,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 1,
+            "rgbDev": 2,
+            "inM": 64914,
+            "changedInM": 64914,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 527495,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 844,
+              "slices": 13
+            }
+          }
+        },
+        "barrier": "barrier",
+        "edge": {
+          "name": "edge",
+          "status": "open",
+          "refStatus": "open"
+        },
+        "gap": {
+          "high": {
+            "name": "gap25",
+            "status": "open",
+            "refStatus": "open"
+          },
+          "low": {
+            "name": "gap5",
+            "status": "ok",
+            "refStatus": "ok",
+            "measurement": {
+              "worstReadback": {
+                "x": 249,
+                "y": 112,
+                "channel": 1,
+                "dev": 2,
+                "expected": 120,
+                "before": [
+                  30,
+                  47,
+                  64,
+                  92
+                ],
+                "fill": [
+                  142,
+                  164,
+                  102,
+                  230
+                ],
+                "after": [
+                  99,
+                  118,
+                  86,
+                  239
+                ],
+                "paint": [
+                  142,
+                  165,
+                  102,
+                  255
+                ],
+                "inR": false,
+                "depth": 1
+              },
+              "fillAlpha": {
+                "min": 230,
+                "max": 230
+              },
+              "pmRgbDev": 0.9882352941176435,
+              "pmAlphaDev": 0.8823529411764639,
+              "operandDev": 0.9607843137254832,
+              "interiorDiff": 0,
+              "interiorCount": 64532,
+              "reprDev": 0.5
+            },
+            "rect": {
+              "x": 88,
+              "y": 88,
+              "w": 335,
+              "h": 336
+            },
+            "r": 64627,
+            "e": 992,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 1,
+            "rgbDev": 2,
+            "inM": 65619,
+            "changedInM": 65619,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 539589,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 800,
+              "slices": 13
+            }
+          },
+          "gapAlpha": 30,
+          "tLow": 13
+        },
+        "holes": {
+          "annulus": {
+            "name": "annulus",
+            "status": "ok",
+            "refStatus": "ok",
+            "measurement": {
+              "worstReadback": {
+                "x": 247,
+                "y": 82,
+                "channel": 0,
+                "dev": 2,
+                "expected": 92,
+                "before": [
+                  31,
+                  46,
+                  64,
+                  100
+                ],
+                "fill": [
+                  134,
+                  159,
+                  95,
+                  230
+                ],
+                "after": [
+                  90,
+                  112,
+                  82,
+                  240
+                ],
+                "paint": [
+                  135,
+                  159,
+                  96,
+                  255
+                ],
+                "inR": false,
+                "depth": 1
+              },
+              "fillAlpha": {
+                "min": 230,
+                "max": 230
+              },
+              "pmRgbDev": 0.9764705882352871,
+              "pmAlphaDev": 0.8823529411764639,
+              "operandDev": 0.9607843137254832,
+              "interiorDiff": 0,
+              "interiorCount": 80438,
+              "reprDev": 0.5
+            },
+            "rect": {
+              "x": 58,
+              "y": 58,
+              "w": 396,
+              "h": 396
+            },
+            "r": 80930,
+            "e": 1184,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 1,
+            "rgbDev": 2,
+            "inM": 82114,
+            "changedInM": 82114,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 693324,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 1181,
+              "slices": 14
+            }
+          },
+          "lake": {
+            "name": "lake",
+            "status": "ok",
+            "refStatus": "ok",
+            "measurement": {
+              "worstReadback": {
+                "x": 258,
+                "y": 202,
+                "channel": 0,
+                "dev": 2,
+                "expected": 122,
+                "before": [
+                  26,
+                  42,
+                  59,
+                  30
+                ],
+                "fill": [
+                  135,
+                  159,
+                  96,
+                  230
+                ],
+                "after": [
+                  120,
+                  143,
+                  91,
+                  233
+                ],
+                "paint": [
+                  136,
+                  159,
+                  97,
+                  255
+                ],
+                "inR": true,
+                "depth": 0
+              },
+              "fillAlpha": {
+                "min": 230,
+                "max": 230
+              },
+              "pmRgbDev": 0.9372549019607845,
+              "pmAlphaDev": 0.8823529411764639,
+              "operandDev": 0.9607843137254832,
+              "interiorDiff": 0,
+              "interiorCount": 8995,
+              "reprDev": 0.5
+            },
+            "rect": {
+              "x": 178,
+              "y": 178,
+              "w": 156,
+              "h": 156
+            },
+            "r": 9112,
+            "e": 244,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 1,
+            "rgbDev": 2,
+            "inM": 9356,
+            "changedInM": 9356,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 76640,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 236,
+              "slices": 6
+            }
+          },
+          "pocketInAnnulus": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "pocketBefore": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "markAfter": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "markBefore": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "annulusInLake": false
+        },
+        "clip": {
+          "raster": {
+            "name": "clipRaster",
+            "status": "ok",
+            "refStatus": "ok",
+            "measurement": {
+              "worstReadback": null,
+              "fillAlpha": {
+                "min": 255,
+                "max": 0
+              },
+              "pmRgbDev": 0,
+              "pmAlphaDev": 0,
+              "operandDev": 0,
+              "interiorDiff": 0,
+              "interiorCount": 0,
+              "reprDev": 0
+            },
+            "rect": {
+              "x": 88,
+              "y": 88,
+              "w": 336,
+              "h": 336
+            },
+            "r": 64857,
+            "e": 706,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 0,
+            "rgbDev": 0,
+            "inM": 65563,
+            "changedInM": 32784,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 540343,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 693,
+              "slices": 13
+            }
+          },
+          "tiles": {
+            "name": "clipTiles",
+            "status": "ok",
+            "refStatus": "ok",
+            "measurement": {
+              "worstReadback": null,
+              "fillAlpha": {
+                "min": 255,
+                "max": 0
+              },
+              "pmRgbDev": 0,
+              "pmAlphaDev": 0,
+              "operandDev": 0,
+              "interiorDiff": 0,
+              "interiorCount": 0,
+              "reprDev": 0
+            },
+            "rect": {
+              "x": 88,
+              "y": 88,
+              "w": 336,
+              "h": 336
+            },
+            "r": 64857,
+            "e": 706,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 0,
+            "rgbDev": 0,
+            "inM": 65563,
+            "changedInM": 29812,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 540343,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 693,
+              "slices": 13
+            }
+          },
+          "none": {
+            "name": "clipNone",
+            "status": "ok",
+            "refStatus": "ok",
+            "measurement": {
+              "worstReadback": null,
+              "fillAlpha": {
+                "min": 255,
+                "max": 0
+              },
+              "pmRgbDev": 0,
+              "pmAlphaDev": 0,
+              "operandDev": 0,
+              "interiorDiff": 0,
+              "interiorCount": 0,
+              "reprDev": 0
+            },
+            "rect": {
+              "x": 88,
+              "y": 88,
+              "w": 336,
+              "h": 336
+            },
+            "r": 64857,
+            "e": 706,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 0,
+            "rgbDev": 0,
+            "inM": 65563,
+            "changedInM": 0,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 540343,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 693,
+              "slices": 13
+            }
+          },
+          "rasterLeft": true,
+          "rasterRight": false,
+          "tileIn": true,
+          "tileOut": false
+        },
+        "parity": [
+          {
+            "material": "land",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "land",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "land",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "land",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "meadow",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "meadow",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "meadow",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "meadow",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "forest",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "forest",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "forest",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "forest",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "steppe",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "steppe",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "steppe",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "steppe",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "desert",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "desert",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "desert",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "desert",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "snow",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "snow",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "snow",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "snow",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "swamp",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "swamp",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "swamp",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "swamp",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "rock",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "rock",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "rock",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "rock",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "ash",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "ash",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "ash",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "ash",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "basalt",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "basalt",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "basalt",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "basalt",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "lava",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "lava",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "lava",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "lava",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "shallow",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "shallow",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "shallow",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "shallow",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "river",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "river",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "river",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "river",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "road",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "road",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "road",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "road",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          }
+        ],
+        "materials": 14
+      },
+      "original_metrics_unchanged": true,
+      "original_ring_verdicts": {
+        "hard": false,
+        "soft": false,
+        "pressure": false,
+        "plateau": false,
+        "rough": false
+      }
+    },
+    "firefox": {
+      "baseline": {
+        "T": 64,
+        "rings": {
+          "hard": {
+            "name": "hard",
+            "status": "ok",
+            "refStatus": "ok",
+            "rect": {
+              "x": 88,
+              "y": 88,
+              "w": 336,
+              "h": 336
+            },
+            "r": 64846,
+            "e": 726,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 1,
+            "rgbDev": 3,
+            "inM": 65572,
+            "changedInM": 65572,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 540346,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 712,
+              "slices": 13
+            }
+          },
+          "soft": {
+            "name": "soft",
+            "status": "ok",
+            "refStatus": "ok",
+            "rect": {
+              "x": 93,
+              "y": 93,
+              "w": 326,
+              "h": 326
+            },
+            "r": 60444,
+            "e": 3476,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 1,
+            "rgbDev": 3,
+            "inM": 63920,
+            "changedInM": 63920,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 514852,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 796,
+              "slices": 12
+            }
+          },
+          "pressure": {
+            "name": "pressure",
+            "status": "ok",
+            "refStatus": "ok",
+            "rect": {
+              "x": 87,
+              "y": 87,
+              "w": 338,
+              "h": 338
+            },
+            "r": 62602,
+            "e": 4410,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 1,
+            "rgbDev": 3,
+            "inM": 67012,
+            "changedInM": 67012,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 540522,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 797,
+              "slices": 13
+            }
+          },
+          "plateau": {
+            "name": "plateau",
+            "status": "ok",
+            "refStatus": "ok",
+            "rect": {
+              "x": 100,
+              "y": 100,
+              "w": 312,
+              "h": 312
+            },
+            "r": 54664,
+            "e": 12195,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 1,
+            "rgbDev": 3,
+            "inM": 66859,
+            "changedInM": 66859,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 501652,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 796,
+              "slices": 12
+            }
+          },
+          "rough": {
+            "name": "rough",
+            "status": "ok",
+            "refStatus": "ok",
+            "rect": {
+              "x": 90,
+              "y": 91,
+              "w": 330,
+              "h": 330
+            },
+            "r": 62571,
+            "e": 2343,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 1,
+            "rgbDev": 3,
+            "inM": 64914,
+            "changedInM": 64914,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 527495,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 844,
+              "slices": 13
+            }
+          }
+        },
+        "barrier": "barrier",
+        "edge": {
+          "name": "edge",
+          "status": "open",
+          "refStatus": "open"
+        },
+        "gap": {
+          "high": {
+            "name": "gap25",
+            "status": "open",
+            "refStatus": "open"
+          },
+          "low": {
+            "name": "gap5",
+            "status": "ok",
+            "refStatus": "ok",
+            "rect": {
+              "x": 88,
+              "y": 88,
+              "w": 335,
+              "h": 336
+            },
+            "r": 64647,
+            "e": 981,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 1,
+            "rgbDev": 3,
+            "inM": 65628,
+            "changedInM": 65628,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 539685,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 803,
+              "slices": 13
+            }
+          },
+          "gapAlpha": 30,
+          "tLow": 13
+        },
+        "holes": {
+          "annulus": {
+            "name": "annulus",
+            "status": "ok",
+            "refStatus": "ok",
+            "rect": {
+              "x": 58,
+              "y": 58,
+              "w": 396,
+              "h": 396
+            },
+            "r": 80903,
+            "e": 1181,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 1,
+            "rgbDev": 3,
+            "inM": 82084,
+            "changedInM": 82084,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 693123,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 1173,
+              "slices": 14
+            }
+          },
+          "lake": {
+            "name": "lake",
+            "status": "ok",
+            "refStatus": "ok",
+            "rect": {
+              "x": 178,
+              "y": 178,
+              "w": 156,
+              "h": 156
+            },
+            "r": 9111,
+            "e": 246,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 1,
+            "rgbDev": 2,
+            "inM": 9357,
+            "changedInM": 9357,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 76641,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 236,
+              "slices": 6
+            }
+          },
+          "pocketInAnnulus": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "pocketBefore": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "markAfter": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "markBefore": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "annulusInLake": false
+        },
+        "clip": {
+          "raster": {
+            "name": "clipRaster",
+            "status": "ok",
+            "refStatus": "ok",
+            "rect": {
+              "x": 88,
+              "y": 88,
+              "w": 336,
+              "h": 336
+            },
+            "r": 64846,
+            "e": 726,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 0,
+            "rgbDev": 0,
+            "inM": 65572,
+            "changedInM": 32789,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 540346,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 712,
+              "slices": 13
+            }
+          },
+          "tiles": {
+            "name": "clipTiles",
+            "status": "ok",
+            "refStatus": "ok",
+            "rect": {
+              "x": 88,
+              "y": 88,
+              "w": 336,
+              "h": 336
+            },
+            "r": 64846,
+            "e": 726,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 0,
+            "rgbDev": 0,
+            "inM": 65572,
+            "changedInM": 29816,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 540346,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 712,
+              "slices": 13
+            }
+          },
+          "none": {
+            "name": "clipNone",
+            "status": "ok",
+            "refStatus": "ok",
+            "rect": {
+              "x": 88,
+              "y": 88,
+              "w": 336,
+              "h": 336
+            },
+            "r": 64846,
+            "e": 726,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 0,
+            "rgbDev": 0,
+            "inM": 65572,
+            "changedInM": 0,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 540346,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 712,
+              "slices": 13
+            }
+          },
+          "rasterLeft": true,
+          "rasterRight": false,
+          "tileIn": true,
+          "tileOut": false
+        },
+        "parity": [
+          {
+            "material": "land",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "land",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "land",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "land",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "meadow",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "meadow",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "meadow",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "meadow",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "forest",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "forest",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "forest",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "forest",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "steppe",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "steppe",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "steppe",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "steppe",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "desert",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "desert",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "desert",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "desert",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "snow",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "snow",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "snow",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "snow",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "swamp",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "swamp",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "swamp",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "swamp",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "rock",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "rock",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "rock",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "rock",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "ash",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "ash",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "ash",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "ash",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "basalt",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "basalt",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "basalt",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "basalt",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "lava",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "lava",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "lava",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "lava",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "shallow",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "shallow",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "shallow",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "shallow",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "river",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "river",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "river",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "river",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "road",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "road",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "road",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "road",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          }
+        ],
+        "materials": 14
+      },
+      "measured": {
+        "T": 64,
+        "rings": {
+          "hard": {
+            "name": "hard",
+            "status": "ok",
+            "refStatus": "ok",
+            "measurement": {
+              "worstReadback": {
+                "x": 194,
+                "y": 126,
+                "channel": 1,
+                "dev": 3,
+                "expected": 164,
+                "before": [
+                  0,
+                  0,
+                  0,
+                  2
+                ],
+                "fill": [
+                  141,
+                  164,
+                  101,
+                  230
+                ],
+                "after": [
+                  140,
+                  161,
+                  100,
+                  230
+                ],
+                "paint": [
+                  142,
+                  165,
+                  102,
+                  255
+                ],
+                "inR": true,
+                "depth": 0
+              },
+              "fillAlpha": {
+                "min": 230,
+                "max": 230
+              },
+              "pmRgbDev": 1.9529411764705742,
+              "pmAlphaDev": 0.8823529411764639,
+              "operandDev": 1.9607843137254832,
+              "interiorDiff": 0,
+              "interiorCount": 64530,
+              "reprDev": 0.9836065573770512
+            },
+            "rect": {
+              "x": 88,
+              "y": 88,
+              "w": 336,
+              "h": 336
+            },
+            "r": 64846,
+            "e": 726,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 1,
+            "rgbDev": 3,
+            "inM": 65572,
+            "changedInM": 65572,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 540346,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 712,
+              "slices": 13
+            }
+          },
+          "soft": {
+            "name": "soft",
+            "status": "ok",
+            "refStatus": "ok",
+            "measurement": {
+              "worstReadback": {
+                "x": 252,
+                "y": 118,
+                "channel": 1,
+                "dev": 3,
+                "expected": 165,
+                "before": [
+                  127,
+                  127,
+                  127,
+                  2
+                ],
+                "fill": [
+                  141,
+                  164,
+                  101,
+                  230
+                ],
+                "after": [
+                  141,
+                  162,
+                  101,
+                  230
+                ],
+                "paint": [
+                  142,
+                  165,
+                  102,
+                  255
+                ],
+                "inR": true,
+                "depth": 0
+              },
+              "fillAlpha": {
+                "min": 230,
+                "max": 230
+              },
+              "pmRgbDev": 1.976470588235287,
+              "pmAlphaDev": 0.8823529411764639,
+              "operandDev": 1.9607843137254832,
+              "interiorDiff": 0,
+              "interiorCount": 59382,
+              "reprDev": 1
+            },
+            "rect": {
+              "x": 93,
+              "y": 93,
+              "w": 326,
+              "h": 326
+            },
+            "r": 60444,
+            "e": 3476,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 1,
+            "rgbDev": 3,
+            "inM": 63920,
+            "changedInM": 63920,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 514852,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 796,
+              "slices": 12
+            }
+          },
+          "pressure": {
+            "name": "pressure",
+            "status": "ok",
+            "refStatus": "ok",
+            "measurement": {
+              "worstReadback": {
+                "x": 242,
+                "y": 113,
+                "channel": 1,
+                "dev": 3,
+                "expected": 165,
+                "before": [
+                  127,
+                  127,
+                  127,
+                  2
+                ],
+                "fill": [
+                  141,
+                  164,
+                  101,
+                  230
+                ],
+                "after": [
+                  141,
+                  162,
+                  101,
+                  230
+                ],
+                "paint": [
+                  142,
+                  165,
+                  102,
+                  255
+                ],
+                "inR": true,
+                "depth": 0
+              },
+              "fillAlpha": {
+                "min": 230,
+                "max": 230
+              },
+              "pmRgbDev": 1.941176470588232,
+              "pmAlphaDev": 0.8823529411764639,
+              "operandDev": 1.9607843137254832,
+              "interiorDiff": 0,
+              "interiorCount": 61653,
+              "reprDev": 1
+            },
+            "rect": {
+              "x": 87,
+              "y": 87,
+              "w": 338,
+              "h": 338
+            },
+            "r": 62602,
+            "e": 4410,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 1,
+            "rgbDev": 3,
+            "inM": 67012,
+            "changedInM": 67012,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 540522,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 797,
+              "slices": 13
+            }
+          },
+          "plateau": {
+            "name": "plateau",
+            "status": "ok",
+            "refStatus": "ok",
+            "measurement": {
+              "worstReadback": {
+                "x": 165,
+                "y": 160,
+                "channel": 2,
+                "dev": 3,
+                "expected": 90,
+                "before": [
+                  23,
+                  46,
+                  57,
+                  22
+                ],
+                "fill": [
+                  133,
+                  156,
+                  92,
+                  230
+                ],
+                "after": [
+                  122,
+                  145,
+                  87,
+                  232
+                ],
+                "paint": [
+                  133,
+                  157,
+                  93,
+                  255
+                ],
+                "inR": true,
+                "depth": 0
+              },
+              "fillAlpha": {
+                "min": 230,
+                "max": 230
+              },
+              "pmRgbDev": 1.9372549019607845,
+              "pmAlphaDev": 0.8823529411764639,
+              "operandDev": 1.9607843137254832,
+              "interiorDiff": 0,
+              "interiorCount": 54227,
+              "reprDev": 1
+            },
+            "rect": {
+              "x": 100,
+              "y": 100,
+              "w": 312,
+              "h": 312
+            },
+            "r": 54664,
+            "e": 12195,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 1,
+            "rgbDev": 3,
+            "inM": 66859,
+            "changedInM": 66859,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 501652,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 796,
+              "slices": 12
+            }
+          },
+          "rough": {
+            "name": "rough",
+            "status": "ok",
+            "refStatus": "ok",
+            "measurement": {
+              "worstReadback": {
+                "x": 250,
+                "y": 116,
+                "channel": 1,
+                "dev": 3,
+                "expected": 165,
+                "before": [
+                  127,
+                  127,
+                  127,
+                  2
+                ],
+                "fill": [
+                  141,
+                  164,
+                  101,
+                  230
+                ],
+                "after": [
+                  141,
+                  162,
+                  101,
+                  230
+                ],
+                "paint": [
+                  142,
+                  165,
+                  102,
+                  255
+                ],
+                "inR": true,
+                "depth": 0
+              },
+              "fillAlpha": {
+                "min": 230,
+                "max": 230
+              },
+              "pmRgbDev": 1.941176470588232,
+              "pmAlphaDev": 0.8823529411764639,
+              "operandDev": 1.9607843137254832,
+              "interiorDiff": 0,
+              "interiorCount": 61457,
+              "reprDev": 1
+            },
+            "rect": {
+              "x": 90,
+              "y": 91,
+              "w": 330,
+              "h": 330
+            },
+            "r": 62571,
+            "e": 2343,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 1,
+            "rgbDev": 3,
+            "inM": 64914,
+            "changedInM": 64914,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 527495,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 844,
+              "slices": 13
+            }
+          }
+        },
+        "barrier": "barrier",
+        "edge": {
+          "name": "edge",
+          "status": "open",
+          "refStatus": "open"
+        },
+        "gap": {
+          "high": {
+            "name": "gap25",
+            "status": "open",
+            "refStatus": "open"
+          },
+          "low": {
+            "name": "gap5",
+            "status": "ok",
+            "refStatus": "ok",
+            "measurement": {
+              "worstReadback": {
+                "x": 194,
+                "y": 126,
+                "channel": 1,
+                "dev": 3,
+                "expected": 164,
+                "before": [
+                  0,
+                  0,
+                  0,
+                  2
+                ],
+                "fill": [
+                  141,
+                  164,
+                  101,
+                  230
+                ],
+                "after": [
+                  140,
+                  161,
+                  100,
+                  230
+                ],
+                "paint": [
+                  142,
+                  165,
+                  102,
+                  255
+                ],
+                "inR": true,
+                "depth": 0
+              },
+              "fillAlpha": {
+                "min": 230,
+                "max": 230
+              },
+              "pmRgbDev": 1.9529411764705742,
+              "pmAlphaDev": 0.8823529411764639,
+              "operandDev": 1.9607843137254832,
+              "interiorDiff": 0,
+              "interiorCount": 64515,
+              "reprDev": 0.9836065573770512
+            },
+            "rect": {
+              "x": 88,
+              "y": 88,
+              "w": 335,
+              "h": 336
+            },
+            "r": 64647,
+            "e": 981,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 1,
+            "rgbDev": 3,
+            "inM": 65628,
+            "changedInM": 65628,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 539685,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 803,
+              "slices": 13
+            }
+          },
+          "gapAlpha": 30,
+          "tLow": 13
+        },
+        "holes": {
+          "annulus": {
+            "name": "annulus",
+            "status": "ok",
+            "refStatus": "ok",
+            "measurement": {
+              "worstReadback": {
+                "x": 394,
+                "y": 151,
+                "channel": 1,
+                "dev": 3,
+                "expected": 135,
+                "before": [
+                  31,
+                  43,
+                  62,
+                  41
+                ],
+                "fill": [
+                  130,
+                  152,
+                  92,
+                  230
+                ],
+                "after": [
+                  113,
+                  132,
+                  86,
+                  234
+                ],
+                "paint": [
+                  131,
+                  154,
+                  92,
+                  255
+                ],
+                "inR": true,
+                "depth": 0
+              },
+              "fillAlpha": {
+                "min": 230,
+                "max": 230
+              },
+              "pmRgbDev": 1.9647058823529449,
+              "pmAlphaDev": 0.8823529411764639,
+              "operandDev": 1.9607843137254832,
+              "interiorDiff": 0,
+              "interiorCount": 80403,
+              "reprDev": 0.9836065573770512
+            },
+            "rect": {
+              "x": 58,
+              "y": 58,
+              "w": 396,
+              "h": 396
+            },
+            "r": 80903,
+            "e": 1181,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 1,
+            "rgbDev": 3,
+            "inM": 82084,
+            "changedInM": 82084,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 693123,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 1173,
+              "slices": 14
+            }
+          },
+          "lake": {
+            "name": "lake",
+            "status": "ok",
+            "refStatus": "ok",
+            "measurement": {
+              "worstReadback": {
+                "x": 251,
+                "y": 202,
+                "channel": 0,
+                "dev": 2,
+                "expected": 115,
+                "before": [
+                  28,
+                  48,
+                  62,
+                  53
+                ],
+                "fill": [
+                  139,
+                  162,
+                  99,
+                  230
+                ],
+                "after": [
+                  113,
+                  136,
+                  91,
+                  235
+                ],
+                "paint": [
+                  140,
+                  163,
+                  100,
+                  255
+                ],
+                "inR": true,
+                "depth": 0
+              },
+              "fillAlpha": {
+                "min": 230,
+                "max": 230
+              },
+              "pmRgbDev": 1.9176470588235333,
+              "pmAlphaDev": 0.8823529411764639,
+              "operandDev": 1.9607843137254832,
+              "interiorDiff": 0,
+              "interiorCount": 8995,
+              "reprDev": 0.9836065573770512
+            },
+            "rect": {
+              "x": 178,
+              "y": 178,
+              "w": 156,
+              "h": 156
+            },
+            "r": 9111,
+            "e": 246,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 1,
+            "rgbDev": 2,
+            "inM": 9357,
+            "changedInM": 9357,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 76641,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 236,
+              "slices": 6
+            }
+          },
+          "pocketInAnnulus": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "pocketBefore": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "markAfter": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "markBefore": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "annulusInLake": false
+        },
+        "clip": {
+          "raster": {
+            "name": "clipRaster",
+            "status": "ok",
+            "refStatus": "ok",
+            "measurement": {
+              "worstReadback": null,
+              "fillAlpha": {
+                "min": 255,
+                "max": 0
+              },
+              "pmRgbDev": 0,
+              "pmAlphaDev": 0,
+              "operandDev": 0,
+              "interiorDiff": 0,
+              "interiorCount": 0,
+              "reprDev": 0
+            },
+            "rect": {
+              "x": 88,
+              "y": 88,
+              "w": 336,
+              "h": 336
+            },
+            "r": 64846,
+            "e": 726,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 0,
+            "rgbDev": 0,
+            "inM": 65572,
+            "changedInM": 32789,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 540346,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 712,
+              "slices": 13
+            }
+          },
+          "tiles": {
+            "name": "clipTiles",
+            "status": "ok",
+            "refStatus": "ok",
+            "measurement": {
+              "worstReadback": null,
+              "fillAlpha": {
+                "min": 255,
+                "max": 0
+              },
+              "pmRgbDev": 0,
+              "pmAlphaDev": 0,
+              "operandDev": 0,
+              "interiorDiff": 0,
+              "interiorCount": 0,
+              "reprDev": 0
+            },
+            "rect": {
+              "x": 88,
+              "y": 88,
+              "w": 336,
+              "h": 336
+            },
+            "r": 64846,
+            "e": 726,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 0,
+            "rgbDev": 0,
+            "inM": 65572,
+            "changedInM": 29816,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 540346,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 712,
+              "slices": 13
+            }
+          },
+          "none": {
+            "name": "clipNone",
+            "status": "ok",
+            "refStatus": "ok",
+            "measurement": {
+              "worstReadback": null,
+              "fillAlpha": {
+                "min": 255,
+                "max": 0
+              },
+              "pmRgbDev": 0,
+              "pmAlphaDev": 0,
+              "operandDev": 0,
+              "interiorDiff": 0,
+              "interiorCount": 0,
+              "reprDev": 0
+            },
+            "rect": {
+              "x": 88,
+              "y": 88,
+              "w": 336,
+              "h": 336
+            },
+            "r": 64846,
+            "e": 726,
+            "maskMismatch": 0,
+            "outsideChanged": 0,
+            "opaqueChanged": 0,
+            "alphaDev": 0,
+            "rgbDev": 0,
+            "inM": 65572,
+            "changedInM": 0,
+            "clipUntouched": true,
+            "stats": {
+              "visits": 540346,
+              "tilesRead": 4,
+              "stateBytes": 524288,
+              "maxQueue": 712,
+              "slices": 13
+            }
+          },
+          "rasterLeft": true,
+          "rasterRight": false,
+          "tileIn": true,
+          "tileOut": false
+        },
+        "parity": [
+          {
+            "material": "land",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "land",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "land",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "land",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "meadow",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "meadow",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "meadow",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "meadow",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "forest",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "forest",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "forest",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "forest",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "steppe",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "steppe",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "steppe",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "steppe",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "desert",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "desert",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "desert",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "desert",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "snow",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "snow",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "snow",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "snow",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "swamp",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "swamp",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "swamp",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "swamp",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "rock",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "rock",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "rock",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "rock",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "ash",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "ash",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "ash",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "ash",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "basalt",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "basalt",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "basalt",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "basalt",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "lava",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "lava",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "lava",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "lava",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "shallow",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "shallow",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "shallow",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "shallow",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "river",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "river",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "river",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "river",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "road",
+            "variant": "{\"colorEnabled\":false,\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "road",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#aa3311\",\"texture\":0.5,\"opacity\":0.3}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "road",
+            "variant": "{\"colorEnabled\":false,\"texture\":0,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          },
+          {
+            "material": "road",
+            "variant": "{\"colorEnabled\":true,\"color\":\"#2266cc\",\"texture\":1,\"opacity\":0.9}",
+            "dev": 0,
+            "compared": 7860,
+            "clipUntouched": true
+          }
+        ],
+        "materials": 14
+      },
+      "original_metrics_unchanged": true,
+      "original_ring_verdicts": {
+        "hard": false,
+        "soft": false,
+        "pressure": false,
+        "plateau": false,
+        "rough": false
+      }
+    }
+  },
+  "source_unchanged": true
+}

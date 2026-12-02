@@ -1269,7 +1269,7 @@
     "A new billing system or automatic quota increases"
   ],
   "artifacts_retention": "permanent repository planning artifacts",
-  "next_step": "Navigation surround fix delivered. Finish modern R0recovery52browser gate, quick/defaultfull and live release after proven backing-buffer/read-abort loss corrections; resume coherent sheet consumers and approvals. Review returned FV11Apply. Full FV01-FV18 scope retained.",
+  "next_step": "R0 remains uncommitted/unreleased: new T04worker25s timeout in default full, both original variants passed isolated without source/assertion/deadline changes. One bounded fullrecheck on frozen617f351b is running, priorRED retained. Require completeddefaultfullGREEN, then guarded normal live delivery/Monitor. Keep all retained packets and unanswered owner choices.",
   "current_delivery": {
     "source": "d12e2acba2f2198800bb1438e8dda3112a567067",
     "image": "sha256:c50a4d427782e88d029004fd77abd59dbb4ac74294a7070d218c3287938cfa80",
@@ -1479,7 +1479,17 @@
     "review": "docs/DADM_APPLY_MAP_FORMAT_COORDINATOR_REVIEW_2026-12-01.md",
     "status": "Isolated R0:108server/36recoverybrowser/2capabilitybrowserPASS,10Nodelegacyvalidator same. Currentdelivered4f C2control20PASS; postintegrationC2/quick/full/live pending. Truthful protected refusal for uncomparable malformed rawentries follows accepted conservative boundary. Futuregeometry/shaping/token-cache work remains.",
     "r0_acceptance": "docs/DADM_APPLY_MAP_FORMAT_R0_ACCEPTANCE_2026-12-01.md",
-    "r0_baseline": "docs/proofs/map-format-r0-2026-12-01/baseline-capture.json"
+    "r0_baseline": "docs/proofs/map-format-r0-2026-12-01/baseline-capture.json",
+    "latest_modern_full": {
+      "status": "red_then_one_bounded_unchanged_recheck",
+      "fingerprint": "617f351bd53991808edd74be4ff813e140338b10003af933e2375581761944e0",
+      "new_failure": "T04two-processsinglecharge worker didnotfinishwithin25s",
+      "isolated_original_variants_passed": 2,
+      "known_failures_unchanged": 55,
+      "source_committed": false,
+      "deployed": false,
+      "cause": "unconfirmed"
+    }
   },
   "status_rundown": "docs/DADM_MONITOR_FULL_VERSION_STATUS_2026-12-02.md"
 }

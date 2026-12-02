@@ -1,6 +1,6 @@
 # R0 map compatibility and kept-draft recovery: release candidate
 
-Status: implementation complete locally; fresh final gates and live delivery pending. Durable Deploy artifact. This record implements the accepted R0 Apply and its retention addenda, without enabling any future format feature. It is not a full-version completion claim.
+Status: local candidate withheld: fresh quick green, default full red at new T04 contention timeout. Source remains uncommitted and unreleased. Durable Deploy artifact. This record implements the accepted R0 Apply and its retention addenda, without enabling any future format feature. It is not a full-version completion claim.
 
 ## Implementation and boundary
 
@@ -43,3 +43,5 @@ Expected base is the delivered navigation source `d12e2acba2f2198800bb1438e8dda3
 **Low, explicit limits:** readable ordinary drafts retain existing last-writer-wins semantics. Structured-value comparison has a conservative work budget; unsupported/unprovable values are kept and protected, not newly accepted document types. Download can refuse non-JSON data and never silently drops it. Quota exhaustion can still prevent an atomic move and pauses autosave. The known client/server 1.0 numeric-type divergence is pre-existing. Actual external OAuth, physical German keyboard and combined final-version acceptance remain FV18.
 
 Next step: complete the frozen gates, then carry this candidate through its guarded release and Monitor in the same work cycle. A red result is incomplete and is not substituted with another packet's green verdict.
+
+Final modern full receipt: `modern-final-full-red.json`, fingerprint617f351b. Unit1974pass/43known/3skip; PostgreSQL434pass/12known plus `test_t04_two_processes_contend_for_one_charge[False]`, competing worker notfinished within unchanged25s. Cause is unconfirmed. Keep the red result, investigate originalcase on a disposable DB, and require a completed defaultfullGREEN before any sourcecommit/push/release. No test/assertion/deadline/known-list change is authorized by this result.

@@ -1,0 +1,23 @@
+{
+  "exit_code": 0,
+  "scope": "Original two T04parameter cases, unchanged body/assertions/25sworkerjoin/15sbarrier/knownlist, disposablePostgreSQL only; no source overrides or timing instrumentation. Isolated pass does not clear recorded fullRED or establish cause.",
+  "source_unchanged": true,
+  "source_hashes": {
+    "tests/creation_engine/test_ce_kernel.py": "f39f416f51035dc4cae2106cae9fa80152d664a106910aac541773c7002444a5",
+    "vtt/static/mapmaker/js/app.js": "ba6bdb6be1dd245194e65988e1b8f07db59e2d9d8f227dd43168f0d9d475a4bb",
+    "vtt/static/mapmaker/js/storage.js": "a65fa520ead53920c57d9879839cf5706f375093fcd382152d3b436acd283a80",
+    "vtt/mapmaker_document.py": "9a5df19cbe38a688b8d8214794b79e0bee8de931cdd1a1ac6173374d39c1176f"
+  },
+  "suites": [
+    {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "2",
+      "time": "25.027",
+      "timestamp": "2026-12-02T13:57:17.773997+00:00",
+      "hostname": "vmd208406"
+    }
+  ]
+}

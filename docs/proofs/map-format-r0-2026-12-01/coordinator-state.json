@@ -3,7 +3,7 @@
   "actualClaude": "subscriptioncap73turns/12ownedpaths,is_errortrue;no paidfallback",
   "root_correction": "newM1M2M3messagesmatchaccepteddesign;actual2M2casesfailbefore,passafter;3functionlintrefactor,B905fixed;existingnormalizerC901countunchanged;lint3green",
   "server": "108passed37.885s=57newR0cases+21unchangedreviewmap+30unchangedlibrary;10legacyC1valuesandencodedbytesunchanged",
-  "remaining": "Freshquick/defaultfull on frozen source, guarded normal live release/Monitor. Firstfeature-token cache/reader fence remains separate.",
+  "remaining": "Diagnose/verify newT04 contention timeout, then a completed GREENdefaultfull before sourcecommit/push/guardedlive. Targetedpositives andquick180PASS13known do not clear fullRED.",
   "browser_hold": "Capability2browserPASS after recovery36PASS.",
   "root_storage_corrections": "Native before6red/aftergreen pending-hold/generation/CAS retry protection; __proto__/non-JSON exports preserved; exactEqual-null protected. Truthful refusal to delete uncomparable entries per acceptedR0; no invented stable-wrapper protocol.",
   "storage_sha256": "a65fa520ead53920c57d9879839cf5706f375093fcd382152d3b436acd283a80",
@@ -15,5 +15,6 @@
   "latest_browser": "52modern native/UI recovery PASS464.70s, plus2Atlas PASS65.90s; all12affected real-server UI cases rerun after fixture transaction correction:12PASS645.93s; same14preserved workflows PASS792.83s, source unchanged. Freshquick/defaultfull queued/running; live pending.",
   "binary_view": "Node before incorrectly equal; native before2FAIL proved wrong dedup deleting differing ordinary raw backing bytes. Full-buffer/view-shape/alias correction implemented per boundedApply; Nodeafterfalse, bothnativecases pass in50case run.",
   "transient_read": "Native readonly-abort before2FAIL at whole-record retention after actual editor edit/autosave. Startup controller protects unread scope and shows translated pause message; original unavailable branch retained. Both after controls passed in52gate and12fileDB rerun.",
-  "fixture_control": "Deterministic actual app: in-memory StaticPool reader-context close rollsback concurrent writer; fileSQLite QueuePool keeps write. Existing test/helper AST apart from fixture unchanged. Original2timingreds retained; no exact-timeout causality claimed."
+  "fixture_control": "Deterministic actual app: in-memory StaticPool reader-context close rollsback concurrent writer; fileSQLite QueuePool keeps write. Existing test/helper AST apart from fixture unchanged. Original2timingreds retained; no exact-timeout causality claimed.",
+  "latest_full": "RED617f351b, source unchanged:1974unitPASS43known3skip;434PGPASS12known+newT04same_keyFalse competing worker did notfinish25s. No source commit/push/deploy. Cause notestablished; unchangedisolatedrecheck next, retain originalred; no tolerance/deadline/knownlistchanges."
 }

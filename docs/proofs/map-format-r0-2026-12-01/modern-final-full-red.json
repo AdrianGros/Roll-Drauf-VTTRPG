@@ -1,0 +1,20 @@
+{
+  "exit_code": 1,
+  "fingerprint": "617f351bd53991808edd74be4ff813e140338b10003af933e2375581761944e0",
+  "source_unchanged": true,
+  "verdict": {
+    "mode": "full",
+    "green": false,
+    "fingerprint": "617f351bd53991808edd74be4ff813e140338b10003af933e2375581761944e0",
+    "base": "0d4776d8c91d9ee7b760339af41e13ef262734ab",
+    "new_failures": [
+      "tests/creation_engine/test_ce_kernel.py::test_t04_two_processes_contend_for_one_charge[False]"
+    ],
+    "now_passing": [],
+    "known_red": 55,
+    "lint_green": true,
+    "at": "2026-12-02T14:52:59+0100"
+  },
+  "capture": "/tmp/r0-modern-final-full-restart-capture-20261202",
+  "scope": "unchanged default full selection/workers/assertions/deadlines/known-list; stage logs/JUnit retained"
+}

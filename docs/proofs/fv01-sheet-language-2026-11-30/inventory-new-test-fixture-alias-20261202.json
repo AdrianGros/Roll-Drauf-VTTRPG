@@ -1,0 +1,9 @@
+{
+  "scope": "New S2test fixture registration lint correction only; no existing test/source/binding or assertion/deadline changed",
+  "before_sha256": "ad3f3d3df5ab1435f80d0b686568baa4a34ca95d0ba07c5163e1eeea908d647b",
+  "after_sha256": "b32c040e1c08b3cdde7c797243ff9f390539eb0c44eaa818825c7b921da66971",
+  "all_functions_and_classes_AST_identical": true,
+  "finding": "three F811 imported data fixture parameters; module import plus registration assignments retain actual fixture identity without suppressing lint",
+  "runtime_node_syntax": "passed before correction; no runtime source changed",
+  "browser_execution": "not run; S1-S4 coherent integration remains future"
+}

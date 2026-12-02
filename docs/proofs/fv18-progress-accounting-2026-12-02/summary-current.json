@@ -1,0 +1,163 @@
+{
+  "snapshot": "2026-12-02 13:52UTC update after S2candidate return; old13:22receipt retained separately",
+  "whole_plan_live": {
+    "other_config_data_assets": {
+      "added": 10531,
+      "removed": 0,
+      "files": 20,
+      "binary_files": 0,
+      "net": 10531
+    },
+    "documentation_and_proofs": {
+      "added": 48651,
+      "removed": 14,
+      "files": 562,
+      "binary_files": 81,
+      "net": 48637
+    },
+    "test_code": {
+      "added": 5376,
+      "removed": 132,
+      "files": 60,
+      "binary_files": 0,
+      "net": 5244
+    },
+    "tool_code": {
+      "added": 662,
+      "removed": 0,
+      "files": 2,
+      "binary_files": 0,
+      "net": 662
+    },
+    "application_code": {
+      "added": 3154,
+      "removed": 491,
+      "files": 41,
+      "binary_files": 0,
+      "net": 2663
+    },
+    "generated_ui_catalogs": {
+      "added": 317,
+      "removed": 1,
+      "files": 3,
+      "binary_files": 0,
+      "net": 316
+    }
+  },
+  "since_gauntlet_live": {
+    "documentation_and_proofs": {
+      "added": 27038,
+      "removed": 47,
+      "files": 400,
+      "binary_files": 61,
+      "net": 26991
+    },
+    "test_code": {
+      "added": 2723,
+      "removed": 12,
+      "files": 15,
+      "binary_files": 0,
+      "net": 2711
+    },
+    "tool_code": {
+      "added": 53,
+      "removed": 8,
+      "files": 2,
+      "binary_files": 0,
+      "net": 45
+    },
+    "other_config_data_assets": {
+      "added": 123,
+      "removed": 1,
+      "files": 4,
+      "binary_files": 0,
+      "net": 122
+    },
+    "application_code": {
+      "added": 543,
+      "removed": 50,
+      "files": 15,
+      "binary_files": 0,
+      "net": 493
+    },
+    "generated_ui_catalogs": {
+      "added": 13,
+      "removed": 1,
+      "files": 3,
+      "binary_files": 0,
+      "net": 12
+    }
+  },
+  "unshipped_candidate_patch_totals": {
+    "application_code": {
+      "added": 3286,
+      "removed": 461,
+      "net": 2825
+    },
+    "test_code": {
+      "added": 4582,
+      "removed": 1,
+      "net": 4581
+    },
+    "tool_and_schema": {
+      "added": 131,
+      "removed": 0,
+      "net": 131
+    }
+  },
+  "runtime_added_total": 6440,
+  "test_added_total": 9958,
+  "live_functional_commits_since_gauntlet": 10,
+  "confirmed_bug_minimum": {
+    "total_verified_minimum": 14,
+    "live_product_fixes": 8,
+    "unshipped_recovery_implementation_defects": 5,
+    "test_fixture_defects": 1
+  },
+  "latest_completed_live_full": {
+    "exit_code": 0,
+    "fingerprint": "e284877a5b5775a318cf69536e8e3f1ac68598ae16ed07197d51017d8ea835a6",
+    "source_unchanged": true,
+    "verdict": {
+      "mode": "full",
+      "green": true,
+      "fingerprint": "e284877a5b5775a318cf69536e8e3f1ac68598ae16ed07197d51017d8ea835a6",
+      "base": "0d4776d8c91d9ee7b760339af41e13ef262734ab",
+      "new_failures": [],
+      "now_passing": [],
+      "known_red": 55,
+      "lint_green": true,
+      "at": "2026-12-02T08:22:38+0100"
+    },
+    "capture": "/tmp/fv03-nav-shell-full-capture-20261202",
+    "scope": "unchanged default full selection/workers/assertions/deadlines/known-list; stage logs/JUnit retained"
+  },
+  "limitations": [
+    "Added/removed counts are Git source patch lines, not statement counts or coverage. Separate candidate patches are summed; they are not a merged build.",
+    "No claim that 55 known failing test cases are55 unique bugs; known list unchanged.",
+    "No additional implementation packet closed since gauntlet introduction; FV17 is owner scope closure.",
+    "Generated catalogs, pinned rule data, assets, documentation and proof scripts excluded from runtime/test code totals.",
+    "S2inventory source/test/task/handoff returned; syntax/newtestlint checked only, behavioral execution and coherentS1-S4release pending. No new runtime approval.",
+    "R0completeddefaultfullRED at newT04 contention worker25s timeout; no newruntime approval/sourcecommit/deploy."
+  ],
+  "latest_candidate_full": {
+    "exit_code": 1,
+    "fingerprint": "617f351bd53991808edd74be4ff813e140338b10003af933e2375581761944e0",
+    "source_unchanged": true,
+    "verdict": {
+      "mode": "full",
+      "green": false,
+      "fingerprint": "617f351bd53991808edd74be4ff813e140338b10003af933e2375581761944e0",
+      "base": "0d4776d8c91d9ee7b760339af41e13ef262734ab",
+      "new_failures": [
+        "tests/creation_engine/test_ce_kernel.py::test_t04_two_processes_contend_for_one_charge[False]"
+      ],
+      "now_passing": [],
+      "known_red": 55,
+      "lint_green": true,
+      "at": "2026-12-02T14:52:59+0100"
+    },
+    "capture": "/tmp/r0-modern-final-full-restart-capture-20261202",
+    "scope": "unchanged default full selection/workers/assertions/deadlines/known-list; stage logs/JUnit retained"
+  }
+}
