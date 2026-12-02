@@ -59,6 +59,7 @@
                     <button type="button" id="openBtn"><span data-ui-key="u_21999524221c">Öffnen (.rdmap.json) …</span></button>
                     <button type="button" id="saveBtn"><span data-ui-key="u_0ca65d8a53f7">Als Datei speichern</span></button>
                     <button type="button" id="exportBtn"><span data-ui-key="u_1da167fd86fa">Als PNG exportieren …</span></button>
+                    <button type="button" id="heldDraftBtn" hidden>Gesicherter Entwurf …</button>
                 </div>
             </div>
             <span id="saveStatus" class="mm-status" role="status" data-state="idle"><span data-ui-key="u_dcc3edaf4fa2">Noch keine Änderungen</span></span>
@@ -496,6 +497,20 @@
         <button id="exportCancel" type="button" class="mm-btn"><span data-ui-key="u_07af7cb30fca">Abbrechen</span></button>
         <button id="exportGo" type="button" class="mm-btn"><span data-ui-key="u_0c88b169f81c">Exportieren (PNG)</span></button>
         <button id="exportBundle" type="button" class="mm-btn mm-btn-primary"><span data-ui-key="u_6ddea8053728">PNG + Projekt (.zip)</span></button>
+    </div>
+</dialog>
+
+<dialog id="heldDraftDialog" class="mm-dialog mm-dialog-wide" aria-labelledby="heldDraftTitle">
+    <h2 id="heldDraftTitle">Gesicherter Entwurf</h2>
+    <p class="mm-hint">Diese lokalen Entwürfe kann diese Kartenwerkstatt nicht öffnen oder nicht sicher überschreiben. Sie bleiben unverändert, bis du sie bewusst löschst.</p>
+    <div id="heldDraftList"></div>
+    <div id="heldDraftConfirm" hidden>
+        <p id="heldDraftConfirmText"></p>
+        <div class="mm-dialog-actions"><button id="heldDraftConfirmNo" type="button" class="mm-btn"><span data-ui-key="u_07af7cb30fca">Abbrechen</span></button><button id="heldDraftConfirmYes" type="button" class="mm-btn mm-btn-danger"><span data-ui-key="u_9df6718de96c">Endgültig löschen</span></button></div>
+    </div>
+    <p id="heldDraftStatus" class="mm-hint" role="status" aria-live="polite"></p>
+    <div class="mm-dialog-actions">
+        <button id="heldDraftClose" type="button" class="mm-btn"><span data-ui-key="u_44424b18700e">Schließen</span></button>
     </div>
 </dialog>
 

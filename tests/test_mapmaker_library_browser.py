@@ -7,6 +7,7 @@ from flask_jwt_extended import create_access_token, decode_token
 from playwright.sync_api import expect
 from werkzeug.serving import make_server
 from vtt import create_app
+from vtt.config import TestingConfig
 from vtt.extensions import db
 from vtt.models import Role, User
 from vtt.models.mapmaker_project import MapmakerProject
@@ -15,7 +16,9 @@ from test_mapmaker_library import API, document
 
 
 @pytest.fixture
-def site(tmp_path):
+def site(tmp_path, monkeypatch):
+    # Separate request/polling connections: StaticPool readers can roll back a concurrent writer.
+    monkeypatch.setattr(TestingConfig, 'SQLALCHEMY_DATABASE_URI', f'sqlite:///{tmp_path}/mapmaker-library.db')
     app = create_app('testing')
     app.config.update(LOCAL_STORAGE_PATH=str(tmp_path / 'storage'), STORAGE_PROVIDER='local', JWT_COOKIE_CSRF_PROTECT=True)
     with app.app_context():
@@ -65,6 +68,7 @@ def site(tmp_path):
     with app.app_context():
         db.session.remove()
         db.drop_all()
+        db.engine.dispose()
 
 
 def summary(page):

@@ -93,7 +93,98 @@ const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
 // Control characters except tab and newline (lore may contain line breaks).
 const CONTROL_RE = /[\u0000-\u0008\u000b-\u001f\u007f]/g;
 
-export class ValidationError extends Error {}
+/**
+ * Refused document. `reason` (typed, internal) and `tokens` classify gate refusals;
+ * every existing check keeps reason "invalid" and its existing message.
+ */
+export class ValidationError extends Error {
+    constructor(message, reason = "invalid", tokens = []) {
+        super(message);
+        this.reason = reason;
+        this.tokens = Object.freeze([...tokens]);
+    }
+}
+
+// ---- R0 capability gate (vtt/mapmaker_document.py CAPABILITIES) ----------
+// This reader supports no feature token and writes only version 1. The
+// production registry is empty and immutable; nothing in a document, request
+// or storage can extend it. Tests may pass an internal probe registry only.
+export const CAPABILITIES = Object.freeze({});
+const MAX_REQUIRES = 16;
+const TOKEN_RE = /^[a-z][a-z0-9-]{0,31}$/;
+const PROBE_SCOPES = ["label", "asset"];
+export const NEWER_REASONS = Object.freeze(["version_unsupported", "capability_unsupported"]);
+
+/** Display form of grammar-checked tokens: sorted, first three, then "+N". */
+export function tokenSummary(tokens) {
+    const list = [...tokens].sort();
+    return list.slice(0, 3).join(", ") + (list.length > 3 ? ` +${list.length - 3}` : "");
+}
+
+function failGate(reason, message, tokens = []) {
+    throw new ValidationError(message, reason, tokens);
+}
+
+/**
+ * Bounded header gate, run before every other check and before any decode.
+ * Reads only `format`, `version` and `requires` (at most 16 short tokens).
+ * Returns {version, requires} or throws ValidationError with a typed reason.
+ */
+export function checkCapabilities(raw, registry = CAPABILITIES) {
+    if (!isPlainObject(raw)) failGate("format_invalid", "Die Datei enthält kein Kartenobjekt.");
+    if (raw.format !== FORMAT) failGate("format_invalid", "Keine Roll-Drauf-Kartendatei (format fehlt oder falsch).");
+    const version = raw.version;
+    const versionText = () => `Nicht unterstützte Version ${String(version).slice(0, 10)}.`;
+    if (!Number.isInteger(version) || version < 1) failGate("format_invalid", versionText());
+    if (version > 2) failGate("version_unsupported", versionText());
+    if (version === 1) {
+        if (Object.hasOwn(raw, "requires")) failGate("capability_inconsistent", globalThis.VTTUi("Die Karte ist widersprüchlich: Angaben einer neueren Version fehlen oder passen nicht zur Versionsnummer."));
+        return { version: 1, requires: [] };
+    }
+    const requires = raw.requires;
+    const invalid = () => failGate("requires_invalid", globalThis.VTTUi("Die Funktionsliste („requires“) der Karte ist ungültig."));
+    if (!Array.isArray(requires) || requires.length < 1 || requires.length > MAX_REQUIRES) invalid();
+    for (let i = 0; i < requires.length; i += 1) {
+        const token = requires[i];
+        if (typeof token !== "string" || token.length > 32 || !TOKEN_RE.test(token)) invalid();
+        if (i > 0 && !(requires[i - 1] < token)) invalid();
+    }
+    const unknown = requires.filter((token) => !Object.hasOwn(registry, token));
+    if (unknown.length) {
+        failGate("capability_unsupported", globalThis.VTTUi("Diese Karte nutzt Funktionen einer neueren Kartenwerkstatt ({tokens}). Sie wurde nicht geöffnet und bleibt unverändert gespeichert.", { tokens: tokenSummary(unknown) }), unknown);
+    }
+    return { version: 2, requires: [...requires] };
+}
+
+/** Internal probe check (non-empty test registry only): undeclared gated key → inconsistent. */
+function scanGatedKeys(raw, declared, registry) {
+    const rows = [];
+    for (const [token, entries] of Object.entries(registry)) {
+        for (const [scope, key] of entries) {
+            if (!PROBE_SCOPES.includes(scope)) throw new Error("unsupported probe scope");
+            if (!declared.includes(token)) rows.push([scope, key]);
+        }
+    }
+    if (!rows.length) return;
+    const check = (container, scope) => {
+        for (const [rowScope, key] of rows) {
+            if (rowScope === scope && Object.hasOwn(container, key)) {
+                failGate("capability_inconsistent", globalThis.VTTUi("Die Karte ist widersprüchlich: Angaben einer neueren Version fehlen oder passen nicht zur Versionsnummer."));
+            }
+        }
+    };
+    if (Array.isArray(raw.layers)) {
+        let budget = LIMITS.items;
+        for (const layer of raw.layers.slice(0, LIMITS.layers)) {
+            if (!isPlainObject(layer) || layer.kind !== "labels" || !Array.isArray(layer.items)) continue;
+            for (const item of layer.items.slice(0, budget)) if (isPlainObject(item)) check(item, "label");
+            budget -= Math.min(budget, layer.items.length);
+        }
+    }
+    if (Array.isArray(raw.assets)) {
+        for (const entry of raw.assets.slice(0, LIMITS.customAssets)) if (isPlainObject(entry)) check(entry, "asset");
+    }
+}
 
 let idCounter = 0;
 export function newId(prefix, taken) {
@@ -247,10 +338,10 @@ function id(value, ids) {
  * `rasterSource` lets autosave pass already-binary PNG data
  * (layer.pngBytes as ArrayBuffer/Uint8Array) instead of a data URL.
  */
-export function validateDocument(raw, { knownAssets: catalog, rasterSource = "dataurl" }) {
-    if (!isPlainObject(raw)) fail("Die Datei enthält kein Kartenobjekt.");
-    if (raw.format !== FORMAT) fail("Keine Roll-Drauf-Kartendatei (format fehlt oder falsch).");
-    if (raw.version !== VERSION) fail(`Nicht unterstützte Version ${String(raw.version).slice(0, 10)}.`);
+export function validateDocument(raw, { knownAssets: catalog, rasterSource = "dataurl", registry = CAPABILITIES }) {
+    // Gate first: a refusal here never decodes, hashes or walks layer content.
+    const gate = checkCapabilities(raw, registry);
+    if (registry !== CAPABILITIES) scanGatedKeys(raw, gate.requires, registry);
 
     if (!isPlainObject(raw.size)) fail("Kartengröße fehlt.");
     const w = raw.size.w;

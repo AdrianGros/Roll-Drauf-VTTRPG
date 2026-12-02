@@ -1,0 +1,146 @@
+{
+  "Die Karte ist widersprüchlich: Angaben einer neueren Version fehlen oder passen nicht zur Versionsnummer.": {
+    "de": "Die Karte ist widersprüchlich: Angaben einer neueren Version fehlen oder passen nicht zur Versionsnummer.",
+    "en": "The map is inconsistent: details of a newer version are missing or do not match the version number."
+  },
+  "Die Funktionsliste („requires“) der Karte ist ungültig.": {
+    "de": "Die Funktionsliste („requires“) der Karte ist ungültig.",
+    "en": "The map's feature list (“requires”) is invalid."
+  },
+  "Diese Karte nutzt Funktionen einer neueren Kartenwerkstatt ({tokens}). Sie wurde nicht geöffnet und bleibt unverändert gespeichert.": {
+    "de": "Diese Karte nutzt Funktionen einer neueren Kartenwerkstatt ({tokens}). Sie wurde nicht geöffnet und bleibt unverändert gespeichert.",
+    "en": "This map uses features of a newer map workshop ({tokens}). It was not opened and stays stored unchanged."
+  },
+  "Der Eintrag enthält keine lesbare Karte.": {
+    "de": "Der Eintrag enthält keine lesbare Karte.",
+    "en": "The entry contains no readable map."
+  },
+  "Der lokale Entwurf konnte nicht geladen werden: {message}. Er bleibt unverändert gespeichert; Autosave ist pausiert. Datei → Gesicherter Entwurf: herunterladen oder löschen.": {
+    "de": "Der lokale Entwurf konnte nicht geladen werden: {message}. Er bleibt unverändert gespeichert; Autosave ist pausiert. Datei → Gesicherter Entwurf: herunterladen oder löschen.",
+    "en": "The local draft could not be loaded: {message}. It stays stored unchanged; autosave is paused. File → Kept draft: download or delete."
+  },
+  "Der lokale Entwurf kann hier nicht geöffnet werden ({message}). Er wurde unverändert aufbewahrt: Datei → Gesicherter Entwurf.": {
+    "de": "Der lokale Entwurf kann hier nicht geöffnet werden ({message}). Er wurde unverändert aufbewahrt: Datei → Gesicherter Entwurf.",
+    "en": "The local draft cannot be opened here ({message}). It was kept unchanged: File → Kept draft."
+  },
+  "Der lokale Entwurf wurde inzwischen in einem anderen Tab geändert. Es wurde nichts verschoben oder gelöscht.": {
+    "de": "Der lokale Entwurf wurde inzwischen in einem anderen Tab geändert. Es wurde nichts verschoben oder gelöscht.",
+    "en": "The local draft was changed in another tab meanwhile. Nothing was moved or deleted."
+  },
+  "Der lokale Entwurf konnte weder geladen noch sicher umgelagert werden. Autosave ist pausiert, damit er nicht überschrieben wird. Datei → Gesicherter Entwurf: herunterladen oder löschen.": {
+    "de": "Der lokale Entwurf konnte weder geladen noch sicher umgelagert werden. Autosave ist pausiert, damit er nicht überschrieben wird. Datei → Gesicherter Entwurf: herunterladen oder löschen.",
+    "en": "The local draft could neither be loaded nor safely moved aside. Autosave is paused so it is not overwritten. File → Kept draft: download or delete."
+  },
+  "Ein gesicherter Entwurf liegt bereit: Datei → Gesicherter Entwurf.": {
+    "de": "Ein gesicherter Entwurf liegt bereit: Datei → Gesicherter Entwurf.",
+    "en": "A kept draft is available: File → Kept draft."
+  },
+  "Karte": {
+    "de": "Karte",
+    "en": "Map"
+  },
+  "Beschädigter Eintrag ohne lesbare Karte.": {
+    "de": "Beschädigter Eintrag ohne lesbare Karte.",
+    "en": "Damaged entry without a readable map."
+  },
+  "Lesbar – kann in dieser Kartenwerkstatt geöffnet werden.": {
+    "de": "Lesbar – kann in dieser Kartenwerkstatt geöffnet werden.",
+    "en": "Readable – can be opened in this map workshop."
+  },
+  "Datei heruntergeladen. Der Eintrag bleibt erhalten.": {
+    "de": "Datei heruntergeladen. Der Eintrag bleibt erhalten.",
+    "en": "File downloaded. The entry is kept."
+  },
+  "Herunterladen nicht möglich: Der Eintrag enthält unerwartete Daten. Er bleibt unverändert erhalten.": {
+    "de": "Herunterladen nicht möglich: Der Eintrag enthält unerwartete Daten. Er bleibt unverändert erhalten.",
+    "en": "Download not possible: the entry contains unexpected data. It is kept unchanged."
+  },
+  "Der Eintrag wurde inzwischen geändert. Die Ansicht wurde aktualisiert; es wurde nichts gelöscht.": {
+    "de": "Der Eintrag wurde inzwischen geändert. Die Ansicht wurde aktualisiert; es wurde nichts gelöscht.",
+    "en": "The entry was changed meanwhile. The view was refreshed; nothing was deleted."
+  },
+  "Löschen fehlgeschlagen: {message}. Es wurde nichts gelöscht.": {
+    "de": "Löschen fehlgeschlagen: {message}. Es wurde nichts gelöscht.",
+    "en": "Deleting failed: {message}. Nothing was deleted."
+  },
+  "Gelöscht.": {
+    "de": "Gelöscht.",
+    "en": "Deleted."
+  },
+  "„{p0}“ aus dem gesicherten Entwurf geöffnet.": {
+    "de": "„{p0}“ aus dem gesicherten Entwurf geöffnet.",
+    "en": "“{p0}” opened from the kept draft."
+  },
+  "Öffnen nicht möglich: {message} Der gesicherte Entwurf bleibt erhalten.": {
+    "de": "Öffnen nicht möglich: {message} Der gesicherte Entwurf bleibt erhalten.",
+    "en": "Cannot open: {message} The kept draft is preserved."
+  },
+  "Autosave pausiert, damit ein lokaler Entwurf nicht überschrieben wird: Datei → Gesicherter Entwurf.": {
+    "de": "Autosave pausiert, damit ein lokaler Entwurf nicht überschrieben wird: Datei → Gesicherter Entwurf.",
+    "en": "Autosave paused so a local draft is not overwritten: File → Kept draft."
+  },
+  "Ein lokaler Entwurf, den diese Kartenwerkstatt nicht lesen kann, wurde unverändert gesichert: Datei → Gesicherter Entwurf.": {
+    "de": "Ein lokaler Entwurf, den diese Kartenwerkstatt nicht lesen kann, wurde unverändert gesichert: Datei → Gesicherter Entwurf.",
+    "en": "A local draft this map workshop cannot read was kept unchanged: File → Kept draft."
+  },
+  "Autosave pausiert – ein Entwurf wird geschützt (Datei → Gesicherter Entwurf)": {
+    "de": "Autosave pausiert – ein Entwurf wird geschützt (Datei → Gesicherter Entwurf)",
+    "en": "Autosave paused – a draft is being protected (File → Kept draft)"
+  },
+  "Kein gesicherter Entwurf vorhanden.": {
+    "de": "Kein gesicherter Entwurf vorhanden.",
+    "en": "No kept draft available."
+  },
+  "Gesicherter Entwurf: „{p0}“": {
+    "de": "Gesicherter Entwurf: „{p0}“",
+    "en": "Kept draft: “{p0}”"
+  },
+  "Geschützter lokaler Entwurf: „{p0}“": {
+    "de": "Geschützter lokaler Entwurf: „{p0}“",
+    "en": "Protected local draft: “{p0}”"
+  },
+  "unbekannt": {
+    "de": "unbekannt",
+    "en": "unknown"
+  },
+  "Zuletzt gespeichert: {p0}": {
+    "de": "Zuletzt gespeichert: {p0}",
+    "en": "Last saved: {p0}"
+  },
+  "Funktionen: {p0}": {
+    "de": "Funktionen: {p0}",
+    "en": "Features: {p0}"
+  },
+  "Als Datei herunterladen": {
+    "de": "Als Datei herunterladen",
+    "en": "Download as file"
+  },
+  "Öffnen": {
+    "de": "Öffnen",
+    "en": "Open"
+  },
+  "Löschen …": {
+    "de": "Löschen …",
+    "en": "Delete …"
+  },
+  "„{p0}“ endgültig löschen? Das lässt sich nicht rückgängig machen.": {
+    "de": "„{p0}“ endgültig löschen? Das lässt sich nicht rückgängig machen.",
+    "en": "Delete “{p0}” permanently? This cannot be undone."
+  },
+  "Gesicherter Entwurf …": {
+    "de": "Gesicherter Entwurf …",
+    "en": "Kept draft …"
+  },
+  "Gesicherter Entwurf": {
+    "de": "Gesicherter Entwurf",
+    "en": "Kept draft"
+  },
+  "Diese lokalen Entwürfe kann diese Kartenwerkstatt nicht öffnen oder nicht sicher überschreiben. Sie bleiben unverändert, bis du sie bewusst löschst.": {
+    "de": "Diese lokalen Entwürfe kann diese Kartenwerkstatt nicht öffnen oder nicht sicher überschreiben. Sie bleiben unverändert, bis du sie bewusst löschst.",
+    "en": "This map workshop cannot open these local drafts or cannot safely overwrite them. They stay unchanged until you delete them on purpose."
+  },
+  "Dieser Eintrag kann hier nicht sicher gelöscht werden. Er bleibt unverändert erhalten.": {
+    "de": "Dieser Eintrag kann hier nicht sicher gelöscht werden. Er bleibt unverändert erhalten.",
+    "en": "This entry cannot be safely deleted here. It stays stored unchanged."
+  }
+}

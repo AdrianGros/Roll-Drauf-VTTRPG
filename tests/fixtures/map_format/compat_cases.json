@@ -1,0 +1,63 @@
+{
+  "about": "R0 shared gate cases for normalize_document (server) and validateDocument (client). Synthetic data only. Build: copy base; apply set/unset on top-level keys; poison adds an undecodable raster layer and an undecodable own-image entry (never images); label_extra/asset_extra add keys to the first label item / the poison asset. Messages are not compared across sides. Accepted rows normalize to version 1 without requires. The probe registry is an internal test argument only, never a production feature. Known non-parity (not a case): JSON 1.0 parses to JS 1 (accepted) and Python 1.0 (refused).",
+  "probe_registry": {"x-probe": [["label", "probe"], ["asset", "probe"]]},
+  "base": {
+    "format": "rd-mapmaker",
+    "version": 1,
+    "size": {"w": 256, "h": 256},
+    "meta": {"title": "Probe"},
+    "sea": {},
+    "layers": [
+      {"id": "t", "kind": "labels", "name": "Orte", "items": [
+        {"id": "l1", "x": 40, "y": 50, "text": "Hafen", "style": "town", "size": 30}
+      ]}
+    ]
+  },
+  "poison": {
+    "layer": {"id": "r", "kind": "raster", "name": "Land", "png": "data:image/png;base64,!!!!"},
+    "asset": {"id": "custom:0000000000000000000000000000000000000000000000000000000000000000", "label": "Gift", "png": "data:image/png;base64,!!!!", "width": 16, "height": 16}
+  },
+  "cases": [
+    {"id": "v1-ok", "registry": "production", "expect": {"ok": true}},
+    {"id": "v1-poison-is-decoded-control", "registry": "production", "poison": true, "expect": {"ok": false, "reason": "invalid"}},
+    {"id": "format-missing", "registry": "production", "unset": ["format"], "poison": true, "expect": {"ok": false, "reason": "format_invalid"}},
+    {"id": "format-wrong", "registry": "production", "set": {"format": "rd-other"}, "poison": true, "expect": {"ok": false, "reason": "format_invalid"}},
+    {"id": "version-missing", "registry": "production", "unset": ["version"], "poison": true, "expect": {"ok": false, "reason": "format_invalid"}},
+    {"id": "version-string", "registry": "production", "set": {"version": "2"}, "poison": true, "expect": {"ok": false, "reason": "format_invalid"}},
+    {"id": "version-fraction", "registry": "production", "set": {"version": 2.5}, "poison": true, "expect": {"ok": false, "reason": "format_invalid"}},
+    {"id": "version-bool", "registry": "production", "set": {"version": true}, "poison": true, "expect": {"ok": false, "reason": "format_invalid"}},
+    {"id": "version-null", "registry": "production", "set": {"version": null}, "poison": true, "expect": {"ok": false, "reason": "format_invalid"}},
+    {"id": "version-zero", "registry": "production", "set": {"version": 0}, "poison": true, "expect": {"ok": false, "reason": "format_invalid"}},
+    {"id": "version-negative", "registry": "production", "set": {"version": -1}, "poison": true, "expect": {"ok": false, "reason": "format_invalid"}},
+    {"id": "version-3", "registry": "production", "set": {"version": 3}, "poison": true, "expect": {"ok": false, "reason": "version_unsupported"}},
+    {"id": "version-99", "registry": "production", "set": {"version": 99, "requires": ["zz-future"]}, "poison": true, "expect": {"ok": false, "reason": "version_unsupported"}},
+    {"id": "v1-requires-empty", "registry": "production", "set": {"requires": []}, "poison": true, "expect": {"ok": false, "reason": "capability_inconsistent"}},
+    {"id": "v1-requires-token", "registry": "production", "set": {"requires": ["a"]}, "poison": true, "expect": {"ok": false, "reason": "capability_inconsistent"}},
+    {"id": "v1-requires-null", "registry": "production", "set": {"requires": null}, "poison": true, "expect": {"ok": false, "reason": "capability_inconsistent"}},
+    {"id": "v2-requires-missing", "registry": "production", "set": {"version": 2}, "poison": true, "expect": {"ok": false, "reason": "requires_invalid"}},
+    {"id": "v2-requires-null", "registry": "production", "set": {"version": 2, "requires": null}, "poison": true, "expect": {"ok": false, "reason": "requires_invalid"}},
+    {"id": "v2-requires-string", "registry": "production", "set": {"version": 2, "requires": "a"}, "poison": true, "expect": {"ok": false, "reason": "requires_invalid"}},
+    {"id": "v2-requires-object", "registry": "production", "set": {"version": 2, "requires": {}}, "poison": true, "expect": {"ok": false, "reason": "requires_invalid"}},
+    {"id": "v2-requires-empty", "registry": "production", "set": {"version": 2, "requires": []}, "poison": true, "expect": {"ok": false, "reason": "requires_invalid"}},
+    {"id": "v2-requires-17", "registry": "production", "set": {"version": 2, "requires": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q"]}, "poison": true, "expect": {"ok": false, "reason": "requires_invalid"}},
+    {"id": "v2-token-upper", "registry": "production", "set": {"version": 2, "requires": ["A"]}, "poison": true, "expect": {"ok": false, "reason": "requires_invalid"}},
+    {"id": "v2-token-digit-first", "registry": "production", "set": {"version": 2, "requires": ["1a"]}, "poison": true, "expect": {"ok": false, "reason": "requires_invalid"}},
+    {"id": "v2-token-underscore", "registry": "production", "set": {"version": 2, "requires": ["a_b"]}, "poison": true, "expect": {"ok": false, "reason": "requires_invalid"}},
+    {"id": "v2-token-33-chars", "registry": "production", "set": {"version": 2, "requires": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]}, "poison": true, "expect": {"ok": false, "reason": "requires_invalid"}},
+    {"id": "v2-token-number", "registry": "production", "set": {"version": 2, "requires": [1]}, "poison": true, "expect": {"ok": false, "reason": "requires_invalid"}},
+    {"id": "v2-token-unsorted", "registry": "production", "set": {"version": 2, "requires": ["b", "a"]}, "poison": true, "expect": {"ok": false, "reason": "requires_invalid"}},
+    {"id": "v2-token-duplicate", "registry": "production", "set": {"version": 2, "requires": ["a", "a"]}, "poison": true, "expect": {"ok": false, "reason": "requires_invalid"}},
+    {"id": "v2-token-32-chars-unknown", "registry": "production", "set": {"version": 2, "requires": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]}, "poison": true, "expect": {"ok": false, "reason": "capability_unsupported", "tokens": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]}},
+    {"id": "v2-future-token", "registry": "production", "set": {"version": 2, "requires": ["zz-future"]}, "poison": true, "expect": {"ok": false, "reason": "capability_unsupported", "tokens": ["zz-future"]}},
+    {"id": "v2-four-tokens", "registry": "production", "set": {"version": 2, "requires": ["a", "b", "c", "d"]}, "poison": true, "expect": {"ok": false, "reason": "capability_unsupported", "tokens": ["a", "b", "c", "d"]}},
+    {"id": "v2-sixteen-tokens", "registry": "production", "set": {"version": 2, "requires": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p"]}, "poison": true, "expect": {"ok": false, "reason": "capability_unsupported", "tokens": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p"]}},
+    {"id": "v2-probe-token-in-production", "registry": "production", "set": {"version": 2, "requires": ["x-probe"]}, "label_extra": {"probe": 1}, "poison": true, "expect": {"ok": false, "reason": "capability_unsupported", "tokens": ["x-probe"]}},
+    {"id": "probe-v1-without-key", "registry": "probe", "expect": {"ok": true}},
+    {"id": "probe-v1-label-key", "registry": "probe", "label_extra": {"probe": 1}, "poison": true, "expect": {"ok": false, "reason": "capability_inconsistent"}},
+    {"id": "probe-v1-label-key-default-value", "registry": "probe", "label_extra": {"probe": false}, "poison": true, "expect": {"ok": false, "reason": "capability_inconsistent"}},
+    {"id": "probe-v1-asset-key", "registry": "probe", "poison": true, "asset_extra": {"probe": "x"}, "expect": {"ok": false, "reason": "capability_inconsistent"}},
+    {"id": "probe-v2-declared-with-key", "registry": "probe", "set": {"version": 2, "requires": ["x-probe"]}, "label_extra": {"probe": 1}, "expect": {"ok": true}},
+    {"id": "probe-v2-declared-unused", "registry": "probe", "set": {"version": 2, "requires": ["x-probe"]}, "expect": {"ok": true}},
+    {"id": "probe-v2-extra-unknown-token", "registry": "probe", "set": {"version": 2, "requires": ["x-probe", "zz-future"]}, "label_extra": {"probe": 1}, "poison": true, "expect": {"ok": false, "reason": "capability_unsupported", "tokens": ["zz-future"]}}
+  ]
+}

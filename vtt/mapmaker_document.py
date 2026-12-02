@@ -18,6 +18,7 @@ import json
 import math
 from pathlib import Path
 import re
+from types import MappingProxyType
 
 from PIL import Image
 
@@ -41,8 +42,115 @@ LABEL_FAMILIES = ("cinzel", "badscript", "literata")
 MAX_CUSTOM_DATA_URL = len(PREFIX) + 4 * math.ceil(MAX_CUSTOM_ASSET_BYTES / 3)
 
 
+# R0 map-format capability gate (document.js CAPABILITIES). This reader supports
+# no feature token and writes only version 1. The production registry is empty
+# and immutable; it is never extended from a request, document or setting.
+CAPABILITIES = MappingProxyType({})
+GATE_MESSAGE = "Kein unterstütztes Roll-Drauf-Kartenprojekt (Version 1)."
+MAX_REQUIRES = 16
+TOKEN = re.compile(r"[a-z][a-z0-9-]{0,31}")
+# Internal probe rows may only name these containers (tests, never production).
+PROBE_SCOPES = ("label", "asset")
+MAX_SCAN_LAYERS = 32
+MAX_SCAN_ITEMS = 2000
+NEWER_REASONS = ("version_unsupported", "capability_unsupported")
+
+
 class InvalidDocument(ValueError):
-    pass
+    """Refused document. ``reason``/``tokens`` are internal; str(error) stays the public message."""
+
+    def __init__(self, message, reason="invalid", tokens=()):
+        super().__init__(message)
+        self.reason = reason
+        self.tokens = tuple(tokens)
+
+
+def _refuse_capability(reason, tokens=()):
+    message = GATE_MESSAGE
+    if reason == "requires_invalid":
+        message = "Die Funktionsliste („requires“) der Karte ist ungültig."
+    elif reason == "capability_inconsistent":
+        message = "Die Karte ist widersprüchlich: Angaben einer neueren Version fehlen oder passen nicht zur Versionsnummer."
+    elif reason == "capability_unsupported":
+        summary = ", ".join(tokens[:3]) + (f" +{len(tokens) - 3}" if len(tokens) > 3 else "")
+        message = (f"Diese Karte nutzt Funktionen einer neueren Kartenwerkstatt ({summary}). "
+                   "Sie wurde nicht geöffnet und bleibt unverändert gespeichert.")
+    raise InvalidDocument(message, reason, tokens)
+
+
+def _declared_capabilities(requires):
+    if type(requires) is not list or not 1 <= len(requires) <= MAX_REQUIRES:
+        _refuse_capability("requires_invalid")
+    for token in requires:
+        if type(token) is not str or len(token) > 32 or not TOKEN.fullmatch(token):
+            _refuse_capability("requires_invalid")
+    if any(a >= b for a, b in zip(requires, requires[1:], strict=False)):
+        _refuse_capability("requires_invalid")
+    return tuple(requires)
+
+
+def check_capabilities(raw, registry=CAPABILITIES):
+    """Read only the three header keys and at most16short tokens, before any decode."""
+    if not isinstance(raw, dict) or raw.get("format") != "rd-mapmaker":
+        _refuse_capability("format_invalid")
+    version = raw.get("version")
+    if type(version) is not int or version < 1:
+        _refuse_capability("format_invalid")
+    if version > 2:
+        _refuse_capability("version_unsupported")
+    if version == 1:
+        if "requires" in raw:
+            _refuse_capability("capability_inconsistent")
+        return 1, ()
+    requires = _declared_capabilities(raw.get("requires"))
+    unknown = tuple(token for token in requires if token not in registry)
+    if unknown:
+        _refuse_capability("capability_unsupported", unknown)
+    return 2, requires
+
+
+def _undeclared_probe_rows(registry, declared):
+    rows = []
+    for token, entries in registry.items():
+        for scope, key in entries:
+            if scope not in PROBE_SCOPES:
+                raise ValueError("unsupported probe scope")
+            if token not in declared:
+                rows.append((scope, key))
+    return rows
+
+
+def _label_probe_items(layers):
+    if type(layers) is not list:
+        return
+    budget = MAX_SCAN_ITEMS
+    for layer in layers[:MAX_SCAN_LAYERS]:
+        if type(layer) is not dict or layer.get("kind") != "labels" or type(layer.get("items")) is not list:
+            continue
+        for item in layer["items"][:budget]:
+            if type(item) is dict:
+                yield item
+        budget -= min(budget, len(layer["items"]))
+
+
+def _asset_probe_entries(raw):
+    assets = raw.get("assets")
+    if type(assets) is list:
+        for entry in assets[:MAX_CUSTOM_ASSETS]:
+            if type(entry) is dict:
+                yield entry
+
+
+def _scan_gated_keys(raw, declared, registry):
+    """Bounded internal label/asset probe only; production's empty registry never scans."""
+    rows = _undeclared_probe_rows(registry, declared)
+    if not rows:
+        return
+    containers = (("label", _label_probe_items(raw.get("layers"))), ("asset", _asset_probe_entries(raw)))
+    for scope, entries in containers:
+        for container in entries:
+            if any(row_scope == scope and key in container for row_scope, key in rows):
+                _refuse_capability("capability_inconsistent")
 
 
 def require(condition, message):
@@ -144,10 +252,11 @@ def custom_assets(entries):
     return result, dims
 
 
-def normalize_document(raw):
-    require(isinstance(raw, dict) and raw.get("format") == "rd-mapmaker"
-            and type(raw.get("version")) is int and raw["version"] == 1,
-            "Kein unterstütztes Roll-Drauf-Kartenprojekt (Version 1).")
+def normalize_document(raw, *, registry=CAPABILITIES):
+    # ``registry`` is an internal test seam only; endpoints never pass it.
+    _, declared = check_capabilities(raw, registry)
+    if registry:
+        _scan_gated_keys(raw, declared, registry)
     size = raw.get("size")
     require(isinstance(size, dict), "Kartengröße fehlt.")
     w, h = (integer(size.get(side), 256, 4096) for side in ("w", "h"))

@@ -139,6 +139,7 @@ const STATUS_TEXT = {
     saved: globalThis.VTTUi("Lokal gespeichert"),
     failed: globalThis.VTTUi("Autosave fehlgeschlagen – bitte als Datei speichern"),
     unavailable: globalThis.VTTUi("Autosave nicht verfügbar – bitte als Datei speichern"),
+    protected: globalThis.VTTUi("Autosave pausiert – ein Entwurf wird geschützt (Datei → Gesicherter Entwurf)"),
 };
 
 export class UI {
@@ -246,6 +247,12 @@ export class UI {
         $("openBtn").addEventListener("click", () => $("fileInput").click());
         $("saveBtn").addEventListener("click", () => ed.saveFile());
         $("exportBtn").addEventListener("click", () => this.openExport());
+        $("heldDraftBtn").addEventListener("click", () => ed.openRecovery());
+        $("heldDraftClose").addEventListener("click", () => this.closeRecovery());
+        $("heldDraftConfirmNo").addEventListener("click", () => {
+            $("heldDraftConfirm").hidden = true;
+            $("heldDraftList").querySelector("button:not([disabled])")?.focus();
+        });
         $("fileInput").addEventListener("change", async (event) => {
             const file = event.target.files && event.target.files[0];
             event.target.value = "";
@@ -2094,6 +2101,89 @@ export class UI {
             dialog.showModal();
             $("restoreYes").focus();
         });
+    }
+
+    // ---- R0 recovery dialog (Datei → Gesicherter Entwurf) -------------------
+
+    recoveryOpen() {
+        return $("heldDraftDialog").open;
+    }
+
+    closeRecovery() {
+        $("heldDraftConfirm").hidden = true;
+        if ($("heldDraftDialog").open) $("heldDraftDialog").close();
+    }
+
+    showRecovery(entries) {
+        $("heldDraftStatus").textContent = "";
+        this.renderRecovery(entries);
+        const dialog = $("heldDraftDialog");
+        if (!dialog.open) dialog.showModal();
+        ($("heldDraftList").querySelector("button:not([disabled])") || $("heldDraftClose")).focus();
+    }
+
+    /** Entries come from stored data: every value is set through textContent only. */
+    renderRecovery(entries) {
+        const ed = this.ed;
+        const list = $("heldDraftList");
+        $("heldDraftConfirm").hidden = true;
+        list.replaceChildren();
+        const status = (message) => { if (message) $("heldDraftStatus").textContent = message; };
+        if (!entries.length) {
+            const empty = document.createElement("p");
+            empty.className = "mm-hint";
+            empty.textContent = globalThis.VTTUi("Kein gesicherter Entwurf vorhanden.");
+            list.append(empty);
+            return;
+        }
+        for (const entry of entries) {
+            const section = document.createElement("section");
+            section.dataset.slot = entry.slot;
+            const heading = document.createElement("h3");
+            heading.className = "mm-h3";
+            heading.textContent = entry.slot === "held"
+                ? globalThis.VTTUi("Gesicherter Entwurf: „{p0}“", { p0: entry.title })
+                : globalThis.VTTUi("Geschützter lokaler Entwurf: „{p0}“", { p0: entry.title });
+            const info = document.createElement("p");
+            info.className = "mm-hint";
+            const when = entry.savedAt === null ? globalThis.VTTUi("unbekannt")
+                : new Date(entry.savedAt).toLocaleString("de-DE", { dateStyle: "medium", timeStyle: "short" });
+            info.textContent = [globalThis.VTTUi("Zuletzt gespeichert: {p0}", { p0: when }), entry.status,
+                entry.tokens ? globalThis.VTTUi("Funktionen: {p0}", { p0: entry.tokens }) : ""].filter(Boolean).join(" · ");
+            const actions = document.createElement("div");
+            actions.className = "mm-dialog-actions";
+            const button = (label, className, onClick) => {
+                const element = document.createElement("button");
+                element.type = "button";
+                element.className = className;
+                element.textContent = label;
+                element.addEventListener("click", onClick);
+                actions.append(element);
+                return element;
+            };
+            button(globalThis.VTTUi("Als Datei herunterladen"), "mm-btn", () => status(ed.downloadRecovery(entry)));
+            if (entry.slot === "held") {
+                const open = button(globalThis.VTTUi("Öffnen"), "mm-btn mm-btn-primary", async () => {
+                    open.disabled = true;
+                    try { status(await ed.openHeld(entry)); } finally { open.disabled = !entry.canOpen; }
+                });
+                open.disabled = !entry.canOpen;
+            }
+            button(globalThis.VTTUi("Löschen …"), "mm-btn mm-btn-danger", () => {
+                $("heldDraftConfirmText").textContent = globalThis.VTTUi("„{p0}“ endgültig löschen? Das lässt sich nicht rückgängig machen.", { p0: entry.title });
+                $("heldDraftConfirmYes").onclick = async () => {
+                    $("heldDraftConfirmYes").disabled = true;
+                    try { status(await ed.discardRecovery(entry)); } finally {
+                        $("heldDraftConfirmYes").disabled = false;
+                        $("heldDraftConfirm").hidden = true;
+                    }
+                };
+                $("heldDraftConfirm").hidden = false;
+                $("heldDraftConfirmNo").focus();
+            });
+            section.append(heading, info, actions);
+            list.append(section);
+        }
     }
 
     confirmReplace() {

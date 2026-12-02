@@ -1,0 +1,1792 @@
+{
+  "status": "pre-R0 C1 capture, no application factory/DB/browser",
+  "base": "fdf1d37ea",
+  "source_hashes": {
+    "vtt/mapmaker_document.py": "e44c84618513fee88ad90326d227a43993e067b6eb21eec19915c57d13c6d37e",
+    "tests/test_review_maps_server.py": "7302235f7ca3da61b43d509d8fa68e8705109e550c8427c363bb53930544733b",
+    "tests/test_mapmaker_library.py": "84454d3868854a4b7b9e7260060072dff4c1ee201d4e11041c83925948b62f6f",
+    "vtt/static/mapmaker/js/document.js": "eda7e8a7b278394a75632bed385708b1f91461fe2da6459108778d4aac1406d5",
+    "vtt/static/mapmaker/js/storage.js": "182ec84e3ed54edcc3f678cab5faeb6b71e16d4d63d51fa7c78111688ab57793",
+    "vtt/static/mapmaker/js/app.js": "84fae86ff7e739490aa7d7a4041ceef624a6c5b31531156c43c4f2a7a4aa4aa4",
+    "vtt/static/mapmaker/js/ui.js": "0ac161f859c5b479e866080aafb0ddcca9051deed2184db1674fda3595900baf",
+    "vtt/static/mapmaker/js/library.js": "15f15d23e2eb1330b953ccc4a03cd6103e7a92e7e944cd36bff07d44b7ce24a0",
+    "vtt/static/mapmaker/index.html": "eb49d40ca9ecbb966921b3c8c501f1c289ae8c76ccfd50f6d2d7f565c4ef6122"
+  },
+  "cases": [
+    {
+      "id": "legacy-minimal",
+      "input": {
+        "format": "rd-mapmaker",
+        "version": 1,
+        "size": {
+          "w": 256,
+          "h": 256
+        },
+        "meta": {
+          "title": "Eigene Bilder"
+        },
+        "sea": {},
+        "layers": [
+          {
+            "id": "s",
+            "kind": "stamps",
+            "name": "Symbole",
+            "items": []
+          },
+          {
+            "id": "w",
+            "kind": "paths",
+            "name": "Wege",
+            "items": [
+              {
+                "id": "p1",
+                "x": 10,
+                "y": 10,
+                "material": "road",
+                "width": 6,
+                "points": [
+                  {
+                    "x": 0,
+                    "y": 0
+                  },
+                  {
+                    "x": 30,
+                    "y": 5
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "t",
+            "kind": "labels",
+            "name": "Orte",
+            "items": [
+              {
+                "id": "l1",
+                "x": 40,
+                "y": 50,
+                "text": "Hafen",
+                "style": "town",
+                "size": 30
+              }
+            ]
+          }
+        ]
+      },
+      "normalized": {
+        "format": "rd-mapmaker",
+        "version": 1,
+        "size": {
+          "w": 256,
+          "h": 256
+        },
+        "meta": {
+          "title": "Eigene Bilder",
+          "seed": 0,
+          "created": "",
+          "modified": "",
+          "showTitle": false
+        },
+        "sea": {
+          "top": "#2f5d6e",
+          "bottom": "#7fa9a8"
+        },
+        "layers": [
+          {
+            "id": "s",
+            "kind": "stamps",
+            "name": "Symbole",
+            "visible": true,
+            "opacity": 1,
+            "items": []
+          },
+          {
+            "id": "w",
+            "kind": "paths",
+            "name": "Wege",
+            "visible": true,
+            "opacity": 1,
+            "items": [
+              {
+                "id": "p1",
+                "x": 10,
+                "y": 10,
+                "material": "road",
+                "width": 6,
+                "points": [
+                  {
+                    "x": 0,
+                    "y": 0
+                  },
+                  {
+                    "x": 30,
+                    "y": 5
+                  }
+                ],
+                "curve": false
+              }
+            ]
+          },
+          {
+            "id": "t",
+            "kind": "labels",
+            "name": "Orte",
+            "visible": true,
+            "opacity": 1,
+            "items": [
+              {
+                "id": "l1",
+                "x": 40,
+                "y": 50,
+                "text": "Hafen",
+                "style": "town",
+                "size": 30,
+                "rot": 0,
+                "color": "#3b2a1a",
+                "pin": false,
+                "place": null,
+                "symbol": null
+              }
+            ]
+          }
+        ]
+      },
+      "encoded_utf8": "{\"format\":\"rd-mapmaker\",\"version\":1,\"size\":{\"w\":256,\"h\":256},\"meta\":{\"title\":\"Eigene Bilder\",\"seed\":0,\"created\":\"\",\"modified\":\"\",\"showTitle\":false},\"sea\":{\"top\":\"#2f5d6e\",\"bottom\":\"#7fa9a8\"},\"layers\":[{\"id\":\"s\",\"kind\":\"stamps\",\"name\":\"Symbole\",\"visible\":true,\"opacity\":1,\"items\":[]},{\"id\":\"w\",\"kind\":\"paths\",\"name\":\"Wege\",\"visible\":true,\"opacity\":1,\"items\":[{\"id\":\"p1\",\"x\":10,\"y\":10,\"material\":\"road\",\"width\":6,\"points\":[{\"x\":0,\"y\":0},{\"x\":30,\"y\":5}],\"curve\":false}]},{\"id\":\"t\",\"kind\":\"labels\",\"name\":\"Orte\",\"visible\":true,\"opacity\":1,\"items\":[{\"id\":\"l1\",\"x\":40,\"y\":50,\"text\":\"Hafen\",\"style\":\"town\",\"size\":30,\"rot\":0,\"color\":\"#3b2a1a\",\"pin\":false,\"place\":null,\"symbol\":null}]}]}",
+      "encoded_sha256": "83240a3d849bb1ed577a452615ced9b66a8d32e81a159d91eb84131a8d2026ae"
+    },
+    {
+      "id": "legacy-empty-assets",
+      "input": {
+        "format": "rd-mapmaker",
+        "version": 1,
+        "size": {
+          "w": 256,
+          "h": 256
+        },
+        "meta": {
+          "title": "Eigene Bilder"
+        },
+        "sea": {},
+        "layers": [
+          {
+            "id": "s",
+            "kind": "stamps",
+            "name": "Symbole",
+            "items": []
+          },
+          {
+            "id": "w",
+            "kind": "paths",
+            "name": "Wege",
+            "items": [
+              {
+                "id": "p1",
+                "x": 10,
+                "y": 10,
+                "material": "road",
+                "width": 6,
+                "points": [
+                  {
+                    "x": 0,
+                    "y": 0
+                  },
+                  {
+                    "x": 30,
+                    "y": 5
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "t",
+            "kind": "labels",
+            "name": "Orte",
+            "items": [
+              {
+                "id": "l1",
+                "x": 40,
+                "y": 50,
+                "text": "Hafen",
+                "style": "town",
+                "size": 30
+              }
+            ]
+          }
+        ],
+        "assets": []
+      },
+      "normalized": {
+        "format": "rd-mapmaker",
+        "version": 1,
+        "size": {
+          "w": 256,
+          "h": 256
+        },
+        "meta": {
+          "title": "Eigene Bilder",
+          "seed": 0,
+          "created": "",
+          "modified": "",
+          "showTitle": false
+        },
+        "sea": {
+          "top": "#2f5d6e",
+          "bottom": "#7fa9a8"
+        },
+        "layers": [
+          {
+            "id": "s",
+            "kind": "stamps",
+            "name": "Symbole",
+            "visible": true,
+            "opacity": 1,
+            "items": []
+          },
+          {
+            "id": "w",
+            "kind": "paths",
+            "name": "Wege",
+            "visible": true,
+            "opacity": 1,
+            "items": [
+              {
+                "id": "p1",
+                "x": 10,
+                "y": 10,
+                "material": "road",
+                "width": 6,
+                "points": [
+                  {
+                    "x": 0,
+                    "y": 0
+                  },
+                  {
+                    "x": 30,
+                    "y": 5
+                  }
+                ],
+                "curve": false
+              }
+            ]
+          },
+          {
+            "id": "t",
+            "kind": "labels",
+            "name": "Orte",
+            "visible": true,
+            "opacity": 1,
+            "items": [
+              {
+                "id": "l1",
+                "x": 40,
+                "y": 50,
+                "text": "Hafen",
+                "style": "town",
+                "size": 30,
+                "rot": 0,
+                "color": "#3b2a1a",
+                "pin": false,
+                "place": null,
+                "symbol": null
+              }
+            ]
+          }
+        ]
+      },
+      "encoded_utf8": "{\"format\":\"rd-mapmaker\",\"version\":1,\"size\":{\"w\":256,\"h\":256},\"meta\":{\"title\":\"Eigene Bilder\",\"seed\":0,\"created\":\"\",\"modified\":\"\",\"showTitle\":false},\"sea\":{\"top\":\"#2f5d6e\",\"bottom\":\"#7fa9a8\"},\"layers\":[{\"id\":\"s\",\"kind\":\"stamps\",\"name\":\"Symbole\",\"visible\":true,\"opacity\":1,\"items\":[]},{\"id\":\"w\",\"kind\":\"paths\",\"name\":\"Wege\",\"visible\":true,\"opacity\":1,\"items\":[{\"id\":\"p1\",\"x\":10,\"y\":10,\"material\":\"road\",\"width\":6,\"points\":[{\"x\":0,\"y\":0},{\"x\":30,\"y\":5}],\"curve\":false}]},{\"id\":\"t\",\"kind\":\"labels\",\"name\":\"Orte\",\"visible\":true,\"opacity\":1,\"items\":[{\"id\":\"l1\",\"x\":40,\"y\":50,\"text\":\"Hafen\",\"style\":\"town\",\"size\":30,\"rot\":0,\"color\":\"#3b2a1a\",\"pin\":false,\"place\":null,\"symbol\":null}]}]}",
+      "encoded_sha256": "83240a3d849bb1ed577a452615ced9b66a8d32e81a159d91eb84131a8d2026ae"
+    },
+    {
+      "id": "legacy-library-mixed",
+      "input": {
+        "format": "rd-mapmaker",
+        "version": 1,
+        "meta": {
+          "title": "Testkarte",
+          "seed": 1,
+          "showTitle": true
+        },
+        "size": {
+          "w": 256,
+          "h": 256
+        },
+        "sea": {
+          "top": "#123456",
+          "bottom": "#abcdef"
+        },
+        "layers": [
+          {
+            "id": "r",
+            "name": "Land",
+            "kind": "raster",
+            "effects": {
+              "coast": true
+            },
+            "png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhmAAADIklEQVR4nO3UMQHAIADAsLEbK1jBvxuQwdFEQa+Oufb5gKT/dQDwjgFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFA2AUZhQOGerw3CQAAAABJRU5ErkJggg=="
+          },
+          {
+            "id": "s",
+            "name": "Symbole",
+            "kind": "stamps",
+            "items": [
+              {
+                "id": "stamp1",
+                "asset": "kenney:castle",
+                "x": 50,
+                "y": 60,
+                "size": 40,
+                "crop": {
+                  "x": 0,
+                  "y": 0,
+                  "w": 10,
+                  "h": 10
+                }
+              }
+            ]
+          },
+          {
+            "id": "p",
+            "name": "Wege",
+            "kind": "paths",
+            "items": [
+              {
+                "id": "path1",
+                "x": 50,
+                "y": 60,
+                "material": "river",
+                "width": 5,
+                "points": [
+                  {
+                    "x": 0,
+                    "y": 0
+                  },
+                  {
+                    "x": 20,
+                    "y": 10
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "t",
+            "name": "Orte",
+            "kind": "labels",
+            "items": [
+              {
+                "id": "town1",
+                "x": 50,
+                "y": 60,
+                "text": "Küstenburg",
+                "style": "town",
+                "size": 30,
+                "place": {
+                  "kind": "castle",
+                  "lore": "Geheime Burg"
+                },
+                "symbol": {
+                  "asset": "builtin:castle",
+                  "size": 40
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "normalized": {
+        "format": "rd-mapmaker",
+        "version": 1,
+        "size": {
+          "w": 256,
+          "h": 256
+        },
+        "meta": {
+          "title": "Testkarte",
+          "seed": 1,
+          "created": "",
+          "modified": "",
+          "showTitle": true
+        },
+        "sea": {
+          "top": "#123456",
+          "bottom": "#abcdef"
+        },
+        "layers": [
+          {
+            "id": "r",
+            "kind": "raster",
+            "name": "Land",
+            "visible": true,
+            "opacity": 1,
+            "effects": {
+              "coast": true
+            },
+            "png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhmAAADIklEQVR4nO3UMQHAIADAsLEbK1jBvxuQwdFEQa+Oufb5gKT/dQDwjgFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFA2AUZhQOGerw3CQAAAABJRU5ErkJggg=="
+          },
+          {
+            "id": "s",
+            "kind": "stamps",
+            "name": "Symbole",
+            "visible": true,
+            "opacity": 1,
+            "items": [
+              {
+                "id": "stamp1",
+                "x": 50,
+                "y": 60,
+                "asset": "kenney:castle",
+                "size": 40,
+                "rot": 0,
+                "flip": false,
+                "crop": {
+                  "x": 0,
+                  "y": 0,
+                  "w": 10,
+                  "h": 10
+                }
+              }
+            ]
+          },
+          {
+            "id": "p",
+            "kind": "paths",
+            "name": "Wege",
+            "visible": true,
+            "opacity": 1,
+            "items": [
+              {
+                "id": "path1",
+                "x": 50,
+                "y": 60,
+                "material": "river",
+                "width": 5,
+                "points": [
+                  {
+                    "x": 0,
+                    "y": 0
+                  },
+                  {
+                    "x": 20,
+                    "y": 10
+                  }
+                ],
+                "curve": false
+              }
+            ]
+          },
+          {
+            "id": "t",
+            "kind": "labels",
+            "name": "Orte",
+            "visible": true,
+            "opacity": 1,
+            "items": [
+              {
+                "id": "town1",
+                "x": 50,
+                "y": 60,
+                "text": "Küstenburg",
+                "style": "town",
+                "size": 30,
+                "rot": 0,
+                "color": "#3b2a1a",
+                "pin": false,
+                "place": {
+                  "kind": "castle",
+                  "lore": "Geheime Burg"
+                },
+                "symbol": {
+                  "asset": "builtin:castle",
+                  "size": 40
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "encoded_utf8": "{\"format\":\"rd-mapmaker\",\"version\":1,\"size\":{\"w\":256,\"h\":256},\"meta\":{\"title\":\"Testkarte\",\"seed\":1,\"created\":\"\",\"modified\":\"\",\"showTitle\":true},\"sea\":{\"top\":\"#123456\",\"bottom\":\"#abcdef\"},\"layers\":[{\"id\":\"r\",\"kind\":\"raster\",\"name\":\"Land\",\"visible\":true,\"opacity\":1,\"effects\":{\"coast\":true},\"png\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhmAAADIklEQVR4nO3UMQHAIADAsLEbK1jBvxuQwdFEQa+Oufb5gKT/dQDwjgFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFAmAFA2AUZhQOGerw3CQAAAABJRU5ErkJggg==\"},{\"id\":\"s\",\"kind\":\"stamps\",\"name\":\"Symbole\",\"visible\":true,\"opacity\":1,\"items\":[{\"id\":\"stamp1\",\"x\":50,\"y\":60,\"asset\":\"kenney:castle\",\"size\":40,\"rot\":0,\"flip\":false,\"crop\":{\"x\":0,\"y\":0,\"w\":10,\"h\":10}}]},{\"id\":\"p\",\"kind\":\"paths\",\"name\":\"Wege\",\"visible\":true,\"opacity\":1,\"items\":[{\"id\":\"path1\",\"x\":50,\"y\":60,\"material\":\"river\",\"width\":5,\"points\":[{\"x\":0,\"y\":0},{\"x\":20,\"y\":10}],\"curve\":false}]},{\"id\":\"t\",\"kind\":\"labels\",\"name\":\"Orte\",\"visible\":true,\"opacity\":1,\"items\":[{\"id\":\"town1\",\"x\":50,\"y\":60,\"text\":\"Küstenburg\",\"style\":\"town\",\"size\":30,\"rot\":0,\"color\":\"#3b2a1a\",\"pin\":false,\"place\":{\"kind\":\"castle\",\"lore\":\"Geheime Burg\"},\"symbol\":{\"asset\":\"builtin:castle\",\"size\":40}}]}]}",
+      "encoded_sha256": "56468f52d14d95cd03dab673f6509176caa0eb00f8a6be666231032865629a00"
+    },
+    {
+      "id": "legacy-own-image-all-uses",
+      "input": {
+        "format": "rd-mapmaker",
+        "version": 1,
+        "size": {
+          "w": 256,
+          "h": 256
+        },
+        "meta": {
+          "title": "Eigene Bilder"
+        },
+        "sea": {},
+        "layers": [
+          {
+            "id": "s",
+            "kind": "stamps",
+            "name": "Symbole",
+            "items": [
+              {
+                "id": "s1",
+                "asset": "custom:facaaf5572dab2d42aa95a95793de2ce2dc5389c72b03a39c30f9f4c81903278",
+                "x": 20,
+                "y": 30,
+                "size": 40,
+                "rot": 90,
+                "flip": true,
+                "crop": {
+                  "x": 2,
+                  "y": 2,
+                  "w": 14,
+                  "h": 14
+                }
+              }
+            ]
+          },
+          {
+            "id": "w",
+            "kind": "paths",
+            "name": "Wege",
+            "items": [
+              {
+                "id": "p1",
+                "x": 10,
+                "y": 10,
+                "material": "road",
+                "width": 6,
+                "points": [
+                  {
+                    "x": 0,
+                    "y": 0
+                  },
+                  {
+                    "x": 30,
+                    "y": 5
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "t",
+            "kind": "labels",
+            "name": "Orte",
+            "items": [
+              {
+                "id": "l1",
+                "x": 40,
+                "y": 50,
+                "text": "Hafen",
+                "style": "town",
+                "size": 30,
+                "place": {
+                  "kind": "harbor",
+                  "lore": ""
+                },
+                "symbol": {
+                  "asset": "custom:facaaf5572dab2d42aa95a95793de2ce2dc5389c72b03a39c30f9f4c81903278",
+                  "size": 40
+                }
+              }
+            ]
+          },
+          {
+            "id": "k",
+            "kind": "tiles",
+            "name": "Kacheln",
+            "grid": {
+              "size": 32
+            },
+            "palette": [
+              "custom:facaaf5572dab2d42aa95a95793de2ce2dc5389c72b03a39c30f9f4c81903278"
+            ],
+            "cells": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "assets": [
+          {
+            "id": "custom:facaaf5572dab2d42aa95a95793de2ce2dc5389c72b03a39c30f9f4c81903278",
+            "label": "Wachturm",
+            "png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAHUlEQVR4nGM8Iafxn4ECwESJ5lEDRg0YNWAwGQAAlOACLZrtGhYAAAAASUVORK5CYII=",
+            "width": 16,
+            "height": 16,
+            "style": "pixel",
+            "perspective": "side",
+            "source": "Eigene Zeichnung",
+            "license": "CC0 1.0"
+          }
+        ]
+      },
+      "normalized": {
+        "format": "rd-mapmaker",
+        "version": 1,
+        "size": {
+          "w": 256,
+          "h": 256
+        },
+        "meta": {
+          "title": "Eigene Bilder",
+          "seed": 0,
+          "created": "",
+          "modified": "",
+          "showTitle": false
+        },
+        "sea": {
+          "top": "#2f5d6e",
+          "bottom": "#7fa9a8"
+        },
+        "layers": [
+          {
+            "id": "s",
+            "kind": "stamps",
+            "name": "Symbole",
+            "visible": true,
+            "opacity": 1,
+            "items": [
+              {
+                "id": "s1",
+                "x": 20,
+                "y": 30,
+                "asset": "custom:facaaf5572dab2d42aa95a95793de2ce2dc5389c72b03a39c30f9f4c81903278",
+                "size": 40,
+                "rot": 90,
+                "flip": true,
+                "crop": {
+                  "x": 2,
+                  "y": 2,
+                  "w": 14,
+                  "h": 14
+                }
+              }
+            ]
+          },
+          {
+            "id": "w",
+            "kind": "paths",
+            "name": "Wege",
+            "visible": true,
+            "opacity": 1,
+            "items": [
+              {
+                "id": "p1",
+                "x": 10,
+                "y": 10,
+                "material": "road",
+                "width": 6,
+                "points": [
+                  {
+                    "x": 0,
+                    "y": 0
+                  },
+                  {
+                    "x": 30,
+                    "y": 5
+                  }
+                ],
+                "curve": false
+              }
+            ]
+          },
+          {
+            "id": "t",
+            "kind": "labels",
+            "name": "Orte",
+            "visible": true,
+            "opacity": 1,
+            "items": [
+              {
+                "id": "l1",
+                "x": 40,
+                "y": 50,
+                "text": "Hafen",
+                "style": "town",
+                "size": 30,
+                "rot": 0,
+                "color": "#3b2a1a",
+                "pin": false,
+                "place": {
+                  "kind": "harbor",
+                  "lore": ""
+                },
+                "symbol": {
+                  "asset": "custom:facaaf5572dab2d42aa95a95793de2ce2dc5389c72b03a39c30f9f4c81903278",
+                  "size": 40
+                }
+              }
+            ]
+          },
+          {
+            "id": "k",
+            "kind": "tiles",
+            "name": "Kacheln",
+            "visible": true,
+            "opacity": 1,
+            "grid": {
+              "size": 32
+            },
+            "palette": [
+              "custom:facaaf5572dab2d42aa95a95793de2ce2dc5389c72b03a39c30f9f4c81903278"
+            ],
+            "cells": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "assets": [
+          {
+            "id": "custom:facaaf5572dab2d42aa95a95793de2ce2dc5389c72b03a39c30f9f4c81903278",
+            "label": "Wachturm",
+            "png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAHUlEQVR4nGM8Iafxn4ECwESJ5lEDRg0YNWAwGQAAlOACLZrtGhYAAAAASUVORK5CYII=",
+            "width": 16,
+            "height": 16,
+            "style": "pixel",
+            "perspective": "side",
+            "source": "Eigene Zeichnung",
+            "license": "CC0 1.0"
+          }
+        ]
+      },
+      "encoded_utf8": "{\"format\":\"rd-mapmaker\",\"version\":1,\"size\":{\"w\":256,\"h\":256},\"meta\":{\"title\":\"Eigene Bilder\",\"seed\":0,\"created\":\"\",\"modified\":\"\",\"showTitle\":false},\"sea\":{\"top\":\"#2f5d6e\",\"bottom\":\"#7fa9a8\"},\"layers\":[{\"id\":\"s\",\"kind\":\"stamps\",\"name\":\"Symbole\",\"visible\":true,\"opacity\":1,\"items\":[{\"id\":\"s1\",\"x\":20,\"y\":30,\"asset\":\"custom:facaaf5572dab2d42aa95a95793de2ce2dc5389c72b03a39c30f9f4c81903278\",\"size\":40,\"rot\":90,\"flip\":true,\"crop\":{\"x\":2,\"y\":2,\"w\":14,\"h\":14}}]},{\"id\":\"w\",\"kind\":\"paths\",\"name\":\"Wege\",\"visible\":true,\"opacity\":1,\"items\":[{\"id\":\"p1\",\"x\":10,\"y\":10,\"material\":\"road\",\"width\":6,\"points\":[{\"x\":0,\"y\":0},{\"x\":30,\"y\":5}],\"curve\":false}]},{\"id\":\"t\",\"kind\":\"labels\",\"name\":\"Orte\",\"visible\":true,\"opacity\":1,\"items\":[{\"id\":\"l1\",\"x\":40,\"y\":50,\"text\":\"Hafen\",\"style\":\"town\",\"size\":30,\"rot\":0,\"color\":\"#3b2a1a\",\"pin\":false,\"place\":{\"kind\":\"harbor\",\"lore\":\"\"},\"symbol\":{\"asset\":\"custom:facaaf5572dab2d42aa95a95793de2ce2dc5389c72b03a39c30f9f4c81903278\",\"size\":40}}]},{\"id\":\"k\",\"kind\":\"tiles\",\"name\":\"Kacheln\",\"visible\":true,\"opacity\":1,\"grid\":{\"size\":32},\"palette\":[\"custom:facaaf5572dab2d42aa95a95793de2ce2dc5389c72b03a39c30f9f4c81903278\"],\"cells\":[0,0,0]}],\"assets\":[{\"id\":\"custom:facaaf5572dab2d42aa95a95793de2ce2dc5389c72b03a39c30f9f4c81903278\",\"label\":\"Wachturm\",\"png\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAHUlEQVR4nGM8Iafxn4ECwESJ5lEDRg0YNWAwGQAAlOACLZrtGhYAAAAASUVORK5CYII=\",\"width\":16,\"height\":16,\"style\":\"pixel\",\"perspective\":\"side\",\"source\":\"Eigene Zeichnung\",\"license\":\"CC0 1.0\"}]}",
+      "encoded_sha256": "4a7ad23275f80f6fcfc3f64ea48003dd69bc1df647453770e1f32b3b65b04a65"
+    },
+    {
+      "id": "legacy-named-path-font-false",
+      "input": {
+        "format": "rd-mapmaker",
+        "version": 1,
+        "size": {
+          "w": 256,
+          "h": 256
+        },
+        "meta": {
+          "title": "Eigene Bilder"
+        },
+        "sea": {},
+        "layers": [
+          {
+            "id": "s",
+            "kind": "stamps",
+            "name": "Symbole",
+            "items": []
+          },
+          {
+            "id": "w",
+            "kind": "paths",
+            "name": "Wege",
+            "items": [
+              {
+                "id": "p1",
+                "x": 10,
+                "y": 10,
+                "material": "road",
+                "width": 6,
+                "points": [
+                  {
+                    "x": 0,
+                    "y": 0
+                  },
+                  {
+                    "x": 50,
+                    "y": 70
+                  },
+                  {
+                    "x": 120,
+                    "y": 0
+                  }
+                ],
+                "name": "Datei · wörtlich",
+                "curve": false
+              }
+            ]
+          },
+          {
+            "id": "t",
+            "kind": "labels",
+            "name": "Orte",
+            "items": [
+              {
+                "id": "l1",
+                "x": 40,
+                "y": 50,
+                "text": "Äußere Küste",
+                "style": "town",
+                "size": 30,
+                "font": "literata",
+                "rot": 45
+              }
+            ]
+          }
+        ]
+      },
+      "normalized": {
+        "format": "rd-mapmaker",
+        "version": 1,
+        "size": {
+          "w": 256,
+          "h": 256
+        },
+        "meta": {
+          "title": "Eigene Bilder",
+          "seed": 0,
+          "created": "",
+          "modified": "",
+          "showTitle": false
+        },
+        "sea": {
+          "top": "#2f5d6e",
+          "bottom": "#7fa9a8"
+        },
+        "layers": [
+          {
+            "id": "s",
+            "kind": "stamps",
+            "name": "Symbole",
+            "visible": true,
+            "opacity": 1,
+            "items": []
+          },
+          {
+            "id": "w",
+            "kind": "paths",
+            "name": "Wege",
+            "visible": true,
+            "opacity": 1,
+            "items": [
+              {
+                "id": "p1",
+                "x": 10,
+                "y": 10,
+                "material": "road",
+                "width": 6,
+                "points": [
+                  {
+                    "x": 0,
+                    "y": 0
+                  },
+                  {
+                    "x": 50,
+                    "y": 70
+                  },
+                  {
+                    "x": 120,
+                    "y": 0
+                  }
+                ],
+                "curve": false,
+                "name": "Datei · wörtlich"
+              }
+            ]
+          },
+          {
+            "id": "t",
+            "kind": "labels",
+            "name": "Orte",
+            "visible": true,
+            "opacity": 1,
+            "items": [
+              {
+                "id": "l1",
+                "x": 40,
+                "y": 50,
+                "text": "Äußere Küste",
+                "style": "town",
+                "size": 30,
+                "rot": 45,
+                "color": "#3b2a1a",
+                "pin": false,
+                "place": null,
+                "symbol": null,
+                "font": "literata"
+              }
+            ]
+          }
+        ]
+      },
+      "encoded_utf8": "{\"format\":\"rd-mapmaker\",\"version\":1,\"size\":{\"w\":256,\"h\":256},\"meta\":{\"title\":\"Eigene Bilder\",\"seed\":0,\"created\":\"\",\"modified\":\"\",\"showTitle\":false},\"sea\":{\"top\":\"#2f5d6e\",\"bottom\":\"#7fa9a8\"},\"layers\":[{\"id\":\"s\",\"kind\":\"stamps\",\"name\":\"Symbole\",\"visible\":true,\"opacity\":1,\"items\":[]},{\"id\":\"w\",\"kind\":\"paths\",\"name\":\"Wege\",\"visible\":true,\"opacity\":1,\"items\":[{\"id\":\"p1\",\"x\":10,\"y\":10,\"material\":\"road\",\"width\":6,\"points\":[{\"x\":0,\"y\":0},{\"x\":50,\"y\":70},{\"x\":120,\"y\":0}],\"curve\":false,\"name\":\"Datei · wörtlich\"}]},{\"id\":\"t\",\"kind\":\"labels\",\"name\":\"Orte\",\"visible\":true,\"opacity\":1,\"items\":[{\"id\":\"l1\",\"x\":40,\"y\":50,\"text\":\"Äußere Küste\",\"style\":\"town\",\"size\":30,\"rot\":45,\"color\":\"#3b2a1a\",\"pin\":false,\"place\":null,\"symbol\":null,\"font\":\"literata\"}]}]}",
+      "encoded_sha256": "78d5e787a172c8595acb9e78574fba863ec5e9e3756796bc4f2ef8a222d090af"
+    },
+    {
+      "id": "legacy-named-path-font-true",
+      "input": {
+        "format": "rd-mapmaker",
+        "version": 1,
+        "size": {
+          "w": 256,
+          "h": 256
+        },
+        "meta": {
+          "title": "Eigene Bilder"
+        },
+        "sea": {},
+        "layers": [
+          {
+            "id": "s",
+            "kind": "stamps",
+            "name": "Symbole",
+            "items": []
+          },
+          {
+            "id": "w",
+            "kind": "paths",
+            "name": "Wege",
+            "items": [
+              {
+                "id": "p1",
+                "x": 10,
+                "y": 10,
+                "material": "road",
+                "width": 6,
+                "points": [
+                  {
+                    "x": 0,
+                    "y": 0
+                  },
+                  {
+                    "x": 50,
+                    "y": 70
+                  },
+                  {
+                    "x": 120,
+                    "y": 0
+                  }
+                ],
+                "name": "Datei · wörtlich",
+                "curve": true
+              }
+            ]
+          },
+          {
+            "id": "t",
+            "kind": "labels",
+            "name": "Orte",
+            "items": [
+              {
+                "id": "l1",
+                "x": 40,
+                "y": 50,
+                "text": "Äußere Küste",
+                "style": "town",
+                "size": 30,
+                "font": "literata",
+                "rot": 45
+              }
+            ]
+          }
+        ]
+      },
+      "normalized": {
+        "format": "rd-mapmaker",
+        "version": 1,
+        "size": {
+          "w": 256,
+          "h": 256
+        },
+        "meta": {
+          "title": "Eigene Bilder",
+          "seed": 0,
+          "created": "",
+          "modified": "",
+          "showTitle": false
+        },
+        "sea": {
+          "top": "#2f5d6e",
+          "bottom": "#7fa9a8"
+        },
+        "layers": [
+          {
+            "id": "s",
+            "kind": "stamps",
+            "name": "Symbole",
+            "visible": true,
+            "opacity": 1,
+            "items": []
+          },
+          {
+            "id": "w",
+            "kind": "paths",
+            "name": "Wege",
+            "visible": true,
+            "opacity": 1,
+            "items": [
+              {
+                "id": "p1",
+                "x": 10,
+                "y": 10,
+                "material": "road",
+                "width": 6,
+                "points": [
+                  {
+                    "x": 0,
+                    "y": 0
+                  },
+                  {
+                    "x": 50,
+                    "y": 70
+                  },
+                  {
+                    "x": 120,
+                    "y": 0
+                  }
+                ],
+                "curve": true,
+                "name": "Datei · wörtlich"
+              }
+            ]
+          },
+          {
+            "id": "t",
+            "kind": "labels",
+            "name": "Orte",
+            "visible": true,
+            "opacity": 1,
+            "items": [
+              {
+                "id": "l1",
+                "x": 40,
+                "y": 50,
+                "text": "Äußere Küste",
+                "style": "town",
+                "size": 30,
+                "rot": 45,
+                "color": "#3b2a1a",
+                "pin": false,
+                "place": null,
+                "symbol": null,
+                "font": "literata"
+              }
+            ]
+          }
+        ]
+      },
+      "encoded_utf8": "{\"format\":\"rd-mapmaker\",\"version\":1,\"size\":{\"w\":256,\"h\":256},\"meta\":{\"title\":\"Eigene Bilder\",\"seed\":0,\"created\":\"\",\"modified\":\"\",\"showTitle\":false},\"sea\":{\"top\":\"#2f5d6e\",\"bottom\":\"#7fa9a8\"},\"layers\":[{\"id\":\"s\",\"kind\":\"stamps\",\"name\":\"Symbole\",\"visible\":true,\"opacity\":1,\"items\":[]},{\"id\":\"w\",\"kind\":\"paths\",\"name\":\"Wege\",\"visible\":true,\"opacity\":1,\"items\":[{\"id\":\"p1\",\"x\":10,\"y\":10,\"material\":\"road\",\"width\":6,\"points\":[{\"x\":0,\"y\":0},{\"x\":50,\"y\":70},{\"x\":120,\"y\":0}],\"curve\":true,\"name\":\"Datei · wörtlich\"}]},{\"id\":\"t\",\"kind\":\"labels\",\"name\":\"Orte\",\"visible\":true,\"opacity\":1,\"items\":[{\"id\":\"l1\",\"x\":40,\"y\":50,\"text\":\"Äußere Küste\",\"style\":\"town\",\"size\":30,\"rot\":45,\"color\":\"#3b2a1a\",\"pin\":false,\"place\":null,\"symbol\":null,\"font\":\"literata\"}]}]}",
+      "encoded_sha256": "69c1e936d204483061eb40bc4371690a57b5d63c0a63ca33b53724fc52fb8a60"
+    },
+    {
+      "id": "legacy-grid-8",
+      "input": {
+        "format": "rd-mapmaker",
+        "version": 1,
+        "size": {
+          "w": 256,
+          "h": 256
+        },
+        "meta": {
+          "title": "Eigene Bilder"
+        },
+        "sea": {},
+        "layers": [
+          {
+            "id": "s",
+            "kind": "stamps",
+            "name": "Symbole",
+            "items": []
+          },
+          {
+            "id": "w",
+            "kind": "paths",
+            "name": "Wege",
+            "items": [
+              {
+                "id": "p1",
+                "x": 10,
+                "y": 10,
+                "material": "road",
+                "width": 6,
+                "points": [
+                  {
+                    "x": 0,
+                    "y": 0
+                  },
+                  {
+                    "x": 30,
+                    "y": 5
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "t",
+            "kind": "labels",
+            "name": "Orte",
+            "items": [
+              {
+                "id": "l1",
+                "x": 40,
+                "y": 50,
+                "text": "Hafen",
+                "style": "town",
+                "size": 30
+              }
+            ]
+          },
+          {
+            "id": "k",
+            "kind": "tiles",
+            "name": "Kacheln",
+            "grid": {
+              "size": 8
+            },
+            "palette": [
+              "custom:facaaf5572dab2d42aa95a95793de2ce2dc5389c72b03a39c30f9f4c81903278"
+            ],
+            "cells": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "assets": [
+          {
+            "id": "custom:facaaf5572dab2d42aa95a95793de2ce2dc5389c72b03a39c30f9f4c81903278",
+            "label": "Wachturm",
+            "png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAHUlEQVR4nGM8Iafxn4ECwESJ5lEDRg0YNWAwGQAAlOACLZrtGhYAAAAASUVORK5CYII=",
+            "width": 16,
+            "height": 16,
+            "style": "pixel",
+            "perspective": "side",
+            "source": "Eigene Zeichnung",
+            "license": "CC0 1.0"
+          }
+        ]
+      },
+      "normalized": {
+        "format": "rd-mapmaker",
+        "version": 1,
+        "size": {
+          "w": 256,
+          "h": 256
+        },
+        "meta": {
+          "title": "Eigene Bilder",
+          "seed": 0,
+          "created": "",
+          "modified": "",
+          "showTitle": false
+        },
+        "sea": {
+          "top": "#2f5d6e",
+          "bottom": "#7fa9a8"
+        },
+        "layers": [
+          {
+            "id": "s",
+            "kind": "stamps",
+            "name": "Symbole",
+            "visible": true,
+            "opacity": 1,
+            "items": []
+          },
+          {
+            "id": "w",
+            "kind": "paths",
+            "name": "Wege",
+            "visible": true,
+            "opacity": 1,
+            "items": [
+              {
+                "id": "p1",
+                "x": 10,
+                "y": 10,
+                "material": "road",
+                "width": 6,
+                "points": [
+                  {
+                    "x": 0,
+                    "y": 0
+                  },
+                  {
+                    "x": 30,
+                    "y": 5
+                  }
+                ],
+                "curve": false
+              }
+            ]
+          },
+          {
+            "id": "t",
+            "kind": "labels",
+            "name": "Orte",
+            "visible": true,
+            "opacity": 1,
+            "items": [
+              {
+                "id": "l1",
+                "x": 40,
+                "y": 50,
+                "text": "Hafen",
+                "style": "town",
+                "size": 30,
+                "rot": 0,
+                "color": "#3b2a1a",
+                "pin": false,
+                "place": null,
+                "symbol": null
+              }
+            ]
+          },
+          {
+            "id": "k",
+            "kind": "tiles",
+            "name": "Kacheln",
+            "visible": true,
+            "opacity": 1,
+            "grid": {
+              "size": 8
+            },
+            "palette": [
+              "custom:facaaf5572dab2d42aa95a95793de2ce2dc5389c72b03a39c30f9f4c81903278"
+            ],
+            "cells": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "assets": [
+          {
+            "id": "custom:facaaf5572dab2d42aa95a95793de2ce2dc5389c72b03a39c30f9f4c81903278",
+            "label": "Wachturm",
+            "png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAHUlEQVR4nGM8Iafxn4ECwESJ5lEDRg0YNWAwGQAAlOACLZrtGhYAAAAASUVORK5CYII=",
+            "width": 16,
+            "height": 16,
+            "style": "pixel",
+            "perspective": "side",
+            "source": "Eigene Zeichnung",
+            "license": "CC0 1.0"
+          }
+        ]
+      },
+      "encoded_utf8": "{\"format\":\"rd-mapmaker\",\"version\":1,\"size\":{\"w\":256,\"h\":256},\"meta\":{\"title\":\"Eigene Bilder\",\"seed\":0,\"created\":\"\",\"modified\":\"\",\"showTitle\":false},\"sea\":{\"top\":\"#2f5d6e\",\"bottom\":\"#7fa9a8\"},\"layers\":[{\"id\":\"s\",\"kind\":\"stamps\",\"name\":\"Symbole\",\"visible\":true,\"opacity\":1,\"items\":[]},{\"id\":\"w\",\"kind\":\"paths\",\"name\":\"Wege\",\"visible\":true,\"opacity\":1,\"items\":[{\"id\":\"p1\",\"x\":10,\"y\":10,\"material\":\"road\",\"width\":6,\"points\":[{\"x\":0,\"y\":0},{\"x\":30,\"y\":5}],\"curve\":false}]},{\"id\":\"t\",\"kind\":\"labels\",\"name\":\"Orte\",\"visible\":true,\"opacity\":1,\"items\":[{\"id\":\"l1\",\"x\":40,\"y\":50,\"text\":\"Hafen\",\"style\":\"town\",\"size\":30,\"rot\":0,\"color\":\"#3b2a1a\",\"pin\":false,\"place\":null,\"symbol\":null}]},{\"id\":\"k\",\"kind\":\"tiles\",\"name\":\"Kacheln\",\"visible\":true,\"opacity\":1,\"grid\":{\"size\":8},\"palette\":[\"custom:facaaf5572dab2d42aa95a95793de2ce2dc5389c72b03a39c30f9f4c81903278\"],\"cells\":[0,0,0]}],\"assets\":[{\"id\":\"custom:facaaf5572dab2d42aa95a95793de2ce2dc5389c72b03a39c30f9f4c81903278\",\"label\":\"Wachturm\",\"png\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAHUlEQVR4nGM8Iafxn4ECwESJ5lEDRg0YNWAwGQAAlOACLZrtGhYAAAAASUVORK5CYII=\",\"width\":16,\"height\":16,\"style\":\"pixel\",\"perspective\":\"side\",\"source\":\"Eigene Zeichnung\",\"license\":\"CC0 1.0\"}]}",
+      "encoded_sha256": "55fd2f39f6b0959516d1f92e8618ad932fe95be54a5d295e8cdbd1a42c975ee7"
+    },
+    {
+      "id": "legacy-grid-256",
+      "input": {
+        "format": "rd-mapmaker",
+        "version": 1,
+        "size": {
+          "w": 256,
+          "h": 256
+        },
+        "meta": {
+          "title": "Eigene Bilder"
+        },
+        "sea": {},
+        "layers": [
+          {
+            "id": "s",
+            "kind": "stamps",
+            "name": "Symbole",
+            "items": []
+          },
+          {
+            "id": "w",
+            "kind": "paths",
+            "name": "Wege",
+            "items": [
+              {
+                "id": "p1",
+                "x": 10,
+                "y": 10,
+                "material": "road",
+                "width": 6,
+                "points": [
+                  {
+                    "x": 0,
+                    "y": 0
+                  },
+                  {
+                    "x": 30,
+                    "y": 5
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "t",
+            "kind": "labels",
+            "name": "Orte",
+            "items": [
+              {
+                "id": "l1",
+                "x": 40,
+                "y": 50,
+                "text": "Hafen",
+                "style": "town",
+                "size": 30
+              }
+            ]
+          },
+          {
+            "id": "k",
+            "kind": "tiles",
+            "name": "Kacheln",
+            "grid": {
+              "size": 256
+            },
+            "palette": [
+              "custom:facaaf5572dab2d42aa95a95793de2ce2dc5389c72b03a39c30f9f4c81903278"
+            ],
+            "cells": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "assets": [
+          {
+            "id": "custom:facaaf5572dab2d42aa95a95793de2ce2dc5389c72b03a39c30f9f4c81903278",
+            "label": "Wachturm",
+            "png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAHUlEQVR4nGM8Iafxn4ECwESJ5lEDRg0YNWAwGQAAlOACLZrtGhYAAAAASUVORK5CYII=",
+            "width": 16,
+            "height": 16,
+            "style": "pixel",
+            "perspective": "side",
+            "source": "Eigene Zeichnung",
+            "license": "CC0 1.0"
+          }
+        ]
+      },
+      "normalized": {
+        "format": "rd-mapmaker",
+        "version": 1,
+        "size": {
+          "w": 256,
+          "h": 256
+        },
+        "meta": {
+          "title": "Eigene Bilder",
+          "seed": 0,
+          "created": "",
+          "modified": "",
+          "showTitle": false
+        },
+        "sea": {
+          "top": "#2f5d6e",
+          "bottom": "#7fa9a8"
+        },
+        "layers": [
+          {
+            "id": "s",
+            "kind": "stamps",
+            "name": "Symbole",
+            "visible": true,
+            "opacity": 1,
+            "items": []
+          },
+          {
+            "id": "w",
+            "kind": "paths",
+            "name": "Wege",
+            "visible": true,
+            "opacity": 1,
+            "items": [
+              {
+                "id": "p1",
+                "x": 10,
+                "y": 10,
+                "material": "road",
+                "width": 6,
+                "points": [
+                  {
+                    "x": 0,
+                    "y": 0
+                  },
+                  {
+                    "x": 30,
+                    "y": 5
+                  }
+                ],
+                "curve": false
+              }
+            ]
+          },
+          {
+            "id": "t",
+            "kind": "labels",
+            "name": "Orte",
+            "visible": true,
+            "opacity": 1,
+            "items": [
+              {
+                "id": "l1",
+                "x": 40,
+                "y": 50,
+                "text": "Hafen",
+                "style": "town",
+                "size": 30,
+                "rot": 0,
+                "color": "#3b2a1a",
+                "pin": false,
+                "place": null,
+                "symbol": null
+              }
+            ]
+          },
+          {
+            "id": "k",
+            "kind": "tiles",
+            "name": "Kacheln",
+            "visible": true,
+            "opacity": 1,
+            "grid": {
+              "size": 256
+            },
+            "palette": [
+              "custom:facaaf5572dab2d42aa95a95793de2ce2dc5389c72b03a39c30f9f4c81903278"
+            ],
+            "cells": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "assets": [
+          {
+            "id": "custom:facaaf5572dab2d42aa95a95793de2ce2dc5389c72b03a39c30f9f4c81903278",
+            "label": "Wachturm",
+            "png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAHUlEQVR4nGM8Iafxn4ECwESJ5lEDRg0YNWAwGQAAlOACLZrtGhYAAAAASUVORK5CYII=",
+            "width": 16,
+            "height": 16,
+            "style": "pixel",
+            "perspective": "side",
+            "source": "Eigene Zeichnung",
+            "license": "CC0 1.0"
+          }
+        ]
+      },
+      "encoded_utf8": "{\"format\":\"rd-mapmaker\",\"version\":1,\"size\":{\"w\":256,\"h\":256},\"meta\":{\"title\":\"Eigene Bilder\",\"seed\":0,\"created\":\"\",\"modified\":\"\",\"showTitle\":false},\"sea\":{\"top\":\"#2f5d6e\",\"bottom\":\"#7fa9a8\"},\"layers\":[{\"id\":\"s\",\"kind\":\"stamps\",\"name\":\"Symbole\",\"visible\":true,\"opacity\":1,\"items\":[]},{\"id\":\"w\",\"kind\":\"paths\",\"name\":\"Wege\",\"visible\":true,\"opacity\":1,\"items\":[{\"id\":\"p1\",\"x\":10,\"y\":10,\"material\":\"road\",\"width\":6,\"points\":[{\"x\":0,\"y\":0},{\"x\":30,\"y\":5}],\"curve\":false}]},{\"id\":\"t\",\"kind\":\"labels\",\"name\":\"Orte\",\"visible\":true,\"opacity\":1,\"items\":[{\"id\":\"l1\",\"x\":40,\"y\":50,\"text\":\"Hafen\",\"style\":\"town\",\"size\":30,\"rot\":0,\"color\":\"#3b2a1a\",\"pin\":false,\"place\":null,\"symbol\":null}]},{\"id\":\"k\",\"kind\":\"tiles\",\"name\":\"Kacheln\",\"visible\":true,\"opacity\":1,\"grid\":{\"size\":256},\"palette\":[\"custom:facaaf5572dab2d42aa95a95793de2ce2dc5389c72b03a39c30f9f4c81903278\"],\"cells\":[0,0,0]}],\"assets\":[{\"id\":\"custom:facaaf5572dab2d42aa95a95793de2ce2dc5389c72b03a39c30f9f4c81903278\",\"label\":\"Wachturm\",\"png\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAHUlEQVR4nGM8Iafxn4ECwESJ5lEDRg0YNWAwGQAAlOACLZrtGhYAAAAASUVORK5CYII=\",\"width\":16,\"height\":16,\"style\":\"pixel\",\"perspective\":\"side\",\"source\":\"Eigene Zeichnung\",\"license\":\"CC0 1.0\"}]}",
+      "encoded_sha256": "1707b6e8599e1e18d3851d40f6f28e98233974d3a0d9861ded04a4d184d95558"
+    },
+    {
+      "id": "legacy-unknown-key-drop",
+      "input": {
+        "format": "rd-mapmaker",
+        "version": 1,
+        "size": {
+          "w": 256,
+          "h": 256
+        },
+        "meta": {
+          "title": "Eigene Bilder"
+        },
+        "sea": {},
+        "layers": [
+          {
+            "id": "s",
+            "kind": "stamps",
+            "name": "Symbole",
+            "items": []
+          },
+          {
+            "id": "w",
+            "kind": "paths",
+            "name": "Wege",
+            "items": [
+              {
+                "id": "p1",
+                "x": 10,
+                "y": 10,
+                "material": "road",
+                "width": 6,
+                "points": [
+                  {
+                    "x": 0,
+                    "y": 0
+                  },
+                  {
+                    "x": 30,
+                    "y": 5
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "t",
+            "kind": "labels",
+            "name": "Orte",
+            "items": [
+              {
+                "id": "l1",
+                "x": 40,
+                "y": 50,
+                "text": "Hafen",
+                "style": "town",
+                "size": 30,
+                "unknownLegacyField": true
+              }
+            ]
+          }
+        ],
+        "unknownLegacyField": {
+          "text": "Keep old drop behavior"
+        }
+      },
+      "normalized": {
+        "format": "rd-mapmaker",
+        "version": 1,
+        "size": {
+          "w": 256,
+          "h": 256
+        },
+        "meta": {
+          "title": "Eigene Bilder",
+          "seed": 0,
+          "created": "",
+          "modified": "",
+          "showTitle": false
+        },
+        "sea": {
+          "top": "#2f5d6e",
+          "bottom": "#7fa9a8"
+        },
+        "layers": [
+          {
+            "id": "s",
+            "kind": "stamps",
+            "name": "Symbole",
+            "visible": true,
+            "opacity": 1,
+            "items": []
+          },
+          {
+            "id": "w",
+            "kind": "paths",
+            "name": "Wege",
+            "visible": true,
+            "opacity": 1,
+            "items": [
+              {
+                "id": "p1",
+                "x": 10,
+                "y": 10,
+                "material": "road",
+                "width": 6,
+                "points": [
+                  {
+                    "x": 0,
+                    "y": 0
+                  },
+                  {
+                    "x": 30,
+                    "y": 5
+                  }
+                ],
+                "curve": false
+              }
+            ]
+          },
+          {
+            "id": "t",
+            "kind": "labels",
+            "name": "Orte",
+            "visible": true,
+            "opacity": 1,
+            "items": [
+              {
+                "id": "l1",
+                "x": 40,
+                "y": 50,
+                "text": "Hafen",
+                "style": "town",
+                "size": 30,
+                "rot": 0,
+                "color": "#3b2a1a",
+                "pin": false,
+                "place": null,
+                "symbol": null
+              }
+            ]
+          }
+        ]
+      },
+      "encoded_utf8": "{\"format\":\"rd-mapmaker\",\"version\":1,\"size\":{\"w\":256,\"h\":256},\"meta\":{\"title\":\"Eigene Bilder\",\"seed\":0,\"created\":\"\",\"modified\":\"\",\"showTitle\":false},\"sea\":{\"top\":\"#2f5d6e\",\"bottom\":\"#7fa9a8\"},\"layers\":[{\"id\":\"s\",\"kind\":\"stamps\",\"name\":\"Symbole\",\"visible\":true,\"opacity\":1,\"items\":[]},{\"id\":\"w\",\"kind\":\"paths\",\"name\":\"Wege\",\"visible\":true,\"opacity\":1,\"items\":[{\"id\":\"p1\",\"x\":10,\"y\":10,\"material\":\"road\",\"width\":6,\"points\":[{\"x\":0,\"y\":0},{\"x\":30,\"y\":5}],\"curve\":false}]},{\"id\":\"t\",\"kind\":\"labels\",\"name\":\"Orte\",\"visible\":true,\"opacity\":1,\"items\":[{\"id\":\"l1\",\"x\":40,\"y\":50,\"text\":\"Hafen\",\"style\":\"town\",\"size\":30,\"rot\":0,\"color\":\"#3b2a1a\",\"pin\":false,\"place\":null,\"symbol\":null}]}]}",
+      "encoded_sha256": "83240a3d849bb1ed577a452615ced9b66a8d32e81a159d91eb84131a8d2026ae"
+    },
+    {
+      "id": "legacy-metadata-normalization",
+      "input": {
+        "format": "rd-mapmaker",
+        "version": 1,
+        "size": {
+          "w": 256,
+          "h": 256
+        },
+        "meta": {
+          "title": "Eigene Bilder"
+        },
+        "sea": {},
+        "layers": [
+          {
+            "id": "s",
+            "kind": "stamps",
+            "name": "Symbole",
+            "items": []
+          },
+          {
+            "id": "w",
+            "kind": "paths",
+            "name": "Wege",
+            "items": [
+              {
+                "id": "p1",
+                "x": 10,
+                "y": 10,
+                "material": "road",
+                "width": 6,
+                "points": [
+                  {
+                    "x": 0,
+                    "y": 0
+                  },
+                  {
+                    "x": 30,
+                    "y": 5
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "t",
+            "kind": "labels",
+            "name": "Orte",
+            "items": [
+              {
+                "id": "l1",
+                "x": 40,
+                "y": 50,
+                "text": "Hafen",
+                "style": "town",
+                "size": 30
+              }
+            ]
+          }
+        ],
+        "assets": [
+          {
+            "id": "custom:facaaf5572dab2d42aa95a95793de2ce2dc5389c72b03a39c30f9f4c81903278",
+            "label": "  Titel\u0007 ",
+            "png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAHUlEQVR4nGM8Iafxn4ECwESJ5lEDRg0YNWAwGQAAlOACLZrtGhYAAAAASUVORK5CYII=",
+            "width": 16,
+            "height": 16,
+            "style": "pixel",
+            "perspective": "side",
+            "source": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+            "license": "llllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll"
+          }
+        ]
+      },
+      "normalized": {
+        "format": "rd-mapmaker",
+        "version": 1,
+        "size": {
+          "w": 256,
+          "h": 256
+        },
+        "meta": {
+          "title": "Eigene Bilder",
+          "seed": 0,
+          "created": "",
+          "modified": "",
+          "showTitle": false
+        },
+        "sea": {
+          "top": "#2f5d6e",
+          "bottom": "#7fa9a8"
+        },
+        "layers": [
+          {
+            "id": "s",
+            "kind": "stamps",
+            "name": "Symbole",
+            "visible": true,
+            "opacity": 1,
+            "items": []
+          },
+          {
+            "id": "w",
+            "kind": "paths",
+            "name": "Wege",
+            "visible": true,
+            "opacity": 1,
+            "items": [
+              {
+                "id": "p1",
+                "x": 10,
+                "y": 10,
+                "material": "road",
+                "width": 6,
+                "points": [
+                  {
+                    "x": 0,
+                    "y": 0
+                  },
+                  {
+                    "x": 30,
+                    "y": 5
+                  }
+                ],
+                "curve": false
+              }
+            ]
+          },
+          {
+            "id": "t",
+            "kind": "labels",
+            "name": "Orte",
+            "visible": true,
+            "opacity": 1,
+            "items": [
+              {
+                "id": "l1",
+                "x": 40,
+                "y": 50,
+                "text": "Hafen",
+                "style": "town",
+                "size": 30,
+                "rot": 0,
+                "color": "#3b2a1a",
+                "pin": false,
+                "place": null,
+                "symbol": null
+              }
+            ]
+          }
+        ],
+        "assets": [
+          {
+            "id": "custom:facaaf5572dab2d42aa95a95793de2ce2dc5389c72b03a39c30f9f4c81903278",
+            "label": "Titel",
+            "png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAHUlEQVR4nGM8Iafxn4ECwESJ5lEDRg0YNWAwGQAAlOACLZrtGhYAAAAASUVORK5CYII=",
+            "width": 16,
+            "height": 16,
+            "style": "pixel",
+            "perspective": "side",
+            "source": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+            "license": "llllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll"
+          }
+        ]
+      },
+      "encoded_utf8": "{\"format\":\"rd-mapmaker\",\"version\":1,\"size\":{\"w\":256,\"h\":256},\"meta\":{\"title\":\"Eigene Bilder\",\"seed\":0,\"created\":\"\",\"modified\":\"\",\"showTitle\":false},\"sea\":{\"top\":\"#2f5d6e\",\"bottom\":\"#7fa9a8\"},\"layers\":[{\"id\":\"s\",\"kind\":\"stamps\",\"name\":\"Symbole\",\"visible\":true,\"opacity\":1,\"items\":[]},{\"id\":\"w\",\"kind\":\"paths\",\"name\":\"Wege\",\"visible\":true,\"opacity\":1,\"items\":[{\"id\":\"p1\",\"x\":10,\"y\":10,\"material\":\"road\",\"width\":6,\"points\":[{\"x\":0,\"y\":0},{\"x\":30,\"y\":5}],\"curve\":false}]},{\"id\":\"t\",\"kind\":\"labels\",\"name\":\"Orte\",\"visible\":true,\"opacity\":1,\"items\":[{\"id\":\"l1\",\"x\":40,\"y\":50,\"text\":\"Hafen\",\"style\":\"town\",\"size\":30,\"rot\":0,\"color\":\"#3b2a1a\",\"pin\":false,\"place\":null,\"symbol\":null}]}],\"assets\":[{\"id\":\"custom:facaaf5572dab2d42aa95a95793de2ce2dc5389c72b03a39c30f9f4c81903278\",\"label\":\"Titel\",\"png\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAHUlEQVR4nGM8Iafxn4ECwESJ5lEDRg0YNWAwGQAAlOACLZrtGhYAAAAASUVORK5CYII=\",\"width\":16,\"height\":16,\"style\":\"pixel\",\"perspective\":\"side\",\"source\":\"ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss\",\"license\":\"llllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll\"}]}",
+      "encoded_sha256": "32b94249032fc8fc292f6693cc1b26e6c00f7d9b10ac32c789a8c2520d701157"
+    }
+  ],
+  "client_C2": "pending actual browser baseline comparison on these archived pre-R0 sources"
+}

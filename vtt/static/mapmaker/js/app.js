@@ -7,7 +7,7 @@ import { renderPngBlob } from "./snapshot.js";
 import {
     LIMITS, LABEL_STYLES, TILE_GRID_DEFAULT, ValidationError, cellKey, cellOf, cleanText, clamp, collectIds, countItems,
     countLayers, countTiles, createLayer, customAssetId, findItem, isCustomAsset, materialize, newId, referencedAssetIds,
-    serialize, tileGridSize, validateAssets, validateDocument,
+    serialize, tileGridSize, tokenSummary, validateAssets, validateDocument,
 } from "./document.js";
 import { reorderItems } from "./selection.js";
 import { OwnImageDialogs } from "./asset-dialogs.js";
@@ -16,7 +16,9 @@ import { drawStampImage, stampExtent, loadPalette } from "./stamps.js";
 import { COAST_PAD, Renderer, drawLabel, drawPath, itemBounds, pathHit, replacedTitleLabel } from "./render.js";
 import { StrokeEngine, imageBrush, rectClamp, rectUnion, registerMaterialTextures } from "./brush.js";
 import { createEmptyMap, createStarterMap } from "./starter.js";
-import { AutosaveUnavailable, DraftStore, downloadBlob, slugify } from "./storage.js";
+import {
+    AutosaveUnavailable, DraftProtected, DraftStore, downloadBlob, draftVerdict, invalidVerdict, isHeldRecord, recoveryFile, slugify,
+} from "./storage.js";
 import { attachInput } from "./tools.js";
 import { UI } from "./ui.js";
 import { Selection } from "./selection.js";
@@ -93,6 +95,11 @@ class Editor {
         this.ui = new UI(this);
         this.library = new URLSearchParams(location.search).has("atlas_world") ? new AtlasLibrary(this) : new Library(this);
         this.mapOpened = false;
+        // R0 recovery: {store, holdId, doc} of a held record opened in this tab
+        // (released only by the autosave that stores exactly that document), and
+        // the last observed {store, draft, held} shown by the recovery dialog.
+        this.heldOpen = null;
+        this.recovery = null;
     }
 
     // ---- startup -----------------------------------------------------------
@@ -138,14 +145,28 @@ class Editor {
 
         await this.library.initialize();
         if (this.library.atlas) { this.ui.ready(); return; }
-        let draft = null;
+        let draft;
+        const store = this.drafts;
         try {
-            if (this.drafts) draft = await this.drafts.load();
+            if (store) draft = await store.load();
             else this.setAutosaveState("unavailable");
         } catch (error) {
-            this.setAutosaveState(error instanceof AutosaveUnavailable ? "unavailable" : "failed");
+            if (error instanceof AutosaveUnavailable) this.setAutosaveState("unavailable");
+            else {
+                // No successful read means no proven identity to move or overwrite.
+                store.protect("transient");
+                this.setAutosaveState("protected");
+                this.ui.setLoading("");
+                this.ui.showError(globalThis.VTTUi("Der lokale Entwurf konnte nicht geladen werden: {message}. Er bleibt unverändert gespeichert; Autosave ist pausiert. Datei → Gesicherter Entwurf: herunterladen oder löschen.", { message: String(error?.message || error) }));
+            }
         }
-        if (draft && draft.doc) {
+        // R0: header gate only, before any dialog or decode. A draft this reader
+        // may not overwrite is moved to the held slot (or protected), never lost.
+        const verdict = store ? draftVerdict(draft) : null;
+        if (verdict) {
+            this.ui.setLoading("");
+            await this.holdDraft(store, draft, verdict);
+        } else if (draft && draft.doc) {
             this.ui.setLoading("");
             const restore = await this.ui.askRestore(draft);
             if (restore) {
@@ -164,9 +185,16 @@ class Editor {
                     this.autosave.generation = this.generation;
                     this.setAutosaveState("saved", draft.savedAt);
                     this.ui.ready();
+                    this.refreshHeldDraft(true);
                     return;
                 } catch (error) {
-                    this.ui.showError(`Der lokale Entwurf konnte nicht geladen werden: ${error.message || error}. Wähle eine Karte aus der Bibliothek oder starte eine neue Karte.`);
+                    if (error instanceof ValidationError) await this.holdDraft(store, draft, invalidVerdict(error));
+                    else {
+                        // Not a format verdict (images, memory, decoding): keep the draft where it is.
+                        store.protect("transient");
+                        this.setAutosaveState("protected");
+                        this.ui.showError(globalThis.VTTUi("Der lokale Entwurf konnte nicht geladen werden: {message}. Er bleibt unverändert gespeichert; Autosave ist pausiert. Datei → Gesicherter Entwurf: herunterladen oder löschen.", { message: String(error?.message || error) }));
+                    }
                 }
             }
         }
@@ -175,6 +203,151 @@ class Editor {
         this.loadDocument(createEmptyMap());
         this.ui.ready();
         this.library.show();
+        this.refreshHeldDraft(!verdict);
+    }
+
+    // ---- R0 draft recovery (never for Atlas: it has no draft store) --------
+
+    async holdDraft(store, draft, verdict) {
+        let result;
+        try {
+            result = await store.hold(draft, verdict);
+        } catch (error) {
+            this.setAutosaveState(error instanceof AutosaveUnavailable ? "unavailable" : "failed");
+            return;
+        }
+        if (result.outcome === "held" || result.outcome === "already_held") {
+            this.ui.showError(globalThis.VTTUi("Der lokale Entwurf kann hier nicht geöffnet werden ({message}). Er wurde unverändert aufbewahrt: Datei → Gesicherter Entwurf.", { message: verdict.message }));
+        } else if (result.outcome === "changed" || result.outcome === "gone") {
+            if (store.protectedReason) this.setAutosaveState("protected");
+            this.ui.showError(globalThis.VTTUi("Der lokale Entwurf wurde inzwischen in einem anderen Tab geändert. Es wurde nichts verschoben oder gelöscht."));
+        } else {
+            this.setAutosaveState("protected");
+            this.ui.showError(globalThis.VTTUi("Der lokale Entwurf konnte weder geladen noch sicher umgelagert werden. Autosave ist pausiert, damit er nicht überschrieben wird. Datei → Gesicherter Entwurf: herunterladen oder löschen."));
+        }
+    }
+
+    /** Reread both slots; shows the File menu entry only when there is something to recover. */
+    async refreshHeldDraft(announce = false) {
+        const store = this.drafts;
+        const button = document.getElementById("heldDraftBtn");
+        if (!store || this.library.atlas) {
+            this.recovery = null;
+            if (button) button.hidden = true;
+            return null;
+        }
+        let view = { draft: undefined, held: undefined };
+        try {
+            view = await store.loadRecovery();
+        } catch (_error) { /* unavailable store: nothing to show */ }
+        if (store !== this.drafts) return null;
+        this.recovery = { store, draft: view.draft, held: view.held };
+        if (button) button.hidden = view.held === undefined && !store.protectedReason;
+        if (announce && view.held !== undefined) this.ui.toast(globalThis.VTTUi("Ein gesicherter Entwurf liegt bereit: Datei → Gesicherter Entwurf."));
+        if (this.ui.recoveryOpen()) this.ui.renderRecovery(this.recoveryEntries());
+        return this.recovery;
+    }
+
+    recoveryEntries() {
+        const view = this.recovery;
+        if (!view) return [];
+        const entries = [];
+        if (view.held !== undefined) entries.push(this.recoveryEntry("held", view.held));
+        if (view.store.protectedReason && view.draft !== undefined) entries.push(this.recoveryEntry("draft", view.draft));
+        return entries;
+    }
+
+    recoveryEntry(slot, value) {
+        const wrapper = slot === "held" && isHeldRecord(value) ? value : null;
+        const record = slot === "held" ? (wrapper ? wrapper.draft : value) : value;
+        const doc = record !== null && typeof record === "object" && record.doc !== null && typeof record.doc === "object" ? record.doc : null;
+        const title = typeof doc?.meta?.title === "string" && doc.meta.title ? doc.meta.title.slice(0, LIMITS.title) : globalThis.VTTUi("Karte");
+        const savedAt = typeof record?.savedAt === "number" && Number.isFinite(record.savedAt) ? record.savedAt : null;
+        let status = globalThis.VTTUi("Beschädigter Eintrag ohne lesbare Karte.");
+        let tokens = "";
+        let canOpen = false;
+        if (doc && (slot === "draft" || wrapper)) {
+            try {
+                // Open is offered only when the gate AND the full existing validation pass here.
+                validateDocument(doc, { knownAssets: this.palette.stamps, rasterSource: "binary" });
+                canOpen = !!wrapper;
+                status = globalThis.VTTUi("Lesbar – kann in dieser Kartenwerkstatt geöffnet werden.");
+            } catch (error) {
+                status = String(error?.message || error);
+                if (error instanceof ValidationError && error.reason === "capability_unsupported") tokens = tokenSummary(error.tokens);
+            }
+        }
+        return { slot, value, record, title, savedAt, status, tokens, canOpen, holdId: wrapper ? wrapper.holdId : null };
+    }
+
+    async openRecovery() {
+        await this.refreshHeldDraft();
+        this.ui.showRecovery(this.recoveryEntries());
+    }
+
+    downloadRecovery(entry) {
+        try {
+            const text = recoveryFile(entry.record);
+            downloadBlob(new Blob([text], { type: "application/json" }), `${slugify(entry.title)}-gesichert.rdmap.json`);
+            return globalThis.VTTUi("Datei heruntergeladen. Der Eintrag bleibt erhalten.");
+        } catch (_error) {
+            return globalThis.VTTUi("Herunterladen nicht möglich: Der Eintrag enthält unerwartete Daten. Er bleibt unverändert erhalten.");
+        }
+    }
+
+    async discardRecovery(entry) {
+        const store = this.recovery?.store;
+        const stale = globalThis.VTTUi("Der Eintrag wurde inzwischen geändert. Die Ansicht wurde aktualisiert; es wurde nichts gelöscht.");
+        if (!store || store !== this.drafts) {
+            await this.refreshHeldDraft();
+            return stale;
+        }
+        let result;
+        try {
+            result = entry.slot === "held" ? await store.discardHeld(entry.value) : await store.discardDraft(entry.value);
+        } catch (error) {
+            await this.refreshHeldDraft();
+            return globalThis.VTTUi("Löschen fehlgeschlagen: {message}. Es wurde nichts gelöscht.", { message: String(error?.message || error) });
+        }
+        await this.refreshHeldDraft();
+        if (result.outcome === "protected") return globalThis.VTTUi("Dieser Eintrag kann hier nicht sicher gelöscht werden. Er bleibt unverändert erhalten.");
+        if (result.outcome !== "discarded") return stale;
+        if (!store.protectedReason && this.autosave.state === "protected") {
+            this.setAutosaveState("idle");
+            if (this.doc) this.scheduleAutosave();
+        }
+        return globalThis.VTTUi("Gelöscht.");
+    }
+
+    /** Open a held record that both the gate and full validation accept; release follows on autosave. */
+    async openHeld(entry) {
+        const store = this.recovery?.store;
+        const stale = globalThis.VTTUi("Der Eintrag wurde inzwischen geändert. Die Ansicht wurde aktualisiert; es wurde nichts gelöscht.");
+        let view = null;
+        if (store && store === this.drafts) view = await store.loadRecovery().catch(() => null);
+        const held = view?.held;
+        if (!isHeldRecord(held) || held.holdId !== entry.holdId) {
+            await this.refreshHeldDraft();
+            return stale;
+        }
+        try {
+            const validated = validateDocument(held.draft?.doc, { knownAssets: this.palette.stamps, rasterSource: "binary" });
+            await this.palette.ensureDocumentImages(validated);
+            const doc = await materialize(validated);
+            if (!(await this.ui.confirmReplace())) return "";
+            if (store !== this.drafts) return stale;
+            this.loadDocument(doc);
+            this.heldOpen = { store, holdId: held.holdId, doc };
+            this.mapOpened = true;
+            this.library.detach();
+            this.library.close();
+            this.markChanged(); // the next autosave stores this map and releases exactly this holdId
+            this.ui.closeRecovery();
+            this.ui.toast(globalThis.VTTUi("„{p0}“ aus dem gesicherten Entwurf geöffnet.", { p0: doc.meta.title }));
+            return null;
+        } catch (error) {
+            return globalThis.VTTUi("Öffnen nicht möglich: {message} Der gesicherte Entwurf bleibt erhalten.", { message: String(error?.message || error) });
+        }
     }
 
     engineFor(w, h) {
@@ -188,6 +361,7 @@ class Editor {
         this.cancelInteractions();
         this.finishWheelOrder(false);
         this.doc = doc;
+        this.heldOpen = null; // a replaced document never releases a held record (openHeld sets it after this)
         this.ui.clearTileGridOffer();
         // Own images belong to exactly this project; the palette lists only these.
         doc.assets ||= [];
@@ -1836,11 +2010,20 @@ class Editor {
                 ? globalThis.VTTUi("Autosave fehlgeschlagen – bitte über „Datei → Als Datei speichern“ sichern.")
                 : globalThis.VTTUi("Autosave ist in diesem Browser nicht verfügbar – bitte als Datei speichern."));
         }
+        if (state === "protected" && previous !== state) {
+            this.ui.toast(globalThis.VTTUi("Autosave pausiert, damit ein lokaler Entwurf nicht überschrieben wird: Datei → Gesicherter Entwurf."));
+        }
     }
 
     scheduleAutosave() {
         if (!this.drafts) return;
         if (this.autosave.state === "unavailable") return;
+        if (this.drafts.protectedReason) {
+            // Protected scope: no automatic write until an explicit discard or reload.
+            clearTimeout(this.autosave.timer);
+            this.setAutosaveState("protected");
+            return;
+        }
         clearTimeout(this.autosave.timer);
         if (this.autosave.state !== "failed") this.setAutosaveState("pending");
         this.autosave.timer = setTimeout(() => this.runAutosave(), 1500);
@@ -1858,15 +2041,22 @@ class Editor {
         }
         this.autosave.saving = true;
         this.setAutosaveState("saving");
+        const store = this.drafts;
         try {
             const generation = this.generation;
-            const store = this.drafts;
             const fileClean = generation === this.fileGeneration;
             const library = { accountId: this.library.accountId, project: this.library.project,
                 clean: generation === this.library.savedGeneration };
+            // Release only the held record opened as exactly this document, decided with the snapshot.
+            const opened = this.heldOpen;
+            const releaseHoldId = opened && opened.store === store && opened.doc === this.doc ? opened.holdId : null;
             const data = await serialize(this.doc, "binary"); // snapshot taken synchronously at this generation
             const savedAt = Date.now();
-            await store.save({ savedAt, doc: data, fileClean, library });
+            const outcome = await store.save({ savedAt, doc: data, fileClean, library }, { releaseHoldId });
+            // Released, or the slot holds another record now: never retried against a different record.
+            if (releaseHoldId !== null && this.heldOpen === opened) this.heldOpen = null;
+            if (outcome && (outcome.held || outcome.released)) this.refreshHeldDraft();
+            if (outcome?.held === "held") this.ui.toast(globalThis.VTTUi("Ein lokaler Entwurf, den diese Kartenwerkstatt nicht lesen kann, wurde unverändert gesichert: Datei → Gesicherter Entwurf."));
             if (this.drafts === store && this.generation === generation) {
                 this.autosave.generation = generation;
                 this.setAutosaveState("saved", savedAt);
@@ -1875,7 +2065,12 @@ class Editor {
                 this.autosave.again = true;
             }
         } catch (error) {
-            this.setAutosaveState(error instanceof AutosaveUnavailable ? "unavailable" : "failed");
+            const isProtected = error instanceof DraftProtected || !!store?.protectedReason;
+            this.setAutosaveState(error instanceof AutosaveUnavailable ? "unavailable" : isProtected ? "protected" : "failed");
+            if (isProtected) {
+                this.autosave.again = false;
+                this.refreshHeldDraft();
+            }
         } finally {
             this.autosave.saving = false;
             if (this.autosave.again) {

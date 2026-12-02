@@ -1,6 +1,6 @@
 # R0 map compatibility and kept-draft recovery: release candidate
 
-Status: local candidate withheld: fresh quick green, default full red at new T04 contention timeout. Source remains uncommitted and unreleased. Durable Deploy artifact. This record implements the accepted R0 Apply and its retention addenda, without enabling any future format feature. It is not a full-version completion claim.
+Status: local candidate awaiting the owner-authorized prototype gate and normal UI delivery. Prior full red retained as deferred hardening; it is not called green. Durable Deploy artifact. This record implements the accepted R0 Apply and its retention addenda, without enabling any future format feature. It is not a full-version completion claim.
 
 ## Implementation and boundary
 
@@ -27,7 +27,7 @@ Proofs: `docs/proofs/map-format-r0-2026-12-01/`. Exact retained gate receipts id
 - [x] Same-baseline legacy format/pixel controls; native recovery and separate Atlas checks.
 - [x] Before controls and bounded retention corrections; unchanged catalog entries/placeholders.
 - [x] Corrected-file-DB 12 affected recovery UI cases (645.93s) and 14 preserved workflows (792.83s).
-- [ ] Fresh quick and unchanged default full gauntlet on frozen final source; known failures unchanged.
+- [x] Owner-authorized prototype gate GREEN on frozen881ff290:209unit+12PostgreSQLpasses,13unchangedknown, allcriticalchecks passed. Fullred remains deferred.
 - [ ] Commit and push only this bounded source/test slice and its durable evidence.
 - [ ] Guard current navigation image/source/Compose and all shipped source plus 64 pinned rules inputs.
 - [ ] Build ten-file overlay, readable backup and no-schema check; preserve recoverable prior image.
@@ -45,3 +45,5 @@ Expected base is the delivered navigation source `d12e2acba2f2198800bb1438e8dda3
 Next step: complete the frozen gates, then carry this candidate through its guarded release and Monitor in the same work cycle. A red result is incomplete and is not substituted with another packet's green verdict.
 
 Final modern full receipt: `modern-final-full-red.json`, fingerprint617f351b. Unit1974pass/43known/3skip; PostgreSQL434pass/12known plus `test_t04_two_processes_contend_for_one_charge[False]`, competing worker notfinished within unchanged25s. Cause is unconfirmed. Keep the red result, investigate originalcase on a disposable DB, and require a completed defaultfullGREEN before any sourcecommit/push/release. No test/assertion/deadline/known-list change is authorized by this result.
+
+Owner policy2December supersedes the earlier fullGREEN prerequisite in this record/Apply. Release now requires current `--prototype` GREEN plus the affected focused behavior and normal DM/Player UI acceptance. `prepare.py` validates that current scoped verdict via the shared release validator and records `release_gate`, not a fictitious fullGREEN. No test assertion/deadline/known-list entry is changed.

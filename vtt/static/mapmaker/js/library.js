@@ -140,6 +140,7 @@ export class Library {
             if (this.accountId === null) {
                 this.accountId = data.storage.accountId;
                 this.ed.drafts = new DraftStore(`user:${this.accountId}`);
+                this.ed.refreshHeldDraft?.(); // R0: recovery entry follows the new scope; every save there is guarded
             }
             this.storage(data.storage);
             this.render(data);
