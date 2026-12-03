@@ -1,0 +1,40 @@
+{
+  "journeys": [
+    {
+      "engine": "chromium",
+      "role": "dm",
+      "width": 1440,
+      "site_language": "de",
+      "initial_rules_language": "en",
+      "theme": "night",
+      "dashboard_characters_sheet_navigation": true,
+      "real_settings_switch": true,
+      "pending_inventory_and_wizard_values_preserved": true,
+      "stored_names_costs_and_companion_text_literal": true,
+      "inventory_saved": true,
+      "level_up_completed_and_reloaded": true,
+      "companion_saved_and_reloaded": true,
+      "browser_errors": [],
+      "state_before_switch_sha256": "4c85343cd1dbe260f8b875d28c0a2f6a61b4981c6e1f1b1c7b3a18305e64ee27"
+    },
+    {
+      "engine": "firefox",
+      "role": "player",
+      "width": 390,
+      "site_language": "en",
+      "initial_rules_language": "de",
+      "theme": "paper",
+      "dashboard_characters_sheet_navigation": true,
+      "real_settings_switch": true,
+      "pending_inventory_and_wizard_values_preserved": true,
+      "stored_names_costs_and_companion_text_literal": true,
+      "inventory_saved": true,
+      "level_up_completed_and_reloaded": true,
+      "companion_saved_and_reloaded": true,
+      "browser_errors": [],
+      "state_before_switch_sha256": "1b7333ae9079f9534ab60782ae562bc72e1f384489e5b092722d5ce4a2564827"
+    }
+  ],
+  "real_oauth_tested": false,
+  "status": "pass"
+}

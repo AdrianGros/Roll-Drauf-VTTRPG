@@ -1,0 +1,56 @@
+{
+  "dm": {
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://vtt.roll-drauf.de/api/srd-creator/characters/73/inventory",
+        "body": "{\"custom\":{\"name\":\"EP vergeben\",\"weightKg\":0,\"quantity\":3}}"
+      }
+    ],
+    "events": [
+      {
+        "type": "pointerdown",
+        "target": "Eigenen anlegen",
+        "prevented": false
+      },
+      {
+        "type": "pointerup",
+        "target": "Eigenen anlegen",
+        "prevented": false
+      },
+      {
+        "type": "click",
+        "target": "Eigenen anlegen",
+        "prevented": false
+      }
+    ],
+    "status": 200
+  },
+  "player": {
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://vtt.roll-drauf.de/api/srd-creator/characters/74/inventory",
+        "body": "{\"custom\":{\"name\":\"EP vergeben\",\"weightKg\":0,\"quantity\":3}}"
+      }
+    ],
+    "events": [
+      {
+        "type": "pointerdown",
+        "target": "Create custom item",
+        "prevented": false
+      },
+      {
+        "type": "pointerup",
+        "target": "Create custom item",
+        "prevented": false
+      },
+      {
+        "type": "click",
+        "target": "Create custom item",
+        "prevented": false
+      }
+    ],
+    "status": 200
+  }
+}

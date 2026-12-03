@@ -6,7 +6,7 @@ Owner direction, 3 December 2026: work from low index to high index. Reuse compl
 
 | Paket | State | Build / ship now | Prototype exit |
 | --- | --- | --- | --- |
-| FV01 | Build next | Finish rules-language support in the sheet, inventory, level-up/preview and management panels; readable code-based errors and the shared read-only sheet. Reuse the existing foundation/core/inventory candidates. | Create → open sheet → inventory → level up/manage → share; the selected rules language works, user text/IDs/choices stay intact, and reload preserves the character. |
+| FV01 | Build next | Sheet/inventory/level-up/manage language flow is delivered. Finish readable code-based diagnostics, shared read-only sheet language and available canonical term gaps. | Create → open sheet → inventory → level up/manage → share; the selected rules language works, user text/IDs/choices stay intact, and reload preserves the character. |
 | FV02 | Delivered | No new build. Keep guided/full-form creation and the existing approved backgrounds. | Reuse delivery evidence; check mode/background behavior when FV01 changes those flows. |
 | FV03 | Build after FV01 | Make the phone navigation usable; finish Atlas/conversations layouts and dropdown reachability; fix reproducible Back/Forward or first-click failures. Keep both approved palettes and the removed white surround. | Normal navigation through the affected pages works on a phone and desktop, with one header, reachable controls and stable history. |
 | FV04 | Delivered | No new build. Keep layer targeting, filtering, visibility and the safe occupied-grid/new-layer behavior. | Reuse delivery evidence; retain Undo and selected-layer behavior in later map work. |
@@ -27,7 +27,7 @@ Owner direction, 3 December 2026: work from low index to high index. Reuse compl
 
 ## First shipping work: FV01
 
-1. Reuse the existing sheet foundation/core and inventory candidates; finish progression, previews and management. Ship this coherent sheet-language flow together.
+1. **Delivered 3 December:** coherent sheet/inventory/progression/preview/manage language flow, plus a reproduced pointer-focus click blocker. Source `70830c612`; normal DM1440 and Player390 journeys passed.
 2. Finish readable code-keyed diagnostics and remaining available canonical labels, preserving user text and honest source-language fallbacks.
 3. Finish the shared read-only sheet’s language path. Verify normal create → edit/inventory → level-up/manage → share/reload, then close FV01 and move to FV03.
 
