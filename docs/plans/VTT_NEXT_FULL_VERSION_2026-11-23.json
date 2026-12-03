@@ -145,7 +145,7 @@
       "id": "FV03",
       "title": "Navigation and responsive page layouts",
       "priority": "P1",
-      "status": "partial_delivered_verified",
+      "status": "delivered_verified_prototype",
       "source_refs": [
         "T2 remaining",
         "2026-11-23:N19",
@@ -162,24 +162,21 @@
       "depends_on": [],
       "decisions_or_inputs": [],
       "delivery": {
-        "source": "4736d3399d0edc97edc1efbee2ec5a1343eb528d",
-        "image": "sha256:d83512dbb3903c0c38a2a3a38b13c7830b7effecde4578696a7eecc7757b1179",
-        "monitor": "docs/DADM_DEPLOY_MONITOR_FV03_BOOK_WIDTH_2026-11-27.md"
+        "source": "31da21ab02133a17547f1b4c6ad17595db7741a3",
+        "image": "sha256:f1c5e4bed7a2ab50e79c8089d0f188e02cda4158c77fd174c3c3d48bee851929",
+        "monitor": "docs/DADM_APPLY_DEPLOY_FV03_PROTOTYPE_NAV_2026-12-03.md",
+        "main_source": "157d7014776500e210571abc1310be9a2156ca99",
+        "document_style_source": "c18aa081b2c79c89ead4b23594e37f89172fe7d2"
       },
       "completed_subscope": [
         "Book pages and the login fit 320-1440 px screens without horizontal scrolling (character archive, login, register, signup overflowed by 2-128 px); live verified in six browser/width/language/palette combinations.",
         "N20 header doubling not reproduced: direct entry, slow API, navigation and Back/Forward never showed more than one header.",
         "Night palette reaches the flattened phone book (#book edges, spine, right edge) and the remaining parchment surfaces (login Discord card, register/signup notes and password rules, calendar days, character sheet identity cards, profile button); failing night text contrasts on six pages 146 -> 4 (emoji); paper unchanged; live verified.",
         "Optional account memo body rejection handled inside existing catch; no global suppression or auth change. ec390f2cb live verified in4 Player/DM Chromium/Firefox390/1440 DE/EN paper/night journeys, profile/history/reload/direct entry, publichash and scoped QA cleanup. Controlled body rejection red before;69focused auth/browser cases and finalfull gauntlet green against unchanged55approved baseline failures.",
-        "Owner-reported white outer navigation rectangle removed in both themes, source d12e2acba:2CSSfiles only,16real-local browser checks, quick/defaultfullGREEN2352pass55unchangedknown3skip,2normal liveDM/Player journeys,406running+3publichashes and all6temporaryaccount/character/session cleanups. Other responsive/layout findings remain."
+        "Owner-reported white outer navigation rectangle removed in both themes, source d12e2acba:2CSSfiles only,16real-local browser checks, quick/defaultfullGREEN2352pass55unchangedknown3skip,2normal liveDM/Player journeys,406running+3publichashes and all6temporaryaccount/character/session cleanups. Other responsive/layout findings remain.",
+        "Prototype navigation delivered3Dec: phone route row and expanded groups fit; account/Profile/Logout/Settings reachable; editor header fits controls above canvas; long Atlas/conversation headings wrap; document buttons and night Atlas primary action use the approved palette. Four full local journeys, two focused palette cases and normal DM1440/night/Player390/paper live flows pass; own Atlas save/reload/delete, private-message roundtrip(local), native51-character select and history checked. Final31da21ab0, all QA and credentials removed."
       ],
-      "remaining": [
-        "N10 map editor long dropdowns (Brave): separate native popup width from page reflow",
-        "N19 conversations/Atlas layout and typography consistency",
-        "Header navigation strip shows about one entry at 390 px beside the account box and settings button",
-        "Night inventory covered 13 pages; scan the play table and remaining pages; owner to decide whether the opt-in Petrol accent stays",
-        "Separate rapid-history login detour remains unproven/unattributed; the memo fix closes only demonstrated body-read rejection, not every historical abort report."
-      ],
+      "remaining": [],
       "night_surfaces_monitor": "docs/DADM_DEPLOY_MONITOR_NIGHT_BOOK_SURFACES_2026-11-27.md",
       "memo_response_errors_delivery": {
         "source": "ec390f2cb75eefaaead7d4c23d1c34fdfbabd716",
@@ -191,11 +188,16 @@
         "image": "sha256:c50a4d427782e88d029004fd77abd59dbb4ac74294a7070d218c3287938cfa80",
         "monitor": "docs/DADM_DEPLOY_MONITOR_FV03_NAV_SHELL_2026-12-02.md"
       },
-      "prototype_build": "Make the phone navigation usable; finish Atlas/conversations layouts and dropdown reachability; fix reproducible Back/Forward or first-click failures. Keep both approved palettes and the removed white surround.",
+      "prototype_build": "No retained v1 build: full-width wrapping phone navigation, reachable groups/account/settings, intrinsic editor header, long user headings and shared document palette are delivered and verified.",
       "prototype_exit": "Normal navigation through the affected pages works on a phone and desktop, with one header, reachable controls and stable history.",
       "post_v1_or_recorded_limit": "Exhaustive page/contrast/browser matrices and unconfirmed historical sightings; preserve a visible follow-up when no bug can be reproduced.",
       "execution_position": 3,
-      "reassessed_state": "Build next"
+      "reassessed_state": "Delivered for prototype",
+      "recorded_post_v1_followups": [
+        "Unreproduced rapid-history cancellation/login detour: normal Back/Forward works; no auth cancellation fix claimed.",
+        "Brave-specific native popup appearance was not reproduced; actual Chromium/Firefox native choices leave document/canvas bounds stable.",
+        "Exhaustive page/contrast/browser matrices and subtle typography/scroll/pixel polish follow v1. Existing optional accents are preserved; no new Petrol decision inferred."
+      ]
     },
     {
       "id": "FV04",
@@ -287,7 +289,7 @@
       "prototype_exit": "Calibrate → place/rotate/flip → Undo/Redo → save/reload/export; old maps retain their appearance.",
       "post_v1_or_recorded_limit": "Detailed precision/performance matrices. Snap-anchor/half-grid semantics still need the existing product choice; preserve current defaults until settled, and build independent transforms meanwhile.",
       "execution_position": 5,
-      "reassessed_state": "Build"
+      "reassessed_state": "Build next"
     },
     {
       "id": "FV06",
@@ -1432,12 +1434,12 @@
   "artifacts_retention": "permanent repository planning artifacts",
   "next_step": "Finish FV01: integrate tested S5 diagnostics candidate, build S6 bounded anonymous shared-view language and remaining available canonical terms; ship with prototype/role/privacy checks, then close FV01 before FV03.",
   "current_delivery": {
-    "source": "f78b866d513afbe66b46daeb558c9b83003302a7",
-    "image": "sha256:ea2ea60b28212c55459de797aee23639a048c85b3e0cb3b05dad31d11ff22149",
-    "monitor": "docs/DADM_DEPLOY_MONITOR_FV01_LANGUAGE_COMPLETION_2026-12-03.md",
+    "source": "31da21ab02133a17547f1b4c6ad17595db7741a3",
+    "image": "sha256:f1c5e4bed7a2ab50e79c8089d0f188e02cda4158c77fd174c3c3d48bee851929",
+    "monitor": "docs/DADM_APPLY_DEPLOY_FV03_PROTOTYPE_NAV_2026-12-03.md",
     "release_gate": "prototype",
     "status": "delivered_verified",
-    "packet": "FV01 prototype completion"
+    "packet": "FV03 prototype completion"
   },
   "last_updated": "2026-12-03",
   "delivery_history": [
@@ -1539,6 +1541,20 @@
       "monitor": "docs/DADM_DEPLOY_MONITOR_FV01_SHEET_LANGUAGE_2026-12-03.md",
       "release_gate": "prototype",
       "status": "delivered_verified"
+    },
+    {
+      "source": "f78b866d513afbe66b46daeb558c9b83003302a7",
+      "image": "sha256:ea2ea60b28212c55459de797aee23639a048c85b3e0cb3b05dad31d11ff22149",
+      "monitor": "docs/DADM_DEPLOY_MONITOR_FV01_LANGUAGE_COMPLETION_2026-12-03.md",
+      "release_gate": "prototype",
+      "status": "delivered_verified",
+      "packet": "FV01 prototype completion"
+    },
+    {
+      "source": "157d7014776500e210571abc1310be9a2156ca99",
+      "image": "sha256:856e0016391a54af9ed957b2f3200f7c7cefbc80403a3b56e28b34cf1f76ed57",
+      "monitor": "docs/DADM_APPLY_DEPLOY_FV03_PROTOTYPE_NAV_2026-12-03.md",
+      "status": "main navigation/editor flow delivered; subsequent palette corrections retained"
     }
   ],
   "owner_decisions": [
@@ -1603,6 +1619,7 @@
     "delivered_packets": [
       "FV01",
       "FV02",
+      "FV03",
       "FV04",
       "FV06",
       "FV07",
@@ -1613,7 +1630,6 @@
       "FV17"
     ],
     "partial_packets": [
-      "FV03",
       "FV05",
       "FV09",
       "FV12"
@@ -1632,7 +1648,7 @@
     "worker": "/home/admin/projects/roll-drauf-vtt-fv01-prototype-20261203",
     "scope": "Actual subscription S5 candidate integrated in1a5e00e99; final reader correctionf78b866d5; FV01 prototype closed.",
     "original_maxturn_result_retained": true,
-    "next": "FV03 is the next open packet; no active handoff"
+    "next": "FV05 is the next open packet; no active handoff"
   },
   "shared_map_format": {
     "draft": "docs/DADM_APPLY_MAP_FORMAT_FV05_FV09_FV10_DRAFT_2026-11-30.md",

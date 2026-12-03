@@ -2,15 +2,15 @@
 
 Owner direction, 3 December 2026: work from low index to high index. Reuse completed work and existing candidates; ship coherent features, then advance. Keep the prototype gate and relevant role/data checks. Broad testing, inventory, code compression and optimization follow v1.
 
-**Current:** 8/18 closed for v1 (seven delivered, FV17 owner-closed). FV01’s retained prototype language workflow is now delivered and verified on `f78b866d5`; FV03 is next. Packet counts do not estimate weighted engineering completion.
+**Current:** 9/18 closed for v1 (eight delivered, FV17 owner-closed). FV01 and FV03 are delivered and verified; current source `31da21ab0`. FV05 is next. Packet counts do not estimate weighted engineering completion.
 
 | Paket | State | Build / ship now | Prototype exit |
 | --- | --- | --- | --- |
 | FV01 | Delivered for prototype | No new build. Creator, sheet, inventory, level-up/manage, readable diagnostics, available canonical labels and anonymous-reader language/settings are shipped, including the long-name viewport fix. Recorded literal fallbacks remain explicit. | Create → open sheet → inventory → level up/manage → share; the selected rules language works, user text/IDs/choices stay intact, and reload preserves the character. |
 | FV02 | Delivered | No new build. Keep guided/full-form creation and the existing approved backgrounds. | Reuse delivery evidence; check mode/background behavior when FV01 changes those flows. |
-| FV03 | Build next | Make the phone navigation usable; finish Atlas/conversations layouts and dropdown reachability; fix reproducible Back/Forward or first-click failures. Keep both approved palettes and the removed white surround. | Normal navigation through the affected pages works on a phone and desktop, with one header, reachable controls and stable history. |
+| FV03 | Delivered for prototype | No retained v1 build. Phone navigation/groups/account/settings fit; editor controls stay above the canvas, user headings wrap, document styles follow the palette, and normal history works. Unreproduced sightings and broad polish stay recorded. | Normal navigation through the affected pages works on a phone and desktop, with one header, reachable controls and stable history. |
 | FV04 | Delivered | No new build. Keep layer targeting, filtering, visibility and the safe occupied-grid/new-layer behavior. | Reuse delivery evidence; retain Undo and selected-layer behavior in later map work. |
-| FV05 | Build | Finish field-count/map-size calibration and native tile-cell rotation/flip, with usable snapping controls. Add only the format/stale-reader protection needed for the new stored transforms. | Calibrate → place/rotate/flip → Undo/Redo → save/reload/export; old maps retain their appearance. |
+| FV05 | Build next | Finish field-count/map-size calibration and native tile-cell rotation/flip, with usable snapping controls. Add only the format/stale-reader protection needed for the new stored transforms. | Calibrate → place/rotate/flip → Undo/Redo → save/reload/export; old maps retain their appearance. |
 | FV06 | Delivered | No new build. Keep reusable colors, opacity/size/material controls and the temporary quick palette. | Existing controls still work during FV12 integration. |
 | FV07 | Delivered | No new build. Keep the object list, label preview and rotation presets. | List/map selection and Undo still agree when later path/text work lands. |
 | FV08 | Delivered | No new build. Keep freehand/click-node modes and explicit drawing/editing controls. | New paths can be edited, undone and reloaded during FV09 acceptance. |
@@ -25,11 +25,12 @@ Owner direction, 3 December 2026: work from low index to high index. Reuse compl
 | FV17 | Closed by owner | Nothing to build. The unidentified old 0% report was explicitly disregarded. | Preserve the owner closure; do not reinterpret a different control as the report. |
 | FV18 | Prototype acceptance | Run a small set of complete creator/character/campaign and map/Atlas/share journeys using intended roles; fix reproduced blockers, verify the prototype gate, deploy and keep rollback/cleanup evidence. | Every retained functional packet is delivered or has its existing explicit disposition, and the main DM/Player workflows work on the prototype site. |
 
-## Completed FV01; next FV03
+## Completed FV01/FV03; next FV05
 
 1. **Delivered 3 December:** coherent sheet/inventory/progression/preview/manage language and the pointer-focus correction on `70830c612`.
 2. **FV01 prototype complete:** code-keyed diagnostics, readable provenance, shared-reader language/settings and source-backed weapon terms on `1a5e00e99`, with long-name reader wrapping on `f78b866d5`. Final normal DM1440/night and Player390/paper owner/anonymous journeys passed; both themes visually checked; QA data and credentials removed. See `docs/DADM_DEPLOY_MONITOR_FV01_LANGUAGE_COMPLETION_2026-12-03.md` for limits and evidence.
-3. **Next FV03:** make phone navigation and the affected Atlas/conversation layouts usable, with reachable dropdowns and reproducible history/first-click blockers fixed. Preserve the approved palettes and removed white surround.
+3. **FV03 prototype complete:** main navigation/layout source `157d70147`, shared document styles `c18aa081b`, night Atlas action `31da21ab0`. Local populated chat/Atlas/editor journeys and normal live DM/Player navigation, Atlas save/reload/delete, native selection and history pass. Both themes visually checked; all QA removed. See `docs/DADM_APPLY_DEPLOY_FV03_PROTOTYPE_NAV_2026-12-03.md`.
+4. **Next FV05:** field-count/map-size calibration and native tile-cell rotation/flip with usable snapping controls. Preserve R0 recovery and the current snap defaults while the existing anchor/half-grid preference remains unanswered.
 
 Exact scroll offsets, subtle pixel precision, exhaustive browser/theme/width matrices and general refactoring are post-v1 polish. Normal controls, chosen values, saved data and access rules must work now. Existing strict tests remain in the repository; deferred cases are not reported as passed.
 

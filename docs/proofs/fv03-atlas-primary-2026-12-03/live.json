@@ -1,0 +1,31 @@
+{
+  "status": "pass",
+  "journeys": [
+    {
+      "role": "dm",
+      "engine": "chromium",
+      "width": 1440,
+      "language": "de",
+      "theme": "night",
+      "normal_dashboard_conversations_atlas_history_reload": true,
+      "one_header_all_routes_and_group_links_within_viewport": true,
+      "document_controls_use_existing_palette_and_borders": true,
+      "server_writes": [],
+      "browser_errors": [],
+      "atlas_primary_action_light_text_verified": true
+    },
+    {
+      "role": "player",
+      "engine": "firefox",
+      "width": 390,
+      "language": "en",
+      "theme": "paper",
+      "normal_dashboard_conversations_atlas_history_reload": true,
+      "one_header_all_routes_and_group_links_within_viewport": true,
+      "document_controls_use_existing_palette_and_borders": true,
+      "server_writes": [],
+      "browser_errors": []
+    }
+  ],
+  "real_oauth_tested": false
+}
