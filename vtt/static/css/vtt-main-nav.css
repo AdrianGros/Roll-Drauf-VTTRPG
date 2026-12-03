@@ -147,6 +147,37 @@ body.ce-authoring .book-dashboard-ribbon { flex-wrap: nowrap; }
 }
 
 @media (max-width: 760px) {
+    .vtt-main-topbar,
+    .book-dashboard-topbar,
+    body.ce-authoring .book-dashboard-topbar { grid-template-columns: minmax(0, 1fr) 44px; }
+    .book-dashboard-topbar > .book-dashboard-ribbon,
+    .vtt-main-topbar > .book-dashboard-ribbon,
+    .vtt-main-topbar > .vtt-map-nav,
+    body.ce-authoring .book-dashboard-ribbon {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        flex-wrap: wrap;
+        overflow: visible;
+        white-space: normal;
+    }
+    .vtt-display-open { grid-column: 2; grid-row: 1; }
+    .vtt-main-topbar > .vtt-account-memo,
+    .book-dashboard-topbar > .vtt-account-memo {
+        grid-column: 1;
+        grid-row: 1;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        align-items: center;
+        min-width: 0;
+        max-width: 100%;
+        gap: 4px 8px;
+    }
+    .vtt-account-memo .vtt-account-name { max-width: 16ch; }
+    .vtt-nav-play { min-width: 0; max-width: 100%; }
+    .vtt-nav-play[open] { flex-basis: 100%; }
+    .vtt-nav-group-links { flex-wrap: wrap; max-width: 100%; }
     .vtt-account-memo { min-width: 112px; max-width: 126px; padding: 4px 6px; font-size: 11px; }
     .book-dashboard-ribbon .book-dashboard-ribbon-btn,
     .vtt-map-nav .book-dashboard-ribbon-btn { min-height: 38px; padding: 0 8px; }

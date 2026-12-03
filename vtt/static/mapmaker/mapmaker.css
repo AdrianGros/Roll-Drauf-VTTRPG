@@ -567,10 +567,10 @@ img.mm-pixel { image-rendering: pixelated; }
    the global ribbon, including the authenticated account memo. */
 .mm-app { grid-template-rows: max-content minmax(0, 1fr); }
 .mm-top { min-height: var(--top-h); }
-.mm-app:has(> .mm-global-nav) { grid-template-rows: max-content 84px minmax(0, 1fr); }
+.mm-app:has(> .mm-global-nav) { grid-template-rows: max-content max-content minmax(0, 1fr); }
 @media (max-width: 760px) {
     .mm-app { grid-template-rows: max-content minmax(0, 1fr) var(--tools-h); }
-    .mm-app:has(> .mm-global-nav) { grid-template-rows: max-content 84px minmax(0, 1fr) var(--tools-h); }
+    .mm-app:has(> .mm-global-nav) { grid-template-rows: max-content max-content minmax(0, 1fr) var(--tools-h); }
     .mm-top-actions { height: auto; min-height: 36px; row-gap: 4px; padding-block: 4px; }
 }
 

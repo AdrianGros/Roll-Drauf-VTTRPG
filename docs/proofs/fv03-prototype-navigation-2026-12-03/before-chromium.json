@@ -1,0 +1,105 @@
+{
+  "rows": [
+    {
+      "page": "dashboard",
+      "pageWidth": 390,
+      "scrollWidth": 390,
+      "nav": {
+        "x": 51.1875,
+        "y": 86.1875,
+        "width": 97.625,
+        "height": 60.375
+      },
+      "topbar": {
+        "x": 42.390625,
+        "y": 48.390625,
+        "width": 305.21875,
+        "height": 135.96875
+      },
+      "visibleLinks": [],
+      "heading": [],
+      "panels": []
+    },
+    {
+      "page": "conversations",
+      "pageWidth": 390,
+      "scrollWidth": 390,
+      "nav": {
+        "x": 26.234375,
+        "y": 96.828125,
+        "width": 162.15625,
+        "height": 56.375
+      },
+      "topbar": {
+        "x": 26.234375,
+        "y": 65.828125,
+        "width": 345.515625,
+        "height": 118.375
+      },
+      "visibleLinks": [
+        "\u00dcbersicht"
+      ],
+      "heading": [
+        {
+          "text": "Gespr\u00e4che",
+          "x": 43.234375,
+          "y": 217.203125,
+          "width": 311.515625,
+          "height": 38,
+          "font": "Georgia, \"Times New Roman\", serif"
+        }
+      ],
+      "panels": [
+        {
+          "background": "rgb(35, 33, 39)",
+          "color": "rgb(248, 244, 233)",
+          "x": 26.234375,
+          "y": 200.203125,
+          "width": 345.515625,
+          "height": 201.4375
+        },
+        {
+          "background": "rgb(35, 33, 39)",
+          "color": "rgb(248, 244, 233)",
+          "x": 26.234375,
+          "y": 417.640625,
+          "width": 345.515625,
+          "height": 98.90625
+        }
+      ]
+    },
+    {
+      "page": "atlas",
+      "pageWidth": 390,
+      "scrollWidth": 390,
+      "nav": {
+        "x": 9.59375,
+        "y": 89.390625,
+        "width": 187.453125,
+        "height": 56.375
+      },
+      "topbar": {
+        "x": 9.59375,
+        "y": 58.390625,
+        "width": 370.8125,
+        "height": 118.375
+      },
+      "visibleLinks": [
+        "\u00dcbersicht"
+      ],
+      "heading": [
+        {
+          "text": "Atlas",
+          "x": 9.59375,
+          "y": 198.203125,
+          "width": 370.8125,
+          "height": 38,
+          "font": "Georgia, \"Times New Roman\", serif"
+        }
+      ],
+      "panels": []
+    }
+  ],
+  "normal_back_forward": true,
+  "errors": []
+}

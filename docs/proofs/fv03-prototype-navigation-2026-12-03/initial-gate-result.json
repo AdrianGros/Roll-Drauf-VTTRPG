@@ -1,0 +1,1 @@
+{"exit_code": 1, "seconds": 101.7726494281087, "selectors": ["tests/test_fv03_prototype_navigation_browser.py", "tests/test_feedback_navigation_browser.py::test_closed_navigation_group_and_direct_pages[firefox-1440-en-paper]"]}

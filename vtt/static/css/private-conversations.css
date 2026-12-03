@@ -1,6 +1,7 @@
 .private-layout { width:min(1180px,calc(100% - 2rem));margin:1rem auto;display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,2fr);gap:1rem;color:var(--ui-ink); }
 .private-panel { border:1px solid var(--ui-line);border-radius:10px;background:var(--ui-panel);padding:1rem;min-width:0; }
 .private-layout h1,.private-layout h2 { margin-top:0; }
+.private-layout :is(h1,h2) { overflow-wrap:anywhere; }
 .private-list { list-style:none;padding:0;display:grid;gap:.5rem; }
 .private-list button { width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere;padding:.65rem;background:var(--ui-soft);color:var(--ui-ink);border:1px solid var(--ui-line);border-radius:6px;cursor:pointer; }
 .private-list button[aria-current=true] { outline:2px solid var(--ui-accent); }

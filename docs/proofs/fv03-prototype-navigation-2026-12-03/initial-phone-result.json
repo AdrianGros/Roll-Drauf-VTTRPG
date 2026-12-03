@@ -1,0 +1,1 @@
+{"exit_code": 1, "seconds": 63.54228120204061, "worker": "/home/admin/projects/roll-drauf-vtt-full-version-20261129", "selectors": ["tests/test_fv03_prototype_navigation_browser.py::test_phone_navigation_populated_pages_history_and_native_editor_choice[chromium-de-night]"]}

@@ -1,0 +1,3 @@
+{"nodeid": "tests/test_fv03_prototype_navigation_browser.py::test_phone_navigation_populated_pages_history_and_native_editor_choice[chromium-390-de-night]", "when": "setup", "outcome": "passed", "seconds": 8.323301058961079}
+{"nodeid": "tests/test_fv03_prototype_navigation_browser.py::test_phone_navigation_populated_pages_history_and_native_editor_choice[chromium-390-de-night]", "when": "call", "outcome": "passed", "seconds": 60.424662955105305}
+{"nodeid": "tests/test_fv03_prototype_navigation_browser.py::test_phone_navigation_populated_pages_history_and_native_editor_choice[chromium-390-de-night]", "when": "teardown", "outcome": "passed", "seconds": 0.22665538894943893}

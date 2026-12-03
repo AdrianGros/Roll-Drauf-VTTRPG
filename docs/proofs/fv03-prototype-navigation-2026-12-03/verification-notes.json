@@ -1,0 +1,19 @@
+{
+  "prototype": "GREEN",
+  "unit_passed": 73,
+  "postgres_passed": 9,
+  "focused_browsers_passed": 4,
+  "known_list_sha256": "e6e76ec8b5a6994f97a73935f507ee369d0a9badb4db6fa2b2344e44b4b3a960",
+  "full_suite_run": false,
+  "original_failures_preserved": true,
+  "interrupted_runs": "two already-diagnosed chooser runs stopped to avoid repeating known blocked clicks; not passes",
+  "new_helper_setup_repairs": [
+    "include the nested Compendium link in the seven-control query",
+    "open the campaign hub before member Chat",
+    "preserve existing Atlas night soft/paper colors; remove unnecessary palette edits",
+    "enable testing CSRF and issue a real token/cookie pair",
+    "choose visible Empty map on first editor entry when Cancel is intentionally hidden"
+  ],
+  "existing_tests_assertions_and_deadlines_changed": false,
+  "runtime_scope": "five CSS files;44additions3deletions; no artwork/schema/auth/data change"
+}

@@ -124,11 +124,18 @@ html[data-vtt-theme=night] .dbf-book :target { outline-color: var(--ui-accent); 
 @media (max-width: 760px) {
   .dbf-book[data-book-surface=app] { --dbf-spine-w: 4px; }
 }
-/* The running head shares the editor's fixed 84px global row with the ribbon: 3 + 24 + 2 + 48 + 3. */
+/* The running head and ribbon share the editor's intrinsic global row; account controls may be taller. */
 .dbf-book .mm-global-nav { grid-template-rows: 24px auto; row-gap: 2px; align-content: center; }
 .dbf-book .mm-global-nav > .dbf-running-head { grid-column: 1; grid-row: 1; }
 .dbf-book .mm-global-nav > .vtt-map-nav { grid-row: 2; padding-block: 3px; }
 .dbf-book .mm-global-nav > :is(.vtt-account-memo, .vtt-display-open) { grid-row: 1 / span 2; }
+@media (max-width: 760px) {
+  .dbf-book .mm-global-nav { grid-template-rows: auto auto auto; row-gap: 5px; }
+  .dbf-book .mm-global-nav > .dbf-running-head { grid-column: 1 / -1; grid-row: 1; }
+  .dbf-book .mm-global-nav > .vtt-account-memo { grid-column: 1; grid-row: 2; }
+  .dbf-book .mm-global-nav > .vtt-display-open { grid-column: 2; grid-row: 2; }
+  .dbf-book .mm-global-nav > .vtt-map-nav { grid-column: 1 / -1; grid-row: 3; }
+}
 
 /* Running head (Kolumnentitel): chapter, current document, rule and the chapter pager. */
 .dbf-running-head {
