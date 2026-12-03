@@ -48,6 +48,28 @@ def settings(page, theme):
     page.locator('#vttDisplayApply').click()
 
 
+@pytest.mark.parametrize('engine,language,theme', [('chromium', 'de', 'night'), ('firefox', 'en', 'paper')])
+def test_document_navigation_uses_the_existing_palette(action_site, engine, language, theme):  # noqa: F811
+    _app, origin, info = action_site
+    with sync_playwright() as playwright:
+        browser = getattr(playwright, engine).launch(headless=True, **({'args': ['--no-sandbox']} if engine == 'chromium' else {}))
+        context = browser.new_context(viewport={'width': 390, 'height': 1000}, reduced_motion='reduce')
+        context.add_cookies([{'name': 'access_token_cookie', 'value': info['dm_auth'], 'url': origin, 'httpOnly': True}])
+        context.add_init_script('localStorage.setItem("vtt.display.v1",' + json.dumps(json.dumps({'language': language, 'theme': theme})) + ')')
+        page = context.new_page(); page.set_default_timeout(30000)
+        errors = []
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        for path, ready in [('/conversations', '#conversationTitle'), ('/atlas', '#atlasNewTitle')]:
+            page.goto(origin + path); expect(page.locator(ready)).to_be_visible()
+            reachable_header(page)
+            idle = navigation(page).locator(':scope > a:not(.is-active)').first
+            expect(idle).to_have_css('color', page.locator('body').evaluate('(n)=>getComputedStyle(n).color'))
+            expect(idle).to_have_css('border-top-style', 'solid')
+            assert idle.evaluate('(n)=>getComputedStyle(n).backgroundColor') != 'rgba(0, 0, 0, 0)'
+        assert not errors, errors
+        browser.close()
+
+
 @pytest.mark.parametrize('engine,width,language,theme', [('chromium', 390, 'de', 'night'), ('firefox', 390, 'en', 'paper'), ('chromium', 1440, 'en', 'night')])
 def test_phone_navigation_populated_pages_history_and_native_editor_choice(action_site, tmp_path, engine, width, language, theme):  # noqa: F811
     app, origin, info = action_site

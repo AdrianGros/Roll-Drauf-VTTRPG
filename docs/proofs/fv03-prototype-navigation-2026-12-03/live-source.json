@@ -1,0 +1,30 @@
+{
+  "status": "pass",
+  "source": "157d7014776500e210571abc1310be9a2156ca99",
+  "image_id": "sha256:856e0016391a54af9ed957b2f3200f7c7cefbc80403a3b56e28b34cf1f76ed57",
+  "running_source_files_checked": 407,
+  "source_mismatches": [],
+  "public_assets_checked": 9,
+  "public_asset_hashes": {
+    "vtt/static/css/atlas.css": "acd6793787de4181fa47d43d8ed346754a66f9228f1cb45ef81dce406a7c1bd5",
+    "vtt/static/css/document-book-frame.css": "0fac651707227bba82cb402132f26f805c4cd7a760c29989863041acc90987a8",
+    "vtt/static/css/private-conversations.css": "61b8715c787c499fcee10f58fbbb5935f6673a404a470365ad835d49192eddfc",
+    "vtt/static/css/vtt-main-nav.css": "da412083441829cb70d6097142968a808531087fb513162d1637ad30d5e3d502",
+    "vtt/static/js/auth.js": "338ed16333ee1ca0e1eb8549519dd4627d5377c0c06a1bde9322be4af1ec9d68",
+    "vtt/static/js/book-scene.js": "7034993add648b7a2397830079d1a9a77681db35384526004846192934ae609d",
+    "vtt/static/js/display-preferences.js": "951463238315605725369ce35c65b15532d632ba3f274a8d29bca7163c81bfe9",
+    "vtt/static/js/vtt-main-nav.js": "67d951b7d393697036bfb4b86ce2a05714a213f06e6a16828c6c3a6ff6c77d0a",
+    "vtt/static/mapmaker/mapmaker.css": "2fd970d83a1f9f2e6fb04980ec6359a125a05d7122195fbf170261af01ef87c7"
+  },
+  "rules_source_pins_preserved": 64,
+  "pinned_overlay_names": 847,
+  "pinned_overlay_terms": 150,
+  "pinned_species_descriptions": 6,
+  "database_backup_bytes": 546757,
+  "database_backup_readable": true,
+  "restore_exercised": false,
+  "schema_tables_added": [],
+  "other_services_unchanged": true,
+  "rollback": "/srv/migration/2026-12-03/fv03-prototype-navigation/157d70147/rollback.sh",
+  "rollback_executed": false
+}

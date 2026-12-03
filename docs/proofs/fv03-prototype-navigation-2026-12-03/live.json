@@ -1,0 +1,42 @@
+{
+  "status": "pass",
+  "journeys": [
+    {
+      "role": "dm",
+      "engine": "chromium",
+      "width": 1440,
+      "language": "de",
+      "theme": "night",
+      "normal_navigation_all_routes_and_expanded_group_reachable": true,
+      "one_header_no_document_overflow": true,
+      "outer_book_topbar_transparent": true,
+      "normal_back_forward_no_login_detour": true,
+      "own_long_title_Atlas_saved_reloaded_deleted": true,
+      "pending_Atlas_text_preserved_through_settings": true,
+      "native_choice_text_length": 51,
+      "native_choice_and_canvas_bounds_stable": true,
+      "editor_below_header": true,
+      "conversation_live_scope": "normal empty page; populated message roundtrip covered locally",
+      "browser_errors": []
+    },
+    {
+      "role": "player",
+      "engine": "firefox",
+      "width": 390,
+      "language": "en",
+      "theme": "paper",
+      "normal_navigation_all_routes_and_expanded_group_reachable": true,
+      "one_header_no_document_overflow": true,
+      "outer_book_topbar_transparent": true,
+      "normal_back_forward_no_login_detour": true,
+      "own_long_title_Atlas_saved_reloaded_deleted": true,
+      "pending_Atlas_text_preserved_through_settings": true,
+      "native_choice_text_length": 51,
+      "native_choice_and_canvas_bounds_stable": true,
+      "editor_below_header": true,
+      "conversation_live_scope": "normal empty page; populated message roundtrip covered locally",
+      "browser_errors": []
+    }
+  ],
+  "real_oauth_tested": false
+}

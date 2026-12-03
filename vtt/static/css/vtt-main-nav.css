@@ -53,6 +53,23 @@
     letter-spacing: 0.02em;
 }
 
+/* Document pages do not load BookScene's button styles; keep their ribbon on the same palette. */
+.vtt-main-topbar > .book-dashboard-ribbon .book-dashboard-ribbon-btn {
+    border: 1px solid var(--ui-line, #91734e);
+    border-radius: 8px;
+    background: var(--ui-soft, #efe5d3);
+    color: var(--ui-ink, #342b25);
+}
+.vtt-main-topbar > .book-dashboard-ribbon :is(a, button).book-dashboard-ribbon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.vtt-main-topbar > .book-dashboard-ribbon .book-dashboard-ribbon-btn[aria-current="page"] {
+    background: var(--ui-action-bg, #4b235a);
+    color: var(--ui-action-text, #fffaf1);
+}
+
 .vtt-account-memo {
     grid-column: 2;
     display: flex;
