@@ -80,10 +80,15 @@
       "sheet_language_review": "docs/DADM_APPLY_FV01_SHEET_LANGUAGE_REVIEW_2026-11-30.md",
       "sheet_language": {
         "apply": "docs/DADM_APPLY_FV01_SHEET_LANGUAGE_ACCEPTANCE_2026-11-30.md",
-        "status": "Foundation38browsers and quickb618 green, hashes preserved. ActualClaude S1core/feedback returned94turnsuccess; first plain run stopped after5new-test-selector failures355.132s. Codex corrected only selectors with56assertions/expected values/deadlines unchanged; rerun pending. No S1release; coherent S2-S4/full/live pending.",
+        "status": "Foundation verified; S1core candidate has previous behavioral/setup/scroll findings; S2source/tests returned and syntax/lint checked, browser acceptance pending. S3progression/preview and S4manage still need implementation. Prototype policy supersedes old full/matrix prerequisites.",
         "worker": "/home/admin/projects/roll-drauf-vtt-fv01-sheet-language-20261130",
         "remaining": "All coherent sheet consumers,diagnostics/shared view/pinned gaps remain retained"
-      }
+      },
+      "prototype_build": "Finish rules-language support in the sheet, inventory, level-up/preview and management panels; readable code-based errors and the shared read-only sheet. Reuse the existing foundation/core/inventory candidates.",
+      "prototype_exit": "Create → open sheet → inventory → level up/manage → share; the selected rules language works, user text/IDs/choices stay intact, and reload preserves the character.",
+      "post_v1_or_recorded_limit": "Exact scroll offsets, font/layout timing matrices and exhaustive source-text coverage; unavailable approved rule text keeps an honest German fallback.",
+      "execution_position": 1,
+      "reassessed_state": "Build next"
     },
     {
       "id": "FV02",
@@ -110,7 +115,12 @@
         "source": "39c333a690eeb4e79631109291ba39fbadb314d9",
         "image": "sha256:90f953f9556008454b12df3eb158fc09117f9e4106ad8dbd7130833a6aca125c",
         "monitor": "docs/DADM_DEPLOY_MONITOR_FV02_CREATOR_VIEWS_2026-11-24.md"
-      }
+      },
+      "prototype_build": "No new build. Keep guided/full-form creation and the existing approved backgrounds.",
+      "prototype_exit": "Reuse delivery evidence; check mode/background behavior when FV01 changes those flows.",
+      "post_v1_or_recorded_limit": "Unavailable extra background rules and English Oglan remain owner-deferred.",
+      "execution_position": 2,
+      "reassessed_state": "Delivered"
     },
     {
       "id": "FV03",
@@ -161,7 +171,12 @@
         "source": "d12e2acba2f2198800bb1438e8dda3112a567067",
         "image": "sha256:c50a4d427782e88d029004fd77abd59dbb4ac74294a7070d218c3287938cfa80",
         "monitor": "docs/DADM_DEPLOY_MONITOR_FV03_NAV_SHELL_2026-12-02.md"
-      }
+      },
+      "prototype_build": "Make the phone navigation usable; finish Atlas/conversations layouts and dropdown reachability; fix reproducible Back/Forward or first-click failures. Keep both approved palettes and the removed white surround.",
+      "prototype_exit": "Normal navigation through the affected pages works on a phone and desktop, with one header, reachable controls and stable history.",
+      "post_v1_or_recorded_limit": "Exhaustive page/contrast/browser matrices and unconfirmed historical sightings; preserve a visible follow-up when no bug can be reproduced.",
+      "execution_position": 3,
+      "reassessed_state": "Build after FV01"
     },
     {
       "id": "FV04",
@@ -197,7 +212,12 @@
         "source": "207c8e9fc8a465168c23d5528836ae3c95f3a619",
         "image": "sha256:384ab8657919735f893eaa2dad1e249c5ead23ad03108494778103ec1851146c",
         "monitor": "docs/DADM_MONITOR_FULL_VERSION_LAYERS_2026-11-23.md"
-      }
+      },
+      "prototype_build": "No new build. Keep layer targeting, filtering, visibility and the safe occupied-grid/new-layer behavior.",
+      "prototype_exit": "Reuse delivery evidence; retain Undo and selected-layer behavior in later map work.",
+      "post_v1_or_recorded_limit": "Architecture cleanup and broad repeated regression matrices.",
+      "execution_position": 4,
+      "reassessed_state": "Delivered"
     },
     {
       "id": "FV05",
@@ -236,13 +256,19 @@
       "completed_subscope": [
         "Occupied-grid movement refused with explicit new empty layer/Undo",
         "Reference grid retained across tools independently of snapping",
-        "Numeric8–256px tool/layer controls, nonpreset40/70 display, strict refusal, synchronized defaults and explicit occupied-layer alternative delivered atafc9047b2;20modern browsers,quick/fullgreen,4normal live journeys and scoped cleanup verified."
+        "Numeric8–256px tool/layer controls, nonpreset40/70 display, strict refusal, synchronized defaults and explicit occupied-layer alternative delivered atafc9047b2;20modern browsers,quick/fullgreen,4normal live journeys and scoped cleanup verified.",
+        "Shared R0compatibility/recovery foundation is delivered as5016dacba; only the focused safeguards for the first new transform token remain part of this feature."
       ],
       "numeric_grid_delivery": {
         "source": "afc9047b2422ffd49c0e98c2e3f2c2da43b3b881",
         "image": "sha256:c251c30f136d66f6acbf2549ff3c697b7c1ce841ecd45bed16db28f73dd165df",
         "monitor": "docs/DADM_DEPLOY_MONITOR_FV05_NUMERIC_GRID_2026-11-30.md"
-      }
+      },
+      "prototype_build": "Finish field-count/map-size calibration and native tile-cell rotation/flip, with usable snapping controls. Add only the format/stale-reader protection needed for the new stored transforms.",
+      "prototype_exit": "Calibrate → place/rotate/flip → Undo/Redo → save/reload/export; old maps retain their appearance.",
+      "post_v1_or_recorded_limit": "Detailed precision/performance matrices. Snap-anchor/half-grid semantics still need the existing product choice; preserve current defaults until settled, and build independent transforms meanwhile.",
+      "execution_position": 5,
+      "reassessed_state": "Build"
     },
     {
       "id": "FV06",
@@ -280,7 +306,12 @@
         "Opacity keys and size/material wheel shortcuts",
         "Native temporary radial palette with keyboard/touch button fallback"
       ],
-      "apply": "docs/DADM_APPLY_FV06_BRUSH_QUICK_PALETTE_2026-11-24.md"
+      "apply": "docs/DADM_APPLY_FV06_BRUSH_QUICK_PALETTE_2026-11-24.md",
+      "prototype_build": "No new build. Keep reusable colors, opacity/size/material controls and the temporary quick palette.",
+      "prototype_exit": "Existing controls still work during FV12 integration.",
+      "post_v1_or_recorded_limit": "Exhaustive shortcut/device matrices; do not reopen delivered controls for stylistic refactoring.",
+      "execution_position": 6,
+      "reassessed_state": "Delivered"
     },
     {
       "id": "FV07",
@@ -309,7 +340,12 @@
         "source": "d116b7679a8d77dd35fd307919133a4e39c5cee1",
         "image": "sha256:939254c3ae4f25bab7fb6bec5f193aa7ff8e980c6f286d73b86802414e3954f5",
         "monitor": "docs/DADM_DEPLOY_MONITOR_FV07_FV08_2026-11-24.md"
-      }
+      },
+      "prototype_build": "No new build. Keep the object list, label preview and rotation presets.",
+      "prototype_exit": "List/map selection and Undo still agree when later path/text work lands.",
+      "post_v1_or_recorded_limit": "General UI redesign; relationships remain FV09/FV13.",
+      "execution_position": 7,
+      "reassessed_state": "Delivered"
     },
     {
       "id": "FV08",
@@ -336,7 +372,12 @@
         "source": "d116b7679a8d77dd35fd307919133a4e39c5cee1",
         "image": "sha256:939254c3ae4f25bab7fb6bec5f193aa7ff8e980c6f286d73b86802414e3954f5",
         "monitor": "docs/DADM_DEPLOY_MONITOR_FV07_FV08_2026-11-24.md"
-      }
+      },
+      "prototype_build": "No new build. Keep freehand/click-node modes and explicit drawing/editing controls.",
+      "prototype_exit": "New paths can be edited, undone and reloaded during FV09 acceptance.",
+      "post_v1_or_recorded_limit": "Editor architecture cleanup; new curve/text features are FV09.",
+      "execution_position": 8,
+      "reassessed_state": "Delivered"
     },
     {
       "id": "FV09",
@@ -382,7 +423,12 @@
         "status": "delivered_live",
         "proof": "docs/proofs/fv09-optional-undo-2026-11-30",
         "validation": "9modernbrowsers+22quick+freshdefaultfull2352pass/55approvedknown/3skip;2liveDMPlayerjourneys,405running+8publichashes,QAclean"
-      }
+      },
+      "prototype_build": "Add per-node curves/corners; road/trail/river/border styles, dashes/dots and colors; river-to-sea treatment; explicit place relations; letter spacing and curved labels. Keep the delivered Undo fix.",
+      "prototype_exit": "Draw/edit a styled linked path and curved label → Undo → save/reload → PNG/ZIP/library/Atlas/table appearance agrees.",
+      "post_v1_or_recorded_limit": "Complex typography edge cases and exhaustive pixel/performance matrices; never lose text or alter the appearance of untouched old maps.",
+      "execution_position": 9,
+      "reassessed_state": "Build"
     },
     {
       "id": "FV10",
@@ -409,7 +455,12 @@
       "decisions_or_inputs": [
         "Confirm the tileset package contract and the edit/revision behavior for existing assets; FV16 governs any public release."
       ],
-      "source_inventory": "docs/DADM_DISCOVER_FV10_ASSET_PACKAGE_CONSUMERS_2026-11-30.md"
+      "source_inventory": "docs/DADM_DISCOVER_FV10_ASSET_PACKAGE_CONSUMERS_2026-11-30.md",
+      "prototype_build": "Finish discoverable own-image upload/crop/pixel tools, edit/replace revisions and bounded tileset-package import/export. Keep provenance and private document/cache ownership.",
+      "prototype_exit": "Import package/image → edit/place → Undo → save/reopen/export; unrelated references and another user’s private images remain protected.",
+      "post_v1_or_recorded_limit": "Automatic asset inference, universal autotiling and advanced optimization; retain existing size/pixel/count caps.",
+      "execution_position": 10,
+      "reassessed_state": "Build"
     },
     {
       "id": "FV11",
@@ -438,7 +489,12 @@
       ],
       "asset_source_inventory": "docs/DADM_DISCOVER_DUCKY_ASSETS_2026-11-24.md",
       "source_inventory": "docs/DADM_DISCOVER_FV11_CATALOG_SETS_2026-11-30.md",
-      "source_review": "docs/DADM_DISCOVER_FV11_CATALOG_SETS_COORDINATOR_REVIEW_2026-11-30.md"
+      "source_review": "docs/DADM_DISCOVER_FV11_CATALOG_SETS_COORDINATOR_REVIEW_2026-11-30.md",
+      "prototype_build": "Ship tile/stamp filter parity with honest unknowns, personal named sets and hide/unhide for catalog assets. Use confirmed per-user local storage, including Atlas, without changing map IDs or resolvers.",
+      "prototype_exit": "Find/filter assets → create/use a set → hide/unhide → reload under the same account; another account’s choices do not appear. Saved maps and credits are unchanged.",
+      "post_v1_or_recorded_limit": "Invented catalog classifications or new art. The unidentified clipped tree remains an input-needed follow-up, not a claimed repair; preserve original Ducky assets.",
+      "execution_position": 11,
+      "reassessed_state": "Build"
     },
     {
       "id": "FV12",
@@ -475,7 +531,12 @@
       "remaining": [
         "Land-outline fill with bounded analysis/history and one Undo",
         "Coast-aligned editable waves with compatible format/validator/render contracts"
-      ]
+      ],
+      "prototype_build": "Ship active-layer outline fill from the existing candidate, then coastline waves. Keep delivered triangle/polygon tips and roughness.",
+      "prototype_exit": "Fill a closed outline / add waves → Undo/Redo → save/reload/export, preserving sea, other layers and saved pixels.",
+      "post_v1_or_recorded_limit": "Subtle blend-channel precision and broad performance matrices can follow v1; incorrect fill boundaries, hangs or lost saved work still need fixing.",
+      "execution_position": 12,
+      "reassessed_state": "Build"
     },
     {
       "id": "FV13",
@@ -498,7 +559,12 @@
       ],
       "decisions_or_inputs": [
         "The cross-campaign ownership, sharing and publication contract needs its own explicit Apply decisions."
-      ]
+      ],
+      "prototype_build": "Connect Atlas/worlds, campaign maps and map places through the existing editor; support several campaigns using one world with explicit sharing/read/edit authority.",
+      "prototype_exit": "Link a world/map/place to the intended campaigns and navigate it as authorized DM/Player/Reader; private sources and DM geometry remain private.",
+      "post_v1_or_recorded_limit": "World/campaign model consolidation and advanced relationship automation.",
+      "execution_position": 13,
+      "reassessed_state": "Build"
     },
     {
       "id": "FV14",
@@ -543,7 +609,12 @@
         "boundary": "docs/DADM_DEPLOY_FV14_SCHEMA_FOUNDATION_BOUNDARY_2026-12-01.md",
         "proof": "docs/proofs/fv14-campaign-approvals-2026-12-01/schema-candidate.json",
         "remaining": "approval evaluator/atomic anchor, all enforcement/role paths, API/catalog/UI, PostgreSQL races and coherent release"
-      }
+      },
+      "prototype_build": "Finish approval API and DM controls, campaign-aware creator/level-up choices, enforcement, assignment/revocation handling and the existing migration/collector foundations.",
+      "prototype_exit": "DM approves a published revision → eligible player can use it in that campaign; unapproved/private/wrong-revision choices are refused and existing-character rules are clear.",
+      "post_v1_or_recorded_limit": "Broad race matrices and architectural refactoring; retain targeted authorization, revision and atomic-update tests.",
+      "execution_position": 14,
+      "reassessed_state": "Build"
     },
     {
       "id": "FV15",
@@ -588,7 +659,12 @@
           "admin"
         ],
         "qa_cleanup": "pass; all scoped users/campaigns/requests/audits/sessions and credentials removed"
-      }
+      },
+      "prototype_build": "No new feature. Keep the quota-request → authorized approval workflow. Fix a confirmed capacity/counting blocker if the normal flow exposes one.",
+      "prototype_exit": "Request → approve → use the resulting capacity; a request cannot grant itself quota.",
+      "post_v1_or_recorded_limit": "Broad quota-system redesign or billing; do not change real user quotas for tests.",
+      "execution_position": 15,
+      "reassessed_state": "Delivered"
     },
     {
       "id": "FV16",
@@ -620,7 +696,12 @@
         "handoff": "docs/DADM_DEPLOY_FV16_PRIVATE_IMAGE_DECLARATIONS_2026-11-30.md",
         "evidence": "docs/proofs/fv16-private-image-declarations-2026-11-30/execution-state.json",
         "remaining": "Required publication labels/server guards, restore path, raster provenance, stale palette and visible credits remain open; no additional content rights inferred."
-      }
+      },
+      "prototype_build": "Finish provenance/rights round trips and credits; enforce the existing required AI label plus rights confirmation on actual publication/share routes. Use approved original assets only.",
+      "prototype_exit": "Private editing/import/export preserves declarations; publication visibly labels AI and refuses missing rights confirmation.",
+      "post_v1_or_recorded_limit": "Unavailable rules remain owner-deferred; no new rules engine, fabricated license, AI art generation or generative use of Ducky content.",
+      "execution_position": 16,
+      "reassessed_state": "Build"
     },
     {
       "id": "FV17",
@@ -630,21 +711,24 @@
       "source_refs": [
         "2026-11-13:N11"
       ],
-      "outcome": "Identify the originally reported control that should reach zero percent and establish the intended behavior.",
+      "outcome": "Owner explicitly closed the unidentified old0%report; no replacement control or implementation is required.",
       "acceptance": [
         "Locate the exact control and reproduce the report before changing a range or minimum.",
         "Preserve the existing owner deferral until identification; do not reinterpret this as brush size, eraser softness or grid calibration.",
         "Once identified, create a bounded implementation/verification contract or record an explicit owner deferral."
       ],
       "depends_on": [],
-      "decisions_or_inputs": [
-        "The original control is still unidentified and was explicitly deferred by the owner."
-      ],
+      "decisions_or_inputs": [],
       "closure": {
         "date": "2026-11-24",
         "reason": "Unidentified report disregarded by the owner; existing notes only identify it as deferred N11 and do not establish a reproducible control.",
         "implemented": false
-      }
+      },
+      "prototype_build": "Nothing to build. The unidentified old 0% report was explicitly disregarded.",
+      "prototype_exit": "Preserve the owner closure; do not reinterpret a different control as the report.",
+      "post_v1_or_recorded_limit": "None.",
+      "execution_position": 17,
+      "reassessed_state": "Closed by owner"
     },
     {
       "id": "FV18",
@@ -722,7 +806,12 @@
         "Consolidate duplication and remove proven dead/superseded code without losing behavior",
         "Investigate deferred full-suite failures and obsolete test contracts",
         "Broader browser/role/theme/width, precision and performance checks"
-      ]
+      ],
+      "prototype_build": "Run a small set of complete creator/character/campaign and map/Atlas/share journeys using intended roles; fix reproduced blockers, verify the prototype gate, deploy and keep rollback/cleanup evidence.",
+      "prototype_exit": "Every retained functional packet is delivered or has its existing explicit disposition, and the main DM/Player workflows work on the prototype site.",
+      "post_v1_or_recorded_limit": "Repository-wide inventory and compression, broad full/browser/theme/width/hardware/provider matrices, deferred failure cleanup, precision/performance and architecture hardening follow v1.",
+      "execution_position": 18,
+      "reassessed_state": "Prototype acceptance"
     }
   ],
   "coverage": {
@@ -1193,53 +1282,94 @@
   },
   "sequence": [
     {
-      "wave": 1,
-      "packets": [
-        "FV01",
-        "FV03",
-        "FV04",
-        "FV05"
-      ],
-      "focus": "Language, remaining navigation/layout, layer targeting and protection against silent grid movement."
+      "position": 1,
+      "packet": "FV01",
+      "action": "finish_and_ship"
     },
     {
-      "wave": 2,
-      "packets": [
-        "FV02",
-        "FV06",
-        "FV07",
-        "FV08"
-      ],
-      "focus": "Creator clarity, faster controls, object/label UX and path modes."
+      "position": 2,
+      "packet": "FV02",
+      "action": "skip_existing_delivery"
     },
     {
-      "wave": 3,
-      "packets": [
-        "FV05",
-        "FV09",
-        "FV10",
-        "FV11",
-        "FV12"
-      ],
-      "focus": "Complete grid/format work, lines/text, private assets, catalog and terrain."
+      "position": 3,
+      "packet": "FV03",
+      "action": "finish_and_ship"
     },
     {
-      "wave": 4,
-      "packets": [
-        "FV13",
-        "FV14",
-        "FV15"
-      ],
-      "focus": "World/campaign relationships, homebrew approval and quota requests."
+      "position": 4,
+      "packet": "FV04",
+      "action": "skip_existing_delivery"
     },
     {
-      "wave": "throughout",
-      "packets": [
-        "FV16",
-        "FV17",
-        "FV18"
-      ],
-      "focus": "Request needed decisions and inputs early; maintain verification per slice and finish combined acceptance."
+      "position": 5,
+      "packet": "FV05",
+      "action": "finish_and_ship"
+    },
+    {
+      "position": 6,
+      "packet": "FV06",
+      "action": "skip_existing_delivery"
+    },
+    {
+      "position": 7,
+      "packet": "FV07",
+      "action": "skip_existing_delivery"
+    },
+    {
+      "position": 8,
+      "packet": "FV08",
+      "action": "skip_existing_delivery"
+    },
+    {
+      "position": 9,
+      "packet": "FV09",
+      "action": "finish_and_ship"
+    },
+    {
+      "position": 10,
+      "packet": "FV10",
+      "action": "finish_and_ship"
+    },
+    {
+      "position": 11,
+      "packet": "FV11",
+      "action": "finish_and_ship"
+    },
+    {
+      "position": 12,
+      "packet": "FV12",
+      "action": "finish_and_ship"
+    },
+    {
+      "position": 13,
+      "packet": "FV13",
+      "action": "finish_and_ship"
+    },
+    {
+      "position": 14,
+      "packet": "FV14",
+      "action": "finish_and_ship"
+    },
+    {
+      "position": 15,
+      "packet": "FV15",
+      "action": "skip_existing_delivery"
+    },
+    {
+      "position": 16,
+      "packet": "FV16",
+      "action": "finish_and_ship"
+    },
+    {
+      "position": 17,
+      "packet": "FV17",
+      "action": "skip_existing_delivery"
+    },
+    {
+      "position": 18,
+      "packet": "FV18",
+      "action": "finish_and_ship"
     }
   ],
   "release_requirements": [
@@ -1281,7 +1411,7 @@
     "A new billing system or automatic quota increases"
   ],
   "artifacts_retention": "permanent repository planning artifacts",
-  "next_step": "R0foundation delivered5016dacba with prototypeGREEN/corechecks and2normalrolejourneys. Finish coherent retained feature packets under prototype-first policy; broad fullred/T04stability, exhaustive matrices, inventory and simplification are post-v1. Keep known minor recovery English-heading/help polish visible. No further R0release prerequisite remains.",
+  "next_step": "FV01 first: review/reuse S1sheet and S2inventory candidates, finish progression/preview/manage consumers, ship that coherent language workflow; then finish diagnostics/shared-reader work and close FV01 before advancing to FV03. Prototype gate and focused behavior only; preserve data/permissions. No new higher-index candidate work.",
   "current_delivery": {
     "source": "5016dacbaaf6d1480d4116455d2d1ea5b5df29ac",
     "image": "sha256:1ff5c0432f87a395b83cac82b70f41c8653621305705528d355a4bdf4518ab60",
@@ -1289,7 +1419,7 @@
     "release_gate": "prototype",
     "status": "delivered_verified"
   },
-  "last_updated": "2026-12-02",
+  "last_updated": "2026-12-03",
   "delivery_history": [
     {
       "source": "207c8e9fc8a465168c23d5528836ae3c95f3a619",
@@ -1465,7 +1595,7 @@
   },
   "independent_claude_current": {
     "actor": "Actual ClaudeCode existing subscription,file tools only;no API/overage/provider fallback",
-    "status": "Actual Claude Dec2FV11Apply returned success56reportedturns, oneMD only; no active job; unreviewed/no implementation accepted. F1pixel review unmeasured proposed oracle-unit change remains unaccepted.",
+    "status": "No active job at reassessment. FV01S1/S2candidates returned; next assignment stays within FV01progression/preview/manage. F1measured pixel precision remains unapproved/deferred; no new higher-index assignment.",
     "worktrees": [
       "/home/admin/projects/roll-drauf-vtt-fv01-sheet-language-20261130",
       "/home/admin/projects/roll-drauf-vtt-fv09-undo-20261130",
@@ -1488,7 +1618,7 @@
       "FV09optionalpropertyUndo source df807a4bf",
       "FV12tips/FV18exactPNGsource4f930b416"
     ],
-    "current_tests": "R0modernquickGREEN177unit+3PGpass,13known,lint5green. S1complete18cases13pass5fail,sourceunchanged; classselectorauthoring correction retainsassertions/expectations/deadlines, rerunpending. FV03nav2CSScandidate16browserPASS andquickGREEN, defaultfullrunning; no live claim. FV03navigation fix delivered source d12e2acba and cleanup complete; no R0/sourcecandidate bundled.",
+    "current_tests": "R0is live. Current prototype baseline5016dacba; last metadata/core gate51passes. FV01foundation38browserpasses; S1core old18run13pass5findings; S2syntax/lint pass, browser checks pending. No FV01sheet release yet.",
     "not_returned": [],
     "outcomes": "docs/proofs/claude-full-version-2026-11-30/current-outcomes.json"
   },
@@ -1496,10 +1626,17 @@
     "draft": "docs/DADM_APPLY_MAP_FORMAT_FV05_FV09_FV10_DRAFT_2026-11-30.md",
     "actual_claude": "success/is_errorfalse44turns; one named document only",
     "review": "docs/DADM_APPLY_MAP_FORMAT_COORDINATOR_REVIEW_2026-12-01.md",
-    "status": "Isolated R0:108server/36recoverybrowser/2capabilitybrowserPASS,10Nodelegacyvalidator same. Currentdelivered4f C2control20PASS; postintegrationC2/quick/full/live pending. Truthful protected refusal for uncomparable malformed rawentries follows accepted conservative boundary. Futuregeometry/shaping/token-cache work remains.",
+    "status": "R0delivered and live verified5016dacba under prototype policy. No further R0release prerequisite. Future data-producing tokens need focused compatibility/stale-reader protection with their own feature.",
     "r0_acceptance": "docs/DADM_APPLY_MAP_FORMAT_R0_ACCEPTANCE_2026-12-01.md",
     "r0_baseline": "docs/proofs/map-format-r0-2026-12-01/baseline-capture.json",
-    "latest_modern_full": {
+    "prototype_delivery": {
+      "source": "5016dacbaaf6d1480d4116455d2d1ea5b5df29ac",
+      "image": "sha256:1ff5c0432f87a395b83cac82b70f41c8653621305705528d355a4bdf4518ab60",
+      "monitor": "docs/DADM_DEPLOY_MONITOR_MAP_FORMAT_R0_2026-12-02.md",
+      "release_gate": "prototype",
+      "status": "delivered_verified"
+    },
+    "historical_full_verdict": {
       "status": "red_then_one_bounded_unchanged_recheck",
       "fingerprint": "617f351bd53991808edd74be4ff813e140338b10003af933e2375581761944e0",
       "new_failure": "T04two-processsinglecharge worker didnotfinishwithin25s",
@@ -1508,16 +1645,9 @@
       "source_committed": false,
       "deployed": false,
       "cause": "unconfirmed"
-    },
-    "prototype_delivery": {
-      "source": "5016dacbaaf6d1480d4116455d2d1ea5b5df29ac",
-      "image": "sha256:1ff5c0432f87a395b83cac82b70f41c8653621305705528d355a4bdf4518ab60",
-      "monitor": "docs/DADM_DEPLOY_MONITOR_MAP_FORMAT_R0_2026-12-02.md",
-      "release_gate": "prototype",
-      "status": "delivered_verified"
     }
   },
-  "status_rundown": "docs/DADM_MONITOR_FULL_VERSION_STATUS_2026-12-02.md",
+  "status_rundown": "docs/plans/VTT_PROTOTYPE_BUILD_ORDER_2026-12-03.md",
   "prototype_policy": {
     "owner_decision": "docs/decisions/PROTOTYPE_FIRST_2026-12-02.md",
     "phase": "build_v1_then_inventory_simplify_harden",
@@ -1527,5 +1657,57 @@
     "compression": "inventory everything, consolidate duplicates/proven dead code and simplify after v1; no minification/code golf",
     "scope": "retained functional packets unchanged; unavailable rules and Ducky restrictions preserved",
     "last_delivered_source": "5016dacbaaf6d1480d4116455d2d1ea5b5df29ac"
-  }
+  },
+  "previous_wave_sequence": [
+    {
+      "wave": 1,
+      "packets": [
+        "FV01",
+        "FV03",
+        "FV04",
+        "FV05"
+      ],
+      "focus": "Language, remaining navigation/layout, layer targeting and protection against silent grid movement."
+    },
+    {
+      "wave": 2,
+      "packets": [
+        "FV02",
+        "FV06",
+        "FV07",
+        "FV08"
+      ],
+      "focus": "Creator clarity, faster controls, object/label UX and path modes."
+    },
+    {
+      "wave": 3,
+      "packets": [
+        "FV05",
+        "FV09",
+        "FV10",
+        "FV11",
+        "FV12"
+      ],
+      "focus": "Complete grid/format work, lines/text, private assets, catalog and terrain."
+    },
+    {
+      "wave": 4,
+      "packets": [
+        "FV13",
+        "FV14",
+        "FV15"
+      ],
+      "focus": "World/campaign relationships, homebrew approval and quota requests."
+    },
+    {
+      "wave": "throughout",
+      "packets": [
+        "FV16",
+        "FV17",
+        "FV18"
+      ],
+      "focus": "Request needed decisions and inputs early; maintain verification per slice and finish combined acceptance."
+    }
+  ],
+  "execution_policy": "Owner3Dec: ascending FV01-FV18; skip already delivered/owner-closed packets; finish useful current-packet releases before moving to a higher open index. Parallel work stays inside the active packet."
 }

@@ -165,6 +165,9 @@ Custom agents in this repo:
   never change an assertion or hide a result just to obtain green.
 - Finish coherent features rather than opening more partial packets. Use one short decision/
   delivery record where sufficient; avoid repeated paperwork and unchanged verification.
+- Owner order (2026-12-03): follow FV01 through FV18 in ascending order, skipping packets
+  already delivered or owner-closed. Finish the active packet before starting a higher open
+  index. Parallel work stays inside that packet. See `docs/plans/VTT_PROTOTYPE_BUILD_ORDER_2026-12-03.md`.
 - After v1, inventory features, source, dependencies, storage/schema, assets and tests, then
   simplify duplicates/dead code and run the broader hardening suite. "Compression" means
   simplification and consolidation, not minification or code golf.

@@ -10,6 +10,10 @@ data. Full hardening, repository inventory and code simplification follow the v1
 Use short records and finish coherent features. Codex still owns execution and delivery;
 do not claim a deferred or unrun test passed.
 
+Owner order (2026-12-03): FV01 first, then ascending open packet indices; skip completed
+packets. Parallel assignments stay inside the active packet. The current build/ship list is
+`docs/plans/VTT_PROTOTYPE_BUILD_ORDER_2026-12-03.md`.
+
 Active handoff (2026-11-23):
 - `docs/plans/VTT_NEXT_FULL_VERSION_2026-11-23.md` and its JSON register are the
   active next-version scope: the owner assigned all retained outstanding work

@@ -1,0 +1,45 @@
+# V1 prototype: build and ship in packet order
+
+Owner direction, 3 December 2026: work from low index to high index. Reuse completed work and existing candidates; ship coherent features, then advance. Keep the prototype gate and relevant role/data checks. Broad testing, inventory, code compression and optimization follow v1.
+
+**Current:** 7/18 closed (six delivered, FV17 owner-closed). R0 recovery and the navigation fix are already live. No new whole packet is claimed closed by this reevaluation.
+
+| Paket | State | Build / ship now | Prototype exit |
+| --- | --- | --- | --- |
+| FV01 | Build next | Finish rules-language support in the sheet, inventory, level-up/preview and management panels; readable code-based errors and the shared read-only sheet. Reuse the existing foundation/core/inventory candidates. | Create → open sheet → inventory → level up/manage → share; the selected rules language works, user text/IDs/choices stay intact, and reload preserves the character. |
+| FV02 | Delivered | No new build. Keep guided/full-form creation and the existing approved backgrounds. | Reuse delivery evidence; check mode/background behavior when FV01 changes those flows. |
+| FV03 | Build after FV01 | Make the phone navigation usable; finish Atlas/conversations layouts and dropdown reachability; fix reproducible Back/Forward or first-click failures. Keep both approved palettes and the removed white surround. | Normal navigation through the affected pages works on a phone and desktop, with one header, reachable controls and stable history. |
+| FV04 | Delivered | No new build. Keep layer targeting, filtering, visibility and the safe occupied-grid/new-layer behavior. | Reuse delivery evidence; retain Undo and selected-layer behavior in later map work. |
+| FV05 | Build | Finish field-count/map-size calibration and native tile-cell rotation/flip, with usable snapping controls. Add only the format/stale-reader protection needed for the new stored transforms. | Calibrate → place/rotate/flip → Undo/Redo → save/reload/export; old maps retain their appearance. |
+| FV06 | Delivered | No new build. Keep reusable colors, opacity/size/material controls and the temporary quick palette. | Existing controls still work during FV12 integration. |
+| FV07 | Delivered | No new build. Keep the object list, label preview and rotation presets. | List/map selection and Undo still agree when later path/text work lands. |
+| FV08 | Delivered | No new build. Keep freehand/click-node modes and explicit drawing/editing controls. | New paths can be edited, undone and reloaded during FV09 acceptance. |
+| FV09 | Build | Add per-node curves/corners; road/trail/river/border styles, dashes/dots and colors; river-to-sea treatment; explicit place relations; letter spacing and curved labels. Keep the delivered Undo fix. | Draw/edit a styled linked path and curved label → Undo → save/reload → PNG/ZIP/library/Atlas/table appearance agrees. |
+| FV10 | Build | Finish discoverable own-image upload/crop/pixel tools, edit/replace revisions and bounded tileset-package import/export. Keep provenance and private document/cache ownership. | Import package/image → edit/place → Undo → save/reopen/export; unrelated references and another user’s private images remain protected. |
+| FV11 | Build | Ship tile/stamp filter parity with honest unknowns, personal named sets and hide/unhide for catalog assets. Use confirmed per-user local storage, including Atlas, without changing map IDs or resolvers. | Find/filter assets → create/use a set → hide/unhide → reload under the same account; another account’s choices do not appear. Saved maps and credits are unchanged. |
+| FV12 | Build | Ship active-layer outline fill from the existing candidate, then coastline waves. Keep delivered triangle/polygon tips and roughness. | Fill a closed outline / add waves → Undo/Redo → save/reload/export, preserving sea, other layers and saved pixels. |
+| FV13 | Build | Connect Atlas/worlds, campaign maps and map places through the existing editor; support several campaigns using one world with explicit sharing/read/edit authority. | Link a world/map/place to the intended campaigns and navigate it as authorized DM/Player/Reader; private sources and DM geometry remain private. |
+| FV14 | Build | Finish approval API and DM controls, campaign-aware creator/level-up choices, enforcement, assignment/revocation handling and the existing migration/collector foundations. | DM approves a published revision → eligible player can use it in that campaign; unapproved/private/wrong-revision choices are refused and existing-character rules are clear. |
+| FV15 | Delivered | No new feature. Keep the quota-request → authorized approval workflow. Fix a confirmed capacity/counting blocker if the normal flow exposes one. | Request → approve → use the resulting capacity; a request cannot grant itself quota. |
+| FV16 | Build | Finish provenance/rights round trips and credits; enforce the existing required AI label plus rights confirmation on actual publication/share routes. Use approved original assets only. | Private editing/import/export preserves declarations; publication visibly labels AI and refuses missing rights confirmation. |
+| FV17 | Closed by owner | Nothing to build. The unidentified old 0% report was explicitly disregarded. | Preserve the owner closure; do not reinterpret a different control as the report. |
+| FV18 | Prototype acceptance | Run a small set of complete creator/character/campaign and map/Atlas/share journeys using intended roles; fix reproduced blockers, verify the prototype gate, deploy and keep rollback/cleanup evidence. | Every retained functional packet is delivered or has its existing explicit disposition, and the main DM/Player workflows work on the prototype site. |
+
+## First shipping work: FV01
+
+1. Reuse the existing sheet foundation/core and inventory candidates; finish progression, previews and management. Ship this coherent sheet-language flow together.
+2. Finish readable code-keyed diagnostics and remaining available canonical labels, preserving user text and honest source-language fallbacks.
+3. Finish the shared read-only sheet’s language path. Verify normal create → edit/inventory → level-up/manage → share/reload, then close FV01 and move to FV03.
+
+Exact scroll offsets, subtle pixel precision, exhaustive browser/theme/width matrices and general refactoring are post-v1 polish. Normal controls, chosen values, saved data and access rules must work now. Existing strict tests remain in the repository; deferred cases are not reported as passed.
+
+## Inputs and limits
+
+- FV05’s snap-anchor/half-grid question remains open. Preserve current defaults until settled; independent transforms/calibration can be built. This does not block FV01.
+- FV11’s clipped tree cannot be claimed fixed without an asset ID/context. Unknown catalog traits remain explicitly unknown; no invented tagging or generated artwork.
+- FV16 uses the existing owner decision: AI publication requires a label and rights confirmation. Identify and cover actual publication routes in that packet; no new publishing platform is implied.
+- Unavailable rules content remains deferred. No generative use of Ducky originals.
+
+## After v1
+
+Inventory features/entry points, source, dependencies, jobs, schema/storage, assets, tests and known limitations. Consolidate duplicates, remove proven dead/superseded paths, simplify and optimize measured bottlenecks. Run broad hardening then; do not turn it back into a prerequisite for each prototype feature.
