@@ -1,0 +1,42 @@
+{
+  "status": "pass",
+  "journeys": [
+    {
+      "role": "dm",
+      "engine": "chromium",
+      "width": 1440,
+      "site_language": "de",
+      "theme": "night",
+      "normal_dashboard_characters_sheet_navigation": true,
+      "creator_diagnostic_and_correction": true,
+      "inventory_damage_property_terms_and_literal_values": true,
+      "single_click_save_and_reload": true,
+      "provenance_totals_and_pending_input_preserved": true,
+      "language_switch_performs_no_write": true,
+      "owner_share_anonymous_reader_and_revocation": true,
+      "reader_private_fields_absent": true,
+      "reader_no_protected_catalog_fetch": true,
+      "reader_root_and_token_preserved": true,
+      "browser_errors": []
+    },
+    {
+      "role": "player",
+      "engine": "firefox",
+      "width": 390,
+      "site_language": "en",
+      "theme": "paper",
+      "normal_dashboard_characters_sheet_navigation": true,
+      "creator_diagnostic_and_correction": false,
+      "inventory_damage_property_terms_and_literal_values": true,
+      "single_click_save_and_reload": true,
+      "provenance_totals_and_pending_input_preserved": true,
+      "language_switch_performs_no_write": true,
+      "owner_share_anonymous_reader_and_revocation": true,
+      "reader_private_fields_absent": true,
+      "reader_no_protected_catalog_fetch": true,
+      "reader_root_and_token_preserved": true,
+      "browser_errors": []
+    }
+  ],
+  "real_oauth_tested": false
+}

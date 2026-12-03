@@ -1,0 +1,8 @@
+{
+  "status": "live visual defect, correction in progress",
+  "source": "1a5e00e99c296a1f9b087e3f051eb97e6f5297c8",
+  "cause": "Unbroken literal character name imposes the flex item minimum width; focus on Settings scrolls horizontally, putting main content outside the viewport. Functional DOM assertions passed but visual reachability failed.",
+  "fix": "wrap header, permit shrinking identity block, wrap long literal names; existing reader test adds meaningful viewport containment in Chromium and Firefox",
+  "original_functional_passes_preserved": true,
+  "qa_cleanup": "qa-cleanup.json"
+}

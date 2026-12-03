@@ -1,6 +1,8 @@
 """Selected shared-sheet presentation stays token-scoped, literal for user text and read-only."""
 import json
 
+import pytest
+
 from tests import test_srd_creator_api as creator
 from tests import test_srd_sheet as sheet_fixtures
 
@@ -85,14 +87,16 @@ def test_shared_unknown_identity_stays_literal_and_revocation_exposes_no_display
     assert denied.status_code == 404 and 'display' not in denied.get_json()
 
 
-def test_anonymous_reader_switches_rules_language_without_translating_user_text_or_writing(site, data):  # noqa: F811
+@pytest.mark.parametrize('engine', ['chromium', 'firefox'])
+def test_anonymous_reader_switches_rules_language_without_translating_user_text_or_writing(site, data, engine):  # noqa: F811
     from playwright.sync_api import expect, sync_playwright
     _app, origin, _info = site
     # Seed through the served app, rather than the separate API-test app fixture.
     client = creator._client(_app, 'shared-link-owner')
-    char, token = _shared(client, data)
+    literal_name = 'Waffe_' + 'LangerName' * 6
+    char, token = _shared(client, data, name=literal_name)
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(headless=True, args=['--no-sandbox'])
+        browser = getattr(playwright, engine).launch(headless=True, **({'args': ['--no-sandbox']} if engine == 'chromium' else {}))
         context = browser.new_context(viewport={'width': 390, 'height': 900}, reduced_motion='reduce')
         context.add_init_script('localStorage.setItem("vtt.display.v1", JSON.stringify({language:"en",contentLanguage:"de",theme:"paper"}))')
         page = context.new_page(); page.set_default_timeout(30000)
@@ -103,7 +107,12 @@ def test_anonymous_reader_switches_rules_language_without_translating_user_text_
         page.goto(origin + '/shared-sheet#' + token)
         expect(page.locator('#ssSheet')).to_be_visible()
         expect(page.locator('#ssIdentity')).to_contain_text('Magier')
-        expect(page.get_by_role('heading', level=1)).to_have_text('Waffe')
+        expect(page.get_by_role('heading', level=1)).to_have_text(literal_name)
+        def contained():
+            assert page.evaluate('() => document.documentElement.scrollWidth <= innerWidth + 1')
+            assert page.evaluate('() => {const r=document.getElementById("vttDisplayOpen").getBoundingClientRect();return r.left>=0 && r.right<=innerWidth;}')
+            assert page.locator('.ss-section').first.bounding_box()['y'] < page.viewport_size['height'] * 0.7
+        contained()
         page.evaluate('() => {window.__sharedRoot = document.getElementById("ssSheet");window.__sharedHash=location.hash;}')
         page.locator('#vttDisplayOpen').click()
         page.locator('#vttDisplay-contentLanguage').select_option('en')
@@ -111,7 +120,8 @@ def test_anonymous_reader_switches_rules_language_without_translating_user_text_
         expect(page.locator('#ssIdentity')).to_contain_text('Wizard')
         expect(page.locator('html')).to_have_attribute('lang', 'en')
         expect(page.locator('#ssMain')).to_have_attribute('lang', 'en')
-        expect(page.get_by_role('heading', level=1)).to_have_text('Waffe')
+        expect(page.get_by_role('heading', level=1)).to_have_text(literal_name)
+        contained()
         gear = page.locator('.ss-section').filter(has=page.get_by_role('heading', name='Equipment', exact=True))
         expect(gear).to_contain_text('Dolch'); expect(gear).to_contain_text('Dagger')
         expect(gear.locator('bdi').filter(has_text='Waffe')).to_have_count(1)

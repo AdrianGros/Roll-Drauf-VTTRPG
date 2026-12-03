@@ -1,0 +1,13 @@
+{
+  "status": "pass",
+  "scope": "only the two qa_feedback_fv01_sheet_ users and rows they own",
+  "removed": {
+    "srd_creator_drafts": 2,
+    "inventory_items": 6,
+    "characters": 2,
+    "sessions": 2,
+    "users": 2
+  },
+  "container_credentials_removed": true,
+  "host_credentials_removed": true
+}

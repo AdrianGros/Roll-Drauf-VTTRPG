@@ -1,0 +1,1 @@
+{"exit_code": 0, "seconds": 116.53811900899746, "selectors": ["tests/test_srd_shared_locale.py::test_anonymous_reader_switches_rules_language_without_translating_user_text_or_writing"]}

@@ -28,6 +28,18 @@ def ui(page, source):
     return page.evaluate('(source) => VTTI18n.module().literal(source)', source)
 
 
+def characters(page):
+    nav = page.locator('.book-dashboard-ribbon:visible .vtt-nav-play')
+    nav.locator('summary').click()
+    nav.locator('a[href="/characters"]').click()
+
+
+def reader_contained(page):
+    assert page.evaluate('() => document.documentElement.scrollWidth <= innerWidth + 1 && scrollX <= 1')
+    assert page.evaluate('() => {const r=document.getElementById("vttDisplayOpen").getBoundingClientRect();return r.left>=0 && r.right<=innerWidth;}')
+    assert page.locator('.ss-section').first.bounding_box()['y'] < page.viewport_size['height'] * 0.7
+
+
 with sync_playwright() as playwright:
     for engine, role, width, site, theme in [('chromium', 'dm', 1440, 'de', 'night'), ('firefox', 'player', 390, 'en', 'paper')]:
         browser = getattr(playwright, engine).launch(headless=True, **({'args': ['--no-sandbox']} if engine == 'chromium' else {}))
@@ -44,11 +56,10 @@ with sync_playwright() as playwright:
         reader = None
         try:
             page.goto(ORIGIN + '/dashboard')
-            nav = page.locator('.book-dashboard-ribbon:visible .vtt-nav-play')
-            nav.locator('summary').click(); nav.locator('a[href="/characters"]').click()
+            characters(page)
             if role == 'dm':
                 phase = 'creator diagnostics'
-                page.locator('a[href="/srd-creator"]').first.click()
+                page.get_by_role('button', name='Held anlegen', exact=True).click()
                 page.locator('#scNewGuided').click()
                 expect(page.locator('#scBuilder')).to_be_visible()
                 page.locator('#scSteps').get_by_role('button', name=re.compile('^' + re.escape(ui(page, 'Prüfung')))).click()
@@ -58,8 +69,8 @@ with sync_playwright() as playwright:
                 expect(finding.locator('[data-diagnostic-lead]')).to_contain_text('class')
                 finding.locator('.sc-finding-fix').click()
                 expect(page.locator('#scSteps [aria-current="step"]')).to_contain_text(ui(page, 'Klasse'))
-                # Return through the existing visible creator back link.
-                page.locator('a[href="/characters"]').first.click()
+                # The shared header replaces the creator's hidden legacy navigation.
+                characters(page)
             phase = 'owner sheet and inventory'
             page.get_by_role('button', name='Bogen öffnen' if site == 'de' else 'Open sheet', exact=True).click()
             expect(page.locator('#sfTab-play')).to_be_visible()
@@ -90,6 +101,8 @@ with sync_playwright() as playwright:
             page.reload(); page.locator('#sfTab-inventory').click()
             expect(page.locator('.srd-inv-item-title > strong', has_text='Waffe')).to_have_count(1)
             phase = 'share through owner management'
+            if page.locator('#charName').is_disabled():
+                page.locator('#sheetLockBtn').click()
             page.locator('#sfTab-manage').click()
             page.locator('#srdManageShareOn').click()
             share = page.locator('#srdManageShareUrl').input_value()
@@ -103,6 +116,7 @@ with sync_playwright() as playwright:
             phase = 'anonymous reader'
             anonymous.goto(share)
             expect(anonymous.locator('#ssSheet')).to_be_visible()
+            reader_contained(anonymous)
             expect(anonymous.locator('#ssIdentity')).to_contain_text('Wizard')
             expect(anonymous.locator('h1')).to_have_text(auth['username'])
             expect(anonymous.locator('#ssSheet')).to_contain_text('Omas Lederwams')
@@ -114,6 +128,7 @@ with sync_playwright() as playwright:
             expect(anonymous.locator('#ssIdentity')).to_contain_text('Magier')
             settings(anonymous, 'en')
             expect(anonymous.locator('#ssIdentity')).to_contain_text('Wizard')
+            reader_contained(anonymous)
             assert anonymous.url == share
             assert anonymous.evaluate('() => window.__sharedRoot === document.getElementById("ssSheet")')
             assert all(method == 'GET' for method, _url in requests)
@@ -133,6 +148,7 @@ with sync_playwright() as playwright:
                                       'provenance_totals_and_pending_input_preserved': True, 'language_switch_performs_no_write': True,
                                       'owner_share_anonymous_reader_and_revocation': True, 'reader_private_fields_absent': True,
                                       'reader_no_protected_catalog_fetch': True, 'reader_root_and_token_preserved': True, 'browser_errors': errors})
+            PROOF['journeys'][-1]['long_name_header_and_sheet_within_viewport'] = True
             save()
         except Exception as error:
             PROOF.update(status='failed', phase=phase, error_type=type(error).__name__)

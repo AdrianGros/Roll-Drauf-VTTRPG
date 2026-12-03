@@ -1,0 +1,48 @@
+{
+  "mode": "prototype",
+  "green": true,
+  "fingerprint": "7fb43cef8e835447df441b149a86e0db28d771e59435cdefccb5801a03f790e6",
+  "base": "70830c612b43e083f37a46c0067c0cc106aeeba2",
+  "new_failures": [],
+  "now_passing": [],
+  "known_red": 2,
+  "lint_green": true,
+  "at": "2026-12-03T13:52:12+0000",
+  "postgres_enabled": true,
+  "critical_failures": [],
+  "selection": {
+    "unit": [
+      "tests/test_auth_lifetime.py::test_logout_revokes_both_new_jtis",
+      "tests/test_auth_lifetime.py::test_token_types_are_not_interchangeable",
+      "tests/test_book_shell_ux_stabilization.py",
+      "tests/test_character_identity_productization.py",
+      "tests/test_character_journey_productization.py",
+      "tests/test_creator_display.py",
+      "tests/test_homebrew_origin_sheet.py",
+      "tests/test_mapmaker_library.py::test_foreign_projects_are_private_even_for_staff",
+      "tests/test_mapmaker_library.py::test_roundtrip_editable_content_delta_quota_and_delete",
+      "tests/test_mapmaker_library.py::test_stale_revision_does_not_overwrite",
+      "tests/test_mapmaker_library.py::test_storage_failure_cleans_partial_upload_and_keeps_previous_version",
+      "tests/test_pre_table_usability_closeout.py",
+      "tests/test_prototype_gauntlet.py",
+      "tests/test_sheet_core_rules_locale_browser.py",
+      "tests/test_sheet_diagnostics_browser.py",
+      "tests/test_sheet_inventory_rules_locale_browser.py",
+      "tests/test_sheet_progression_manage_locale_browser.py",
+      "tests/test_sheet_rules_bindings_browser.py",
+      "tests/test_srd_party.py",
+      "tests/test_srd_shared_locale.py",
+      "tests/test_table_contexts.py::test_invalid_context_never_falls_back_to_owner",
+      "tests/test_table_contexts.py::test_owner_player_bootstrap_and_dm_surface_are_separate",
+      "tests/test_table_contexts.py::test_player_cannot_issue_dm_context"
+    ],
+    "postgres": [
+      "tests/creation_engine/test_ce_race_browser.py",
+      "tests/test_gauntlet.py"
+    ],
+    "browser": [
+      "tests/test_srd_shared_locale.py::test_anonymous_reader_switches_rules_language_without_translating_user_text_or_writing"
+    ]
+  },
+  "full_suite_deferred": "Owner prototype-first decision 2026-12-02; prior full failures remain recorded"
+}

@@ -1,0 +1,10 @@
+{
+  "status": "acceptance helper corrected",
+  "cause": "Create hero is a normal BookScene button; the new helper incorrectly expected an anchor href",
+  "failed_selector": "a[href=\"/srd-creator\"]",
+  "correct_control": "button role, Held anlegen accessible name",
+  "application_change": false,
+  "original_failure_retained": "/srv/migration/2026-12-03/fv01-language-completion/1a5e00e99/live/initial-selector-failure.log",
+  "second_cause": "The creator retains a hidden legacy navigation; the visible common header provides the normal Characters menu. Scope the helper to that visible header as at the start of the journey.",
+  "second_original_failure_retained": "/srv/migration/2026-12-03/fv01-language-completion/1a5e00e99/live/legacy-nav-selector-failure.log"
+}
