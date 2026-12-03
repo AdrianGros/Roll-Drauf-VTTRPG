@@ -31,7 +31,7 @@
       "id": "FV01",
       "title": "Character module language",
       "priority": "P1",
-      "status": "partial_delivered_verified",
+      "status": "delivered_verified_prototype",
       "source_refs": [
         "T3",
         "2026-11-23:N26"
@@ -47,7 +47,7 @@
       "apply": "docs/DADM_APPLY_FV01_CHARACTER_LANGUAGE_2026-11-23.md",
       "candidate_inventory": "docs/proofs/full-version-layers-2026-11-23/fv01-spell-candidates.json",
       "delivery": {
-        "monitor": "docs/DADM_DEPLOY_MONITOR_FV01_SPECIES_DESCRIPTIONS_2026-11-30.md",
+        "monitor": "docs/DADM_DEPLOY_MONITOR_FV01_LANGUAGE_COMPLETION_2026-12-03.md",
         "delivered": [
           "Creator explicitly cataloged interface labels follow resolved rules locale, separately from the site UI",
           "Live switching preserves draft identity/state/data/evaluation, focus, selected import file, pending user input and final campaign/in-flight result",
@@ -57,13 +57,16 @@
           "Stable caster/list/spell keys preserve checked canonical IDs after localized sorting; normal DM/Player source/selection/settings/reload verified",
           "184 reviewed equipment identities plus mastery/property/coin source terms:847 total names and74 terms; canonical worn armor/mastery selections, pack/currency labels and live DM/Player settings/reload verified",
           "73 source-backed species trait/ancestry/size/type/damage labels:847 total identities/147 terms. Both mixed-language DM/Player normal journeys pass with saved-state waits, exact canonical draft invariance and scoped cleanup; rapid autosave click timing remains FV18 work.",
-          "Six source-backed Elf/Tiefling lineage descriptions delivered on5408db1e9; exact source text/lang, both rules languages, saved draft identity/version/state/data/evaluation, normal DM/Player settings/reload and scoped cleanup verified."
+          "Six source-backed Elf/Tiefling lineage descriptions delivered on5408db1e9; exact source text/lang, both rules languages, saved draft identity/version/state/data/evaluation, normal DM/Player settings/reload and scoped cleanup verified.",
+          "Coherent sheet/inventory/progression/preview/manage language flow and first-click pointer-focus correction delivered on70830c612.",
+          "Known diagnostics have English leads and exact literal detail; readable identity-backed provenance, shared-reader settings and three physical damage labels delivered on1a5e00e99, followed by verified long-name reader wrapping onf78b866d5."
         ],
-        "remaining": [
-          "Remaining rule-derived labels/formulas/variants/prerequisites; unused trinket data has no current UI consumer",
-          "Structured validation and API errors",
-          "Character sheet, inventory, progression and shared character views",
-          "Remaining dynamic status text, async preview own expansion reset and retained low view issues"
+        "remaining": [],
+        "prototype_scope": "FV01 closed for v1 prototype; existing literal/German fallback contract retained. This is not exhaustive translation of every rule paragraph.",
+        "recorded_fallbacks": [
+          "Specific server diagnostic details, notes and raw formulas stay literal; known English leads/labels are provided.",
+          "Homebrew/imported prose and unavailable approved English rules retain exact literal/German fallback.",
+          "Exhaustive text/browser/theme matrices, exact scroll/pixel precision and low-priority expansion/layout polish follow v1."
         ]
       },
       "content_apply": "docs/DADM_APPLY_FV01_CREATOR_CONTENT_2026-11-24.md",
@@ -80,20 +83,31 @@
       "sheet_language_review": "docs/DADM_APPLY_FV01_SHEET_LANGUAGE_REVIEW_2026-11-30.md",
       "sheet_language": {
         "apply": "docs/DADM_APPLY_FV01_SHEET_LANGUAGE_ACCEPTANCE_2026-11-30.md",
-        "status": "S1–S4 coherent workflow delivered/verified, including pointer-focus blocker correction; prototype gate GREEN and normal DM1440/Player390 workflows passed. S5 diagnostics candidate has4 isolated browser passes; S6 shared reader/S7 source-backed gaps remain.",
+        "status": "S1–S7 delivered and verified for v1 prototype; final normal DM/Player and anonymous-reader journeys passed, including viewport containment, single-click save/reload and revocation. QA data and credentials removed.",
         "worker": "/home/admin/projects/roll-drauf-vtt-fv01-prototype-20261203",
-        "remaining": "Integrate/ship S5 diagnostics; implement/ship S6 shared-reader language; finish available source-backed term gaps with honest fallbacks.",
-        "monitor": "docs/DADM_DEPLOY_MONITOR_FV01_SHEET_LANGUAGE_2026-12-03.md",
-        "source": "70830c612b43e083f37a46c0067c0cc106aeeba2",
-        "image": "sha256:fa626e899fbf21a3aab3e5817f42e61111303afd349306f99d43be5aaa09673b",
+        "remaining": "No retained v1 build work; recorded literal fallbacks and broad post-v1 polish remain.",
+        "monitor": "docs/DADM_DEPLOY_MONITOR_FV01_LANGUAGE_COMPLETION_2026-12-03.md",
+        "source": "f78b866d513afbe66b46daeb558c9b83003302a7",
+        "image": "sha256:ea2ea60b28212c55459de797aee23639a048c85b3e0cb3b05dad31d11ff22149",
         "diagnostics_apply": "docs/DADM_APPLY_FV01_DIAGNOSTICS_2026-12-03.md",
         "shared_apply": "docs/DADM_APPLY_FV01_SHARED_LANGUAGE_2026-12-03.md"
       },
-      "prototype_build": "Delivered coherent sheet/inventory/level-up/preview/manage language flow. Finish code-keyed diagnostics, shared read-only sheet language and remaining available canonical labels.",
+      "prototype_build": "No new build: creator/sheet/inventory/progression/manage/shared-reader language workflow delivered and verified. Preserve exact user text, IDs, choices and numbers.",
       "prototype_exit": "Create → open sheet → inventory → level up/manage → share; the selected rules language works, user text/IDs/choices stay intact, and reload preserves the character.",
       "post_v1_or_recorded_limit": "Exact scroll offsets, font/layout timing matrices and exhaustive source-text coverage; unavailable approved rule text keeps an honest German fallback.",
       "execution_position": 1,
-      "reassessed_state": "Build next"
+      "reassessed_state": "Delivered for prototype",
+      "language_completion": {
+        "source": "f78b866d513afbe66b46daeb558c9b83003302a7",
+        "image": "sha256:ea2ea60b28212c55459de797aee23639a048c85b3e0cb3b05dad31d11ff22149",
+        "monitor": "docs/DADM_DEPLOY_MONITOR_FV01_LANGUAGE_COMPLETION_2026-12-03.md",
+        "terms": 150,
+        "names": 847,
+        "source_pins": 64,
+        "prototype_gate": "GREEN;77unit+9PostgreSQL+2long-name browser passes;prior7diagnostics/term/shared passes and2weapon passes retained;2unchangedknown failures",
+        "live_acceptance": "DM Chromium1440/night and Player Firefox390/paper; normal navigation, single save/reload, anonymous language/settings, privacy, viewport and revocation;0browsererrors",
+        "cleanup": "complete"
+      }
     },
     {
       "id": "FV02",
@@ -181,7 +195,7 @@
       "prototype_exit": "Normal navigation through the affected pages works on a phone and desktop, with one header, reachable controls and stable history.",
       "post_v1_or_recorded_limit": "Exhaustive page/contrast/browser matrices and unconfirmed historical sightings; preserve a visible follow-up when no bug can be reproduced.",
       "execution_position": 3,
-      "reassessed_state": "Build after FV01"
+      "reassessed_state": "Build next"
     },
     {
       "id": "FV04",
@@ -1418,11 +1432,12 @@
   "artifacts_retention": "permanent repository planning artifacts",
   "next_step": "Finish FV01: integrate tested S5 diagnostics candidate, build S6 bounded anonymous shared-view language and remaining available canonical terms; ship with prototype/role/privacy checks, then close FV01 before FV03.",
   "current_delivery": {
-    "source": "70830c612b43e083f37a46c0067c0cc106aeeba2",
-    "image": "sha256:fa626e899fbf21a3aab3e5817f42e61111303afd349306f99d43be5aaa09673b",
-    "monitor": "docs/DADM_DEPLOY_MONITOR_FV01_SHEET_LANGUAGE_2026-12-03.md",
+    "source": "f78b866d513afbe66b46daeb558c9b83003302a7",
+    "image": "sha256:ea2ea60b28212c55459de797aee23639a048c85b3e0cb3b05dad31d11ff22149",
+    "monitor": "docs/DADM_DEPLOY_MONITOR_FV01_LANGUAGE_COMPLETION_2026-12-03.md",
     "release_gate": "prototype",
-    "status": "delivered_verified"
+    "status": "delivered_verified",
+    "packet": "FV01 prototype completion"
   },
   "last_updated": "2026-12-03",
   "delivery_history": [
@@ -1517,6 +1532,13 @@
       "monitor": "docs/DADM_DEPLOY_MONITOR_MAP_FORMAT_R0_2026-12-02.md",
       "release_gate": "prototype",
       "status": "delivered_verified"
+    },
+    {
+      "source": "70830c612b43e083f37a46c0067c0cc106aeeba2",
+      "image": "sha256:fa626e899fbf21a3aab3e5817f42e61111303afd349306f99d43be5aaa09673b",
+      "monitor": "docs/DADM_DEPLOY_MONITOR_FV01_SHEET_LANGUAGE_2026-12-03.md",
+      "release_gate": "prototype",
+      "status": "delivered_verified"
     }
   ],
   "owner_decisions": [
@@ -1579,6 +1601,7 @@
   },
   "progress": {
     "delivered_packets": [
+      "FV01",
       "FV02",
       "FV04",
       "FV06",
@@ -1590,7 +1613,6 @@
       "FV17"
     ],
     "partial_packets": [
-      "FV01",
       "FV03",
       "FV05",
       "FV09",
@@ -1606,11 +1628,11 @@
     "release_gate": "FV18 ongoing; packet counts do not estimate weighted engineering completion"
   },
   "independent_claude_current": {
-    "status": "no active Claude job; S5 source/test candidate returned after bounded finish",
+    "status": "no active Claude job; S5 integrated, deployed and verified",
     "worker": "/home/admin/projects/roll-drauf-vtt-fv01-prototype-20261203",
-    "scope": "FV01 S5 diagnostics only;9 owned paths verified,4 isolated browser tests passed; not integrated/deployed",
+    "scope": "Actual subscription S5 candidate integrated in1a5e00e99; final reader correctionf78b866d5; FV01 prototype closed.",
     "original_maxturn_result_retained": true,
-    "next": "Codex integration plus S6; no higher-index work"
+    "next": "FV03 is the next open packet; no active handoff"
   },
   "shared_map_format": {
     "draft": "docs/DADM_APPLY_MAP_FORMAT_FV05_FV09_FV10_DRAFT_2026-11-30.md",
