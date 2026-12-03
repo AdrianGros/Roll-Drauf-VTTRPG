@@ -1,0 +1,32 @@
+{
+  "status": "pass",
+  "source": "d985681154ea0789f47393e0fe86a766c34d396f",
+  "image_id": "sha256:06b08f06492470a06a9083d72cc423090a95da43c03c6e35aca8e9e8411a1075",
+  "running_source_files_checked": 407,
+  "source_mismatches": [],
+  "public_assets_checked": 11,
+  "public_asset_hashes": {
+    "vtt/static/i18n/ui.de.json": "845e2c18b90c98db66e9c4afabb04cb1f9cfdbf767594e29ab9ae02116c3d717",
+    "vtt/static/i18n/ui.en.json": "9a5779a2215b5e0495a44dac8acdfc3c931521f1f7bbb6998b897fd262e11920",
+    "vtt/static/js/auth.js": "338ed16333ee1ca0e1eb8549519dd4627d5377c0c06a1bde9322be4af1ec9d68",
+    "vtt/static/js/display-preferences.js": "951463238315605725369ce35c65b15532d632ba3f274a8d29bca7163c81bfe9",
+    "vtt/static/js/sheet-feedback.js": "23581f48a348a98d2d5dabf5bdf9c17b4dfa7da13e4a4b280b7f5ea93c3ee32b",
+    "vtt/static/js/srd-inventory-ui.js": "92726c8d78fce114157587b18bd3f50cd282f32a07fb31f50a6f33b6eed3a1da",
+    "vtt/static/js/srd-manage-ui.js": "6b82d5242acbc1e9cda4353227d09ceb9cd2053ad6e0166c47a9dc0ccbe8dd8d",
+    "vtt/static/js/srd-progression-ui.js": "c7cf951229526d67a8c21f0e531eb959b27cb5ce8145d6649872474c36122ac4",
+    "vtt/static/js/srd-rule-preview.js": "2ab6c54a29e9314bbb45f0b2496733531863cb2e93eb5e794c8cb80fc5708c06",
+    "vtt/static/js/srd-rules-display.js": "65039b1ae810921edbb881b31c60dfd2887fdb20f0b0db14a97697b47377512d",
+    "vtt/static/js/ui-catalog.js": "04ae56b70d9a0b0513b4c28d8973175f834342d5a5b3623c9fd0a8b0c790aad9"
+  },
+  "rules_source_pins_preserved": 64,
+  "pinned_overlay_names": 847,
+  "pinned_overlay_terms": 147,
+  "pinned_species_descriptions": 6,
+  "database_backup_bytes": 546757,
+  "database_backup_readable": true,
+  "restore_exercised": false,
+  "schema_tables_added": [],
+  "other_services_unchanged": true,
+  "rollback": "/srv/migration/2026-12-03/fv01-sheet-language/d98568115/rollback.sh",
+  "rollback_executed": false
+}

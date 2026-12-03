@@ -1,0 +1,136 @@
+{
+  "before": {
+    "url": "https://vtt.roll-drauf.de/character-sheet?id=72",
+    "editable": true,
+    "locked": {
+      "locked": false
+    },
+    "mode": "edit",
+    "name": "EP vergeben",
+    "status": ""
+  },
+  "after": {
+    "editable": true,
+    "locked": {
+      "locked": false
+    },
+    "mode": "edit",
+    "name": "EP vergeben",
+    "status": "",
+    "items": [
+      "Dolch",
+      "Omas Lederwams",
+      "FV01 phone diagnostic"
+    ],
+    "events": [
+      {
+        "type": "pointerdown",
+        "tag": "BUTTON",
+        "id": "",
+        "target": "Create custom item",
+        "prevented": false,
+        "trusted": true,
+        "y": 972,
+        "scroll": 3313,
+        "active": "vttDisplayOpen",
+        "box": {
+          "x": 65.80000305175781,
+          "y": 950.4833374023438,
+          "width": 181.23333740234375,
+          "height": 44,
+          "top": 950.4833374023438,
+          "right": 247.03334045410156,
+          "bottom": 994.4833374023438,
+          "left": 65.80000305175781
+        }
+      },
+      {
+        "type": "mousedown",
+        "tag": "BUTTON",
+        "id": "",
+        "target": "Create custom item",
+        "prevented": false,
+        "trusted": true,
+        "y": 972,
+        "scroll": 3313,
+        "active": "vttDisplayOpen",
+        "box": {
+          "x": 65.80000305175781,
+          "y": 950.4833374023438,
+          "width": 181.23333740234375,
+          "height": 44,
+          "top": 950.4833374023438,
+          "right": 247.03334045410156,
+          "bottom": 994.4833374023438,
+          "left": 65.80000305175781
+        }
+      },
+      {
+        "type": "pointerup",
+        "tag": "DIV",
+        "id": "",
+        "target": "\n                                \n                                    Name\n     ",
+        "prevented": false,
+        "trusted": true,
+        "y": 972,
+        "scroll": 3785,
+        "active": "",
+        "box": {
+          "x": 65.80000305175781,
+          "y": 478.48333740234375,
+          "width": 181.23333740234375,
+          "height": 44,
+          "top": 478.48333740234375,
+          "right": 247.03334045410156,
+          "bottom": 522.4833374023438,
+          "left": 65.80000305175781
+        }
+      },
+      {
+        "type": "mouseup",
+        "tag": "DIV",
+        "id": "",
+        "target": "\n                                \n                                    Name\n     ",
+        "prevented": false,
+        "trusted": true,
+        "y": 972,
+        "scroll": 3785,
+        "active": "",
+        "box": {
+          "x": 65.80000305175781,
+          "y": 478.48333740234375,
+          "width": 181.23333740234375,
+          "height": 44,
+          "top": 478.48333740234375,
+          "right": 247.03334045410156,
+          "bottom": 522.4833374023438,
+          "left": 65.80000305175781
+        }
+      },
+      {
+        "type": "click",
+        "tag": "DIV",
+        "id": "sheetSpread",
+        "target": "\n                        \n                    \n                        \n        ",
+        "prevented": false,
+        "trusted": true,
+        "y": 972,
+        "scroll": 3785,
+        "active": "",
+        "box": {
+          "x": 65.80000305175781,
+          "y": 478.48333740234375,
+          "width": 181.23333740234375,
+          "height": 44,
+          "top": 478.48333740234375,
+          "right": 247.03334045410156,
+          "bottom": 522.4833374023438,
+          "left": 65.80000305175781
+        }
+      }
+    ]
+  },
+  "requests": [],
+  "responses": [],
+  "errors": []
+}

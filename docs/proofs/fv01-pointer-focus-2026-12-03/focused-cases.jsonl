@@ -1,0 +1,3 @@
+{"nodeid": "tests/test_book_scene_pointer_focus_browser.py::test_phone_pointer_click_does_not_scroll_its_target_before_release", "when": "setup", "outcome": "passed", "seconds": 23.08271054807119}
+{"nodeid": "tests/test_book_scene_pointer_focus_browser.py::test_phone_pointer_click_does_not_scroll_its_target_before_release", "when": "call", "outcome": "passed", "seconds": 32.80558139178902}
+{"nodeid": "tests/test_book_scene_pointer_focus_browser.py::test_phone_pointer_click_does_not_scroll_its_target_before_release", "when": "teardown", "outcome": "passed", "seconds": 0.2708945779595524}

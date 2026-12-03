@@ -1,0 +1,17 @@
+{
+  "status": "acceptance-script correction only",
+  "original_failure": {
+    "status": "failed",
+    "journeys": [],
+    "real_oauth_tested": false,
+    "error": "Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"a[href^=\\\"/character-sheet?id=71\\\"]\")\n"
+  },
+  "cause": "Characters renders the visible Open sheet control as a button through buildActionButtons; the initial script expected an anchor. Screenshot confirmed the character and normal control were present. The attempt stopped before opening or modifying the character.",
+  "change": "Click the actual visible button by its site-localized accessible name. No application, assertion, timeout or force-click change.",
+  "rerun": "same unchanged level5 QA characters; original failure retained in protected release archive",
+  "second_attempt": {
+    "status": "DM1440 complete; Player390 stopped before sheet opened",
+    "cause": "Immediate VTTUi evaluation raced the new document after navigation in Firefox; use the actual button accessible name and its normal locator readiness instead.",
+    "scope": "Resume only the unchanged Player level5 character; retain the completed DM journey at the same running image. No application/assertion/timeout change."
+  }
+}

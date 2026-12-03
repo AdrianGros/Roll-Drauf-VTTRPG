@@ -3,7 +3,9 @@ import hashlib,json,os
 from pathlib import Path
 from playwright.sync_api import expect,sync_playwright
 root=Path(os.environ['PROOF_ROOT']);fixture=json.loads((root/'private-live-credentials.json').read_text())
-origin='https://vtt.roll-drauf.de';proof={'status':'running','journeys':[],'real_oauth_tested':False}
+origin='https://vtt.roll-drauf.de'
+proof=json.loads((root/'live.json').read_text()) if os.environ.get('PROOF_RESUME') and (root/'live.json').exists() else {'journeys':[],'real_oauth_tested':False}
+proof['status']='running';proof.pop('error',None)
 expect.set_options(timeout=30000)
 def save(): (root/'live.json').write_text(json.dumps(proof,indent=2)+'\n')
 def ui(page,source):
@@ -25,11 +27,14 @@ def fill_steps(page):
     box=step.locator('input[type=checkbox]:not(:checked):not(:disabled)').first
     if box.count():
      with page.expect_response(lambda r:r.request.method=='POST' and r.url.endswith('/level-up/preview')):box.click()
+     # Same short response-render pause used by the existing focused progression journey.
+     page.wait_for_timeout(250)
      progressed=True;break
    if progressed:break
   if not progressed:return
 with sync_playwright() as p:
  for engine,role,width,site,initial,theme in [('chromium','dm',1440,'de','en','night'),('firefox','player',390,'en','de','paper')]:
+  if any(j['role']==role and j.get('level_up_completed_and_reloaded') and j.get('companion_saved_and_reloaded') for j in proof['journeys']):continue
   browser=getattr(p,engine).launch(headless=True,**({'args':['--no-sandbox']} if engine=='chromium' else {}))
   context=browser.new_context(viewport={'width':width,'height':1000},reduced_motion='reduce')
   prefs={'language':site,'contentLanguage':initial,'theme':theme,'unit':'m','accent':'purple'}
@@ -40,7 +45,7 @@ with sync_playwright() as p:
   try:
    page.goto(origin+'/dashboard')
    nav=page.locator('.book-dashboard-ribbon:visible .vtt-nav-play');nav.locator('summary').click();nav.locator('a[href="/characters"]').click()
-   page.locator(f'a[href^="/character-sheet?id={cid}"]').click()
+   page.get_by_role('button',name='Bogen öffnen' if site=='de' else 'Open sheet',exact=True).click()
    expect(page.locator('#sfTab-play')).to_be_visible()
    if page.locator('#charName').is_disabled():page.locator('#sheetLockBtn').click()
    expect(page.locator('#charName')).to_be_enabled()
@@ -56,7 +61,14 @@ with sync_playwright() as p:
    expect(page.locator('#srdInvCustomName')).to_have_value('EP vergeben');expect(page.locator('#srdInvCustomQty')).to_have_value('3')
    assert page.evaluate('()=>JSON.stringify(sheet.character)')==before
    expect(stored).to_contain_text('Omas Lederwams');expect(stored).to_contain_text('3 Hühner')
-   page.get_by_role('button',name=ui(page,'Eigenen anlegen'),exact=True).click()
+   # Observe the single normal save click and response; do not retry/force the control.
+   events=[]
+   page.on('request',lambda r,events=events:events.append({'method':r.method,'url':r.url,'body':r.post_data}) if r.method!='GET' else None)
+   page.evaluate("""()=>{window.__saveEvents=[];for(const type of ['pointerdown','pointerup','click'])document.addEventListener(type,e=>{if(e.target.closest('.srd-inv-add-row'))window.__saveEvents.push({type,target:e.target.textContent,prevented:e.defaultPrevented});},true);}""")
+   with page.expect_response(lambda r:r.request.method=='POST' and r.url.endswith('/inventory')) as saved:
+    page.get_by_role('button',name=ui(page,'Eigenen anlegen'),exact=True).click()
+   assert saved.value.status==200
+   (root/f'save-observation-{role}.json').write_text(json.dumps({'requests':events,'events':page.evaluate('()=>window.__saveEvents'),'status':saved.value.status},indent=2)+'\n')
    expect(page.locator('.srd-inv-item-title > strong',has_text='EP vergeben')).to_have_count(1)
    page.locator('#sfTab-manage').click()
    page.locator('#srdProgXpAmount').fill('7500')

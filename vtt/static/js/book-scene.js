@@ -342,15 +342,25 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
                 reducedMotion.addEventListener('change', () => this.syncMotionPreference());
             }
 
+            // Pointer focus happens between press and release. Moving its target
+            // here can turn the release into a click on the page behind it.
+            let pointerGesture = false;
+            document.addEventListener('pointerdown', () => { pointerGesture = true; }, true);
+            for (const type of ['pointerup', 'pointercancel']) {
+                document.addEventListener(type, () => { pointerGesture = false; }, true);
+            }
+            document.addEventListener('keydown', () => { pointerGesture = false; }, true);
+
             // Keep keyboard focus in the readable part of the page. The
             // dashboard is intentionally taller than a phone viewport, so a
             // focus event must be allowed to scroll before the next capture.
             document.addEventListener('focusin', (event) => {
                 const node = event.target;
-                if (!node || !this.sceneSurface || !this.sceneSurface.contains(node)) {
+                if (pointerGesture || !node || !this.sceneSurface || !this.sceneSurface.contains(node)) {
                     return;
                 }
                 window.requestAnimationFrame(() => {
+                    if (!node.isConnected || document.activeElement !== node) return;
                     const rect = node.getBoundingClientRect();
                     const topbar = this.sceneSurface.querySelector('.book-dashboard-topbar');
                     const topbarBottom = topbar ? topbar.getBoundingClientRect().bottom : 0;
