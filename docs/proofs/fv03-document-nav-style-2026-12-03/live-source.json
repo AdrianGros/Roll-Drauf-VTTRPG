@@ -1,0 +1,26 @@
+{
+  "status": "pass",
+  "source": "c18aa081b2c79c89ead4b23594e37f89172fe7d2",
+  "image_id": "sha256:ca5497ecfe162f03ec7812616c381a0a83b05c5b13c0550bda7d829ce660280c",
+  "running_source_files_checked": 407,
+  "source_mismatches": [],
+  "public_assets_checked": 5,
+  "public_asset_hashes": {
+    "vtt/static/css/vtt-main-nav.css": "243021010f797a619b38829ba1391a570f4c4d754c93fa0827949c00f2550253",
+    "vtt/static/js/auth.js": "338ed16333ee1ca0e1eb8549519dd4627d5377c0c06a1bde9322be4af1ec9d68",
+    "vtt/static/js/book-scene.js": "7034993add648b7a2397830079d1a9a77681db35384526004846192934ae609d",
+    "vtt/static/js/display-preferences.js": "951463238315605725369ce35c65b15532d632ba3f274a8d29bca7163c81bfe9",
+    "vtt/static/js/vtt-main-nav.js": "67d951b7d393697036bfb4b86ce2a05714a213f06e6a16828c6c3a6ff6c77d0a"
+  },
+  "rules_source_pins_preserved": 64,
+  "pinned_overlay_names": 847,
+  "pinned_overlay_terms": 150,
+  "pinned_species_descriptions": 6,
+  "database_backup_bytes": 546757,
+  "database_backup_readable": true,
+  "restore_exercised": false,
+  "schema_tables_added": [],
+  "other_services_unchanged": true,
+  "rollback": "/srv/migration/2026-12-03/fv03-document-nav-style/c18aa081b/rollback.sh",
+  "rollback_executed": false
+}

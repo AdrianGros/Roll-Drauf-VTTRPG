@@ -66,6 +66,8 @@ def test_document_navigation_uses_the_existing_palette(action_site, engine, lang
             expect(idle).to_have_css('color', page.locator('body').evaluate('(n)=>getComputedStyle(n).color'))
             expect(idle).to_have_css('border-top-style', 'solid')
             assert idle.evaluate('(n)=>getComputedStyle(n).backgroundColor') != 'rgba(0, 0, 0, 0)'
+            if path == '/atlas' and theme == 'night':
+                expect(page.locator('#atlasCreate')).to_have_css('color', 'rgb(248, 244, 233)')
         assert not errors, errors
         browser.close()
 
