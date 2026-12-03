@@ -395,9 +395,15 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
             const step = stepOf(f.path);
             const stepLabel = (STEPS.find(([id]) => id === step) || [])[1];
             const fixable = f.severity !== 'info' && (step !== 'pruefung' || knownFocusPath(f.path));
-            return h('li', { class: 'sc-finding', 'data-sev': f.severity },
-                h('span', { class: 'sc-sev', text: SEV_LABEL[f.severity] || f.severity }), f.message,
-                f.ref && f.ref.quote ? h('blockquote', null, `Regel: „${f.ref.quote}“`) : null,
+            // FV01 S5: a known code adds its authored lead in English rules only (this list is rebuilt on a
+            // switch); the server message stays the exact detail, once, without a language claim.
+            const diag = window.SrdRulesDisplay?.diagnostic?.(f);
+            const lead = diag?.known && window.VTTI18n?.contentLocale?.() === 'en'
+                ? [h('span', { class: 'sc-finding-lead', 'data-diagnostic-lead': '', text: ui(diag.lead) }), ' '] : null;
+            const message = diag?.known ? h('span', { 'data-diagnostic-detail': '', text: diag.detail }) : f.message;
+            return h('li', { class: 'sc-finding', 'data-sev': f.severity, 'data-diagnostic-code': diag?.known ? diag.code : null },
+                h('span', { class: 'sc-sev', text: SEV_LABEL[f.severity] || f.severity }), lead, message,
+                f.ref && f.ref.quote ? h('blockquote', null, `${ui("Regel:")} „${f.ref.quote}“`) : null,
                 fixable ? h('button', { type: 'button', class: 'sc-btn sc-btn-small sc-finding-fix', 'data-finding-fix': step,
                     onclick: () => SC.correctFinding(f) }, ui("Zur Korrektur: {step}", { step: stepLabel || step })) : null);
         }));

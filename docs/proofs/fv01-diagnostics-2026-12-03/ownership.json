@@ -1,0 +1,28 @@
+{
+  "status": "S5 returned source/test candidate, not integrated or tested",
+  "original_result": "max60turns after outputs, retained",
+  "bounded_finish": "success",
+  "changed": [
+    "docs/DADM_DEPLOY_FV01_DIAGNOSTICS_2026-12-03.md",
+    "tests/test_sheet_diagnostics_browser.py",
+    "tools/i18n/tasks/fv01-sheet-diagnostics.json",
+    "vtt/static/js/srd-creator.js",
+    "vtt/static/js/srd-inventory-ui.js",
+    "vtt/static/js/srd-progression-ui.js",
+    "vtt/static/js/srd-rules-display.js",
+    "vtt/templates/character-sheet.html",
+    "vtt/templates/srd-creator.html"
+  ],
+  "outside_owned": [],
+  "hashes": {
+    "docs/DADM_DEPLOY_FV01_DIAGNOSTICS_2026-12-03.md": "f34fc30931e9cd823ede27d8a93d6914ec8b2197ea18c795d90967aad74a6757",
+    "tests/test_sheet_diagnostics_browser.py": "9ded4ca6273536297f92953d14915ca5e0757e99bd480b94a320cb8c61abac6f",
+    "tools/i18n/tasks/fv01-sheet-diagnostics.json": "6b102cc3a23465c85c22739edb6dcd137b567ac77673d6b119cc9e7def784128",
+    "vtt/static/js/srd-creator.js": "014938f8f8d7d0757dd7236ff6807ded4cea7c5d80196e1078533e579383b91e",
+    "vtt/static/js/srd-inventory-ui.js": "70abd1db43cf0b98746408c417055d6ac7f4c910b2ba11a9ffa55b8f82c55c9c",
+    "vtt/static/js/srd-progression-ui.js": "73744edc25a7c7d312c6685d0c9a1cca04d622ffc675b898694c483978bedd26",
+    "vtt/static/js/srd-rules-display.js": "b42d0e5392e04c14a97c8c18fb90006b7f8262b3ce3572f3c4cd4149525cc23f",
+    "vtt/templates/character-sheet.html": "62f46142c9525585f6c34e8540a616a9fdeba614a429b26b6fac21ab22360c60",
+    "vtt/templates/srd-creator.html": "bb6bfbbb18c7b849a793552aecc90deb2a3fae235a43e666c28e6e8db89c3cd0"
+  }
+}

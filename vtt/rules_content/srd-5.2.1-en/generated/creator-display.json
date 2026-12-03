@@ -5490,15 +5490,30 @@
       "name": "Poison",
       "ruleId": "origins.species.dragonborn.table-1"
     },
+    "damageTypes:Hieb": {
+      "documentId": "equipment.coins-and-weapons",
+      "name": "Slashing",
+      "ruleId": "equipment.coins-and-weapons.mastery-properties.vex.table-1"
+    },
     "damageTypes:Kälte": {
       "documentId": "origins.species",
       "name": "Cold",
       "ruleId": "origins.species.dragonborn.table-1"
     },
+    "damageTypes:Stich": {
+      "documentId": "equipment.coins-and-weapons",
+      "name": "Piercing",
+      "ruleId": "equipment.coins-and-weapons.mastery-properties.vex.table-1"
+    },
     "damageTypes:Säure": {
       "documentId": "origins.species",
       "name": "Acid",
       "ruleId": "origins.species.dragonborn.table-1"
+    },
+    "damageTypes:Wucht": {
+      "documentId": "equipment.coins-and-weapons",
+      "name": "Bludgeoning",
+      "ruleId": "equipment.coins-and-weapons.mastery-properties.vex.table-1"
     },
     "languages:abyssisch": {
       "documentId": "character-creation.overview",

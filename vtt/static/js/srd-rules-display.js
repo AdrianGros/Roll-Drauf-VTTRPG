@@ -44,6 +44,8 @@
         }
         for(const weapon of list(equipment.weapons)){
             if(!isRecord(weapon) || weapon.homebrew)continue;
+            const damageName={slashing:'Hieb',piercing:'Stich',bludgeoning:'Wucht'}[weapon.damage?.type];
+            if(damageName)addTerm('damageTypes',damageName,{name:damageName});
             for(const property of list(weapon.properties))if(isRecord(property))addTerm('weaponProperties',property.name,{name:property.name});
             if(typeof weapon.mastery==='string')addTerm('weaponMasteries',weapon.mastery,{name:weapon.mastery});
         }
@@ -162,6 +164,181 @@
         }
         return {id:key,locale:'de',fallback:known && locale()==='en'};
     }
-    const api=Object.freeze({attach,load,state:()=>current,resolve,entrySource});
+    /* FV01 S5 diagnostics and provenance labels. Pure: no attach, fetch, state or DOM. Lookup only by the
+       server's stable code, provenance key, synthetic source id and structured fields; never by message or
+       label text. Leads are generic authored sources (shown by consumers in English rules only); the
+       server message stays the exact detail. Codes verified in creator_rules.py (_Findings.add) and
+       creator_drafts.py (finalize_blockers); a code missing here falls back to the literal message. */
+    const DIAGNOSTICS=Object.freeze({
+        'unknown-class':"Eine Klassenangabe ist unbekannt.",
+        'no-class':"Es fehlt eine Klasse.",
+        'level-cap':"Die Gesamtstufe ist zu hoch.",
+        'ability-missing':"Es fehlen Attributswerte.",
+        'standard-array':"Die Werte entsprechen nicht dem Standardsatz.",
+        'point-buy-range':"Ein Wert liegt außerhalb des Punktekaufs.",
+        'point-buy-budget':"Die Punktekosten überschreiten das Budget.",
+        'point-buy-unspent':"Es sind noch Punkte übrig.",
+        'roll-missing':"Es fehlen Würfelergebnisse.",
+        'roll-mismatch':"Die Werte passen nicht zu den Würfelergebnissen.",
+        'manual-range':"Ein manueller Attributswert liegt außerhalb des erlaubten Bereichs.",
+        'manual-method':"Manuelle Werte folgen keiner Regelmethode.",
+        'ability-method':"Es fehlt eine Methode für die Attribute.",
+        'background-missing':"Es fehlt ein Hintergrund.",
+        'background-bonus':"Der Attributsbonus des Hintergrunds ist nicht korrekt verteilt.",
+        'species-missing':"Es fehlt eine Spezies.",
+        'species-choice-invalid':"Eine Spezieswahl ist ungültig.",
+        'species-choice-missing':"Eine Spezieswahl fehlt.",
+        'advancement-slot':"Eine Verbesserung passt zu keiner erreichten Stufe.",
+        'advancement-duplicate':"Eine Verbesserung ist doppelt eingetragen.",
+        'feat-unknown':"Ein Talent ist unbekannt.",
+        'feat-repeat':"Ein Talent wurde mehrfach gewählt.",
+        'feat-increase':"Die Attributserhöhung eines Talents fehlt oder ist nicht erlaubt.",
+        'asi-pattern':"Die Attributswerterhöhung ist ungültig verteilt.",
+        'advancement-kind':"Für eine Verbesserung fehlt die Art.",
+        'ability-cap':"Ein Attribut überschreitet sein Maximum.",
+        'advancement-missing':"Eine Verbesserung fehlt.",
+        'multiclass-prerequisite':"Mehrklassigkeit verlangt Mindestwerte in den Hauptattributen.",
+        'subclass-missing':"Es fehlt eine Unterklasse.",
+        'subclass-invalid':"Eine Unterklasse ist ungültig.",
+        'subclass-early':"Eine Unterklasse ist auf dieser Stufe noch nicht verfügbar.",
+        'class-skills':"Die Klassenfertigkeiten sind unvollständig oder ungültig.",
+        'skill-duplicate':"Eine Fertigkeitsübung ist doppelt.",
+        'multiclass-skills':"Die Fertigkeiten aus Mehrklassigkeit sind unvollständig oder ungültig.",
+        'homebrew-category':"Für eine Verbesserung ist ein allgemeines Talent nötig.",
+        'homebrew-prerequisite':"Eine Talentvoraussetzung ist nicht erfüllt.",
+        'expertise-without-proficiency':"Expertise setzt Übung voraus.",
+        'expertise-missing':"Es fehlen Expertise-Fertigkeiten.",
+        'expertise-extra':"Es sind zu viele Expertise-Fertigkeiten gewählt.",
+        'choice-missing':"Eine Klassenwahl fehlt.",
+        'choice-invalid':"Eine Klassenwahl ist ungültig.",
+        'mastery-proficiency':"Waffenbeherrschung setzt Waffenübung voraus.",
+        'class-option-prerequisite':"Eine Voraussetzung der Klassenoption ist nicht erfüllt.",
+        'choice-duplicate':"Eine Option wurde mehrfach gewählt.",
+        'hp-roll':"Ein gewürfelter Trefferpunktwert liegt außerhalb des Würfels.",
+        'armor-unknown':"Die Rüstung ist unbekannt.",
+        'shield-untrained':"Für Schilde fehlt die Übung.",
+        'armor-is-shield':"Ein Schild gehört in das Schild-Feld.",
+        'armor-strength':"Die Rüstung verlangt mehr Stärke.",
+        'armor-stealth':"Die Rüstung behindert Heimlichkeit.",
+        'armor-untrained':"Für diese Rüstung fehlt die Übung.",
+        'cantrips-missing':"Es fehlen Zaubertricks.",
+        'cantrips-extra':"Es sind zu viele Zaubertricks gewählt.",
+        'cantrip-invalid':"Ein Zaubertrick ist ungültig.",
+        'spellbook-missing':"Das Zauberbuch ist unvollständig.",
+        'spell-invalid':"Ein Zauber ist ungültig.",
+        'prepared-not-in-book':"Ein vorbereiteter Zauber fehlt im Zauberbuch.",
+        'prepared-missing':"Es fehlen vorbereitete Zauber.",
+        'prepared-extra':"Es sind zu viele Zauber vorbereitet.",
+        'spell-grade':"Ein Zauber übersteigt deine Zauberplätze.",
+        'override-unknown':"Eine manuelle Änderung ist unbekannt.",
+        'override-invalid':"Eine manuelle Änderung ist ungültig.",
+        'override-active':"Ein Wert ist manuell geändert.",
+        'name-missing':"Es fehlt ein Name.",
+        'armor-not-in-package':"Die Rüstung ist nicht in den Startpaketen enthalten.",
+        'shield-not-in-package':"Die Startpakete enthalten keinen Schild.",
+    });
+    const MULTICLASS_LEAD="Mehrklassigkeit verlangt Mindestwerte in den Hauptattributen.";
+    const RULE_PREFIX="Regel:";
+    // {known, code, severity, lead, detail}: lead is an authored source or null; detail the exact message.
+    function diagnostic(item){
+        const record=isRecord(item)?item:{};
+        const code=typeof record.code==='string'?record.code:'';
+        const known=!!code && own(DIAGNOSTICS,code);
+        return {known,code:known?code:null,severity:typeof record.severity==='string'?record.severity:'',
+            lead:known?DIAGNOSTICS[code]:null,detail:record.message===undefined || record.message===null?'':String(record.message)};
+    }
+    // Ineligible, not owned multiclass option: generic lead plus the exact server reason.
+    function multiclassReason(option){
+        const record=isRecord(option)?option:{};
+        const detail=typeof record.reason==='string'?record.reason:'';
+        return {known:!!detail && record.owned!==true && record.eligible===false,lead:MULTICLASS_LEAD,detail};
+    }
+    const ABILITY_KEYS=new Set(['str','dex','con','int','wis','cha']);
+    const SIMPLE_KEYS=Object.freeze({'hp.max':"Trefferpunkte",armorClass:"Rüstungsklasse",speed:"Bewegungsrate (m)",
+        initiative:"Initiative",proficiencyBonus:"Übungsbonus",passivePerception:"Passive Wahrnehmung"});
+    const SKILL_ID=/^[a-z][a-z0-9-]*$/;
+    const split=value=>{const at=value.indexOf('.');return at<0?[value,'']:[value.slice(0,at),value.slice(at+1)];};
+    const ability=(a,fallback)=>({term:['abilities',a],fallback:String(fallback ?? '')});
+    const abbr=(a,fallback)=>({abbr:['abilities',a],fallback:String(fallback ?? '')});
+    // A canonical class reference from the consumer's resolver; anything else (homebrew, unknown) is null.
+    function classReference(ctx,classKey){
+        if(typeof classKey!=='string' || !classKey || typeof ctx?.classRef!=='function')return null;
+        let value=null;
+        try{value=ctx.classRef(classKey);}catch(_){return null;}
+        return isRecord(value) && typeof value.rule==='string' && value.rule?value:null;
+    }
+    // Summary label of one provenance row: {source, params} or null (keep the server label literally).
+    function provenanceLabel(key,value,ctx){
+        if(typeof key!=='string')return null;
+        const fallback=isRecord(value) && typeof value.label==='string'?value.label:'';
+        if(own(SIMPLE_KEYS,key))return {source:SIMPLE_KEYS[key],params:{}};
+        const [head,rest]=split(key);
+        if(head==='ability' && ABILITY_KEYS.has(rest))return {source:'{name}',params:{name:ability(rest,fallback)}};
+        // Composite labels need the attached ability term; without it the server label stays literal.
+        const known=ABILITY_KEYS.has(rest) && !!terms.get('abilities')?.has(rest);
+        if(head==='modifier' && known)return {source:"{ability}-Modifikator",params:{ability:ability(rest,fallback)}};
+        if(head==='save' && known)return {source:"{ability}-Rettungswurf",params:{ability:ability(rest,fallback)}};
+        if(head==='skill' && SKILL_ID.test(rest) && terms.get('skills')?.has(rest))return {source:'{name}',params:{name:{term:['skills',rest],fallback}}};
+        if(head==='spellAttack' || head==='spellSaveDc'){
+            const reference=classReference(ctx,rest);
+            if(!reference)return null;
+            return {source:head==='spellAttack'?"Zauberangriff ({name})":"Zauber-SG ({name})",params:{name:reference}};
+        }
+        return null;
+    }
+    // One contribution: label {source, params} | null (literal) and internal (a recognised synthetic id
+    // whose raw value must not be printed as a source).
+    function partLabel(part,key,ctx){
+        const none={label:null,internal:false};
+        const source=isRecord(part) && isRecord(part.source)?part.source:null;
+        const id=typeof source?.id==='string'?source.id:'';
+        if(!id)return none;
+        const fallback=typeof part.label==='string'?part.label:'';
+        const [head,rest]=split(id);
+        const fixed=label=>({label:{source:label,params:{}},internal:true});
+        if(id==='ability-cap')return fixed("Attributsmaximum");
+        if(id==='armor.unarmored')return fixed("Ungerüstete Basis");
+        if(id==='equipment.shield')return fixed("Schild");
+        if(id==='proficiencyBonus')return fixed("Übungsbonus");
+        if(head==='abilityBase' && ABILITY_KEYS.has(rest))return fixed("Grundwert");
+        if(head==='ability' && ABILITY_KEYS.has(rest))return fixed("Abrunden((Attribut − 10) / 2)");
+        if(head==='modifier' && ABILITY_KEYS.has(rest)){
+            const keyText=typeof key==='string'?key:'';
+            if(keyText.startsWith('save.') || keyText.startsWith('skill.'))return {label:{source:'{name}',params:{name:ability(rest,fallback)}},internal:true};
+            if(keyText==='armorClass'){
+                const first=Array.isArray(ctx?.contributions)?ctx.contributions[0]:null;
+                const firstId=typeof first?.source?.id==='string'?first.source.id:'';
+                if(firstId && ctx?.armorIds instanceof Set && ctx.armorIds.has(firstId)){
+                    // Needs the attached abbreviation; otherwise the server label stays literal.
+                    if(!terms.get('abilities')?.has(rest))return none;
+                    return {label:{source:"{abbr} (nach Rüstungslimit)",params:{abbr:abbr(rest,rest)}},internal:true};
+                }
+            }
+            return {label:{source:'{abbr}',params:{abbr:abbr(rest,fallback)}},internal:true};
+        }
+        if(id==='levels.proficiencyBonus'){
+            const level=Number(ctx?.level);
+            return Number.isSafeInteger(level) && level>0?{label:{source:"Gesamtstufe {level}",params:{level}},internal:true}:none;
+        }
+        if(head==='levels' && /^[1-9][0-9]?$/.test(rest)){
+            const reference=classReference(ctx,source.classKey);
+            if(!reference)return none;
+            return {label:{source:"{method} · Stufe {level} · {class}",params:{method:fallback,level:Number(rest),class:reference}},internal:true};
+        }
+        if(head==='proficiency' && SKILL_ID.test(rest))
+            return fixed(source.expertiseSelection==='skills.expertise'?"Expertise":"Fertigkeitsübung");
+        if(head==='class' && classReference(ctx,rest))return fixed("Rettungswurf-Übung");
+        if(id==='skill.wahrnehmung' && terms.get('skills')?.has('wahrnehmung'))
+            return {label:{source:'{name}',params:{name:{term:['skills','wahrnehmung'],fallback}}},internal:true};
+        if(head==='advancements' && /^[0-9]+$/.test(rest))return fixed("Attributswerterhöhung");
+        if(head==='overrides' && rest){
+            const match=(Array.isArray(ctx?.overrides)?ctx.overrides:[]).find(entry=>isRecord(entry) && entry.key===rest);
+            if(!match || typeof match.reason!=='string')return none;
+            return {label:{source:"Manuell: {reason}",params:{reason:match.reason}},internal:true};
+        }
+        return none;
+    }
+    const api=Object.freeze({attach,load,state:()=>current,resolve,entrySource,
+        diagnostic,multiclassReason,provenanceLabel,partLabel,diagnosticCodes:()=>Object.keys(DIAGNOSTICS),rulePrefix:RULE_PREFIX});
     window.SrdRulesDisplay=api;
 })();

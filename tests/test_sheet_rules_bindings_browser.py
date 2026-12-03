@@ -123,7 +123,7 @@ def _bound(page, selector):
     return page.locator(selector).evaluate("(node) => node.hasAttribute('data-rules-bound')")
 
 
-COMPILED_TERM_COUNT = 147
+COMPILED_TERM_COUNT = 150
 
 
 def _compiled():
@@ -148,6 +148,9 @@ def _canonical_terms(data):
             put(kind, entry['id'], entry['name'], entry.get('abbreviation') if kind in ('abilities', 'alignments') else None)
     for code, coin in data['equipment']['coins'].items():
         put('coins', code, coin['name'], code)
+    # The three newly pinned physical types are canonical server identities.
+    for value in ('Hieb', 'Stich', 'Wucht'):
+        put('damageTypes', value, value)
     for weapon in data['equipment']['weapons']:
         put('weaponMasteries', weapon['mastery'], weapon['mastery'])
         for prop in weapon['properties']:
@@ -304,7 +307,7 @@ def test_literal_user_text_stays_literal_and_only_proven_german_is_marked(bound)
         const proven = R.label('Endgültig löschen: {name}', {name: {de: 'Hieb'}}); proven.id = 'proven';
         const unknown = R.label('Endgültig löschen: {name}', {name: {rule: 'homebrew.eigene-klasse', fallback: 'Charaktere'}});
         unknown.id = 'unknown';
-        const unpinned = R.label('Endgültig löschen: {name}', {name: {term: ['damageTypes', 'Hieb'], fallback: 'Hieb'}});
+        const unpinned = R.label('Endgültig löschen: {name}', {name: {term: ['damageTypes', 'Unbekannter Schaden'], fallback: 'Hieb'}});
         unpinned.id = 'unpinned';
         const markup = R.label('Kampagne für {name}', {name: '<img src="x" onerror="window.injected=1">'}); markup.id = 'markup';
         const own = document.createElement('span'); own.id = 'notInCatalog';
@@ -717,7 +720,7 @@ def test_compiled_terms_fall_back_and_unproven_keys_stay_literal_with_forged_ove
         # User or imported values, also when scoped to a canonical species.
         ('term', 'speciesTraits', species['id'] + '/Eigenes Merkmal'),
         ('term', 'speciesOptions', f"{species['id']}/{choice['id']}/importiert"),
-        ('term', 'damageTypes', 'Hieb'), ('term', 'sizes', 'Groß'), ('term', 'creatureTypes', 'Untote'),
+        ('term', 'damageTypes', 'Eigener Schaden'), ('term', 'sizes', 'Groß'), ('term', 'creatureTypes', 'Untote'),
         # No identity guessed from an unscoped label or a case variant.
         ('term', 'speciesTraits', species['traits'][0]), ('term', 'speciesOptions', choice['options'][0]['name']),
         ('term', 'sizes', size.lower()),

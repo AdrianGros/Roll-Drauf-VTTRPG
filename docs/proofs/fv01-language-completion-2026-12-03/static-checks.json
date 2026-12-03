@@ -1,0 +1,12 @@
+{
+  "catalog_sources": 4169,
+  "names": 847,
+  "terms": 150,
+  "species_descriptions": 6,
+  "source_pins": 64,
+  "source_pins_unchanged": true,
+  "known_failures_sha256": "e6e76ec8b5a6994f97a73935f507ee369d0a9badb4db6fa2b2344e44b4b3a960",
+  "node_syntax": "five changed JavaScript consumers passed",
+  "new_test_lint": "passed E9,F",
+  "baseline_test_expectation_repair": "coin-test-cause.json"
+}

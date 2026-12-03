@@ -14,6 +14,7 @@ OUTPUT = CONTENT / 'srd-5.2.1-en/generated/creator-display.json'
 CORE = {'class': 12, 'subclass': 12, 'class-feature': 232, 'class-option': 38,
         'species': 9, 'background': 4, 'feat': 17, 'spell': 339,
         'armor': 13, 'weapon': 38, 'tool': 25, 'gear': 108}
+WEAPON_DAMAGE_LABELS = {'slashing': 'Hieb', 'piercing': 'Stich', 'bludgeoning': 'Wucht'}
 
 
 def read(path):
@@ -185,7 +186,9 @@ def compile_display(root=ROOT):
         'sizes': {size for s in canonical['species'] for size in s['sizes']},
         'creatureTypes': {s['creatureType'] for s in canonical['species']},
         'damageTypes': {o['damageType'] for s in canonical['species'] for c in s['choices']
-                        if c['kind']=='option' for o in c['options'] if o.get('damageType')},
+                        if c['kind']=='option' for o in c['options'] if o.get('damageType')}
+                       | {WEAPON_DAMAGE_LABELS[w['damage']['type']] for w in canonical['equipment']['weapons']
+                          if w['damage']['type'] in WEAPON_DAMAGE_LABELS},
     })
     labels = {}
     for key, pin in sorted(terms['terms'].items()):

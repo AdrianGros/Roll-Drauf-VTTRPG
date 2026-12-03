@@ -2248,17 +2248,34 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
                 if(entry.revision)small.append(ruleNode({source:" · Fassung {p0}",params:{p0:String(entry.revision)}}));
                 return small;
             };
+            // FV01 S5: known keys and recognised synthetic source ids get authored labels (SrdRulesDisplay,
+            // identity/structure only); unknown or malformed context keeps the server label. Totals, values
+            // and exact override reasons are unchanged; raw synthetic ids stay in data-source-id only.
+            const display=window.SrdRulesDisplay;
+            const evaluation=detail.evaluation || {};
+            const armorIds=new Set(((typeof srdCreatorData==='undefined'?null:srdCreatorData)?.equipment?.armor || []).map((entry)=>entry?.id).filter((id)=>typeof id==='string' && id));
+            const labelContext={overrides:evaluation.overrides,level:evaluation.level,armorIds,classRef:(classKey)=>srdClassRef(classKey)};
+            const labelled=(tag,descriptor,suffix)=>{const node=document.createElement(tag);node.append(ruleNode(descriptor),document.createTextNode(suffix));return node;};
             for(const [key,value] of Object.entries(detail.evaluation?.provenance || {})) {
                 const row=document.createElement('details');row.dataset.provenanceKey=key;
-                appendText(row,'summary',`${value.label}: ${value.total}`);
+                let summaryLabel=null;
+                try{summaryLabel=display?.provenanceLabel?.(key,value,labelContext) || null;}catch(error){console.error(error);}
+                if(summaryLabel)row.append(labelled('summary',summaryLabel,`: ${value.total}`));
+                else appendText(row,'summary',`${value.label}: ${value.total}`);
                 const mode=appendText(row,'p','','srd-sheet-label');
                 mode.append(ruleNode({source:stacking[value.stacking.replace('_then_override','')] || "Regelbeiträge"}));
                 if(value.stacking.endsWith('_then_override'))mode.append(ruleNode({source:" · danach manuelle Änderung"}));
                 const list=document.createElement('ul');
                 for(const part of value.contributions) {
-                    const li=document.createElement('li');appendText(li,'span',`${part.label}: ${part.value>0?'+':''}${part.value}`);
+                    const li=document.createElement('li');
+                    let known={label:null,internal:false};
+                    try{known=display?.partLabel?.(part,key,{...labelContext,contributions:value.contributions}) || known;}catch(error){console.error(error);}
+                    const amount=`: ${part.value>0?'+':''}${part.value}`;
+                    if(known.label)li.append(labelled('span',known.label,amount));
+                    else appendText(li,'span',`${part.label}${amount}`);
                     const source=part.source;
-                    if(source){
+                    if(typeof source?.id==='string' && source.id)li.dataset.sourceId=source.id;
+                    if(source && !known.internal){
                         const literal=source.name || source.id || source.ruleId || source.sourceId;
                         if(literal)li.append(sourceLine(source,literal));
                         else{const small=appendText(li,'small',' · ','srd-sheet-label');small.append(ruleNode({source:"Regelquelle"}));if(source.revision)small.append(ruleNode({source:" · Fassung {p0}",params:{p0:String(source.revision)}}));}

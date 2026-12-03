@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "review": "Source-backed canonical ability/skill/language/alignment/equipment/species presentation labels; explicit scoped species identities reviewed against the pinned English source, including the parser-misplaced Fiendish Legacies table. Canonical choices and authored homebrew remain unchanged.",
+  "review": "Source-backed canonical ability/skill/language/alignment/equipment/species presentation labels; explicit scoped species identities reviewed against the pinned English source, including the parser-misplaced Fiendish Legacies table. Canonical choices and authored homebrew remain unchanged. Physical weapon damage labels were verified against the pinned English Club/Dagger/Handaxe table cells and the canonical server damage-type producer on 3 December 2026.",
   "terms": {
     "abilities:str": {
       "name": "Strength",
@@ -949,6 +949,24 @@
       "documentId": "origins.species",
       "ruleId": "origins.species.dragonborn.table-1",
       "quote": "Cold"
+    },
+    "damageTypes:Hieb": {
+      "name": "Slashing",
+      "documentId": "equipment.coins-and-weapons",
+      "ruleId": "equipment.coins-and-weapons.mastery-properties.vex.table-1",
+      "quote": "Slashing"
+    },
+    "damageTypes:Stich": {
+      "name": "Piercing",
+      "documentId": "equipment.coins-and-weapons",
+      "ruleId": "equipment.coins-and-weapons.mastery-properties.vex.table-1",
+      "quote": "Piercing"
+    },
+    "damageTypes:Wucht": {
+      "name": "Bludgeoning",
+      "documentId": "equipment.coins-and-weapons",
+      "ruleId": "equipment.coins-and-weapons.mastery-properties.vex.table-1",
+      "quote": "Bludgeoning"
     }
   }
 }

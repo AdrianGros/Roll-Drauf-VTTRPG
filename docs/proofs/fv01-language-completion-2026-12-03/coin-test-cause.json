@@ -1,0 +1,9 @@
+{
+  "baseline": "70830c612b43e083f37a46c0067c0cc106aeeba2",
+  "baseline_css_sha256": "e44bebe16c27bf55c3ed2b7fd1499d1373a6450c1de30db9ffee69ebffdbdf36",
+  "baseline_css_rule": ".srd-inv-field-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; }",
+  "baseline_assertion": "assert coin.inner_text() == f'{abbreviation} \u00b7 {coin_name}'",
+  "failure": "GM \u00b7 GOLDM\u00dcNZE != GM \u00b7 Goldm\u00fcnze",
+  "repair": "assert exact mixed-case DOM textContent and exact uppercase rendered innerText, preserving language check; no CSS/source output changed",
+  "suppression": false
+}

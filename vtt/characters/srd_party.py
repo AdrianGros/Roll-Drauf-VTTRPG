@@ -210,13 +210,75 @@ def find_shared(token):
     return char if sheet_link.srd_evaluation(char) is not None else None
 
 
+def _shared_display(data, state, evaluation, items, spell_ids, coins):
+    """Only presentation values for fields already shared, never a catalog or private origin."""
+    from vtt.rules_content.creator_locale import DisplayUnavailable, canonical_data_hash, load_creator_display
+
+    try:
+        overlay = load_creator_display()
+    except DisplayUnavailable:
+        overlay = {}
+    english_names = overlay.get("names") if isinstance(overlay.get("names"), dict) else {}
+    english_terms = overlay.get("terms") if isinstance(overlay.get("terms"), dict) else {}
+    names, terms = {}, {}
+
+    def named(slot, ident, entries):
+        entry = entries.get(ident) if isinstance(ident, str) else None
+        if not entry or entry.get("homebrew") or not isinstance(entry.get("name"), str):
+            return
+        translated = english_names.get(ident)
+        english = translated.get("name") if isinstance(translated, dict) else None
+        names[slot] = {"de": entry["name"], "en": english if isinstance(english, str) and english else None}
+
+    def term(kind, key, entry, abbreviation=None):
+        if not isinstance(entry, dict) or not isinstance(entry.get("name"), str):
+            return
+        ident = kind + ":" + key
+        english = english_terms.get(ident)
+        english = english if isinstance(english, dict) else {}
+        name = english.get("name")
+        row = {"de": entry["name"], "en": name if isinstance(name, str) and name else None}
+        if abbreviation:
+            short = english.get("abbreviation")
+            row.update(deAbbreviation=abbreviation, enAbbreviation=short if isinstance(short, str) and short else None)
+        terms[ident] = row
+
+    for kind in ("species", "background"):
+        selected = state.get(kind)
+        named(kind, selected.get("id") if isinstance(selected, dict) else None,
+              {e["id"]: e for e in data["species" if kind == "species" else "backgrounds"]})
+    classes = {e["classKey"]: e for e in data["classes"]}
+    class_ids = {e["id"]: e for e in data["classes"]}
+    for index, entry in enumerate(evaluation["classes"]):
+        canonical = classes.get(entry["classKey"], {})
+        named(f"class:{index}", canonical.get("id"), class_ids)
+    feats = {e["id"]: e for e in data["feats"]}
+    for index, ident in enumerate(evaluation["feats"]):
+        named(f"feat:{index}", ident, feats)
+    for index, ident in enumerate(spell_ids):
+        named(f"spell:{index}", ident, data["spells"])
+    equipment = {e["id"]: e for kind in ("items", "weapons", "armor") for e in data["equipment"][kind]}
+    for index, item in enumerate(items):
+        if item.get("custom") is False:
+            named(f"equipment:{index}", item.get("itemId"), equipment)
+    for entry in data["abilities"]:
+        term("abilities", entry["id"], entry, entry.get("abbreviation"))
+    skills = {e["id"]: e for e in data["skills"]}
+    for key in evaluation["skills"]:
+        term("skills", key, skills.get(key))
+    for code, amount in coins.items():
+        if amount > 0:
+            term("coins", code, data["equipment"]["coins"].get(code), code)
+    return {"schemaVersion": 1, "canonicalHash": canonical_data_hash(), "locale": "en", "names": names, "terms": terms}
+
+
 def shared_view(char):
     """What anyone with the link sees: the numbers of the sheet, no notes, no owner, no ids."""
     data = load_creator_data()
     evaluation = sheet_link.srd_evaluation(char)
     state = ((char.character_data or {}).get("srd") or {}).get("state") or {}
-    spells = []
-    for class_key, picked in (state.get("spells") or {}).items():
+    spells, spell_ids = [], []
+    for picked in (state.get("spells") or {}).values():
         if not isinstance(picked, dict):
             continue
         for group, label in (("cantrips", "Zaubertrick"), ("prepared", "Vorbereitet")):
@@ -224,6 +286,7 @@ def shared_view(char):
                 spell = data["spells"].get(spell_id)
                 if spell:
                     spells.append({"name": spell["name"], "level": spell["level"], "group": label})
+                    spell_ids.append(spell_id)
     feat_names = {feat["id"]: feat["name"] for feat in data["feats"]}
     inventory = srd_inventory.inventory_state(char)
     cat = srd_inventory.catalog(data)
@@ -241,6 +304,7 @@ def shared_view(char):
         "spells": spells, "feats": [feat_names.get(f, f) for f in evaluation["feats"]],
         "equipment": [{"name": i["name"], "quantity": i["quantity"], "equipped": i["equipped"]} for i in items],
         "coins": inventory["coins"], "accent": srd_manage.accent_of(char),
+        "display": _shared_display(data, state, evaluation, items, spell_ids, inventory["coins"]),
     }
 
 

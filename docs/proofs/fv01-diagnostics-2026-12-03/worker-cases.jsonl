@@ -1,0 +1,12 @@
+{"nodeid": "tests/test_sheet_diagnostics_browser.py::test_creator_known_codes_get_english_leads_exact_detail_and_working_corrections", "when": "setup", "outcome": "passed", "seconds": 19.35978931793943}
+{"nodeid": "tests/test_sheet_diagnostics_browser.py::test_creator_known_codes_get_english_leads_exact_detail_and_working_corrections", "when": "call", "outcome": "passed", "seconds": 10.670848466921598}
+{"nodeid": "tests/test_sheet_diagnostics_browser.py::test_creator_known_codes_get_english_leads_exact_detail_and_working_corrections", "when": "teardown", "outcome": "passed", "seconds": 1.326029588934034}
+{"nodeid": "tests/test_sheet_diagnostics_browser.py::test_sheet_provenance_reads_identities_keeps_totals_reasons_and_literal_fallbacks", "when": "setup", "outcome": "passed", "seconds": 12.237469323910773}
+{"nodeid": "tests/test_sheet_diagnostics_browser.py::test_sheet_provenance_reads_identities_keeps_totals_reasons_and_literal_fallbacks", "when": "call", "outcome": "passed", "seconds": 13.424090927932411}
+{"nodeid": "tests/test_sheet_diagnostics_browser.py::test_sheet_provenance_reads_identities_keeps_totals_reasons_and_literal_fallbacks", "when": "teardown", "outcome": "passed", "seconds": 1.0382426879368722}
+{"nodeid": "tests/test_sheet_diagnostics_browser.py::test_progression_blockers_switch_language_without_writes_or_pending_loss", "when": "setup", "outcome": "passed", "seconds": 10.47122519905679}
+{"nodeid": "tests/test_sheet_diagnostics_browser.py::test_progression_blockers_switch_language_without_writes_or_pending_loss", "when": "call", "outcome": "passed", "seconds": 23.929256069939584}
+{"nodeid": "tests/test_sheet_diagnostics_browser.py::test_progression_blockers_switch_language_without_writes_or_pending_loss", "when": "teardown", "outcome": "passed", "seconds": 0.9226526308339089}
+{"nodeid": "tests/test_sheet_diagnostics_browser.py::test_inventory_armor_strength_finding_keeps_name_and_number_across_switches", "when": "setup", "outcome": "passed", "seconds": 13.118788569001481}
+{"nodeid": "tests/test_sheet_diagnostics_browser.py::test_inventory_armor_strength_finding_keeps_name_and_number_across_switches", "when": "call", "outcome": "passed", "seconds": 12.99618864315562}
+{"nodeid": "tests/test_sheet_diagnostics_browser.py::test_inventory_armor_strength_finding_keeps_name_and_number_across_switches", "when": "teardown", "outcome": "passed", "seconds": 0.8792969009373337}

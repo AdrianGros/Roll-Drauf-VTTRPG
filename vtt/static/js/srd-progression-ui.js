@@ -214,6 +214,35 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
     return box;
   }
 
+  // FV01 S5: a code-keyed server diagnostic. A known code gets its authored generic lead, shown in English
+  // rules only and toggled (never rebuilt) by the sheet's locale-only sync; the server text stays the exact
+  // detail, once, without a language claim. Unknown or code-less items are the literal message as before.
+  function diagnosticRow(tag, className, view) {
+    if (!view?.known) return null;
+    const row = element(tag, className);
+    if (view.code) row.dataset.diagnosticCode = view.code;
+    const lead = element('span');
+    lead.dataset.sheetLocaleOnly = 'en';
+    lead.hidden = rulesLocale() !== 'en';
+    lead.append(text('span', '', view.lead), document.createTextNode(' '));
+    const detail = element('span', '', view.detail);
+    detail.dataset.diagnosticDetail = '';
+    row.append(lead, detail);
+    return row;
+  }
+
+  function blockerNode(blocker) {
+    let view = null;
+    try { view = globalThis.SrdRulesDisplay?.diagnostic?.(blocker) || null; } catch (error) { console.error(error); }
+    return diagnosticRow('div', 'srd-prog-warn', view) || element('div', 'srd-prog-warn', blocker?.message);
+  }
+
+  function multiclassReasonNode(option) {
+    let view = null;
+    try { view = globalThis.SrdRulesDisplay?.multiclassReason?.(option) || null; } catch (error) { console.error(error); }
+    return diagnosticRow('li', null, view) || element('li', null, option?.reason);
+  }
+
   // '' | {source, params} (authored) | failure | string (literal).
   function contentNode(content) {
     if (!content) return null;
@@ -947,7 +976,7 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
         const details = element('details', 'srd-prog-history');
         details.append(text('summary', null, 'Nicht verfügbare Klassen ({p0})', { p0: blocked.length }));
         const list = element('ul', 'srd-prog-history-list');
-        blocked.forEach((o) => list.append(element('li', null, o.reason)));
+        blocked.forEach((o) => list.append(multiclassReasonNode(o)));
         details.append(list);
         panel.append(details);
       }
@@ -990,8 +1019,8 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
     let ready = false;
     if (result) {
       const blockers = result.blockers || [];
-      // Server blockers stay literal until code-keyed diagnostics (S5).
-      blockers.forEach((b) => footer.append(element('div', 'srd-prog-warn', b.message)));
+      // Server blockers: code-keyed lead (English rules) plus the exact message (S5).
+      blockers.forEach((b) => footer.append(blockerNode(b)));
       const gain = result.hpGain;
       footer.append(text('div', 'srd-prog-summary', 'Trefferpunkte: {p0} ({p1}{p2}) · Übungsbonus +{p3} · Rüstungsklasse {p4}',
         { p0: result.evaluation.hitPoints.max, p1: gain >= 0 ? '+' : '', p2: gain, p3: result.evaluation.proficiencyBonus, p4: result.evaluation.armorClass.value }));

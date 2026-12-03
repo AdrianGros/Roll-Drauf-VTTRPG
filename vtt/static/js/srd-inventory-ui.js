@@ -12,8 +12,8 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
  * - A row with custom === false whose itemId is a canonical (non-homebrew) creator-data entry gets a
  *   separate reference line with the canonical name and catalog price, resolved by identity through
  *   SrdRulesDisplay (hash-pinned overlay). Other rows get none.
- * - German strings of proven canonical producers (item summary, weapon property strings, Hieb/Stich/Wucht,
- *   payload.coinNames) are shown verbatim, marked German in English rules. */
+ * - Identity-backed weapon properties and physical damage types use pinned terms. Unstructured item
+ *   summaries remain verbatim German fallbacks; stored/user text remains literal. */
 (function () {
   'use strict';
 
@@ -47,8 +47,8 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
     request_in_progress: 'Die Aktion wird noch verarbeitet. Bitte kurz warten.', action_catalog_changed: 'Die verfügbaren Aktionen haben sich geändert. Bitte neu laden.',
   };
   const GENERIC_FAILURE = 'Die Änderung ist fehlgeschlagen.';
-  // Weapon damage types the server derives from canonical data (srd_inventory.DAMAGE_TYPES). They have no
-  // pinned English term yet, so they are shown as German; any other damage type stays literal.
+  // Physical damage labels from srd_inventory.DAMAGE_TYPES have pinned English source terms.
+  // Any other damage type stays literal.
   const GERMAN_DAMAGE_TYPES = new Set(['Hieb', 'Stich', 'Wucht']);
   const REFERENCE_KEYS = ['rule', 'term', 'abbr', 'price', 'de'];
   const SINGLE_PLACEHOLDER = /^\{[a-zA-Z0-9_]+\}$/;
@@ -209,7 +209,24 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
     else status.append(text('span', '', content.source, content.params || {}));
   }
 
-  // Locale-dependent structure (only the generic failure lead) is toggled, never rebuilt.
+  function findingNode(finding) {
+    const className = `srd-inv-warn${finding?.severity === 'error' ? ' is-error' : ''}`;
+    let view = null;
+    try { view = window.SrdRulesDisplay?.diagnostic?.(finding) || null; } catch (error) { console.error(error); }
+    if (!view?.known) return element('div', className, finding?.message);
+    const row = element('div', className);
+    row.dataset.diagnosticCode = view.code;
+    const lead = element('span');
+    lead.dataset.invLocaleOnly = 'en';
+    lead.hidden = rulesLocale() !== 'en';
+    lead.append(text('span', '', view.lead), document.createTextNode(' '));
+    const detail = element('span', '', view.detail);
+    detail.dataset.diagnosticDetail = '';
+    row.append(lead, detail);
+    return row;
+  }
+
+  // Locale-dependent structure (generic failure and diagnostic leads) is toggled, never rebuilt.
   function syncLocaleOnly() {
     const root = document.getElementById('srdInventory');
     if (!root) return;
@@ -341,21 +358,28 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
     return wrap;
   }
 
-  // Property strings come from the canonical weapon entry (weapon_properties on the server). Undecorated
-  // ones are canonical terms; a range/versatile suffix is a German server composition. If the canonical
-  // entry is unknown here or its list differs, every server string is shown as German.
+  // Resolve only identity-backed properties. Decorations use structured canonical values, never parsed
+  // server/user strings; unknown entries or a mismatched list retain the original German composition.
   function attackProperties(attack, payload) {
     const server = (Array.isArray(attack.properties) ? attack.properties : []).map((value) => String(value ?? ''));
     const item = attack.inventoryId == null ? null : (payload.items || []).find((row) => row.id === attack.inventoryId);
     const weapon = item && item.custom === false ? canonicalEntries().get(item.itemId) : null;
     const canonical = Array.isArray(weapon?.properties) ? weapon.properties : null;
     if (!canonical || canonical.length !== server.length) return server.map((value) => ({ de: value }));
-    return canonical.map((property, index) => (property && typeof property.name === 'string' && property.name && !property.range && !property.versatile
-      ? { term: ['weaponProperties', property.name], fallback: server[index] }
-      : { de: server[index] }));
+    return canonical.map((property, index) => {
+      if (!property || typeof property.name !== 'string' || !property.name) return { de: server[index] };
+      const name = { term: ['weaponProperties', property.name], fallback: property.name };
+      if (property.range) return { ui: '{name} ({normal}/{long} m)', params: {
+        name, normal: { number: property.range.normal, max: 2 }, long: { number: property.range.long, max: 2 },
+      } };
+      if (property.versatile) return { ui: '{name} ({dice}W{sides})', params: {
+        name, dice: property.versatile.dice, sides: property.versatile.sides,
+      } };
+      return name;
+    });
   }
 
-  const damageType = (value) => (GERMAN_DAMAGE_TYPES.has(value) ? { de: value } : String(value ?? ''));
+  const damageType = (value) => (GERMAN_DAMAGE_TYPES.has(value) ? { term: ['damageTypes', value], fallback: value } : String(value ?? ''));
 
   function attacksBlock(payload) {
     const table = element('div', 'srd-inv-attacks');
@@ -393,7 +417,16 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
       }
 
       const properties = attackProperties(attack, payload);
-      if (properties.length) row.append(joined('div', 'srd-inv-meta', properties));
+      if (properties.length) {
+        const meta = element('div', 'srd-inv-meta');
+        properties.forEach((property, index) => {
+          if (index) meta.append(' · ');
+          const part = rules()?.label('{property}', { property }) || element('span', '', attack.properties[index]);
+          part.className = 'srd-inv-property';
+          meta.append(part);
+        });
+        row.append(meta);
+      }
       table.append(row);
     });
     return table;
@@ -551,8 +584,9 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
     if (!payload.seeded) root.append(seedBlock(payload));
     if (payload.pending.length) root.append(pendingBlock(payload.pending));
     root.append(weightBar(payload.weight));
-    // Findings are server diagnostics: literal until code-keyed (S5).
-    payload.findings.forEach((finding) => root.append(element('div', `srd-inv-warn${finding.severity === 'error' ? ' is-error' : ''}`, finding.message)));
+    // Findings are server diagnostics (S5): a known code adds its authored lead in English rules only
+    // (toggled by syncLocaleOnly, never rebuilt); the message stays the exact detail. Others stay literal.
+    payload.findings.forEach((finding) => root.append(findingNode(finding)));
 
     root.append(text('div', 'srd-sheet-subtitle', "Angriffe"));
     root.append(attacksBlock(payload));

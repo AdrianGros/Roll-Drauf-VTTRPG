@@ -1,0 +1,1 @@
+{"exit_code": 0, "seconds": 108.16548961005174, "selectors": ["tests/test_sheet_inventory_rules_locale_browser.py::test_attacks_coins_and_terms_use_identities_and_proven_german_only[chromium-de]", "tests/test_sheet_inventory_rules_locale_browser.py::test_attacks_coins_and_terms_use_identities_and_proven_german_only[chromium-en]"]}

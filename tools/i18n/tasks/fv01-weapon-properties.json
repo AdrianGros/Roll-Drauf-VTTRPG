@@ -1,0 +1,10 @@
+{
+  "{name} ({normal}/{long} m)": {
+    "de": "{name} ({normal}/{long} m)",
+    "en": "{name} ({normal}/{long} m)"
+  },
+  "{name} ({dice}W{sides})": {
+    "de": "{name} ({dice}W{sides})",
+    "en": "{name} ({dice}d{sides})"
+  }
+}

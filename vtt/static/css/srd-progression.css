@@ -52,3 +52,5 @@
 .srd-rule-preview {margin-block:1rem;}
 .srd-rule-preview details {margin-block:.6rem;}
 .srd-rule-preview summary {cursor:pointer;font-weight:600;}
+/* Keep the actual level/XP line readable in the approved night palette. */
+html[data-vtt-theme="night"] .srd-prog-bar-text { color: inherit; }

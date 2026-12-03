@@ -12,7 +12,6 @@ English names come from the real compiled overlay through the real creator-displ
 are read from the page's generated catalog by authored source; rule names from the compiled overlay file.
 """
 import json
-import re
 from pathlib import Path
 
 import pytest
@@ -225,23 +224,34 @@ def test_attacks_coins_and_terms_use_identities_and_proven_german_only(sheet, da
     assert equal.inner_text() == _entry(data, LONGSWORD)['name'] and equal.get_attribute('lang') is None
     mastery = attack.locator('.srd-inv-attack-head .srd-sheet-tag bdi').first
     assert [mastery.inner_text(), mastery.get_attribute('lang')] == list(expected_term('weaponMasteries', weapon['mastery'], weapon['mastery'], rules))
-    properties = attack.locator(':scope > .srd-inv-meta bdi')
-    assert properties.count() == len(weapon['properties'])
-    for index, prop in enumerate(weapon['properties']):
-        part = properties.nth(index)
-        if prop.get('range') or prop.get('versatile'):
-            assert part.inner_text().startswith(prop['name']) and part.get_attribute('lang') == (None if rules == 'de' else 'de')
-        else:
-            assert [part.inner_text(), part.get_attribute('lang')] == list(expected_term('weaponProperties', prop['name'], prop['name'], rules))
+    for row_key, item_id in [('dagger', DAGGER), ('equal', LONGSWORD)]:
+        properties = page.locator(f'#srdInventory .srd-inv-attack[data-attack-key="{rows[row_key]}"] > .srd-inv-meta .srd-inv-property')
+        canonical = _entry(data, item_id)['properties']
+        assert properties.count() == len(canonical)
+        for index, prop in enumerate(canonical):
+            part = properties.nth(index)
+            label, language = expected_term('weaponProperties', prop['name'], prop['name'], rules)
+            assert [part.locator('bdi').first.inner_text(), part.locator('bdi').first.get_attribute('lang')] == [label, language]
+            if prop.get('range'):
+                assert part.inner_text() == f"{label} ({number(prop['range']['normal'], rules)}/{number(prop['range']['long'], rules)} m)"
+            elif prop.get('versatile'):
+                dice = prop['versatile']
+                assert part.inner_text() == f"{label} ({dice['dice']}{'W' if rules == 'de' else 'd'}{dice['sides']})"
+            else:
+                assert part.inner_text() == label
     damage = attack.locator('button[data-roll-kind="weapon_damage"]:not(.is-crit-btn)').first
     assert damage.inner_text().startswith(ui(page, 'Schaden {damage} {type}', rules).split('{damage}')[0])
-    german_type = damage.locator('bdi', has_text=re.compile(r'^(Hieb|Stich|Wucht)$'))
-    assert german_type.count() == 1 and german_type.get_attribute('lang') == (None if rules == 'de' else 'de')
+    physical_type = damage.locator('bdi').last
+    assert physical_type.count() == 1
+    assert [physical_type.inner_text(), physical_type.get_attribute('lang')] == list(expected_term('damageTypes', 'Stich', 'Stich', rules))
     coin = page.locator('#srdCoinGM').locator('xpath=..').locator('.srd-inv-field-label')
     german_coin = data['equipment']['coins']['GM']['name']
     abbreviation, _ = expected_term('coins', 'GM', 'GM', rules, 'abbreviation')
     coin_name, coin_lang = expected_term('coins', 'GM', german_coin, rules)
-    assert coin.inner_text() == f'{abbreviation} · {coin_name}'
+    # The existing field-label CSS deliberately uppercases rendered text. Check the exact catalog
+    # value as well as that rendered form; innerText alone cannot test the source's letter case.
+    assert coin.text_content() == f'{abbreviation} · {coin_name}'
+    assert coin.inner_text() == f'{abbreviation} · {coin_name}'.upper()
     assert coin.locator('bdi').nth(1).get_attribute('lang') == coin_lang
 
 

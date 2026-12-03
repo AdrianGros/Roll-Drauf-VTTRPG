@@ -15,7 +15,7 @@ from vtt.rules_content.creator_rules import load_creator_data
 def test_reviewed_names_terms_and_source_differences_keep_canonical_data():
     before=copy.deepcopy(load_creator_data())
     value=compile_display()
-    assert len(value['names'])==847 and len(value['terms'])==147
+    assert len(value['names'])==847 and len(value['terms'])==150
     assert len({x['enEntityId'] for x in value['names'].values()})==847
     for key,expected in {
         'spells.a-b.ablenkung':'Mislead',
@@ -44,6 +44,8 @@ def test_reviewed_names_terms_and_source_differences_keep_canonical_data():
     legacy=value['terms']['speciesOptions:character-origins.species.tiefling/lineage/abyssisch']
     assert legacy['name']=='Abyssal' and legacy['ruleId']=='origins.species.human.table-1'
     assert value['terms']['damageTypes:Säure']['name']=='Acid'
+    assert {key: value['terms']['damageTypes:'+key]['name'] for key in ['Hieb', 'Stich', 'Wucht']} == {
+        'Hieb': 'Slashing', 'Stich': 'Piercing', 'Wucht': 'Bludgeoning'}
     assert before==load_creator_data()
     assert not {'category','column','kind','classKey'} & set().union(*(row.keys() for row in value['names'].values()))
     generated=json.loads((ROOT/'vtt/rules_content/srd-5.2.1-en/generated/creator-display.json').read_text())
@@ -140,7 +142,7 @@ def test_six_species_option_descriptions_are_exact_level1_cells():
     assert canonical[ELF+'drow']['description'].startswith('Die Reichweite deiner Dunkelsicht ist auf 36 Meter')
     assert {key for key,option in canonical.items() if option.get('description')}==set(DESCRIPTION_ROWS)
     assert before==load_creator_data()
-    assert len(value['names'])==847 and len(value['terms'])==147
+    assert len(value['names'])==847 and len(value['terms'])==150
     assert value['sourceHashes']==pins['sourceHashes'] and len(value['sourceHashes'])==64
     assert value['unresolved']==['remaining-rule-labels','validation','editor']
 
