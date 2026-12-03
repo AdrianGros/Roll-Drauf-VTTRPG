@@ -1,0 +1,8 @@
+{
+  "status": "new unshipped candidate test authoring correction; no application change",
+  "before_sha256": "b32c040e1c08b3cdde7c797243ff9f390539eb0c44eaa818825c7b921da66971",
+  "after_sha256": "b59cffd74351cdffcfbf786ab2c87f7034a10ffb4c4197b116bb48a6de9f860e",
+  "change": "Only heading text reader inner_text\u2192text_content, retaining exact expected authored DE/EN string. Existing unchanged CSS text-transform uppercase affects innerText. No expected values, timeouts, existing committed tests, polling assertion or application styling changed.",
+  "delivered_css_identical": true,
+  "original_failure": "/tmp/fv01-normal-labels-20261203.xml"
+}

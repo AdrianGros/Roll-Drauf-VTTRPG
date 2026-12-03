@@ -36,16 +36,174 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
   }
   const t=(key,parameters={})=>localized(key,parameters,language);
   function literal(source,parameters={}){const key=bySource.get(source);return key?t(key,parameters):String(source).replace(/\{([a-zA-Z0-9_]+)\}/g,(m,name)=>own(parameters,name)?String(parameters[name]):m);}
+  // The nearest scope marker decides: a site opt-out nested in a module keeps the site language;
+  // a node with neither marker (for example the creator's site navigation) stays site language.
+  function inRulesScope(node){
+    const scope=node.closest?.('[data-rules-locale-scope],[data-site-locale-scope]');
+    return !!scope && scope.hasAttribute('data-rules-locale-scope');
+  }
   function translate(root=document,rules=false){
     const nodes=[];if(root.nodeType===1)nodes.push(root);
     if(root.querySelectorAll)nodes.push(...root.querySelectorAll('[data-ui-key],[data-ui-title],[data-ui-placeholder],[data-ui-aria-label],[data-ui-alt]'));
     for(const node of nodes){
-      if(!!node.closest?.('[data-rules-locale-scope]')!==rules)continue;
+      if(inRulesScope(node)!==rules)continue;
       const t=(key,parameters={})=>localized(key,parameters,rules?contentLocale():language);
       if(node.dataset.uiKey && messages[node.dataset.uiKey]){const value=t(node.dataset.uiKey);if(node.textContent!==value)node.textContent=value;}
       for(const attribute of ['title','placeholder','aria-label','alt']){
         const key=node.getAttribute('data-ui-'+attribute);if(key && messages[key])node.setAttribute(attribute,t(key));
       }
+    }
+  }
+  /* FV01 module bindings (additive). Persistent module text stores its authored source plus typed
+     parameters per element slot and is re-resolved in place when the rules locale changes. Only the
+     `source` argument and {ui} parameters are catalog-resolved; every other value is literal or a
+     canonical reference answered by the registered resolver. Nodes, values, focus, caret and files
+     are never replaced; a slot is rewritten only when its signature [text, lang, parts] changes. */
+  const BOUND='data-rules-bound';
+  const BOUND_ATTRIBUTES=Object.freeze(['title','placeholder','aria-label','alt']);
+  const LABEL_TAGS=new Set(['span','div','p','small','strong','em','b','i','bdi','li','dt','dd','td','th','caption','figcaption','legend','h1','h2','h3','h4','h5','h6']);
+  const bindings=new WeakMap(); // Element -> Map<slot, descriptor>; released together with the element.
+  const ownedParts=new WeakSet(); // <bdi> parts created by label slots; anything else is never removed.
+  let ruleResolver=null;
+  const isRecord=value=>!!value && typeof value==='object' && !Array.isArray(value);
+  const partLang=value=>value==='de' || value==='en'?value:null;
+  function formatNumber(value,max,locale){
+    const number=Number(value);if(!Number.isFinite(number))return String(value);
+    const digits=Number.isInteger(max) && max>=0 && max<=20?max:2;
+    return new Intl.NumberFormat(locale==='en'?'en-US':'de-DE',{maximumFractionDigits:digits}).format(number);
+  }
+  // Same code choice as the server's cost_text: GM when divisible by 100, SM by 10, else KM.
+  function localPrice(value,locale){
+    const cp=Number(value);if(!Number.isSafeInteger(cp) || cp<=0)return {text:'',lang:null};
+    const [code,unit]=cp%100===0?['GM',100]:cp%10===0?['SM',10]:['KM',1];
+    return {text:formatNumber(cp/unit,2,locale)+' '+code,lang:null};
+  }
+  function reference(value,locale){
+    let result=null;
+    if(ruleResolver){try{result=ruleResolver(value);}catch(error){console.error(error);}}
+    if(isRecord(result) && typeof result.text==='string')return {text:result.text,lang:partLang(result.lang)};
+    if(own(value,'price'))return localPrice(value.price,locale);
+    return {text:value.fallback===undefined || value.fallback===null?'':String(value.fallback),lang:null};
+  }
+  function compose(source,parameters,locale,depth){
+    const key=bySource.get(source),row=key?messages[key]:null;
+    const template=String(row?(row[locale] || row.de):source);
+    const parts=[];
+    const authored=text=>{
+      if(!text)return;const previous=parts[parts.length-1];
+      if(previous && previous.kind==='text')previous.text+=text;else parts.push({kind:'text',text,lang:null});
+    };
+    let last=0;
+    for(const match of template.matchAll(/\{([a-zA-Z0-9_]+)\}/g)){
+      authored(template.slice(last,match.index));last=match.index+match[0].length;
+      if(!isRecord(parameters) || !own(parameters,match[1])){authored(match[0]);continue;}
+      const value=parameters[match[1]];
+      if(value===null || value===undefined)continue;
+      if(['string','number','boolean'].includes(typeof value)){parts.push({kind:'value',text:String(value),lang:null});continue;}
+      if(!isRecord(value)){console.error('VTTI18n.module: unsupported parameter',match[1]);continue;}
+      if(own(value,'ui')){
+        if(depth>=8){console.error('VTTI18n.module: nested label too deep',match[1]);continue;}
+        for(const part of compose(String(value.ui),value.params,locale,depth+1)){if(part.kind==='text')authored(part.text);else parts.push(part);}
+      }else if(own(value,'de'))parts.push({kind:'value',text:String(value.de),lang:locale==='en'?'de':null});
+      else if(own(value,'number'))parts.push({kind:'value',text:formatNumber(value.number,value.max,locale),lang:null});
+      else if(['rule','term','abbr','price'].some(name=>own(value,name)))parts.push({kind:'value',...reference(value,locale)});
+      else console.error('VTTI18n.module: unsupported parameter',match[1]);
+    }
+    authored(template.slice(last));
+    return parts;
+  }
+  function resolveSlot(descriptor){
+    const parts=compose(descriptor.source,descriptor.params,contentLocale(),0);
+    const text=parts.map(part=>part.text).join('');
+    const single=parts.length===1 && parts[0].kind==='value';
+    const lang=single?parts[0].lang:null;
+    return {text,lang,single,parts,signature:JSON.stringify([text,lang,parts.map(part=>[part.kind,part.text,part.lang])])};
+  }
+  function writeSlot(element,slot,descriptor){
+    const value=resolveSlot(descriptor);
+    if(value.signature===descriptor.signature)return;
+    if(descriptor.mode==='attr'){
+      const attribute=slot.slice(5);
+      if(element.getAttribute(attribute)!==value.text)element.setAttribute(attribute,value.text);
+    }else if(descriptor.mode==='leaf'){
+      if(element.firstElementChild){console.warn('VTTI18n.module: bound text element has element children; left unchanged',element);return;}
+      const nodes=element.childNodes;
+      if(nodes.length===1 && nodes[0].nodeType===3){if(nodes[0].data!==value.text)nodes[0].data=value.text;}
+      else if(element.textContent!==value.text)element.textContent=value.text;
+      // Only a slot whose whole template is one reference may claim a language for the element.
+      if(value.single){
+        if(value.lang){if(element.getAttribute('lang')!==value.lang)element.setAttribute('lang',value.lang);}
+        else if(element.hasAttribute('lang'))element.removeAttribute('lang');
+        descriptor.ownsLang=true;
+      }else if(descriptor.ownsLang){element.removeAttribute('lang');descriptor.ownsLang=false;}
+    }else{
+      for(const child of element.children){
+        if(!ownedParts.has(child)){console.warn('VTTI18n.module: label contains foreign elements; left unchanged',element);return;}
+      }
+      const doc=element.ownerDocument || document;
+      element.replaceChildren(...value.parts.map(part=>{
+        if(part.kind==='text')return doc.createTextNode(part.text);
+        const bdi=doc.createElement('bdi');if(part.lang)bdi.setAttribute('lang',part.lang);
+        bdi.textContent=part.text;ownedParts.add(bdi);return bdi;
+      }));
+    }
+    descriptor.signature=value.signature;
+  }
+  function bind(element,slot,descriptor){
+    let slots=bindings.get(element);if(!slots){slots=new Map();bindings.set(element,slots);}
+    const previous=slots.get(slot);
+    if(previous?.ownsLang && descriptor.mode==='leaf')descriptor.ownsLang=true;
+    slots.set(slot,descriptor);
+    if(!element.hasAttribute(BOUND))element.setAttribute(BOUND,'');
+    // The first resolve runs immediately, also on a node that is not yet in the document.
+    try{writeSlot(element,slot,descriptor);}catch(error){console.error(error);}
+    return element;
+  }
+  const descriptorOf=(source,parameters,mode)=>({source:String(source),params:isRecord(parameters)?{...parameters}:{},mode,signature:null,ownsLang:false});
+  function setText(element,source,parameters={}){
+    if(element?.nodeType!==1){console.error('VTTI18n.module.setText needs an element');return element;}
+    if(element.hasAttribute('data-ui-key')){console.error('VTTI18n.module.setText: text is owned by data-ui-key',element);return element;}
+    if(['input','textarea','select'].includes(element.localName)){console.error('VTTI18n.module.setText: form controls are not text leaves',element);return element;}
+    if(element.firstElementChild){console.error('VTTI18n.module.setText: bind the text span, not an element with children',element);return element;}
+    // An implicit option value is its text; make it explicit before the text changes.
+    if(element.localName==='option' && !element.hasAttribute('value'))element.setAttribute('value',element.value);
+    return bind(element,'text',descriptorOf(source,parameters,'leaf'));
+  }
+  function setAttr(element,attribute,source,parameters={}){
+    if(element?.nodeType!==1 || !BOUND_ATTRIBUTES.includes(attribute)){console.error('VTTI18n.module.setAttr: unsupported target',attribute);return element;}
+    if(element.hasAttribute('data-ui-'+attribute)){console.error('VTTI18n.module.setAttr: attribute is owned by data-ui-'+attribute,element);return element;}
+    return bind(element,'attr:'+attribute,descriptorOf(source,parameters,'attr'));
+  }
+  function label(source,parameters={},tag='span'){
+    const element=document.createElement(LABEL_TAGS.has(tag)?tag:'span');
+    return bind(element,'text',descriptorOf(source,parameters,'label'));
+  }
+  function clearBinding(element,slot){
+    if(element?.nodeType!==1)return;
+    const slots=bindings.get(element);
+    if(slots){
+      const release=name=>{
+        const descriptor=slots.get(name);if(!descriptor)return;
+        if(name==='text' && descriptor.ownsLang)element.removeAttribute('lang');
+        slots.delete(name);
+      };
+      if(slot===undefined || slot===null)for(const name of [...slots.keys()])release(name);else release(String(slot));
+      if(slots.size)return;
+      bindings.delete(element);
+    }
+    element.removeAttribute(BOUND);
+  }
+  function refreshBindings(root=document){
+    if(!root)return;
+    const live=root.nodeType===9 || root.isConnected===true;
+    const nodes=[];
+    if(root.nodeType===1 && root.hasAttribute(BOUND))nodes.push(root);
+    if(root.querySelectorAll)nodes.push(...root.querySelectorAll('['+BOUND+']'));
+    for(const element of nodes){
+      if(live && !element.isConnected)continue;
+      const slots=bindings.get(element);
+      if(!slots){element.removeAttribute(BOUND);continue;} // copied marker (cloneNode) without an owner
+      for(const [slot,descriptor] of slots){try{writeSlot(element,slot,descriptor);}catch(error){console.error(error);}}
     }
   }
   // Only explicitly marked authored labels enter either translator. Rule/user text is untouched.
@@ -55,13 +213,20 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
       const key=bySource.get(source);
       return key?localized(key,parameters,contentLocale()):String(source).replace(/\{([a-zA-Z0-9_]+)\}/g,(m,k)=>own(parameters,k)?String(parameters[k]):m);
     },
-    translate:(root=document)=>translate(root,true)});
+    translate:(root=document)=>translate(root,true),
+    setText,setAttr,label,clear:clearBinding,
+    refresh:(root=document)=>refreshBindings(root),
+    useResolver:resolver=>{ruleResolver=typeof resolver==='function'?resolver:null;}});
   function translateAll(root=document){
     translate(root);rulesI18n.translate(root);
-    const scopes=[];
+    const scopes=[],sites=[];
     if(root.matches?.('[data-rules-locale-scope]'))scopes.push(root);
     if(root.querySelectorAll)scopes.push(...root.querySelectorAll('[data-rules-locale-scope]'));
-    for(const scope of scopes)scope.lang=contentLocale();
+    if(root.matches?.('[data-site-locale-scope]'))sites.push(root);
+    if(root.querySelectorAll)sites.push(...root.querySelectorAll('[data-site-locale-scope]'));
+    for(const scope of scopes)if(scope.lang!==contentLocale())scope.lang=contentLocale();
+    for(const scope of sites)if(!scope.hasAttribute('data-rules-locale-scope') && scope.lang!==language)scope.lang=language;
+    refreshBindings(root);
   }
   function number(value,maximumFractionDigits=2){return new Intl.NumberFormat(language==='en'?'en-US':'de-DE',{maximumFractionDigits}).format(value);}
   function formatDistance(meters){return `${number(prefs.unit==='ft'?Number(meters)/.3:Number(meters))} ${prefs.unit}`;}
@@ -76,7 +241,16 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
   // focus use the documented sRGB mixture Edo 50 % + Natural 50 % (6.82:1 on Ink).
   const NIGHT=Object.freeze({edo:'#5e4a8c',gray:'#8a8a8a',ink:'#1c1c1c',natural:'#f8f4e9',edoLight:'#ab9fbb'});
   let branding=null;
+  let appliedRulesLocale=null;
   function apply(){
+    // Additive pre-switch signal: dispatched before any presentation write, and only when the
+    // resolved rules locale actually differs from the last applied one (never on first apply).
+    const rulesLocale=contentLocale();
+    if(appliedRulesLocale!==null && appliedRulesLocale!==rulesLocale){
+      const from=appliedRulesLocale;appliedRulesLocale=rulesLocale;
+      try{window.dispatchEvent(new CustomEvent('vtt:ruleslocalewillchange',{detail:{from,to:rulesLocale}}));}catch(error){console.error(error);}
+    }
+    appliedRulesLocale=rulesLocale;
     const root=document.documentElement;root.dataset.vttTheme=prefs.theme;root.dataset.vttAccent=prefs.accent;root.dataset.vttStickyPortrait=String(prefs.stickyPortrait);root.lang=language;
     root.style.colorScheme=prefs.theme==='night'?'dark':'light';
     const night=prefs.theme==='night',paper=night?NIGHT.ink:'#f8f3e9';

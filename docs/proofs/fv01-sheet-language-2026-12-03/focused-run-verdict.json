@@ -1,0 +1,50 @@
+{
+  "mode": "prototype",
+  "green": false,
+  "fingerprint": "c63ed86d907f8415616f63cc540146b29e923cfd9ab7f64858db1b43cb035c9a",
+  "base": "5016dacbaaf6d1480d4116455d2d1ea5b5df29ac",
+  "new_failures": [],
+  "now_passing": [],
+  "known_red": 2,
+  "lint_green": false,
+  "at": "2026-12-03T09:32:33+0000",
+  "postgres_enabled": true,
+  "critical_failures": [],
+  "selection": {
+    "unit": [
+      "tests/test_auth_lifetime.py::test_logout_revokes_both_new_jtis",
+      "tests/test_auth_lifetime.py::test_token_types_are_not_interchangeable",
+      "tests/test_book_shell_ux_stabilization.py",
+      "tests/test_character_identity_productization.py",
+      "tests/test_character_journey_productization.py",
+      "tests/test_homebrew_origin_sheet.py",
+      "tests/test_mapmaker_library.py::test_foreign_projects_are_private_even_for_staff",
+      "tests/test_mapmaker_library.py::test_roundtrip_editable_content_delta_quota_and_delete",
+      "tests/test_mapmaker_library.py::test_stale_revision_does_not_overwrite",
+      "tests/test_mapmaker_library.py::test_storage_failure_cleans_partial_upload_and_keeps_previous_version",
+      "tests/test_pre_table_usability_closeout.py",
+      "tests/test_prototype_gauntlet.py",
+      "tests/test_sheet_core_rules_locale_browser.py",
+      "tests/test_sheet_inventory_rules_locale_browser.py",
+      "tests/test_sheet_progression_manage_locale_browser.py",
+      "tests/test_sheet_rules_bindings_browser.py",
+      "tests/test_table_contexts.py::test_invalid_context_never_falls_back_to_owner",
+      "tests/test_table_contexts.py::test_owner_player_bootstrap_and_dm_surface_are_separate",
+      "tests/test_table_contexts.py::test_player_cannot_issue_dm_context"
+    ],
+    "postgres": [
+      "tests/creation_engine/test_ce_race_browser.py",
+      "tests/test_gauntlet.py"
+    ],
+    "browser": [
+      "tests/test_creator_rules_locale_browser.py::test_rules_locale_switch_preserves_uncommitted_input",
+      "tests/test_sheet_core_rules_locale_browser.py::test_site_and_rules_language_are_independent_on_the_real_sheet[chromium-de-en]",
+      "tests/test_sheet_inventory_rules_locale_browser.py::test_a_held_pre_switch_patch_completes_once_and_the_switch_initiates_no_write[firefox]",
+      "tests/test_sheet_inventory_rules_locale_browser.py::test_stored_names_and_costs_stay_literal_beside_a_separate_canonical_reference[chromium-de-en]",
+      "tests/test_sheet_progression_manage_locale_browser.py",
+      "tests/test_srd_manage_browser.py::test_level_down_and_companions_on_the_sheet[390]",
+      "tests/test_srd_progression_browser.py::test_xp_award_and_level_up_wizard[1440]"
+    ]
+  },
+  "full_suite_deferred": "Owner prototype-first decision 2026-12-02; prior full failures remain recorded"
+}

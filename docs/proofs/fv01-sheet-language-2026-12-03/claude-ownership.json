@@ -1,0 +1,22 @@
+{
+  "status": "candidate returned; no test/delivery claim",
+  "changed": [
+    "docs/DADM_DEPLOY_FV01_SHEET_PROGRESSION_MANAGE_2026-12-03.md",
+    "tests/test_sheet_progression_manage_locale_browser.py",
+    "tools/i18n/tasks/fv01-sheet-progression-manage.json",
+    "vtt/static/js/srd-manage-ui.js",
+    "vtt/static/js/srd-progression-ui.js",
+    "vtt/static/js/srd-rule-preview.js"
+  ],
+  "outside_owned": [],
+  "cli_result_subtype": "success",
+  "turns": 57,
+  "source_hashes": {
+    "docs/DADM_DEPLOY_FV01_SHEET_PROGRESSION_MANAGE_2026-12-03.md": "853398884e79309ecef148285e74bd10f9473d9ef7e0059d2da38029a876b3f3",
+    "tests/test_sheet_progression_manage_locale_browser.py": "3a6bd55cbb25a333bd3d169bb79f7e283e09f41e66cae5f410d40e746df37035",
+    "tools/i18n/tasks/fv01-sheet-progression-manage.json": "350817a2b1965c90fe7463f278f3c22dd3ae044f6aab4f3edee950a939305e2e",
+    "vtt/static/js/srd-manage-ui.js": "6b82d5242acbc1e9cda4353227d09ceb9cd2053ad6e0166c47a9dc0ccbe8dd8d",
+    "vtt/static/js/srd-progression-ui.js": "c7cf951229526d67a8c21f0e531eb959b27cb5ce8145d6649872474c36122ac4",
+    "vtt/static/js/srd-rule-preview.js": "2ab6c54a29e9314bbb45f0b2496733531863cb2e93eb5e794c8cb80fc5708c06"
+  }
+}

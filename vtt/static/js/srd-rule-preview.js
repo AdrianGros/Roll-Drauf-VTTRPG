@@ -31,10 +31,14 @@
     }
     const n=node('aside');if(b.title)n.append(node('strong',b.title));if(b.text)n.append(node('p',b.text));return n;
   }
+  /* Additive island hooks (FV01 S3): dataset subclassLevel/newOnly let a consumer rebuild the island
+     off-DOM, and wrap.srdReady (including the catch) resolves true once the content is filled, false
+     after the failure text. The later-features <details> carries data-feature-later. */
   function subclass(id, level, newLevelOnly = false, ui=globalThis.VTTUi, resolve=id=>({id,locale:'de'})) {
     const wrap=node('section');wrap.className='srd-rule-preview';wrap.dataset.subclassPreview=id;
+    wrap.dataset.subclassLevel=String(level);wrap.dataset.newOnly=String(Boolean(newLevelOnly));
     wrap.setAttribute('aria-live','polite');wrap.append(node('p',ui('Merkmale werden geladen …')));
-    (async () => {
+    wrap.srdReady=(async () => {
       let source=resolve(id);
       const read=async target=>{
         const data=await entry(target.id,target.locale);
@@ -58,9 +62,10 @@
         f.blocks.forEach(b => {if(b.ruleId !== f.entity.id){const n=block(b);n.lang=source.locale;detail.append(n);}});wrap.append(detail);
       });
       const later=features.filter(f => f.entity.level > level);
-      if(later.length){const d=node('details');d.append(node('summary',ui('Spätere Unterklassenmerkmale')));
+      if(later.length){const d=node('details');d.dataset.featureLater='';d.append(node('summary',ui('Spätere Unterklassenmerkmale')));
         later.forEach(f => d.append(node('p',ui('Stufe {level}: {name}',{level:f.entity.level,name:f.entity.name}))));wrap.append(d);}
-    })().catch(() => wrap.replaceChildren(node('p',ui('Die Merkmale konnten nicht geladen werden. Öffne den Regeltext oder versuche es erneut.'))));
+      return true;
+    })().catch(() => {wrap.replaceChildren(node('p',ui('Die Merkmale konnten nicht geladen werden. Öffne den Regeltext oder versuche es erneut.')));return false;});
     return wrap;
   }
   window.SrdRulePreview=Object.freeze({subclass});

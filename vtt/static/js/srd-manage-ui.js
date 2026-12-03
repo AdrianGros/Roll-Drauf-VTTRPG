@@ -1,54 +1,134 @@
 globalThis.VTTUi ||= (source,parameters={}) => globalThis.VTTI18n?.literal(source,parameters) ?? source.replace(/\{([a-zA-Z0-9_]+)\}/g,(m,k)=>Object.prototype.hasOwnProperty.call(parameters,k)?String(parameters[k]):m);
 globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Management of an SRD character sheet: companions plus duplicate, archive and rebuild-as-draft.
- * Relies on the global `auth` of character-sheet.html. */
+ * Relies on the global `auth` of character-sheet.html.
+ *
+ * FV01 S4 (rules language). Labels, buttons, confirmations, sharing controls and statuses are bound to
+ * their authored sources through VTTI18n.module() and follow the rules language in place: a switch never
+ * calls render(), changes confirmations or companion state, replaces inputs or initiates a write.
+ * Companion values, campaign names, the share URL and server messages stay literal without a language
+ * claim. Statuses and confirmations are stored as sources/descriptors, never as resolved strings. */
 (function () {
   'use strict';
 
+  const own = (object, key) => !!object && Object.prototype.hasOwnProperty.call(object, key);
+  // Authored sources; resolved in the rules language whenever they are bound.
   const FIELDS = [
-    ['name', globalThis.VTTUi("Name"), 'text', 60], ['kind', globalThis.VTTUi("Art (z. B. Wolf, Familiar)"), 'text', 40], ['speed', globalThis.VTTUi("Bewegung"), 'text', 40],
-    ['hpCurrent', 'TP aktuell', 'number', 9999], ['hpMax', 'TP max.', 'number', 9999], ['ac', 'RK', 'number', 50],
+    ['name', "Name", 'text', 60], ['kind', "Art (z. B. Wolf, Familiar)", 'text', 40], ['speed', "Bewegung", 'text', 40],
+    ['hpCurrent', "TP aktuell", 'number', 9999], ['hpMax', "TP max.", 'number', 9999], ['ac', "RK", 'number', 50],
   ];
   const ERRORS = {
-    forbidden: globalThis.VTTUi("Dafür fehlt dir die Berechtigung."),
-    in_campaign: globalThis.VTTUi("Nimm den Charakter zuerst aus der Kampagne, bevor du ihn archivierst."),
-    draft_limit: globalThis.VTTUi("Es sind höchstens 25 offene Entwürfe möglich. Verwirf zuerst einen Entwurf."),
-    too_many_companions: globalThis.VTTUi("Höchstens 20 Begleiter."),
-    invalid_companion: globalThis.VTTUi("Ein Begleiter ist unvollständig oder zu lang."),
-    ability_method_not_allowed: globalThis.VTTUi("Diese Kampagne erlaubt die Attributsmethode dieses Charakters nicht."),
+    forbidden: "Dafür fehlt dir die Berechtigung.",
+    in_campaign: "Nimm den Charakter zuerst aus der Kampagne, bevor du ihn archivierst.",
+    draft_limit: "Es sind höchstens 25 offene Entwürfe möglich. Verwirf zuerst einen Entwurf.",
+    too_many_companions: "Höchstens 20 Begleiter.",
+    invalid_companion: "Ein Begleiter ist unvollständig oder zu lang.",
+    ability_method_not_allowed: "Diese Kampagne erlaubt die Attributsmethode dieses Charakters nicht.",
   };
+  // The known API codes of VTTI18n.error (display-preferences.js), as authored sources.
+  const KNOWN_ERRORS = {
+    not_found: 'Das wurde nicht gefunden.', 'not found': 'Das wurde nicht gefunden.',
+    version_conflict: 'Der Eintrag wurde inzwischen geändert. Bitte neu laden.', 'source-changed': 'Der Eintrag wurde inzwischen geändert. Bitte neu laden.',
+    table_context_required: 'Bitte über den Kampagnen-Hub erneut am Tisch Platz nehmen.', table_context_invalid: 'Bitte über den Kampagnen-Hub erneut am Tisch Platz nehmen.',
+    request_in_progress: 'Die Aktion wird noch verarbeitet. Bitte kurz warten.', action_catalog_changed: 'Die verfügbaren Aktionen haben sich geändert. Bitte neu laden.',
+  };
+  const GENERIC_FAILURE = 'Die Aktion ist fehlgeschlagen.';
 
   let state = null;
   // Server `canEdit` stays the authority; the sheet's local lock / explicit view can only remove it.
   const canEdit = () => Boolean(state && state.canEdit) && globalThis.SheetLock?.locked !== true;
 
-  function element(tag, className, text) {
+  const rules = () => globalThis.VTTI18n?.module?.() || null;
+  const rulesLocale = () => (rules()?.locale?.() === 'en' ? 'en' : 'de');
+
+  // A literal element: user, stored or server text, shown as is, without a language claim.
+  function element(tag, className, literal) {
     const node = document.createElement(tag);
     if (className) node.className = className;
-    if (text !== undefined) node.textContent = text;
+    if (literal !== undefined) node.textContent = String(literal ?? '');
     return node;
   }
 
-  function button(text, className, onClick) {
-    const node = element('button', className || 'srd-man-btn', text);
+  // Binds the text of a fresh leaf (no element children) to an authored source.
+  function bindLeaf(node, source, params = {}) {
+    const R = rules();
+    if (R) R.setText(node, source, params);
+    else node.textContent = globalThis.VTTUi(source, params);
+    return node;
+  }
+
+  function bindAttr(node, attribute, source, params = {}) {
+    const R = rules();
+    if (R) R.setAttr(node, attribute, source, params);
+    else node.setAttribute(attribute, globalThis.VTTUi(source, params));
+    return node;
+  }
+
+  const text = (tag, className, source, params) => bindLeaf(element(tag, className), source, params);
+
+  function button(source, className, onClick) {
+    const node = element('button', className || 'srd-man-btn');
     node.type = 'button';
+    bindLeaf(node, source);
     node.addEventListener('click', onClick);
     return node;
+  }
+
+  // The <label> wrapper is never bound; its first child span owns the text.
+  function field(source, className = 'srd-man-field') {
+    const wrap = element('label', className);
+    wrap.append(text('span', 'srd-man-field-label', source));
+    return wrap;
   }
 
   function base(path) {
     return `/api/srd-creator/characters/${state.character.id}${path}`;
   }
 
-  function failureText(error) {
-    return ERRORS[error?.apiError] || error?.message || 'Die Aktion ist fehlgeschlagen.';
+  // A failure as a descriptor: a panel or known API code shows its authored text in the rules language.
+  // Otherwise the server message stays literal without a language claim: alone in German rules, after the
+  // authored generic sentence in English rules; without a message the generic sentence is shown.
+  function failure(error) {
+    const code = typeof error?.apiError === 'string' ? error.apiError : '';
+    if (code && own(ERRORS, code)) return { kind: 'failure', code, source: ERRORS[code] };
+    if (code && own(KNOWN_ERRORS, code)) return { kind: 'failure', code, source: KNOWN_ERRORS[code] };
+    const message = typeof error?.apiMessage === 'string' ? error.apiMessage.trim() : '';
+    return { kind: 'failure', code: code || 'unknown', message };
   }
 
-  function setStatus(text, isError) {
+  function failureNode(content) {
+    const box = element('span');
+    box.dataset.manError = content.code || 'unknown';
+    if (content.source) {
+      box.append(text('span', '', content.source));
+      return box;
+    }
+    if (!content.message) {
+      box.append(text('span', '', GENERIC_FAILURE));
+      return box;
+    }
+    // Toggled by the sheet's locale-only sync on a switch; never rebuilt.
+    const lead = element('span');
+    lead.dataset.sheetLocaleOnly = 'en';
+    lead.hidden = rulesLocale() !== 'en';
+    lead.append(text('span', '', GENERIC_FAILURE), document.createTextNode(' '));
+    const server = element('span', '', content.message);
+    server.dataset.manServerMessage = '';
+    box.append(lead, server);
+    return box;
+  }
+
+  // content: '' | authored source (string) | {source, params} | failure descriptor.
+  function setStatus(content, isError) {
     const node = document.getElementById('srdManageStatus');
     if (!node) return;
-    node.textContent = text || '';
+    rules()?.clear?.(node);
+    node.replaceChildren();
     node.className = `srd-man-status${isError ? ' is-error' : ''}`;
+    if (!content) return;
+    if (content.kind === 'failure') node.append(failureNode(content));
+    else if (typeof content === 'string') node.append(text('span', '', content));
+    else node.append(text('span', '', content.source, content.params || {}));
   }
 
   function blankCompanion() {
@@ -59,23 +139,21 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
     const card = element('div', 'srd-man-card');
     card.dataset.index = String(index);
     const grid = element('div', 'srd-man-grid');
-    FIELDS.forEach(([key, labelText, type, limit]) => {
-      const field = element('label', 'srd-man-field');
-      field.append(element('span', 'srd-man-field-label', labelText));
+    FIELDS.forEach(([key, source, type, limit]) => {
+      const wrap = field(source);
       const input = element('input', 'srd-man-input');
       input.type = type;
       input.dataset.field = key;
       if (type === 'number') { input.min = '0'; input.max = String(limit); input.step = '1'; } else input.maxLength = limit;
-      input.value = companion[key] ?? '';
+      input.value = companion[key] ?? ''; // user value: literal
       input.disabled = !canEdit();
       input.addEventListener('input', () => { companion[key] = type === 'number' ? (input.value === '' ? 0 : Number(input.value)) : input.value; });
-      field.append(input);
-      grid.append(field);
+      wrap.append(input);
+      grid.append(wrap);
     });
     card.append(grid);
-    [['attacks', globalThis.VTTUi("Angriffe"), 500], ['notes', globalThis.VTTUi("Notizen"), 2000]].forEach(([key, labelText, limit]) => {
-      const field = element('label', 'srd-man-field');
-      field.append(element('span', 'srd-man-field-label', labelText));
+    [['attacks', "Angriffe", 500], ['notes', "Notizen", 2000]].forEach(([key, source, limit]) => {
+      const wrap = field(source);
       const area = element('textarea', 'srd-man-input');
       area.rows = 2;
       area.maxLength = limit;
@@ -83,8 +161,8 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
       area.value = companion[key] || '';
       area.disabled = !canEdit();
       area.addEventListener('input', () => { companion[key] = area.value; });
-      field.append(area);
-      card.append(field);
+      wrap.append(area);
+      card.append(wrap);
     });
     if (canEdit()) {
       card.append(button('Begleiter entfernen', 'srd-man-btn srd-man-danger', () => {
@@ -100,9 +178,9 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
       const result = await auth.makeAuthRequest(base('/companions'), 'PUT', { companions: state.companions });
       state.companions = result.companions;
       render();
-      setStatus(globalThis.VTTUi("Begleiter gespeichert."), false);
+      setStatus('Begleiter gespeichert.', false);
     } catch (error) {
-      setStatus(failureText(error), true);
+      setStatus(failure(error), true);
     }
   }
 
@@ -113,17 +191,22 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
     } catch (error) {
       state.confirm = null;
       render();
-      setStatus(failureText(error), true);
+      setStatus(failure(error), true);
     }
+  }
+
+  // A confirmation stores its authored sources; the bound warning and button follow the rules language.
+  function confirmRow(confirm, container, id, onCancel) {
+    container.append(text('div', 'srd-man-warn', confirm.text));
+    const yes = button(confirm.yes, 'srd-man-btn srd-man-primary', confirm.run);
+    yes.id = id;
+    container.append(yes, button('Abbrechen', 'srd-man-btn', onCancel));
   }
 
   function actionBar() {
     const bar = element('div', 'srd-man-actions');
     if (state.confirm) {
-      bar.append(element('div', 'srd-man-warn', state.confirm.text));
-      const yes = button(state.confirm.yes, 'srd-man-btn srd-man-primary', state.confirm.run);
-      yes.id = 'srdManageConfirm';
-      bar.append(yes, button('Abbrechen', 'srd-man-btn', () => { state.confirm = null; render(); }));
+      confirmRow(state.confirm, bar, 'srdManageConfirm', () => { state.confirm = null; render(); });
       return bar;
     }
     const ask = (text, yes, run) => () => { state.confirm = { text, yes, run }; render(); };
@@ -141,13 +224,13 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
         state.confirm = null;
         if (result.archived) { window.location.href = '/characters'; return; }
         render();
-        setStatus(globalThis.VTTUi("Wiederhergestellt."), false);
+        setStatus('Wiederhergestellt.', false);
       }),
     ));
     archive.id = 'srdManageArchive';
     if (!state.archived && state.inCampaign) {
       archive.disabled = true;
-      archive.title = globalThis.VTTUi("Nimm den Charakter zuerst aus der Kampagne.");
+      bindAttr(archive, 'title', 'Nimm den Charakter zuerst aus der Kampagne.');
     }
     const rebuild = button('Neuaufbau als Entwurf', 'srd-man-btn', ask(
       'Aus diesem Charakter einen Entwurf im Regelwerk-Ersteller anlegen? Der Charakter bleibt unverändert; aus dem Entwurf entsteht ein zweiter Charakter.',
@@ -170,63 +253,63 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
       state.campaignId = campaign_id;
       state.inCampaign = Boolean(campaign_id);
       render();
-      setStatus(campaign_id ? globalThis.VTTUi("Der Charakter ist der Kampagne zugeordnet.") : globalThis.VTTUi("Der Charakter ist keiner Kampagne mehr zugeordnet."), false);
+      setStatus(campaign_id ? 'Der Charakter ist der Kampagne zugeordnet.' : 'Der Charakter ist keiner Kampagne mehr zugeordnet.', false);
     } catch (error) {
-      setStatus(failureText(error), true);
+      setStatus(failure(error), true);
     }
   }
 
-  async function putSharing(body, doneText) {
+  async function putSharing(body, doneSource) {
     try {
       state.sharing = await auth.makeAuthRequest(base('/sharing'), 'PUT', body);
       state.shareConfirm = null;
       render();
-      setStatus(doneText, false);
+      setStatus(doneSource, false);
     } catch (error) {
       state.shareConfirm = null;
       render();
-      setStatus(failureText(error), true);
+      setStatus(failure(error), true);
     }
+  }
+
+  function partyLink() {
+    const link = text('a', 'srd-man-btn srd-man-link', 'Gruppenübersicht');
+    link.href = `/party?campaign=${state.campaignId}`;
+    link.id = 'srdManageParty';
+    return link;
   }
 
   function campaignBlock() {
     const block = element('div', 'srd-man-block');
-    block.append(element('div', 'srd-sheet-subtitle', globalThis.VTTUi("Kampagne und Teilen")));
+    block.append(text('div', 'srd-sheet-subtitle', 'Kampagne und Teilen'));
     const row = element('div', 'srd-man-actions');
-    const field = element('label', 'srd-man-field');
-    field.append(element('span', 'srd-man-field-label', globalThis.VTTUi("Kampagne")));
+    const wrap = field('Kampagne');
     const select = element('select', 'srd-man-input');
     select.id = 'srdManageCampaign';
-    const none = element('option', null, globalThis.VTTUi("Keine Kampagne"));
+    const none = element('option');
     none.value = '';
-    select.append(none);
+    select.append(bindLeaf(none, 'Keine Kampagne'));
     state.campaigns.forEach((campaign) => {
-      const option = element('option', null, campaign.name);
+      const option = element('option');
       option.value = String(campaign.id);
+      // Campaign names are user text (literal); only the placeholder for an unlisted campaign is authored.
+      if (campaign.authored) bindLeaf(option, campaign.authored);
+      else option.textContent = String(campaign.name ?? '');
       select.append(option);
     });
     select.value = state.campaignId ? String(state.campaignId) : '';
-    field.append(select);
+    wrap.append(select);
     const assign = button('Zuordnung speichern', 'srd-man-btn', () => putCampaign(select.value));
     assign.id = 'srdManageAssign';
-    row.append(field, assign);
-    if (state.campaignId) {
-      const link = element('a', 'srd-man-btn srd-man-link', globalThis.VTTUi("Gruppenübersicht"));
-      link.href = `/party?campaign=${state.campaignId}`;
-      link.id = 'srdManageParty';
-      row.append(link);
-    }
+    row.append(wrap, assign);
+    if (state.campaignId) row.append(partyLink());
     block.append(row);
 
     const share = element('div', 'srd-man-actions');
     if (state.shareConfirm) {
-      share.append(element('div', 'srd-man-warn', state.shareConfirm.text));
-      const yes = button(state.shareConfirm.yes, 'srd-man-btn srd-man-primary', state.shareConfirm.run);
-      yes.id = 'srdManageShareConfirm';
-      share.append(yes, button('Abbrechen', 'srd-man-btn', () => { state.shareConfirm = null; render(); }));
+      confirmRow(state.shareConfirm, share, 'srdManageShareConfirm', () => { state.shareConfirm = null; render(); });
     } else if (state.sharing && state.sharing.enabled) {
-      const label = element('label', 'srd-man-field srd-man-grow');
-      label.append(element('span', 'srd-man-field-label', globalThis.VTTUi("Link zur schreibgeschützten Ansicht (jeder mit dem Link sieht Werte, Zauber und Ausrüstung)")));
+      const label = field('Link zur schreibgeschützten Ansicht (jeder mit dem Link sieht Werte, Zauber und Ausrüstung)', 'srd-man-field srd-man-grow');
       const url = element('input', 'srd-man-input');
       url.id = 'srdManageShareUrl';
       url.readOnly = true;
@@ -235,18 +318,26 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
       label.append(url);
       share.append(label);
       const copy = button('Link kopieren', 'srd-man-btn', async () => {
-        try { await navigator.clipboard.writeText(url.value); setStatus(globalThis.VTTUi("Link kopiert."), false); } catch (error) { url.select(); setStatus(globalThis.VTTUi("Kopieren nicht möglich. Der Link ist markiert."), true); }
+        try { await navigator.clipboard.writeText(url.value); setStatus('Link kopiert.', false); } catch (error) { url.select(); setStatus('Kopieren nicht möglich. Der Link ist markiert.', true); }
       });
       copy.id = 'srdManageShareCopy';
-      const again = button('Neuen Link erzeugen', 'srd-man-btn', () => { state.shareConfirm = { text: globalThis.VTTUi("Der bisherige Link funktioniert danach nicht mehr. Neuen Link erzeugen?"), yes: 'Ja, neuen Link', run: () => putSharing({ enabled: true, regenerate: true }, 'Neuer Link erzeugt. Der alte Link ist ungültig.') }; render(); });
+      const again = button('Neuen Link erzeugen', 'srd-man-btn', () => {
+        state.shareConfirm = { text: 'Der bisherige Link funktioniert danach nicht mehr. Neuen Link erzeugen?', yes: 'Ja, neuen Link',
+          run: () => putSharing({ enabled: true, regenerate: true }, 'Neuer Link erzeugt. Der alte Link ist ungültig.') };
+        render();
+      });
       again.id = 'srdManageShareRegenerate';
-      const off = button('Freigabe beenden', 'srd-man-btn srd-man-danger', () => { state.shareConfirm = { text: globalThis.VTTUi("Der Link zeigt den Charakter danach nicht mehr. Freigabe beenden?"), yes: 'Ja, beenden', run: () => putSharing({ enabled: false }, 'Freigabe beendet.') }; render(); });
+      const off = button('Freigabe beenden', 'srd-man-btn srd-man-danger', () => {
+        state.shareConfirm = { text: 'Der Link zeigt den Charakter danach nicht mehr. Freigabe beenden?', yes: 'Ja, beenden',
+          run: () => putSharing({ enabled: false }, 'Freigabe beendet.') };
+        render();
+      });
       off.id = 'srdManageShareOff';
       share.append(copy, again, off);
     } else if (state.sharing) {
       const on = button('Link zur Ansicht freigeben', 'srd-man-btn', () => putSharing({ enabled: true }, 'Freigabe aktiv. Jeder mit dem Link kann den Charakter ansehen.'));
       on.id = 'srdManageShareOn';
-      share.append(on, element('span', 'srd-man-hint', globalThis.VTTUi("Öffentlich heißt hier: jeder mit dem Link. Notizen, Hintergrund und dein Name bleiben verborgen.")));
+      share.append(on, text('span', 'srd-man-hint', 'Öffentlich heißt hier: jeder mit dem Link. Notizen, Hintergrund und dein Name bleiben verborgen.'));
     }
     block.append(share);
     return block;
@@ -275,9 +366,9 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
     setTimeout(() => URL.revokeObjectURL(url), 10000);
   }
 
-  async function runDownload(path, fallbackName, doneText) {
-    setStatus(globalThis.VTTUi("Wird erstellt …"), false);
-    try { await download(path, fallbackName); setStatus(doneText, false); } catch (error) { setStatus(globalThis.VTTUi("Der Download ist fehlgeschlagen. Bitte versuche es erneut."), true); }
+  async function runDownload(path, fallbackName, doneSource) {
+    setStatus('Wird erstellt …', false);
+    try { await download(path, fallbackName); setStatus(doneSource, false); } catch (error) { setStatus('Der Download ist fehlgeschlagen. Bitte versuche es erneut.', true); }
   }
 
   async function putTheme(themeId) {
@@ -286,13 +377,13 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
       state.appearance = result;
       applyTheme(result.theme, result.themes);
       render();
-      setStatus(globalThis.VTTUi("Farbe gespeichert."), false);
-    } catch (error) { setStatus(failureText(error), true); }
+      setStatus('Farbe gespeichert.', false);
+    } catch (error) { setStatus(failure(error), true); }
   }
 
   function appearanceBlock() {
     const block = element('div', 'srd-man-block');
-    block.append(element('div', 'srd-sheet-subtitle', globalThis.VTTUi("Darstellung, Export und Druck")));
+    block.append(text('div', 'srd-sheet-subtitle', 'Darstellung, Export und Druck'));
     const row = element('div', 'srd-man-actions');
     const pdf = button('Als PDF drucken', 'srd-man-btn srd-man-primary', () => runDownload('/pdf', 'charakterbogen.pdf', 'PDF erstellt.'));
     pdf.id = 'srdManagePdf';
@@ -311,7 +402,7 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
     const root = document.getElementById('srdManage');
     if (!root) return;
     root.replaceChildren();
-    root.append(element('div', 'srd-sheet-subtitle', globalThis.VTTUi("Begleiter und Verwaltung")));
+    root.append(text('div', 'srd-sheet-subtitle', 'Begleiter und Verwaltung'));
     const status = element('div', 'srd-man-status');
     status.id = 'srdManageStatus';
     status.setAttribute('role', 'status');
@@ -320,13 +411,13 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
 
     const list = element('div', 'srd-man-list');
     state.companions.forEach((companion, index) => list.append(companionCard(companion, index)));
-    if (!state.companions.length) list.append(element('div', 'srd-man-hint', globalThis.VTTUi("Keine Begleiter eingetragen (Tierbegleiter, Vertraute, Beschworene, Gefolge).")));
+    if (!state.companions.length) list.append(text('div', 'srd-man-hint', 'Keine Begleiter eingetragen (Tierbegleiter, Vertraute, Beschworene, Gefolge).'));
     root.append(list);
     root.append(appearanceBlock());
     if (canEdit()) {
       const row = element('div', 'srd-man-actions');
       const add = button('Begleiter hinzufügen', 'srd-man-btn', () => {
-        if (state.companions.length >= state.max) { setStatus(ERRORS.too_many_companions, true); return; }
+        if (state.companions.length >= state.max) { setStatus({ kind: 'failure', code: 'too_many_companions', source: ERRORS.too_many_companions }, true); return; }
         state.companions.push(blankCompanion());
         render();
       });
@@ -338,11 +429,8 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
       root.append(campaignBlock());
       root.append(actionBar());
     } else if (state.campaignId) {
-      const link = element('a', 'srd-man-btn srd-man-link', globalThis.VTTUi("Gruppenübersicht"));
-      link.href = `/party?campaign=${state.campaignId}`;
-      link.id = 'srdManageParty';
       const row = element('div', 'srd-man-actions');
-      row.append(link);
+      row.append(partyLink());
       root.append(row);
     }
   }
@@ -362,7 +450,7 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
       if (state.canEdit) {
         try { state.campaigns = (await auth.makeAuthRequest('/api/campaigns/mine'))?.campaigns || []; } catch (error) { /* optional */ }
         try { state.sharing = await auth.makeAuthRequest(base('/sharing')); } catch (error) { /* optional */ }
-        if (state.campaignId && !state.campaigns.some((c) => c.id === state.campaignId)) state.campaigns.push({ id: state.campaignId, name: 'Aktuelle Kampagne' });
+        if (state.campaignId && !state.campaigns.some((c) => c.id === state.campaignId)) state.campaigns.push({ id: state.campaignId, name: null, authored: 'Aktuelle Kampagne' });
       }
       try {
         state.appearance = await auth.makeAuthRequest(base('/appearance'));
@@ -370,7 +458,7 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
       } catch (error) { /* optional */ }
       render();
     } catch (error) {
-      root.replaceChildren(element('div', 'sheet-empty', globalThis.VTTUi("Begleiter und Verwaltung konnten nicht geladen werden.")));
+      root.replaceChildren(text('div', 'sheet-empty', 'Begleiter und Verwaltung konnten nicht geladen werden.'));
     }
   };
 })();

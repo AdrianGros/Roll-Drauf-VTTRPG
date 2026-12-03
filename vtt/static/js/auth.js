@@ -184,6 +184,8 @@ class Auth {
             };
             const err = new Error(window.VTTI18n?.error(error) || translations[rawCode] || rawCode);
             err.apiError = rawCode;
+            // FV01 (additive): the server's own message, unchanged and without a language claim.
+            err.apiMessage = typeof error.message === 'string' ? error.message : undefined;
             err.status = response.status;
             throw err;
         }

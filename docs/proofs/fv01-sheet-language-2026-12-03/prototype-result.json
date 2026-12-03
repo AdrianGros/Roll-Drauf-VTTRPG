@@ -1,0 +1,42 @@
+{
+  "mode": "prototype",
+  "green": true,
+  "fingerprint": "c63ed86d907f8415616f63cc540146b29e923cfd9ab7f64858db1b43cb035c9a",
+  "base": "5016dacbaaf6d1480d4116455d2d1ea5b5df29ac",
+  "new_failures": [],
+  "now_passing": [],
+  "known_red": 2,
+  "lint_green": true,
+  "at": "2026-12-03T09:38:34+0000",
+  "postgres_enabled": true,
+  "critical_failures": [],
+  "selection": {
+    "unit": [
+      "tests/test_auth_lifetime.py::test_logout_revokes_both_new_jtis",
+      "tests/test_auth_lifetime.py::test_token_types_are_not_interchangeable",
+      "tests/test_book_shell_ux_stabilization.py",
+      "tests/test_character_identity_productization.py",
+      "tests/test_character_journey_productization.py",
+      "tests/test_homebrew_origin_sheet.py",
+      "tests/test_mapmaker_library.py::test_foreign_projects_are_private_even_for_staff",
+      "tests/test_mapmaker_library.py::test_roundtrip_editable_content_delta_quota_and_delete",
+      "tests/test_mapmaker_library.py::test_stale_revision_does_not_overwrite",
+      "tests/test_mapmaker_library.py::test_storage_failure_cleans_partial_upload_and_keeps_previous_version",
+      "tests/test_pre_table_usability_closeout.py",
+      "tests/test_prototype_gauntlet.py",
+      "tests/test_sheet_core_rules_locale_browser.py",
+      "tests/test_sheet_inventory_rules_locale_browser.py",
+      "tests/test_sheet_progression_manage_locale_browser.py",
+      "tests/test_sheet_rules_bindings_browser.py",
+      "tests/test_table_contexts.py::test_invalid_context_never_falls_back_to_owner",
+      "tests/test_table_contexts.py::test_owner_player_bootstrap_and_dm_surface_are_separate",
+      "tests/test_table_contexts.py::test_player_cannot_issue_dm_context"
+    ],
+    "postgres": [
+      "tests/creation_engine/test_ce_race_browser.py",
+      "tests/test_gauntlet.py"
+    ],
+    "browser": []
+  },
+  "full_suite_deferred": "Owner prototype-first decision 2026-12-02; prior full failures remain recorded"
+}

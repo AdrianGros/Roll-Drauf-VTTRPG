@@ -6,7 +6,7 @@
     <script src="/static/js/display-preferences.js"></script>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-ui-key="u_da578ad217b8">Charakterbogen - roll drauf vtt</title>
+    <title data-ui-key="u_da578ad217b8" data-rules-locale-scope>Charakterbogen - roll drauf vtt</title>
     <link rel="icon" type="image/png" href="/static/assets/sternenstaub/icons/server-icon-64.png">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -759,7 +759,7 @@
                     <div class="book-dashboard-crest" id="sheetReaderBadge" aria-label="Aktuelle Person" data-ui-aria-label="u_c0bf2213a30f"><span data-ui-key="u_19e89fc586d2">Bogenfokus</span></div>
                 </div>
 
-                <div class="book-dashboard-titlebar">
+                <div class="book-dashboard-titlebar" data-rules-locale-scope>
                     <div>
                         <p class="book-dashboard-eyebrow"><span data-ui-key="u_102dede4c511">Kapitel IV</span></p>
                         <h1 class="book-dashboard-title"><span data-ui-key="u_8318505609bb">Charakterbogen</span></h1>
@@ -774,7 +774,7 @@
                     </div>
                 </div>
 
-                <div class="book-shell-frame">
+                <div class="book-shell-frame" data-rules-locale-scope>
                     <div class="book-shell-ribbon"><span data-ui-key="u_3edc1333d06b">Fokus</span></div>
 
                     <div class="book-shell-frame-header">
@@ -917,6 +917,8 @@
                         <div class="sheet-pane-header">
                             <h2 class="sheet-pane-title" id="srdSheetHeading"><span data-ui-key="u_05c1d88e15b4">SRD 5.2.1 · Regelwerk-Bogen</span></h2>
                         </div>
+                        <p id="srdRulesNotice" class="sheet-mode-note" role="status" aria-live="polite" hidden></p>
+                        <p id="srdRulesFallback" class="sheet-mode-note" role="status" aria-live="polite" hidden></p>
                         <div id="srdSheetBody"><div class="sheet-empty"><span data-ui-key="u_f2290e06a0bd">Lade Regelwerte…</span></div></div>
                     </section>
 
@@ -1092,6 +1094,7 @@
     <script src="/static/js/auth.js"></script>
     <script src="/static/js/creation-engine-nav.js"></script>
     <script src="/static/js/regelwerk-navigation.js"></script>
+    <script src="/static/js/srd-rules-display.js"></script>
     <script src="/static/js/srd-inventory-ui.js"></script>
     <script src="/static/js/srd-rule-preview.js"></script>
     <script src="/static/js/srd-progression-ui.js"></script>
@@ -1211,16 +1214,104 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
             anchor.scrollIntoView({ block: 'center' });
         }
 
+        /* FV01 sheet core. Module text is bound to its authored source and re-resolved in place when the
+           rules language changes (no re-render). Canonical names come from identities through
+           SrdRulesDisplay; user, stored, homebrew, imported and server text stays literal, without a
+           language claim. A descriptor is {source, params}; a plain string is always literal. */
+        const RULES = window.VTTI18n.module();
+        const ruleRef = (reference) => ({ source: '{name}', params: { name: reference } });
+        const isRuleDescriptor = (value) => !!value && typeof value === 'object' && !(value instanceof Node) && typeof value.source === 'string';
+        function hasRuleReference(params) {
+            return Object.values(params || {}).some((value) => !!value && typeof value === 'object'
+                && (['rule', 'term', 'abbr', 'price', 'de'].some((name) => Object.prototype.hasOwnProperty.call(value, name))
+                    || (Object.prototype.hasOwnProperty.call(value, 'ui') && hasRuleReference(value.params))));
+        }
+        // A descriptor, literal or node as one inline element. References become <bdi lang> parts.
+        function ruleNode(content, tag = 'span') {
+            if (content instanceof Node) return content;
+            if (isRuleDescriptor(content)) return RULES.label(content.source, content.params || {}, tag);
+            const node = document.createElement(tag);
+            node.textContent = String(content ?? '');
+            return node;
+        }
+        // Writes into an existing leaf. A one-reference or reference-free template binds the leaf itself;
+        // a sentence that mixes words and references gets a label child so each part keeps its language.
+        function fillRuleText(node, content) {
+            if (!node) return node;
+            RULES.clear(node, 'text');
+            if (isRuleDescriptor(content)) {
+                node.replaceChildren();
+                if (content.source === '{name}' || !hasRuleReference(content.params)) RULES.setText(node, content.source, content.params || {});
+                else node.append(RULES.label(content.source, content.params || {}));
+            } else if (content instanceof Node) {
+                node.replaceChildren(content);
+            } else {
+                node.textContent = String(content ?? '');
+            }
+            return node;
+        }
+        const setRuleText = (node, source, params = {}) => fillRuleText(node, { source, params });
+        const setLiteralText = (node, text) => fillRuleText(node, String(text ?? ''));
+        // Locale-dependent structure (only the generic error lead today) is toggled, never rebuilt.
+        function localeOnly(node, locale) {
+            node.dataset.sheetLocaleOnly = locale;
+            node.hidden = RULES.locale() !== locale;
+            return node;
+        }
+        function syncLocaleOnly(root = document) {
+            for (const node of root.querySelectorAll('[data-sheet-locale-only]')) node.hidden = RULES.locale() !== node.dataset.sheetLocaleOnly;
+        }
+        // The same known API codes as VTTI18n.error, as authored sources resolved in the rules language.
+        const SHEET_KNOWN_ERRORS = {
+            forbidden: 'Dafür fehlt dir die Berechtigung.', not_found: 'Das wurde nicht gefunden.', 'not found': 'Das wurde nicht gefunden.',
+            version_conflict: 'Der Eintrag wurde inzwischen geändert. Bitte neu laden.', 'source-changed': 'Der Eintrag wurde inzwischen geändert. Bitte neu laden.',
+            table_context_required: 'Bitte über den Kampagnen-Hub erneut am Tisch Platz nehmen.', table_context_invalid: 'Bitte über den Kampagnen-Hub erneut am Tisch Platz nehmen.',
+            request_in_progress: 'Die Aktion wird noch verarbeitet. Bitte kurz warten.', action_catalog_changed: 'Die verfügbaren Aktionen haben sich geändert. Bitte neu laden.',
+        };
+        // A known code shows its authored text. Otherwise the server message stays literal without a
+        // language claim: alone in German rules (as before), after the authored generic sentence in English
+        // rules. Without a server message the authored generic sentence is shown. Nothing is looked up.
+        function errorNode(error, generic) {
+            const code = typeof error?.apiError === 'string' ? error.apiError : '';
+            const box = document.createElement('span');
+            box.dataset.sheetError = code || 'unknown';
+            if (code && Object.prototype.hasOwnProperty.call(SHEET_KNOWN_ERRORS, code)) {
+                box.append(RULES.label(SHEET_KNOWN_ERRORS[code]));
+                return box;
+            }
+            const message = typeof error?.apiMessage === 'string' ? error.apiMessage.trim() : '';
+            const genericNode = () => ruleNode(typeof generic === 'string' ? { source: generic } : generic);
+            if (!message) {
+                box.append(genericNode());
+                return box;
+            }
+            const lead = localeOnly(document.createElement('span'), 'en');
+            lead.append(genericNode(), document.createTextNode(' '));
+            const server = document.createElement('span');
+            server.dataset.sheetServerMessage = '';
+            server.textContent = message;
+            box.append(lead, server);
+            return box;
+        }
+
         let sheetMessageTimer = null;
-        function showMessage(text, isError = false) {
+        // A literal string (shown as is), a {source, params} descriptor, a node, or a list of those.
+        function showMessage(content, isError = false) {
             window.clearTimeout(sheetMessageTimer);
             const box = document.getElementById('messageBox');
             box.hidden = false;
             box.className = `book-form-banner ${isError ? 'is-error' : 'is-success'}`;
-            box.textContent = text;
+            RULES.clear(box, 'text');
+            box.replaceChildren();
+            (Array.isArray(content) ? content : [content])
+                .filter((part) => part !== null && part !== undefined && part !== '')
+                .forEach((part, index) => {
+                    if (index) box.append(document.createTextNode(' '));
+                    box.append(typeof part === 'string' ? document.createTextNode(part) : ruleNode(part));
+                });
             sheetMessageTimer = window.setTimeout(() => {
                 box.className = 'book-form-banner';
-                box.textContent = '';
+                box.replaceChildren();
                 box.hidden = true;
             }, 3500);
         }
@@ -1253,7 +1344,11 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
 
             const payload = await response.json().catch(() => ({}));
             if (!response.ok) {
-                throw new Error(payload.error || globalThis.VTTUi("Upload failed"));
+                const failure = new Error(payload.error || globalThis.VTTUi("Upload failed"));
+                // FV01 (additive): the code and the server's own message, unchanged.
+                failure.apiError = typeof payload.error === 'string' ? payload.error : undefined;
+                failure.apiMessage = typeof payload.message === 'string' ? payload.message : undefined;
+                throw failure;
             }
             return payload;
         }
@@ -1308,24 +1403,23 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
 
         function setEditMode() {
             document.body.dataset.sheetMode = editable ? 'edit' : 'view';
-            document.getElementById('sheetModeChip').textContent = editable ? globalThis.VTTUi("Bearbeiten") : globalThis.VTTUi("Ansicht");
-            document.getElementById('modeLabel').textContent = editable
-                ? globalThis.VTTUi("Bearbeitungsmodus: Kernwerte und Ressourcen können geändert werden.")
-                : globalThis.VTTUi("Ansicht: Der Charakterbogen ist schreibgeschützt.");
+            setRuleText(document.getElementById('sheetModeChip'), editable ? "Bearbeiten" : "Ansicht");
             const permissions = resolveSheetPermissions(sheet?.character);
             const ownerSheet = permissions.editCore;
             document.body.dataset.sheetOwner = !sheet ? 'unknown' : (ownerSheet ? 'true' : 'false');
-            if (ownerSheet && editLocked) {
-                document.getElementById('modeLabel').textContent = globalThis.VTTUi("Bogen lokal gesperrt: Änderungen sind ausgeschaltet, bis du ihn wieder entsperrst.");
-            }
+            setRuleText(document.getElementById('modeLabel'), ownerSheet && editLocked
+                ? "Bogen lokal gesperrt: Änderungen sind ausgeschaltet, bis du ihn wieder entsperrst."
+                : editable
+                    ? "Bearbeitungsmodus: Kernwerte und Ressourcen können geändert werden."
+                    : "Ansicht: Der Charakterbogen ist schreibgeschützt.");
             const modeButton = document.getElementById('sheetModeActionBtn');
-            modeButton.textContent = editable ? globalThis.VTTUi("Bogen ansehen") : globalThis.VTTUi("Bogen bearbeiten");
+            setRuleText(modeButton, editable ? "Bogen ansehen" : "Bogen bearbeiten");
             // A shared reader has nothing to switch to; the server decides, the button only follows.
             modeButton.hidden = !ownerSheet;
             const lockButton = document.getElementById('sheetLockBtn');
             if (lockButton) {
                 lockButton.hidden = !(sheet && ownerSheet && !explicitView);
-                lockButton.textContent = editLocked ? globalThis.VTTUi("Bogen entsperren") : globalThis.VTTUi("Bogen sperren");
+                setRuleText(lockButton, editLocked ? "Bogen entsperren" : "Bogen sperren");
                 lockButton.setAttribute('aria-pressed', String(editLocked));
             }
             document.getElementById('saveCoreBtn').style.display = editable ? 'inline-flex' : 'none';
@@ -1355,7 +1449,8 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
                 // general campaign list is already in the main navigation.
                 contextButton.hidden = !character?.campaign_id;
                 if (character?.campaign_id) {
-                    contextButton.textContent = globalThis.VTTUi("Kampagnen-Kontext");
+                    // The template's marked label switches with the rules scope; only a missing one is bound.
+                    if (!contextButton.querySelector('[data-ui-key]')) setRuleText(contextButton, "Kampagnen-Kontext");
                     contextButton.dataset.bookRoute = `/campaigns?campaign_id=${character.campaign_id}`;
                 }
             }
@@ -1384,7 +1479,7 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
                 hint = 'Charakter vollständig. Kehre zum Kampagnen-Kontext zurück, wenn du bereit für die Session bist.';
             }
 
-            hintEl.textContent = globalThis.VTTUi(hint);
+            setRuleText(hintEl, hint);
             hintEl.hidden = false;
         }
 
@@ -1398,9 +1493,12 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
         }
 
         function renderCore(character) {
-            document.getElementById('sheetTitle').textContent = character.name || globalThis.VTTUi("Nicht angegeben");
-            document.getElementById('sheetCharacterChip').textContent = character.name || globalThis.VTTUi("Nicht angegeben");
-            document.getElementById('summaryName').textContent = character.name || globalThis.VTTUi("Nicht angegeben");
+            // The character name is user text: literal; only the authored fallback is bound.
+            for (const id of ['sheetTitle', 'sheetCharacterChip', 'summaryName']) {
+                const node = document.getElementById(id);
+                if (character.name) setLiteralText(node, character.name);
+                else setRuleText(node, "Nicht angegeben");
+            }
             document.getElementById('summaryLevel').textContent = String(character.level ?? 1);
             document.getElementById('summaryHp').textContent = `${character.hp_current ?? 0} / ${character.hp_max ?? 0}`;
             document.getElementById('summaryAc').textContent = String(character.ac ?? 10);
@@ -1425,111 +1523,120 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
             updateJourneyContext(character);
         }
 
+        // Authored source of an identity kind; resolved by the binding in the rules language.
         function identityLabel(identityKind) {
-            return identityKind === 'avatar' ? globalThis.VTTUi("Avatar") : globalThis.VTTUi("Token");
+            return identityKind === 'avatar' ? "Avatar" : "Token";
         }
 
         function renderIdentityCard(character, identityKind) {
             const isAvatar = identityKind === 'avatar';
-            const label = identityLabel(identityKind);
+            const label = { ui: identityLabel(identityKind) };
             const url = window.SheetIdentityMedia.url(character, identityKind);
-            const uploadLabel = escapeHtml(url
-                ? globalThis.VTTUi("{label} ersetzen", { label })
-                : globalThis.VTTUi("{label} hochladen", { label }));
+            const card = document.createElement('div');
+            card.className = 'sheet-identity-card';
+            card.dataset.identityKind = identityKind;
+            setRuleText(appendText(card, 'div', '', 'sheet-identity-label'), identityLabel(identityKind));
+            const preview = appendText(card, 'div', '', 'sheet-identity-preview');
+            if (url) {
+                const image = document.createElement('img');
+                image.src = url;
+                RULES.setAttr(image, 'alt', "{label} von {name}", { label, name: character.name || '' });
+                preview.append(image);
+            } else {
+                preview.textContent = isAvatar ? '🙂' : '🛡️';
+            }
+            setRuleText(appendText(card, 'div', '', 'sheet-identity-copy'), url
+                ? "{label} ist im Archiv und am Spieltisch verfügbar."
+                : "Noch kein {label} vorhanden.", { label });
             // Only the character's owner gets the existing picker/replace/remove actions;
-            // POST/DELETE identity still check ownership on the server.
-            const actions = canEditIdentity
-                ? `<div class="sheet-identity-actions">
-                        <button class="btn btn-secondary" type="button" id="sheetIdentityUpload-${identityKind}" onclick="openIdentityPicker('${identityKind}')">${uploadLabel}</button>
-                        ${url ? `<button class="btn btn-danger" type="button" id="sheetIdentityRemove-${identityKind}" onclick="removeIdentity('${identityKind}')">${escapeHtml(globalThis.VTTUi("{label} entfernen", { label }))}</button>` : ''}
-                    </div>`
-                : '';
-            const copy = escapeHtml(url
-                ? globalThis.VTTUi("{label} ist im Archiv und am Spieltisch verfügbar.", { label })
-                : globalThis.VTTUi("Noch kein {label} vorhanden.", { label }));
-
-            return `
-                <div class="sheet-identity-card" data-identity-kind="${identityKind}">
-                    <div class="sheet-identity-label">${escapeHtml(label)}</div>
-                    <div class="sheet-identity-preview">
-                        ${url
-                            ? `<img src="${escapeHtml(url)}" alt="${escapeHtml(globalThis.VTTUi("{label} von {name}", { label, name: character.name || '' }))}">`
-                            : escapeHtml(isAvatar ? '🙂' : '🛡️')}
-                    </div>
-                    <div class="sheet-identity-copy">${copy}</div>
-                    ${actions}
-                </div>
-            `;
+            // POST/DELETE identity still check ownership on the server. IDs and handlers are unchanged.
+            if (canEditIdentity) {
+                const actions = appendText(card, 'div', '', 'sheet-identity-actions');
+                const upload = document.createElement('button');
+                upload.className = 'btn btn-secondary';
+                upload.type = 'button';
+                upload.id = `sheetIdentityUpload-${identityKind}`;
+                upload.setAttribute('onclick', `openIdentityPicker('${identityKind}')`);
+                setRuleText(upload, url ? "{label} ersetzen" : "{label} hochladen", { label });
+                actions.append(upload);
+                if (url) {
+                    const remove = document.createElement('button');
+                    remove.className = 'btn btn-danger';
+                    remove.type = 'button';
+                    remove.id = `sheetIdentityRemove-${identityKind}`;
+                    remove.setAttribute('onclick', `removeIdentity('${identityKind}')`);
+                    setRuleText(remove, "{label} entfernen", { label });
+                    actions.append(remove);
+                }
+            }
+            return card;
         }
 
         function renderIdentity(character) {
             const grid = document.getElementById('sheetIdentityGrid');
             if (!grid) return;
-            grid.innerHTML = `
-                ${renderIdentityCard(character, 'avatar')}
-                ${renderIdentityCard(character, 'token')}
-            `;
+            grid.replaceChildren(renderIdentityCard(character, 'avatar'), renderIdentityCard(character, 'token'));
         }
 
-        function renderEmpty(container, text) {
-            container.innerHTML = `<div class="sheet-empty">${escapeHtml(text)}</div>`;
+        function renderEmpty(container, source) {
+            container.replaceChildren();
+            setRuleText(appendText(container, 'div', '', 'sheet-empty'), source);
         }
+
+        // Legacy (non-SRD) rows: stored names, schools and types are user text and stay literal.
+        function legacyRow(container, name, metas, deleteHandler) {
+            const row = appendText(container, 'div', '', 'sheet-item');
+            const text = appendText(row, 'div', '');
+            appendText(text, 'strong', name);
+            metas.forEach((meta) => fillRuleText(appendText(text, 'div', '', 'sheet-item-meta'), meta));
+            if (editable) {
+                const button = document.createElement('button');
+                button.className = 'btn btn-danger';
+                button.type = 'button';
+                button.setAttribute('onclick', deleteHandler);
+                setRuleText(button, "Delete");
+                row.append(button);
+            }
+        }
+        const legacyOr = (value, source) => (value ? String(value) : { ui: source });
 
         function renderSpells(spells) {
             const container = document.getElementById('spellsList');
             if (!spells.length) {
-                renderEmpty(container, 'No spells yet');
+                renderEmpty(container, 'Noch keine Zauber');
                 return;
             }
-
-            container.innerHTML = spells.map((spell) => `
-                <div class="sheet-item">
-                    <div>
-                        <strong>${escapeHtml(spell.name)}</strong>
-                        <div class="sheet-item-meta">Level ${spell.level} | ${escapeHtml(spell.school || 'Schule nicht angegeben')}</div>
-                        <div class="sheet-item-meta">${escapeHtml(spell.damage_dice || '-')} ${escapeHtml(spell.damage_type || '')}</div>
-                    </div>
-                    ${editable ? `<button class="btn btn-danger" type="button" onclick="deleteSpell(${spell.id})">${globalThis.VTTUiHTML("Delete")}</button>` : ''}
-                </div>
-            `).join('');
+            container.replaceChildren();
+            spells.forEach((spell) => legacyRow(container, spell.name, [
+                { source: "Stufe {level} | {school}", params: { level: String(spell.level), school: legacyOr(spell.school, 'Schule nicht angegeben') } },
+                `${spell.damage_dice || '-'} ${spell.damage_type || ''}`,
+            ], `deleteSpell(${Number(spell.id)})`));
         }
 
         function renderEquipment(items) {
             const container = document.getElementById('equipmentList');
             if (!items.length) {
-                renderEmpty(container, 'No equipment yet');
+                renderEmpty(container, 'Noch keine Ausrüstung');
                 return;
             }
-
-            container.innerHTML = items.map((item) => `
-                <div class="sheet-item">
-                    <div>
-                        <strong>${escapeHtml(item.name)}</strong>
-                        <div class="sheet-item-meta">${escapeHtml(item.type || 'Typ nicht angegeben')} | AC +${item.ac_bonus ?? 0}</div>
-                        <div class="sheet-item-meta">${escapeHtml(item.damage_dice || '-')} ${escapeHtml(item.damage_type || '')}</div>
-                    </div>
-                    ${editable ? `<button class="btn btn-danger" type="button" onclick="deleteEquipment(${item.id})">${globalThis.VTTUiHTML("Delete")}</button>` : ''}
-                </div>
-            `).join('');
+            container.replaceChildren();
+            items.forEach((item) => legacyRow(container, item.name, [
+                { source: "{type} | RK +{bonus}", params: { type: legacyOr(item.type, 'Typ nicht angegeben'), bonus: String(item.ac_bonus ?? 0) } },
+                `${item.damage_dice || '-'} ${item.damage_type || ''}`,
+            ], `deleteEquipment(${Number(item.id)})`));
         }
 
         function renderInventory(items) {
             const container = document.getElementById('inventoryList');
             if (!items.length) {
-                renderEmpty(container, 'No inventory items yet');
+                renderEmpty(container, 'Noch keine Gegenstände im Inventar');
                 return;
             }
-
-            container.innerHTML = items.map((item) => `
-                <div class="sheet-item">
-                    <div>
-                        <strong>${escapeHtml(item.name)}</strong>
-                        <div class="sheet-item-meta">${escapeHtml(item.type || 'Typ nicht angegeben')} | Anzahl ${item.quantity}</div>
-                        <div class="sheet-item-meta">Weight total: ${item.total_weight ?? 0}</div>
-                    </div>
-                    ${editable ? `<button class="btn btn-danger" type="button" onclick="deleteInventoryItem(${item.id})">${globalThis.VTTUiHTML("Delete")}</button>` : ''}
-                </div>
-            `).join('');
+            container.replaceChildren();
+            items.forEach((item) => legacyRow(container, item.name, [
+                { source: "{type} | Anzahl {count}", params: { type: legacyOr(item.type, 'Typ nicht angegeben'), count: String(item.quantity) } },
+                { source: "Gesamtgewicht: {weight}", params: { weight: String(item.total_weight ?? 0) } },
+            ], `deleteInventoryItem(${Number(item.id)})`));
         }
 
         const SRD_SYSTEM_ID = 'srd_5_2_1_de';
@@ -1538,14 +1645,17 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
             'charStr', 'charDex', 'charCon', 'charInt', 'charWis', 'charCha'
         ];
         const SRD_ABILITY_ORDER = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
-        const SRD_ABILITY_NAMES = { str: globalThis.VTTUi("Stärke"), dex: globalThis.VTTUi("Geschicklichkeit"), con: globalThis.VTTUi("Konstitution"), int: globalThis.VTTUi("Intelligenz"), wis: globalThis.VTTUi("Weisheit"), cha: globalThis.VTTUi("Charisma") };
+        // Canonical German ability names (the server's ABILITY_NAMES), used only as the reference fallback.
+        // The key is the identity: the same str…cha keys as the pinned overlay terms.
+        const SRD_ABILITY_NAMES = { str: "Stärke", dex: "Geschicklichkeit", con: "Konstitution", int: "Intelligenz", wis: "Weisheit", cha: "Charisma" };
+        const srdAbilityRef = (key) => ({ term: ['abilities', String(key)], fallback: SRD_ABILITY_NAMES[key] || key });
         const SRD_SLOT_ORDINALS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
         let srdCreatorData = null;
         let srdSubclassNames = {};
         let srdRenderToken = 0;
         let srdRollMode = 'normal';
         const srdRollHistory = [];
-        const SRD_ROLL_MODES = [['normal', globalThis.VTTUi("Normal")], ['advantage', globalThis.VTTUi("Vorteil")], ['disadvantage', globalThis.VTTUi("Nachteil")]];
+        const SRD_ROLL_MODES = [['normal', "Normal"], ['advantage', "Vorteil"], ['disadvantage', "Nachteil"]];
         // Sheet to table: opened from a table, the URL names its session and every roll carries it.
         // The server refuses a roll for a wrong or finished table instead of sending it elsewhere.
         let srdTableSession = params.get('session_id') || null;
@@ -1578,12 +1688,17 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
             return (list || []).find((entry) => entry.id === id) || null;
         }
 
+        // label: authored source or descriptor; value/extra: literal text or a descriptor.
         function srdCell(label, value, extra) {
             const cell = document.createElement('div');
             cell.className = 'srd-sheet-cell';
-            appendText(cell, 'div', label, 'srd-sheet-label');
-            const valueNode = appendText(cell, 'div', value, 'srd-sheet-value');
-            if (extra) appendText(valueNode, 'small', ` ${extra}`);
+            fillRuleText(appendText(cell, 'div', '', 'srd-sheet-label'), typeof label === 'string' ? { source: label } : label);
+            const valueNode = appendText(cell, 'div', '', 'srd-sheet-value');
+            valueNode.append(value instanceof Node || isRuleDescriptor(value) ? ruleNode(value) : document.createTextNode(String(value ?? '')));
+            if (extra) {
+                const small = appendText(valueNode, 'small', ' ');
+                small.append(ruleNode(extra));
+            }
             return cell;
         }
 
@@ -1594,22 +1709,52 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
             return grid;
         }
 
+        // Each tag is a literal or a descriptor (canonical references keep their own language).
         function srdTags(names) {
             const wrap = document.createElement('div');
             wrap.className = 'srd-sheet-tags';
-            names.forEach((name) => appendText(wrap, 'span', name, 'srd-sheet-tag'));
+            names.forEach((name) => fillRuleText(appendText(wrap, 'span', '', 'srd-sheet-tag'), name));
             return wrap;
         }
 
-        function srdRollButton(text, kind, key, character, extraClass, extraBody) {
+        // The button stays the click/focus target; its text is a bound label child.
+        function srdRollButton(content, kind, key, character, extraClass, extraBody) {
             const button = document.createElement('button');
             button.type = 'button';
             button.className = `srd-roll-btn ${extraClass || ''}`.trim();
             button.dataset.rollKind = kind;
             if (key) button.dataset.rollKey = key;
-            button.textContent = text;
+            if (content) button.append(ruleNode(typeof content === 'string' ? { source: content } : content));
             button.addEventListener('click', () => rollFromSheet(character, kind, key, button, extraBody));
             return button;
+        }
+
+        // A roll result is kept as a descriptor (kind, canonical key, numbers, reason code, literal server
+        // text), so the current and past entries follow a later rules-language switch. Only known kinds are
+        // composed here; any other kind shows the server label literally, without a language claim.
+        function srdRollLabel(entry) {
+            const reference = entry.kind === 'ability' || entry.kind === 'save' ? srdAbilityRef(entry.key)
+                : entry.kind === 'skill' ? { term: ['skills', String(entry.key)], fallback: entry.serverLabel }
+                    : entry.kind === 'spell_attack' && entry.classId ? { rule: entry.classId, fallback: entry.className || entry.key }
+                        : null;
+            if (entry.kind === 'initiative') return { ui: "Initiative" };
+            if (entry.kind === 'death_save') return { ui: "Todesrettungswurf" };
+            if (entry.kind === 'ability' && SRD_ABILITY_NAMES[entry.key]) return { ui: "{ability}-Probe", params: { ability: reference } };
+            if (entry.kind === 'save' && SRD_ABILITY_NAMES[entry.key]) return { ui: "{ability}-Rettungswurf", params: { ability: reference } };
+            if (entry.kind === 'skill' && entry.key) return { ui: "{name}", params: { name: reference } };
+            if (entry.kind === 'spell_attack' && reference) return { ui: "Zauberangriff ({name})", params: { name: reference } };
+            return String(entry.serverLabel ?? '');
+        }
+        function srdRollText(entry) {
+            const mode = entry.mode === 'advantage' ? "Vorteil" : entry.mode === 'disadvantage' ? "Nachteil" : null;
+            const params = { label: srdRollLabel(entry), roll: entry.shown, total: String(entry.total) };
+            if (mode) params.mode = { ui: mode };
+            return { source: mode ? "{label} ({mode}): {roll} = {total}" : "{label}: {roll} = {total}", params };
+        }
+        function srdRollWhere(entry) {
+            if (entry.logged) return { source: " · live am Tisch{p0}", params: { p0: entry.table ? ` „${entry.table}“` : '' } };
+            const reason = SRD_LOCAL_REASONS[entry.reason];
+            return { source: " · nur hier, nicht am Tisch{p0}", params: { p0: reason ? { ui: " – {reason}", params: { reason: { ui: reason } } } : '' } };
         }
 
         function renderSrdRollResult(entry) {
@@ -1617,15 +1762,22 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
             const history = document.getElementById('srdRollHistory');
             if (!node || !history) return;
             node.className = `srd-roll-result${entry.natural === 20 ? ' is-crit' : ''}${entry.natural === 1 ? ' is-fumble' : ''}`;
+            RULES.clear(node, 'text');
             node.replaceChildren();
-            node.append(document.createTextNode(entry.error || entry.text));
-            if (!entry.error) {
-                appendText(node, 'span', entry.logged
-                    ? globalThis.VTTUi(" · live am Tisch{p0}",{p0:(entry.table ? ` „${entry.table}“` : '')})
-                    : globalThis.VTTUi(" · nur hier, nicht am Tisch{p0}",{p0:(entry.reason ? ` – ${entry.reason}` : '')}), 'srd-roll-where');
+            if (entry.error) {
+                node.append(isRuleDescriptor(entry.error) ? ruleNode(entry.error) : errorNode(entry.error, entry.error.generic));
+            } else {
+                node.append(ruleNode(srdRollText(entry)));
+                const where = ruleNode(srdRollWhere(entry));
+                where.classList.add('srd-roll-where');
+                node.append(where);
             }
             history.replaceChildren();
-            srdRollHistory.slice(1, 6).forEach((past) => appendText(history, 'li', `${past.text}${past.logged ? ' · am Tisch' : ' · nur hier'}`));
+            srdRollHistory.slice(1, 6).forEach((past) => {
+                const item = document.createElement('li');
+                item.append(ruleNode(srdRollText(past)), ruleNode({ source: past.logged ? " · am Tisch" : " · nur hier" }));
+                history.append(item);
+            });
         }
 
         // Like auth.makeAuthRequest, but keeps the server's status, message and extra fields.
@@ -1650,10 +1802,13 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
             try {
                 const answer = await srdTableRequest(`/api/srd-creator/characters/${character.id}/roll-context${query}`);
                 if (!answer) return;
+                // The server message is kept literally beside its code; the authored text is a source.
                 next = answer.ok ? answer.payload
-                    : { error: answer.payload.error || 'failed', message: answer.payload.message || globalThis.VTTUi("Das Würfelziel konnte nicht geprüft werden.") };
+                    : { error: answer.payload.error || 'failed', message: answer.payload.message || '',
+                        apiMessage: typeof answer.payload.message === 'string' ? answer.payload.message : undefined,
+                        generic: "Das Würfelziel konnte nicht geprüft werden." };
             } catch (error) {
-                next = { error: 'offline', message: globalThis.VTTUi("Das Würfelziel konnte nicht geprüft werden (keine Verbindung).") };
+                next = { error: 'offline', message: '', generic: "Das Würfelziel konnte nicht geprüft werden (keine Verbindung)." };
             }
             if (token !== srdRollContextToken) return;
             srdRollContext = next;
@@ -1679,37 +1834,44 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
             box.replaceChildren();
             let state = 'checking';
             if (!context) {
-                appendText(box, 'span', globalThis.VTTUi("Würfelziel wird geprüft …"));
+                setRuleText(appendText(box, 'span', ''), "Würfelziel wird geprüft …");
             } else if (context.error) {
                 state = 'blocked';
-                appendText(box, 'strong', globalThis.VTTUi("Kein Tisch: "));
-                appendText(box, 'span', `${context.message} ${srdTableSession ? 'Solange dieser Tisch gewählt ist, wird nicht gewürfelt.' : ''}`.trim());
+                setRuleText(appendText(box, 'strong', ''), "Kein Tisch: ");
+                const reason = appendText(box, 'span', '');
+                reason.append(errorNode({ apiError: context.error, apiMessage: context.apiMessage }, context.generic || "Das Würfelziel konnte nicht geprüft werden."));
+                if (srdTableSession) reason.append(document.createTextNode(' '), ruleNode({ source: "Solange dieser Tisch gewählt ist, wird nicht gewürfelt." }));
             } else if (context.live) {
                 state = 'live';
-                appendText(box, 'strong', globalThis.VTTUi("Live am Tisch „{p0}“: ",{p0:(context.session.name)}));
-                appendText(box, 'span', context.explicit
-                    ? globalThis.VTTUi("Würfe erscheinen sofort im Würfel- und Chat-Protokoll dieses Tisches.")
-                    : globalThis.VTTUi("Würfe erscheinen sofort im Würfel- und Chat-Protokoll (einzige laufende Sitzung)."));
+                // The session name is campaign text: a literal parameter.
+                box.append(ruleNode({ source: "Live am Tisch „{p0}“: ", params: { p0: String(context.session?.name ?? '') } }, 'strong'));
+                setRuleText(appendText(box, 'span', ''), context.explicit
+                    ? "Würfe erscheinen sofort im Würfel- und Chat-Protokoll dieses Tisches."
+                    : "Würfe erscheinen sofort im Würfel- und Chat-Protokoll (einzige laufende Sitzung).");
             } else if (context.reason === 'choose_session') {
                 state = 'choose';
-                const label = appendText(box, 'label', globalThis.VTTUi("Mehrere Sitzungen laufen. Würfle an Tisch: "));
+                const label = setRuleText(appendText(box, 'label', ''), "Mehrere Sitzungen laufen. Würfle an Tisch: ");
                 label.htmlFor = 'srdRollSession';
                 const select = document.createElement('select');
                 select.id = 'srdRollSession';
-                select.append(new Option('Tisch wählen …', ''));
+                const choose = new Option('', '');
+                setRuleText(choose, "Tisch wählen …");
+                select.append(choose);
                 (context.sessions || []).forEach((entry) => select.append(new Option(entry.name, String(entry.id))));
                 select.addEventListener('change', () => { if (select.value) bindSrdTable(character, select.value); });
                 box.append(select);
             } else {
                 state = 'local';
-                appendText(box, 'strong', globalThis.VTTUi("Nur hier: "));
-                appendText(box, 'span', `${SRD_LOCAL_REASONS[context.reason] || ''} Würfe erscheinen nicht am Tisch.`.trim());
+                setRuleText(appendText(box, 'strong', ''), "Nur hier: ");
+                const reason = appendText(box, 'span', '');
+                if (SRD_LOCAL_REASONS[context.reason]) reason.append(ruleNode({ source: SRD_LOCAL_REASONS[context.reason] }), document.createTextNode(' '));
+                reason.append(ruleNode({ source: "Würfe erscheinen nicht am Tisch." }));
             }
             if (srdTableSession && state !== 'checking') {
                 const unbind = document.createElement('button');
                 unbind.type = 'button';
                 unbind.className = 'srd-roll-link';
-                unbind.textContent = globalThis.VTTUi("Tischbindung lösen");
+                setRuleText(unbind, "Tischbindung lösen");
                 unbind.addEventListener('click', () => bindSrdTable(character, null));
                 box.append(unbind);
             }
@@ -1727,7 +1889,7 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
 
         async function rollFromSheet(character, kind, key, button, extraBody) {
             if (!srdTableSession && srdRollContext?.reason === 'choose_session') {
-                renderSrdRollResult({ error: 'Wähle zuerst oben den Tisch, an dem du spielst. Es wurde nicht gewürfelt.' });
+                renderSrdRollResult({ error: { source: "Wähle zuerst oben den Tisch, an dem du spielst. Es wurde nicht gewürfelt." } });
                 document.getElementById('srdRollSession')?.focus();
                 return;
             }
@@ -1738,7 +1900,7 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
                 const answer = await srdTableRequest(`/api/srd-creator/characters/${character.id}/roll`, 'POST', body);
                 if (!answer) return;
                 if (!answer.ok) {
-                    renderSrdRollResult({ error: answer.payload.message || 'Der Wurf ist fehlgeschlagen.' });
+                    renderSrdRollResult({ error: { apiError: answer.payload.error, apiMessage: answer.payload.message, generic: "Der Wurf ist fehlgeschlagen." } });
                     if (String(answer.payload.error || '').startsWith('session_')) loadSrdRollContext(character, true);
                     return;
                 }
@@ -1746,22 +1908,27 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
                 const roll = result.result;
                 const rolls = roll.rolls || [];
                 const kept = rolls.join(' + ');
-                const modeText = roll.mode === 'advantage' ? ' (Vorteil)' : roll.mode === 'disadvantage' ? ' (Nachteil)' : '';
                 const modText = roll.modifier ? ` ${roll.modifier >= 0 ? '+' : '−'} ${Math.abs(roll.modifier)}` : '';
                 const shown = rolls.length ? `${kept}${modText}` : String(roll.modifier);
+                const castingClass = kind === 'spell_attack'
+                    ? (srdCreatorData?.classes || []).find((entry) => entry.classKey === key) : null;
+                // Descriptor only: the roll request, its body and the server's table log are unchanged.
                 const entry = {
-                    text: `${result.label}${modeText}: ${shown} = ${roll.total}`,
+                    kind, key, mode: roll.mode, shown, total: roll.total,
+                    serverLabel: String(result.label ?? ''),
+                    classId: castingClass && !castingClass.homebrew ? castingClass.id : null,
+                    className: castingClass?.name || '',
                     natural: roll.natural,
                     logged: result.logged,
                     table: result.session?.name || '',
-                    reason: SRD_LOCAL_REASONS[result.reason] || '',
+                    reason: typeof result.reason === 'string' ? result.reason : '',
                 };
                 srdRollHistory.unshift(entry);
                 renderSrdRollResult(entry);
                 // A roll that stayed local while a table was expected, or the other way round, refreshes the status.
                 if (Boolean(result.logged) !== Boolean(srdRollContext?.live)) loadSrdRollContext(character, true);
             } catch (error) {
-                renderSrdRollResult({ error: 'Der Wurf ist fehlgeschlagen (keine Verbindung).' });
+                renderSrdRollResult({ error: { source: "Der Wurf ist fehlgeschlagen (keine Verbindung)." } });
             } finally {
                 button.disabled = false;
             }
@@ -1773,18 +1940,21 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
             bar.id = 'srdRollBar';
             const head = document.createElement('div');
             head.className = 'srd-rollbar-head';
-            const label = appendText(head, 'label', globalThis.VTTUi("Würfeln mit "));
+            const label = setRuleText(appendText(head, 'label', ''), "Würfeln mit ");
             label.htmlFor = 'srdRollMode';
             const select = document.createElement('select');
             select.id = 'srdRollMode';
-            SRD_ROLL_MODES.forEach(([value, text]) => select.append(new Option(text, value, false, value === srdRollMode)));
+            SRD_ROLL_MODES.forEach(([value, source]) => {
+                const option = new Option('', value, false, value === srdRollMode);
+                select.append(setRuleText(option, source));
+            });
             select.addEventListener('change', () => { srdRollMode = select.value; });
             head.append(select);
-            head.append(srdRollButton(globalThis.VTTUi("Initiative {p0}",{p0:(signed(ev.initiative))}), 'initiative', null, character));
-            head.append(srdRollButton(globalThis.VTTUi("Todesrettungswurf"), 'death_save', null, character));
+            head.append(srdRollButton({ source: "Initiative {p0}", params: { p0: signed(ev.initiative) } }, 'initiative', null, character));
+            head.append(srdRollButton("Todesrettungswurf", 'death_save', null, character));
             Object.entries((ev.spellcasting || {}).classes || {}).forEach(([classKey, info]) => {
                 const cls = (ev.classes || []).find((entry) => entry.classKey === classKey);
-                head.append(srdRollButton(globalThis.VTTUi("Zauberangriff {p0} {p1}",{p0:(cls?.name || classKey),p1:(signed(info.attackBonus))}), 'spell_attack', classKey, character));
+                head.append(srdRollButton({ source: "Zauberangriff {p0} {p1}", params: { p0: srdClassRef(classKey, cls?.name), p1: signed(info.attackBonus) } }, 'spell_attack', classKey, character));
             });
             bar.append(head);
             const destination = document.createElement('div');
@@ -1797,13 +1967,13 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
             // Every value with a button rolls; the sticky bar jumps to the sections that hold them.
             const jump = document.createElement('nav');
             jump.className = 'srd-roll-jump';
-            jump.setAttribute('aria-label', 'Würfe auf dem Bogen');
-            appendText(jump, 'span', globalThis.VTTUi("Würfe:"));
-            [['Attribute & Rettungswürfe', 'srdAbilitiesTitle'], ['Fertigkeiten', 'srdSkillsTitle'], ['Waffenangriffe', 'srdInventory']].forEach(([text, target]) => {
+            RULES.setAttr(jump, 'aria-label', "Würfe auf dem Bogen");
+            setRuleText(appendText(jump, 'span', ''), "Würfe:");
+            [['Attribute & Rettungswürfe', 'srdAbilitiesTitle'], ['Fertigkeiten', 'srdSkillsTitle'], ['Waffenangriffe', 'srdInventory']].forEach(([source, target]) => {
                 const link = document.createElement('button');
                 link.type = 'button';
                 link.className = 'srd-roll-link';
-                link.textContent = text;
+                setRuleText(link, source);
                 link.addEventListener('click', () => {
                     window.SheetFeedback?.reveal(target);
                     document.getElementById(target)?.scrollIntoView({ block: 'start' });
@@ -1811,7 +1981,7 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
                 jump.append(link);
             });
             bar.append(jump);
-            const result = appendText(bar, 'div', globalThis.VTTUi("Klicke auf einen Wert, um zu würfeln."), 'srd-roll-result');
+            const result = setRuleText(appendText(bar, 'div', '', 'srd-roll-result'), "Klicke auf einen Wert, um zu würfeln.");
             result.id = 'srdRollResult';
             result.setAttribute('role', 'status');
             result.setAttribute('aria-live', 'polite');
@@ -1850,19 +2020,24 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
             try {
                 detail = await auth.makeAuthRequest(`/api/srd-creator/characters/${character.id}`);
                 if (!srdCreatorData) {
-                    srdCreatorData = await auth.makeAuthRequest('/api/srd-creator/creator-data');
+                    const loaded = await requestSrdCreatorData();
                     try {
                         const subclasses = await auth.makeAuthRequest('/api/rulesets/srd-5.2.1-de/compendium?type=subclass&limit=200');
                         (subclasses.items || []).forEach((entry) => { srdSubclassNames[entry.id] = entry.name; });
                     } catch (error) { /* names fall back to ids */ }
+                    srdCreatorHash = loaded.hash;
+                    srdCreatorData = loaded.data;
                 }
             } catch (error) {
                 if (token === srdRenderToken) {
                     body.replaceChildren();
-                    appendText(body, 'div', globalThis.VTTUi("Die Regelwerte dieses Charakters konnten nicht geladen werden."), 'sheet-empty');
+                    setRuleText(appendText(body, 'div', '', 'sheet-empty'), "Die Regelwerte dieses Charakters konnten nicht geladen werden.");
                 }
                 return;
             }
+            if (token !== srdRenderToken) return;
+            // Canonical names are ready (or honestly German) before the first build; never blocks the sheet.
+            await prepareSrdRulesDisplay();
             if (token !== srdRenderToken) return;
             body.replaceChildren(...buildSrdSheet(character, detail, srdCreatorData));
             const rollLoaded = loadSrdRollContext(character, true);
@@ -1878,6 +2053,75 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
             // The fixed section link waits for the composed tabs (and the progression root's content).
             await Promise.all([rollLoaded, inventoryLoaded, manageLoaded, progressionLoaded]);
             if (token === srdRenderToken) openRequestedSection();
+        }
+
+        // The canonical creator data with its version hash (the same request the creator makes). The payload
+        // is unchanged; a missing or malformed hash leaves the adapter on its German fallback.
+        let srdCreatorHash = null;
+        async function requestSrdCreatorData(retryOn401 = true) {
+            const response = await fetch('/api/srd-creator/creator-data?displaySchema=1',
+                { method: 'GET', credentials: 'include', headers: Auth.buildHeaders('GET', false) });
+            if (response.status === 401 && retryOn401) {
+                if (await Auth.refreshAccessToken()) return requestSrdCreatorData(false);
+                window.location.href = '/login.html';
+                throw new Error('unauthorized');
+            }
+            const payload = await response.json();
+            if (!response.ok) {
+                const failure = new Error('creator-data');
+                failure.apiError = typeof payload?.error === 'string' ? payload.error : undefined;
+                failure.apiMessage = typeof payload?.message === 'string' ? payload.message : undefined;
+                throw failure;
+            }
+            const header = response.headers.get('X-Creator-Data-SHA256') || '';
+            return { data: payload, hash: /^[a-f0-9]{64}$/.test(header) ? header : null };
+        }
+
+        function srdClassRef(classKey, fallback) {
+            const entry = (srdCreatorData?.classes || []).find((candidate) => candidate.classKey === classKey);
+            return entry && !entry.homebrew && entry.id
+                ? { rule: entry.id, fallback: fallback || entry.name || classKey }
+                : String(fallback || classKey || '');
+        }
+        const srdRefContent = (reference) => (typeof reference === 'string' ? reference : ruleRef(reference));
+
+        // Rules display: attach once per canonical version, load for the current rules language.
+        const SRD_DISPLAY_WAIT_MS = 4000;
+        let srdDisplayLocale = null;
+        let srdResolverInstalled = false;
+        function syncSrdRulesNotices() {
+            const english = RULES.locale() === 'en';
+            const notice = document.getElementById('srdRulesNotice');
+            if (notice) {
+                if (!notice.hasAttribute('data-rules-bound')) setRuleText(notice, "Einige Regelnamen und Regeltexte sind derzeit nur auf Deutsch verfügbar.");
+                notice.hidden = !english;
+            }
+            const fallback = document.getElementById('srdRulesFallback');
+            if (fallback) {
+                if (!fallback.hasAttribute('data-rules-bound')) setRuleText(fallback, "Die englischen Regelnamen konnten nicht geladen werden. Deutsche Namen werden angezeigt; dein Charakter bleibt bearbeitbar.");
+                fallback.hidden = !(english && window.SrdRulesDisplay?.state() === 'fallback');
+            }
+        }
+        function loadSrdRulesDisplay() {
+            if (!srdCreatorData || !window.SrdRulesDisplay) return null;
+            srdDisplayLocale = RULES.locale();
+            const loading = Promise.resolve(window.SrdRulesDisplay.load()).catch(() => false)
+                .then((current) => { syncSrdRulesNotices(); return current; });
+            syncSrdRulesNotices();
+            return loading;
+        }
+        async function prepareSrdRulesDisplay() {
+            const adapter = window.SrdRulesDisplay;
+            if (!adapter || !srdCreatorData) { syncSrdRulesNotices(); return; }
+            adapter.attach({ data: srdCreatorData, canonicalHash: srdCreatorHash, subclassNames: srdSubclassNames });
+            if (!srdResolverInstalled) { RULES.useResolver(adapter.resolve); srdResolverInstalled = true; }
+            // A natural render may retry an earlier failure; an unchanged ready/canonical state is kept.
+            if (srdDisplayLocale === RULES.locale() && adapter.state() !== 'fallback') { syncSrdRulesNotices(); return; }
+            const loading = loadSrdRulesDisplay();
+            if (!loading) return;
+            let timer = null;
+            await Promise.race([loading, new Promise((resolve) => { timer = window.setTimeout(resolve, SRD_DISPLAY_WAIT_MS); })]);
+            window.clearTimeout(timer);
         }
 
         function updateSrdArmorClass(payload) {
@@ -1897,16 +2141,25 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
             const box = document.createElement('div');
             box.className = 'srd-sheet-origin';
             box.id = 'srdSpeciesOrigin';
-            appendText(box, 'div', globalThis.VTTUi("Herkunft: {p0} (Homebrew)",{p0:(origin.name)}), 'srd-sheet-subtitle');
+            // Homebrew values (name, server labels, author, prose) are literal; only the authored frame is bound.
+            setRuleText(appendText(box, 'div', '', 'srd-sheet-subtitle'), "Herkunft: {p0} (Homebrew)", { p0: String(origin.name ?? '') });
             const movement = (origin.movement || []).map((m) => `${m.label} ${m.feet} ft (${String(m.meters).replace('.', ',')} m)`).join(', ');
-            const senses = (origin.senses || []).map((s) => `${s.label} ${s.feet} ft`).join(', ') || 'Keine Dunkelsicht';
+            const senses = (origin.senses || []).map((s) => `${s.label} ${s.feet} ft`).join(', ');
+            const sizes = document.createElement('span');
+            (origin.sizes || []).forEach((size, index) => {
+                if (index) sizes.append(ruleNode({ source: " oder " }));
+                sizes.append(document.createTextNode(String(size.label ?? '')));
+            });
             box.append(srdGrid('srd-sheet-facts', [
-                srdCell(globalThis.VTTUi("Kreaturentyp"), origin.creatureType?.label || '–'),
-                srdCell(globalThis.VTTUi("Größe"), (origin.sizes || []).map((s) => s.label).join(' oder ') || '–'),
-                srdCell(globalThis.VTTUi("Bewegung"), movement || '–'),
-                srdCell(globalThis.VTTUi("Sinne"), senses),
+                srdCell("Kreaturentyp", origin.creatureType?.label || '–'),
+                srdCell("Größe", (origin.sizes || []).length ? sizes : '–'),
+                srdCell("Bewegung", movement || '–'),
+                srdCell("Sinne", senses || { source: "Keine Dunkelsicht" }),
             ]));
-            appendText(box, 'p', globalThis.VTTUi("{p0} · Fassung {p1} · Regelwerk {p2}{p3}",{p0:(origin.scope?.label || ''),p1:(origin.revision ?? '–'),p2:(origin.edition),p3:(origin.author ? ` · veröffentlicht von ${origin.author}` : '')}), 'srd-sheet-note');
+            setRuleText(appendText(box, 'p', '', 'srd-sheet-note'), "{p0} · Fassung {p1} · Regelwerk {p2}{p3}", {
+                p0: String(origin.scope?.label || ''), p1: String(origin.revision ?? '–'), p2: String(origin.edition ?? ''),
+                p3: origin.author ? { ui: " · veröffentlicht von {author}", params: { author: String(origin.author) } } : '',
+            });
             if (origin.description) appendText(box, 'p', origin.description, 'srd-sheet-note');
             if (origin.sensesNote) appendText(box, 'p', origin.sensesNote, 'srd-sheet-note');
             (origin.traits || []).forEach((trait) => {
@@ -1925,20 +2178,23 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
             appendText(form, 'strong', action.name);
             appendText(form, 'p', action.summary, 'srd-sheet-note');
             if (!origin.canAct) return form;
-            const input = (labelText, attrs) => {
+            // The label wrapper keeps its control; only the inner text span is bound.
+            const input = (source, attrs) => {
                 const label = document.createElement('label');
-                label.textContent = `${labelText} `;
+                label.append(setRuleText(document.createElement('span'), source), document.createTextNode(' '));
                 const field = Object.assign(document.createElement('input'), attrs);
                 label.append(field);
                 form.append(label);
                 return field;
             };
-            const object = input('Gegenstand', { type: 'text', maxLength: 160, required: true, name: 'object', placeholder: globalThis.VTTUi("z. B. der Schlüssel auf dem Tisch") });
+            const object = input('Gegenstand', { type: 'text', maxLength: 160, required: true, name: 'object' });
+            RULES.setAttr(object, 'placeholder', "z. B. der Schlüssel auf dem Tisch");
             const weight = input('Gewicht (lb)', { type: 'number', min: 0.1, max: action.maxWeightLb, step: 0.1, required: true, name: 'weightLb' });
             const distance = input('Entfernung (ft)', { type: 'number', min: 0, max: action.rangeFeet, step: 1, required: true, name: 'distanceFeet' });
             const move = input('Bewegen um (ft)', { type: 'number', min: 1, max: action.maxMoveFeet, step: 1, required: true, name: 'moveFeet' });
             const unattended = input('Niemand trägt oder hält ihn', { type: 'checkbox', required: true, name: 'unattended' });
-            const button = Object.assign(document.createElement('button'), { type: 'submit', textContent: globalThis.VTTUi("Am Tisch erklären"), className: 'srd-roll-button' });
+            const button = Object.assign(document.createElement('button'), { type: 'submit', className: 'srd-roll-button' });
+            setRuleText(button, "Am Tisch erklären");
             form.append(button);
             // One key per declaration: a retry after a lost answer is recognised by the server and logged once.
             let pendingKey = null;
@@ -1955,9 +2211,10 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
                     });
                     pendingKey = null;
                     form.reset();
-                    showMessage(receipt.duplicate ? 'Diese Erklärung steht bereits im Tischprotokoll.' : `${action.name} erklärt: Die Spielleitung sieht es im Tischprotokoll.`);
+                    showMessage(receipt.duplicate ? { source: "Diese Erklärung steht bereits im Tischprotokoll." }
+                        : { source: "{name} erklärt: Die Spielleitung sieht es im Tischprotokoll.", params: { name: String(action.name ?? '') } });
                 } catch (error) {
-                    showMessage(error.message || 'Die Aktion konnte nicht erklärt werden.', true);
+                    showMessage(errorNode(error, "Die Aktion konnte nicht erklärt werden."), true);
                 } finally {
                     button.disabled = false;
                 }
@@ -1967,33 +2224,51 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
 
         function buildSrdProvenance(detail) {
             const root=document.createElement('details');root.id='srdProvenance';root.className='srd-sheet-provenance';
-            appendText(root,'summary',globalThis.VTTUi("Werte und Bonusquellen"));
+            setRuleText(appendText(root,'summary',''),"Werte und Bonusquellen");
             const version=detail.evaluation?.provenanceRuleset;
-            if(version)appendText(root,'p',globalThis.VTTUi("Regelpaket {p0} · Fassung {p1}",{p0:(version.id),p1:(version.version)}),'srd-sheet-label');
+            if(version)setRuleText(appendText(root,'p','','srd-sheet-label'),"Regelpaket {p0} · Fassung {p1}",{p0:String(version.id ?? ''),p1:String(version.version ?? '')});
             for(const pin of detail.ruleOrigins || []) {
                 const section=document.createElement('section');section.className='srd-sheet-cell';
-                appendText(section,'strong',globalThis.VTTUi("{p0} · Homebrew-Fassung {p1}",{p0:(pin.profile.entry.name),p1:(pin.revision)}));
+                setRuleText(appendText(section,'strong',''),"{p0} · Homebrew-Fassung {p1}",{p0:String(pin.profile.entry.name ?? ''),p1:String(pin.revision ?? '')});
                 appendText(section,'p',`${pin.author || ''} · ${pin.scope?.label || pin.scope?.kind || ''}`,'srd-sheet-label');
                 appendText(section,'p',pin.profile.description || '');root.append(section);
             }
+            // Authored stacking explanations by code; the server's value/part labels stay literal (G1).
             const stacking={add:'Beiträge addieren',add_then_cap:'Beiträge addieren, Attributsmaximum beachten',
                 best_formula_then_add:'Höchste passende RK-Formel, dann zusätzliche Boni',highest_proficiency_then_add:'Höchste Übung (Expertise ersetzt einfache Übung), dann Attribut',
                 ability_modifier:'Attributsmodifikator aus dem fertigen Attribut',ability_modifier_after_override:'Modifikator nach manueller Attributsänderung',level_table:'Übungsbonus nach Gesamtstufe'};
+            // A rule source is named through its canonical identity; anything else stays literal.
+            const sourceName=(entry,fallback)=>{
+                const reference={rule:String(entry.id ?? ''),fallback:String(fallback ?? '')};
+                return entry.id?ruleRef(reference):String(fallback ?? '');
+            };
+            const sourceLine=(entry,fallback)=>{
+                const small=appendText(document.createElement('span'),'small',' · ','srd-sheet-label');
+                small.append(ruleNode(sourceName(entry,fallback)));
+                if(entry.revision)small.append(ruleNode({source:" · Fassung {p0}",params:{p0:String(entry.revision)}}));
+                return small;
+            };
             for(const [key,value] of Object.entries(detail.evaluation?.provenance || {})) {
                 const row=document.createElement('details');row.dataset.provenanceKey=key;
                 appendText(row,'summary',`${value.label}: ${value.total}`);
-                appendText(row,'p',(stacking[value.stacking.replace('_then_override','')] || globalThis.VTTUi("Regelbeiträge"))+(value.stacking.endsWith('_then_override')?globalThis.VTTUi(" · danach manuelle Änderung"):''),'srd-sheet-label');
+                const mode=appendText(row,'p','','srd-sheet-label');
+                mode.append(ruleNode({source:stacking[value.stacking.replace('_then_override','')] || "Regelbeiträge"}));
+                if(value.stacking.endsWith('_then_override'))mode.append(ruleNode({source:" · danach manuelle Änderung"}));
                 const list=document.createElement('ul');
                 for(const part of value.contributions) {
                     const li=document.createElement('li');appendText(li,'span',`${part.label}: ${part.value>0?'+':''}${part.value}`);
                     const source=part.source;
-                    if(source)appendText(li,'small',` · ${source.name || source.id || source.ruleId || source.sourceId || 'Regelquelle'}${source.revision?' · Fassung '+source.revision:''}`,'srd-sheet-label');
-                    for(const grant of source?.grantedBy || [])appendText(li,'small',` · ${grant.name || grant.id}${grant.revision?' · Fassung '+grant.revision:''}`,'srd-sheet-label');
+                    if(source){
+                        const literal=source.name || source.id || source.ruleId || source.sourceId;
+                        if(literal)li.append(sourceLine(source,literal));
+                        else{const small=appendText(li,'small',' · ','srd-sheet-label');small.append(ruleNode({source:"Regelquelle"}));if(source.revision)small.append(ruleNode({source:" · Fassung {p0}",params:{p0:String(source.revision)}}));}
+                    }
+                    for(const grant of source?.grantedBy || [])li.append(sourceLine(grant,grant.name || grant.id));
                     list.append(li);
                 }
                 row.append(list);root.append(row);
             }
-            appendText(root,'p',globalThis.VTTUi("Manuelle Änderungen gelten für den gewählten Wert. Weitere Werte können gesondert geändert werden."),'srd-sheet-label');
+            setRuleText(appendText(root,'p','','srd-sheet-label'),"Manuelle Änderungen gelten für den gewählten Wert. Weitere Werte können gesondert geändert werden.");
             return root;
         }
 
@@ -2005,53 +2280,69 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
             const species = srdLookup(data.species, state.species?.id);
             const background = srdLookup(data.backgrounds, state.background?.id) || (detail.ruleOrigins || []).find(pin=>pin.profile.kind==='background')?.profile.entry;
             const alignment = srdLookup(data.alignments, state.identity?.alignment);
-            const classText = (ev.classes || []).map((entry) => {
-                const sub = entry.subclass ? ` · ${srdSubclassNames[entry.subclass] || String(entry.subclass).split('subclass-').pop().replace(/-/g, ' ')}` : '';
-                return `${entry.name} ${entry.level}${sub}`;
-            }).join(', ');
+            // Canonical identities resolve through the rules display; stored/homebrew names stay literal.
+            const canonicalRef = (entry) => (entry && !entry.homebrew && entry.id ? ruleRef({ rule: entry.id, fallback: entry.name || entry.id }) : null);
+            const classText = document.createElement('span');
+            (ev.classes || []).forEach((entry, index) => {
+                if (index) classText.append(document.createTextNode(', '));
+                classText.append(ruleNode(srdRefContent(srdClassRef(entry.classKey, entry.name))), document.createTextNode(` ${entry.level}`));
+                if (entry.subclass) {
+                    const fallback = srdSubclassNames[entry.subclass] || String(entry.subclass).split('subclass-').pop().replace(/-/g, ' ');
+                    classText.append(document.createTextNode(' · '), ruleNode(ruleRef({ rule: String(entry.subclass), fallback })));
+                }
+            });
+            const alignmentKey = state.identity?.alignment;
             nodes.push(srdGrid('srd-sheet-facts', [
-                srdCell(globalThis.VTTUi("Spezies"), species?.name || character.race || '–'),
-                srdCell(globalThis.VTTUi("Hintergrund"), background?.name || character.background || '–'),
-                srdCell(globalThis.VTTUi("Klasse"), classText || character.class || '–'),
-                srdCell(globalThis.VTTUi("Gesinnung"), alignment?.name || '–'),
+                srdCell("Spezies", canonicalRef(species) || character.race || '–'),
+                srdCell("Hintergrund", canonicalRef(background) || background?.name || character.background || '–'),
+                srdCell("Klasse", (ev.classes || []).length ? classText : character.class || '–'),
+                srdCell("Gesinnung", alignment ? ruleRef({ term: ['alignments', String(alignmentKey)], fallback: alignment.name }) : '–'),
             ]));
             if (detail.speciesOrigin) nodes.push(buildSrdOrigin(character, detail.speciesOrigin));
             nodes.push(buildSrdProvenance(detail));
 
             const hp = ev.hitPoints?.max ?? character.hp_max;
             const hitDice = Object.entries(ev.hitDice || {}).map(([die, count]) => `${count}×${die}`).join(' + ');
-            const acCell = srdCell(globalThis.VTTUi("Rüstungsklasse"), String(ev.armorClass?.value ?? character.ac), ev.armorClass?.formula || '');
+            // The armor formula is server text of unproven language: literal, no language claim (G1).
+            const acCell = srdCell("Rüstungsklasse", String(ev.armorClass?.value ?? character.ac), ev.armorClass?.formula || '');
             acCell.id = 'srdAcCell';
             // Stable semantic hook for the display unit; the label text is localized.
-            const speedCell = srdCell(globalThis.VTTUi("Bewegung"), `${String(ev.speedMeters ?? '–').replace('.', ',')} m`);
+            const speedCell = srdCell("Bewegung", `${String(ev.speedMeters ?? '–').replace('.', ',')} m`);
             speedCell.dataset.sheetStat = 'speed';
             nodes.push(srdGrid('srd-sheet-vitals', [
                 acCell,
-                srdCell(globalThis.VTTUi("Trefferpunkte"), `${character.hp_current ?? hp} / ${hp}`),
-                srdCell(globalThis.VTTUi("Trefferwürfel"), hitDice || '–'),
-                srdCell(globalThis.VTTUi("Übungsbonus"), signed(ev.proficiencyBonus)),
-                srdCell(globalThis.VTTUi("Initiative"), signed(ev.initiative)),
+                srdCell("Trefferpunkte", `${character.hp_current ?? hp} / ${hp}`),
+                srdCell("Trefferwürfel", hitDice || '–'),
+                srdCell("Übungsbonus", signed(ev.proficiencyBonus)),
+                srdCell("Initiative", signed(ev.initiative)),
                 speedCell,
-                srdCell(globalThis.VTTUi("Passive Wahrnehmung"), String(ev.passivePerception ?? '–')),
-                srdCell(globalThis.VTTUi("Stufe"), String(ev.level ?? character.level)),
+                srdCell("Passive Wahrnehmung", String(ev.passivePerception ?? '–')),
+                srdCell("Stufe", String(ev.level ?? character.level)),
             ]));
 
+            const subtitle = (source, id, group) => {
+                const node = setRuleText(Object.assign(document.createElement('div'), { className: 'srd-sheet-subtitle' }), source);
+                if (id) node.id = id;
+                // Semantic tab grouping for SheetFeedback.compose; never inferred from the visible text.
+                if (group) node.dataset.sheetGroup = group;
+                return node;
+            };
             const abilityCells = SRD_ABILITY_ORDER.map((key) => {
                 const ability = (ev.abilities || {})[key] || {};
                 const save = (ev.saves || {})[key] || {};
                 const cell = document.createElement('div');
                 cell.className = 'srd-sheet-cell';
-                appendText(cell, 'div', SRD_ABILITY_NAMES[key], 'srd-sheet-label');
+                fillRuleText(appendText(cell, 'div', '', 'srd-sheet-label'), ruleRef(srdAbilityRef(key)));
                 appendText(cell, 'div', `${ability.score ?? '–'} (${signed(ability.modifier)})`, 'srd-sheet-value srd-sheet-ability-score');
-                appendText(cell, 'div', globalThis.VTTUi("Rettungswurf {p0}{p1}",{p0:(signed(save.bonus)),p1:(save.proficient ? ' • geübt' : '')}), 'srd-sheet-label');
+                setRuleText(appendText(cell, 'div', '', 'srd-sheet-label'), "Rettungswurf {p0}{p1}", { p0: signed(save.bonus), p1: save.proficient ? { ui: " • geübt" } : '' });
                 const pair = document.createElement('div');
                 pair.className = 'srd-roll-pair';
-                pair.append(srdRollButton(globalThis.VTTUi("Probe {p0}",{p0:(signed(ability.modifier))}), 'ability', key, character));
-                pair.append(srdRollButton(`RW ${signed(save.bonus)}`, 'save', key, character));
+                pair.append(srdRollButton({ source: "Probe {p0}", params: { p0: signed(ability.modifier) } }, 'ability', key, character));
+                pair.append(srdRollButton({ source: "RW {p0}", params: { p0: signed(save.bonus) } }, 'save', key, character));
                 cell.append(pair);
                 return cell;
             });
-            nodes.push(Object.assign(document.createElement('div'), { className: 'srd-sheet-subtitle', id: 'srdAbilitiesTitle', textContent: globalThis.VTTUi("Attribute") }));
+            nodes.push(subtitle("Attribute", 'srdAbilitiesTitle'));
             nodes.push(srdGrid('srd-sheet-abilities', abilityCells));
 
             const skillList = document.createElement('ul');
@@ -2060,67 +2351,71 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
                 const row = document.createElement('li');
                 if (skill.proficiency !== 'none') row.className = 'is-proficient';
                 const rollButton = srdRollButton('', 'skill', skillId, character);
-                appendText(rollButton, 'span', `${skill.name}${skill.proficiency === 'expertise' ? ' (Expertise)' : ''}`);
+                rollButton.append(ruleNode({ source: "{name}{expertise}", params: {
+                    name: { term: ['skills', String(skillId)], fallback: skill.name },
+                    expertise: skill.proficiency === 'expertise' ? { ui: " (Expertise)" } : null,
+                } }));
                 appendText(rollButton, 'span', signed(skill.bonus));
                 row.append(rollButton);
                 skillList.append(row);
             });
-            nodes.push(Object.assign(document.createElement('div'), { className: 'srd-sheet-subtitle', id: 'srdSkillsTitle', textContent: globalThis.VTTUi("Fertigkeiten") }));
+            nodes.push(subtitle("Fertigkeiten", 'srdSkillsTitle'));
             nodes.push(skillList);
 
             const casting = ev.spellcasting || {};
             const casterEntries = Object.entries(casting.classes || {});
             if (casterEntries.length) {
-                nodes.push(Object.assign(document.createElement('div'), { className: 'srd-sheet-subtitle', textContent: globalThis.VTTUi("Zauberwirken") }));
+                nodes.push(subtitle("Zauberwirken", null, 'spellcasting'));
                 const castCells = casterEntries.map(([classKey, info]) => {
                     const cls = data.classes.find((c) => c.classKey === classKey);
-                    return srdCell(cls?.name || classKey, `SG ${info.saveDc} · Angriff ${signed(info.attackBonus)}`,
-                        `${SRD_ABILITY_NAMES[info.ability] || info.ability}`);
+                    return srdCell(fillRuleText(document.createElement('span'), srdRefContent(srdClassRef(classKey, cls?.name))),
+                        { source: "SG {dc} · Angriff {attack}", params: { dc: String(info.saveDc), attack: signed(info.attackBonus) } },
+                        ruleRef(srdAbilityRef(info.ability)));
                 });
                 nodes.push(srdGrid('srd-sheet-facts', castCells));
-                const slots = (casting.slots || []).map((count, index) => (count ? `Grad ${SRD_SLOT_ORDINALS[index]}: ${count}` : null)).filter(Boolean);
-                if (casting.pact) slots.push('Paktmagie');
+                const slots = (casting.slots || []).map((count, index) => (count ? { source: "Grad {grade}: {count}", params: { grade: SRD_SLOT_ORDINALS[index], count: String(count) } } : null)).filter(Boolean);
+                if (casting.pact) slots.push({ source: "Paktmagie" });
                 if (slots.length) nodes.push(srdTags(slots));
                 Object.entries(state.spells || {}).forEach(([classKey, lists]) => {
                     const cls = data.classes.find((c) => c.classKey === classKey);
-                    [['cantrips', globalThis.VTTUi("Zaubertricks")], ['spellbook', globalThis.VTTUi("Zauberbuch")], ['known', globalThis.VTTUi("Bekannte Zauber")], ['prepared', globalThis.VTTUi("Vorbereitet")]].forEach(([key, label]) => {
-                        const names = (lists?.[key] || []).map((id) => data.spells[id]?.name || id);
+                    [['cantrips', "Zaubertricks"], ['spellbook', "Zauberbuch"], ['known', "Bekannte Zauber"], ['prepared', "Vorbereitet"]].forEach(([key, label]) => {
+                        const names = (lists?.[key] || []).map((id) => (data.spells[id]
+                            ? ruleRef({ rule: String(id), fallback: data.spells[id].name || id }) : String(id)));
                         if (!names.length) return;
-                        nodes.push(Object.assign(document.createElement('div'), { className: 'srd-sheet-subtitle', textContent: `${cls?.name || classKey} · ${label}` }));
+                        const title = Object.assign(document.createElement('div'), { className: 'srd-sheet-subtitle' });
+                        title.append(ruleNode(srdRefContent(srdClassRef(classKey, cls?.name))), document.createTextNode(' · '), ruleNode({ source: label }));
+                        nodes.push(title);
                         nodes.push(srdTags(names));
                     });
                 });
             }
 
-            const featNames = (ev.feats || []).map((id) => srdLookup(data.feats, id)?.name || id);
+            const featNames = (ev.feats || []).map((id) => {
+                const feat = srdLookup(data.feats, id);
+                return feat && !feat.homebrew ? ruleRef({ rule: String(id), fallback: feat.name || id }) : String(feat?.name || id);
+            });
             if (featNames.length) {
-                nodes.push(Object.assign(document.createElement('div'), { className: 'srd-sheet-subtitle', textContent: globalThis.VTTUi("Talente") }));
+                nodes.push(subtitle("Talente", null, 'feats'));
                 nodes.push(srdTags(featNames));
             }
 
-            const progression = document.createElement('div');
-            progression.id = 'srdProgression';
-            progression.append(Object.assign(document.createElement('div'), { className: 'sheet-empty', textContent: globalThis.VTTUi("Lade Stufe und Erfahrung…") }));
-            nodes.push(progression);
+            const loadingPane = (id, source) => {
+                const pane = document.createElement('div');
+                pane.id = id;
+                pane.append(setRuleText(Object.assign(document.createElement('div'), { className: 'sheet-empty' }), source));
+                return pane;
+            };
+            nodes.push(loadingPane('srdProgression', "Lade Stufe und Erfahrung…"));
+            nodes.push(loadingPane('srdInventory', "Lade Inventar…"));
+            nodes.push(loadingPane('srdManage', "Lade Begleiter und Verwaltung…"));
 
-            const inventory = document.createElement('div');
-            inventory.id = 'srdInventory';
-            inventory.append(Object.assign(document.createElement('div'), { className: 'sheet-empty', textContent: globalThis.VTTUi("Lade Inventar…") }));
-            nodes.push(inventory);
-
-            const manage = document.createElement('div');
-            manage.id = 'srdManage';
-            manage.append(Object.assign(document.createElement('div'), { className: 'sheet-empty', textContent: globalThis.VTTUi("Lade Begleiter und Verwaltung…") }));
-            nodes.push(manage);
-
-            const note = document.createElement('p');
-            note.className = 'srd-sheet-note';
-            note.textContent = globalThis.VTTUi("Diese Werte werden aus den SRD-5.2.1-Regeln berechnet. Name und aktuelle Trefferpunkte änderst du direkt im Bogen, Erfahrung und Stufenaufstieg im Abschnitt „Stufe und Erfahrung“, alles andere im Regelwerk-Ersteller.");
+            const note = setRuleText(Object.assign(document.createElement('p'), { className: 'srd-sheet-note' }),
+                "Diese Werte werden aus den SRD-5.2.1-Regeln berechnet. Name und aktuelle Trefferpunkte änderst du direkt im Bogen, Erfahrung und Stufenaufstieg im Abschnitt „Stufe und Erfahrung“, alles andere im Regelwerk-Ersteller.");
             nodes.push(note);
             const link = document.createElement('a');
             link.className = 'srd-sheet-link';
             link.href = '/srd-creator';
-            link.textContent = globalThis.VTTUi("Zum Regelwerk-Ersteller");
+            setRuleText(link, "Zum Regelwerk-Ersteller");
             nodes.push(link);
             return window.SheetFeedback.compose(character, detail, data, nodes);
         }
@@ -2141,27 +2436,29 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
             if (!hasOrigin) return;
 
             // Authored rule text is always text, including strings that resemble HTML.
+            // Labels and enum names are authored and bound; the origin's own content stays literal.
             function appendRule(parent, label, value) {
                 if (!value) return;
                 const rule = appendText(parent, 'div', '', 'homebrew-origin-copy');
-                appendText(rule, 'strong', `${label}: `);
+                setRuleText(appendText(rule, 'strong', ''), "{label}: ", { label: { ui: label } });
                 appendText(rule, 'span', value);
             }
 
             appendText(profile, 'h3', origin.name);
             const facts = appendText(profile, 'dl', '', 'homebrew-origin-facts');
+            // Published edition names stay as published.
             const editions = { dnd5e_2014: 'D&D 5e (2014)', dnd5e_2024: 'D&D 5e (2024)' };
             const sizes = { tiny: 'Winzig', small: 'Klein', medium: 'Mittelgroß', large: 'Groß',
                 huge: 'Riesig', gargantuan: 'Gigantisch', small_or_medium: 'Klein oder mittelgroß (Auswahl)' };
             [
                 ['Regelwerk', editions[origin.edition] || origin.edition],
                 ['Kreaturentyp', origin.creatureType],
-                ['Größe', sizes[origin.size] || origin.size],
+                ['Größe', Object.prototype.hasOwnProperty.call(sizes, origin.size) ? { source: sizes[origin.size] } : origin.size],
                 ['Bewegungsrate', `${origin.speed} ft`],
             ].forEach(([label, value]) => {
                 const fact = appendText(facts, 'div', '', 'homebrew-origin-copy');
-                appendText(fact, 'dt', label);
-                appendText(fact, 'dd', value);
+                setRuleText(appendText(fact, 'dt', ''), label);
+                fillRuleText(appendText(fact, 'dd', ''), value ?? '');
             });
             appendRule(profile, 'Sprachen', origin.languages);
             appendRule(profile, 'Attributsregeln', origin.abilityScoreRules);
@@ -2169,7 +2466,7 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
             for (const trait of origin.traits || []) {
                 const card = document.createElement('article');
                 card.className = 'homebrew-origin-trait';
-                appendText(card, 'div', trait.kind === 'feature' ? globalThis.VTTUi("Feature") : globalThis.VTTUi("Merkmal"), 'sheet-pane-title');
+                setRuleText(appendText(card, 'div', '', 'sheet-pane-title'), trait.kind === 'feature' ? "Feature" : "Merkmal");
                 appendText(card, 'h3', trait.name);
                 appendText(card, 'p', trait.description, 'homebrew-origin-copy');
                 appendRule(card, 'Nutzung', trait.usage);
@@ -2193,15 +2490,16 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
                 a.click();
                 a.remove();
                 URL.revokeObjectURL(url);
-                showMessage(`${charName} wurde als JSON exportiert. Importiere die Datei im Archiv, um eine Kopie zu erstellen.`);
+                showMessage({ source: "{name} wurde als JSON exportiert. Importiere die Datei im Archiv, um eine Kopie zu erstellen.", params: { name: String(charName) } });
             } catch (error) {
-                showMessage(error.message || 'Export fehlgeschlagen — bitte erneut versuchen.', true);
+                showMessage(errorNode(error, "Export fehlgeschlagen — bitte erneut versuchen."), true);
             }
         }
 
         // C01: one explicit load state. Until the first profile is resolved only the
         // loading note is visible; a failed first load keeps a visible error and retry.
-        function setSheetLoadState(state, message = '') {
+        // `failure` is the caught error (or null): known codes and server messages follow errorNode.
+        function setSheetLoadState(state, failure = null) {
             const box = document.getElementById('sheetLoadState');
             if (!box) return;
             document.body.dataset.sheetLoad = state;
@@ -2210,9 +2508,8 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
             box.setAttribute('role', state === 'error' ? 'alert' : 'status');
             const text = document.getElementById('sheetLoadMessage');
             if (text && state !== 'ready') {
-                text.textContent = state === 'error'
-                    ? (message || globalThis.VTTUi('Der Charakterbogen konnte nicht geladen werden.'))
-                    : globalThis.VTTUi('Charakterbogen wird geladen …');
+                if (state === 'error') fillRuleText(text, errorNode(failure, 'Der Charakterbogen konnte nicht geladen werden.'));
+                else setRuleText(text, 'Charakterbogen wird geladen …');
             }
             const retry = document.getElementById('sheetLoadRetry');
             if (retry) retry.hidden = state !== 'error';
@@ -2243,7 +2540,7 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
         async function loadSheet() {
             if (!Number.isInteger(characterId) || characterId <= 0) {
                 document.body.dataset.sheetEmpty = 'true';
-                document.getElementById('sheetCharacterChip').textContent = globalThis.VTTUi("Kein Charakter gewählt");
+                setRuleText(document.getElementById('sheetCharacterChip'), "Kein Charakter gewählt");
                 setSheetLoadState('ready');
                 document.getElementById('sheetEmptyState').hidden = false;
                 document.getElementById('sheetSpread').hidden = true;
@@ -2275,16 +2572,16 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
                     sheet = null;
                     sheetRendered = false;
                     document.getElementById('sheetSpread').hidden = true;
-                    setSheetLoadState('error', error instanceof SyntaxError ? '' : (error.message || ''));
+                    setSheetLoadState('error', error instanceof SyntaxError ? null : error);
                 } else {
-                    showMessage(error.message || 'Failed to load character sheet', true);
+                    showMessage(errorNode(error, 'Der Charakterbogen konnte nicht geladen werden.'), true);
                 }
             }
         }
 
         async function reloadSheet() {
             await loadSheet();
-            showMessage('Sheet reloaded');
+            showMessage({ source: "Charakterbogen neu geladen." });
         }
 
         function openIdentityPicker(identityKind) {
@@ -2315,15 +2612,15 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
                 );
                 identityMediaRevisions[identityKind] = crypto.randomUUID();
                 await loadSheet();
-                const label = identityLabel(identityKind);
+                const label = { ui: identityLabel(identityKind) };
                 const otherKind = identityKind === 'avatar' ? 'token' : 'avatar';
                 const other = identityKind === 'avatar' ? sheet?.character?.token_url : sheet?.character?.avatar_url;
                 const hint = other
-                    ? globalThis.VTTUi("Beide Identitätsbilder sind gesetzt.")
-                    : globalThis.VTTUi("Das Bild „{label}“ fehlt noch.", { label: identityLabel(otherKind) });
-                showMessage(`${globalThis.VTTUi("Bild „{label}“ gespeichert.", { label })} ${hint}`);
+                    ? { source: "Beide Identitätsbilder sind gesetzt." }
+                    : { source: "Das Bild „{label}“ fehlt noch.", params: { label: { ui: identityLabel(otherKind) } } };
+                showMessage([{ source: "Bild „{label}“ gespeichert.", params: { label } }, hint]);
             } catch (error) {
-                showMessage(error.message || globalThis.VTTUi("Upload fehlgeschlagen — bitte erneut versuchen."), true);
+                showMessage(errorNode(error, "Upload fehlgeschlagen — bitte erneut versuchen."), true);
             } finally {
                 event.target.value = '';
             }
@@ -2331,14 +2628,15 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
 
         async function removeIdentity(identityKind) {
             if (!canEditIdentity || !Object.prototype.hasOwnProperty.call(SHEET_IDENTITY_KINDS, identityKind)) return;
-            const label = identityLabel(identityKind);
-            if (!window.confirm(globalThis.VTTUi("{p0} entfernen?",{p0:(label)}))) return;
+            const label = { ui: identityLabel(identityKind) };
+            // A native confirm is transient: one-shot text in the current rules language.
+            if (!window.confirm(RULES.literal("{p0} entfernen?", { p0: RULES.literal(identityLabel(identityKind)) }))) return;
             try {
                 await auth.makeAuthRequest(`/api/characters/${characterId}/identity/${identityKind}`, 'DELETE');
                 await loadSheet();
-                showMessage(globalThis.VTTUi("Bild „{label}“ entfernt.", { label }));
+                showMessage({ source: "Bild „{label}“ entfernt.", params: { label } });
             } catch (error) {
-                showMessage(error.message || globalThis.VTTUi("Das Bild „{label}“ konnte nicht entfernt werden.", { label }), true);
+                showMessage(errorNode(error, { source: "Das Bild „{label}“ konnte nicht entfernt werden.", params: { label } }), true);
             }
         }
 
@@ -2351,7 +2649,7 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
                         hp_current: Number(document.getElementById('charHpCurrent').value),
                     });
                     await loadSheet();
-                    showMessage(globalThis.VTTUi('Name und aktuelle Trefferpunkte gespeichert.'));
+                    showMessage({ source: 'Name und aktuelle Trefferpunkte gespeichert.' });
                     return;
                 }
                 const payload = {
@@ -2373,11 +2671,11 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
                 };
                 await auth.makeAuthRequest(`/api/characters/${characterId}`, 'PUT', payload);
                 await loadSheet();
-                showMessage(sheet?.character?.campaign_id
-                    ? 'Core stats saved. Return to campaign context when the hero is ready for play.'
-                    : 'Core stats saved. Return to the archive or campaigns when you are ready for the next step.');
+                showMessage({ source: sheet?.character?.campaign_id
+                    ? "Kernwerte gespeichert. Kehre zum Kampagnen-Kontext zurück, wenn der Charakter spielbereit ist."
+                    : "Kernwerte gespeichert. Kehre zum Archiv oder zu den Kampagnen zurück, wenn du für den nächsten Schritt bereit bist." });
             } catch (error) {
-                showMessage(error.message || 'Failed to save core stats', true);
+                showMessage(errorNode(error, "Die Kernwerte konnten nicht gespeichert werden."), true);
             }
         }
 
@@ -2394,21 +2692,21 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
                 document.getElementById('newSpellLevel').value = '';
                 document.getElementById('newSpellSchool').value = '';
                 await loadSheet();
-                showMessage('Spell added');
+                showMessage({ source: "Zauber hinzugefügt." });
             } catch (error) {
-                showMessage(error.message || 'Failed to add spell', true);
+                showMessage(errorNode(error, "Der Zauber konnte nicht hinzugefügt werden."), true);
             }
         }
 
         async function deleteSpell(spellId) {
             if (!editable) return;
-            if (!window.confirm(globalThis.VTTUi("Delete spell?"))) return;
+            if (!window.confirm(RULES.literal("Delete spell?"))) return;
             try {
                 await auth.makeAuthRequest(`/api/characters/${characterId}/spells/${spellId}`, 'DELETE');
                 await loadSheet();
-                showMessage('Spell deleted');
+                showMessage({ source: "Zauber gelöscht." });
             } catch (error) {
-                showMessage(error.message || 'Failed to delete spell', true);
+                showMessage(errorNode(error, "Der Zauber konnte nicht gelöscht werden."), true);
             }
         }
 
@@ -2425,21 +2723,21 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
                 document.getElementById('newEquipmentType').value = '';
                 document.getElementById('newEquipmentAcBonus').value = '';
                 await loadSheet();
-                showMessage('Equipment added');
+                showMessage({ source: "Ausrüstung hinzugefügt." });
             } catch (error) {
-                showMessage(error.message || 'Failed to add equipment', true);
+                showMessage(errorNode(error, "Die Ausrüstung konnte nicht hinzugefügt werden."), true);
             }
         }
 
         async function deleteEquipment(itemId) {
             if (!editable) return;
-            if (!window.confirm(globalThis.VTTUi("Delete equipment?"))) return;
+            if (!window.confirm(RULES.literal("Delete equipment?"))) return;
             try {
                 await auth.makeAuthRequest(`/api/characters/${characterId}/equipment/${itemId}`, 'DELETE');
                 await loadSheet();
-                showMessage('Equipment deleted');
+                showMessage({ source: "Ausrüstung gelöscht." });
             } catch (error) {
-                showMessage(error.message || 'Failed to delete equipment', true);
+                showMessage(errorNode(error, "Die Ausrüstung konnte nicht gelöscht werden."), true);
             }
         }
 
@@ -2456,23 +2754,136 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
                 document.getElementById('newInventoryType').value = '';
                 document.getElementById('newInventoryQuantity').value = '';
                 await loadSheet();
-                showMessage('Inventory item added');
+                showMessage({ source: "Gegenstand ins Inventar gelegt." });
             } catch (error) {
-                showMessage(error.message || 'Failed to add inventory item', true);
+                showMessage(errorNode(error, "Der Gegenstand konnte nicht ins Inventar gelegt werden."), true);
             }
         }
 
         async function deleteInventoryItem(itemId) {
             if (!editable) return;
-            if (!window.confirm(globalThis.VTTUi("Delete inventory item?"))) return;
+            if (!window.confirm(RULES.literal("Delete inventory item?"))) return;
             try {
                 await auth.makeAuthRequest(`/api/characters/${characterId}/inventory/${itemId}`, 'DELETE');
                 await loadSheet();
-                showMessage('Inventory item deleted');
+                showMessage({ source: "Gegenstand aus dem Inventar entfernt." });
             } catch (error) {
-                showMessage(error.message || 'Failed to delete inventory item', true);
+                showMessage(errorNode(error, "Der Gegenstand konnte nicht aus dem Inventar entfernt werden."), true);
             }
         }
+
+        /* FV01 §4.7 scroll preservation for a rules-language switch. Exactly one generation is active: a
+           newer switch ends the older one before taking its own baseline. Offsets are recorded before any
+           presentation write and restored exactly (the browser clamps shorter content) synchronously after
+           the leaf writes, after fonts/layout and after the overlay load. Any user scroll or input ends
+           the generation. Every exit removes the listeners and restores the previous inline
+           overflow-anchor values; callbacks of an ended generation never touch offsets or styles. */
+        const SheetRulesScroll = (() => {
+            const USER_EVENTS = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+            let active = null;
+            function scrollers() {
+                const found = new Set();
+                for (const scope of document.querySelectorAll('[data-rules-locale-scope]')) {
+                    for (const node of [scope, ...scope.querySelectorAll('*')]) {
+                        if (node.scrollHeight <= node.clientHeight && node.scrollWidth <= node.clientWidth) continue;
+                        const style = getComputedStyle(node);
+                        if (/(auto|scroll)/.test(`${style.overflowX} ${style.overflowY}`)) found.add(node);
+                    }
+                }
+                return [...found];
+            }
+            function offsets() {
+                return { x: window.scrollX, y: window.scrollY, nested: scrollers().map((node) => ({ node, left: node.scrollLeft, top: node.scrollTop })) };
+            }
+            function apply(record) {
+                window.scrollTo(record.x, record.y);
+                for (const { node, left, top } of record.nested) {
+                    if (!node.isConnected) continue;
+                    node.scrollLeft = left;
+                    node.scrollTop = top;
+                }
+            }
+            function end(generation) {
+                if (!generation || generation.closed) return;
+                generation.closed = true;
+                for (const type of USER_EVENTS) window.removeEventListener(type, generation.onUser, true);
+                for (const { node, value, priority } of generation.styles.reverse()) {
+                    if (value) node.style.setProperty('overflow-anchor', value, priority);
+                    else node.style.removeProperty('overflow-anchor');
+                }
+                if (active === generation) active = null;
+            }
+            function begin() {
+                end(active);
+                const generation = { closed: false, record: offsets(), styles: [], waits: 0, onUser: null };
+                // Browser scroll anchoring would shift offsets between restores; neutralize it for the window.
+                for (const node of [document.documentElement, ...generation.record.nested.map((entry) => entry.node)]) {
+                    generation.styles.push({ node, value: node.style.getPropertyValue('overflow-anchor'), priority: node.style.getPropertyPriority('overflow-anchor') });
+                    node.style.setProperty('overflow-anchor', 'none');
+                }
+                generation.onUser = () => end(generation);
+                for (const type of USER_EVENTS) window.addEventListener(type, generation.onUser, { capture: true, passive: true });
+                active = generation;
+                return generation;
+            }
+            function restore(generation) {
+                if (!generation || generation.closed || generation !== active) return false;
+                apply(generation.record);
+                return true;
+            }
+            const frames = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+            // Each pending point restores once; the last one ends the generation.
+            function settle(generation, overlay) {
+                if (!generation || generation.closed) return;
+                const points = [Promise.resolve(document.fonts?.ready).catch(() => null).then(frames)];
+                if (overlay) points.push(Promise.resolve(overlay).catch(() => null).then(frames));
+                generation.waits += points.length;
+                for (const point of points) {
+                    point.then(() => {
+                        if (generation.closed) return;
+                        restore(generation);
+                        generation.waits -= 1;
+                        if (generation.waits <= 0) end(generation);
+                    });
+                }
+            }
+            // Sheet-local hook for later in-place swaps (S3 preview islands): restore the active window, or
+            // keep the offsets around one deferred change. Not a general scroll framework.
+            function preserve(change) {
+                const record = offsets();
+                try { return change(); } finally { apply(record); }
+            }
+            return Object.freeze({ begin, settle, restore, preserve, current: () => active,
+                state: () => (active ? 'open' : 'idle') });
+        })();
+        window.SheetRulesScroll = Object.freeze({
+            restore: () => SheetRulesScroll.restore(SheetRulesScroll.current()),
+            preserve: (change) => SheetRulesScroll.preserve(change),
+            state: () => SheetRulesScroll.state(),
+        });
+
+        // A rules-language switch updates bound leaves only: no loadSheet/renderSheet/renderSrdSheet/panel
+        // render, no token, wizard or data change, no write request. Only the overlay GET may start.
+        function onSheetDisplayChange() {
+            syncLocaleOnly();
+            const generation = SheetRulesScroll.current();
+            let overlay = null;
+            if (srdCreatorData && srdDisplayLocale !== null && RULES.locale() !== srdDisplayLocale) overlay = loadSrdRulesDisplay();
+            syncSrdRulesNotices();
+            if (generation) {
+                SheetRulesScroll.restore(generation);
+                SheetRulesScroll.settle(generation, overlay);
+            }
+        }
+        window.addEventListener('vtt:ruleslocalewillchange', () => SheetRulesScroll.begin());
+        window.addEventListener('vtt:displaychange', () => {
+            try { onSheetDisplayChange(); } catch (error) {
+                console.error(error);
+                // A failed handler still closes its window (listeners and anchor styles are released).
+                const generation = SheetRulesScroll.current();
+                if (generation) SheetRulesScroll.settle(generation, null);
+            }
+        });
 
         window.BookSceneRouteInit = window.BookSceneRouteInit || {};
         window.BookSceneRouteInit['character-sheet'] = function initCharacterSheetScene() {

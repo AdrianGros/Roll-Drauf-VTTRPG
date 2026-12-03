@@ -1,0 +1,75 @@
+{
+  "status": "9 focused browser cases passed; initial combined gate lint-red only in coordinator acceptance helper, fixed without application/test changes",
+  "fingerprint": "c63ed86d907f8415616f63cc540146b29e923cfd9ab7f64858db1b43cb035c9a",
+  "cases": [
+    {
+      "nodeid": "tests/test_creator_rules_locale_browser.py::test_rules_locale_switch_preserves_uncommitted_input",
+      "when": "call",
+      "outcome": "passed",
+      "seconds": 4.167421621037647
+    },
+    {
+      "nodeid": "tests/test_sheet_core_rules_locale_browser.py::test_site_and_rules_language_are_independent_on_the_real_sheet[chromium-de-en]",
+      "when": "call",
+      "outcome": "passed",
+      "seconds": 7.852343076840043
+    },
+    {
+      "nodeid": "tests/test_sheet_inventory_rules_locale_browser.py::test_a_held_pre_switch_patch_completes_once_and_the_switch_initiates_no_write[firefox]",
+      "when": "call",
+      "outcome": "passed",
+      "seconds": 18.485509656835347
+    },
+    {
+      "nodeid": "tests/test_sheet_inventory_rules_locale_browser.py::test_stored_names_and_costs_stay_literal_beside_a_separate_canonical_reference[chromium-de-en]",
+      "when": "call",
+      "outcome": "passed",
+      "seconds": 8.851059895008802
+    },
+    {
+      "nodeid": "tests/test_sheet_progression_manage_locale_browser.py::test_mixed_language_wizard_switch_keeps_pending_choices_and_rebuilds_the_preview_island",
+      "when": "call",
+      "outcome": "passed",
+      "seconds": 32.586691707139835
+    },
+    {
+      "nodeid": "tests/test_sheet_progression_manage_locale_browser.py::test_manage_switch_keeps_literal_companion_values_and_confirmation_without_writes",
+      "when": "call",
+      "outcome": "passed",
+      "seconds": 22.365816298872232
+    },
+    {
+      "nodeid": "tests/test_sheet_progression_manage_locale_browser.py::test_errors_are_descriptors_and_unknown_server_text_stays_literal",
+      "when": "call",
+      "outcome": "passed",
+      "seconds": 17.892724802950397
+    },
+    {
+      "nodeid": "tests/test_srd_manage_browser.py::test_level_down_and_companions_on_the_sheet[390]",
+      "when": "call",
+      "outcome": "passed",
+      "seconds": 19.89825668092817
+    },
+    {
+      "nodeid": "tests/test_srd_progression_browser.py::test_xp_award_and_level_up_wizard[1440]",
+      "when": "call",
+      "outcome": "passed",
+      "seconds": 40.3722218030598
+    }
+  ],
+  "application_hashes": {
+    "vtt/static/i18n/ui.de.json": "845e2c18b90c98db66e9c4afabb04cb1f9cfdbf767594e29ab9ae02116c3d717",
+    "vtt/static/i18n/ui.en.json": "9a5779a2215b5e0495a44dac8acdfc3c931521f1f7bbb6998b897fd262e11920",
+    "vtt/static/js/auth.js": "338ed16333ee1ca0e1eb8549519dd4627d5377c0c06a1bde9322be4af1ec9d68",
+    "vtt/static/js/display-preferences.js": "951463238315605725369ce35c65b15532d632ba3f274a8d29bca7163c81bfe9",
+    "vtt/static/js/sheet-feedback.js": "23581f48a348a98d2d5dabf5bdf9c17b4dfa7da13e4a4b280b7f5ea93c3ee32b",
+    "vtt/static/js/srd-inventory-ui.js": "92726c8d78fce114157587b18bd3f50cd282f32a07fb31f50a6f33b6eed3a1da",
+    "vtt/static/js/srd-manage-ui.js": "6b82d5242acbc1e9cda4353227d09ceb9cd2053ad6e0166c47a9dc0ccbe8dd8d",
+    "vtt/static/js/srd-progression-ui.js": "c7cf951229526d67a8c21f0e531eb959b27cb5ce8145d6649872474c36122ac4",
+    "vtt/static/js/srd-rule-preview.js": "2ab6c54a29e9314bbb45f0b2496733531863cb2e93eb5e794c8cb80fc5708c06",
+    "vtt/static/js/srd-rules-display.js": "65039b1ae810921edbb881b31c60dfd2887fdb20f0b0db14a97697b47377512d",
+    "vtt/static/js/ui-catalog.js": "04ae56b70d9a0b0513b4c28d8973175f834342d5a5b3623c9fd0a8b0c790aad9",
+    "vtt/templates/character-sheet.html": "d33bc26a75e505e37c699b302204325e3eebebfb9f373a64f67f3fd9ef30d482"
+  },
+  "scope": "functional source unchanged for fresh prototype verdict; original combined red retained"
+}

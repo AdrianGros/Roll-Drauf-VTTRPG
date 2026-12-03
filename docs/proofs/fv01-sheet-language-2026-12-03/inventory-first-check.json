@@ -1,0 +1,42 @@
+{
+  "status": "3 passed, 1 candidate assertion failed; not an integrated release verdict",
+  "cases": [
+    {
+      "node": "tests.test_sheet_inventory_rules_locale_browser::test_live_switch_updates_bound_leaves_only_and_preserves_pending_state[chromium]",
+      "seconds": 142.453,
+      "outcome": "failed",
+      "failure": "sheet = <function sheet.<locals>.open_sheet at 0x746596903e20>\ndata = {'abilities': [{'abbreviation': 'St\u00e4.', 'id': 'str', 'name': 'St\u00e4rke'}, {'abbreviation': 'Ges.', 'id': 'dex', 'name': ...tral', ...}, {'abbreviation': 'CN', 'ethic': 'chaotic', 'id': 'chaotisch-neutral', 'moral': 'neutral', ...}, ...], ...}\n\n    def test_live_switch_updates_bound_leaves_only_and_preserves_pending_state(sheet, data):\n        page, char_id, rows = sheet()\n        page.fill('#srdInvSearch', 'Lang')\n        assert page.locator('#srdInvResults option').count() > 1\n        page.locator('#srdInvResults').select_option(index=1)\n        page.fill('#srdInvAddQty', '3')\n        seed = page.locator('#srdInventory .srd-inv-seed select').first\n        seed.select_option(index=1)\n        page.locator(f'#srdInventory .srd-inv-attack[data-attack-key=\"{rows[\"dagger\"]}\"] details.srd-inv-provenance > summary').click()\n        page.fill('#srdInvCustomName', 'Amboss der Ahnen')\n        page.evaluate(\"() => { const input = document.getElementById('srdInvCustomName'); input.focus(); input.setSelectionRange(2, 7); }\")\n        before = page.evaluate(SNAPSHOT, rows)\n        assert before['details'] is True and before['tab'] == 'true' and before['results'][1] == 1 and before['seed'][1] == 1\n        requests = []\n        page.on('request', lambda request: requests.append((request.method, request.url)))\n        leather = _entry(data, LEATHER)\n        for locale in ('en', 'de', 'en'):\n            switch(page, locale)\n            state = page.evaluate(SNAPSHOT, rows)\n            assert state['same'] and state['focus'] == 'custom' and state['value'] == 'Amboss der Ahnen' and state['caret'] == [2, 7]\n            for key in ('search', 'qty', 'results', 'options', 'details', 'tab', 'stored'):\n                assert state[key] == before[key], key\n            assert state['seed'][:3] == before['seed'][:3] and state['seed'][3] == ui(page, 'Bitte w\u00e4hlen', locale)\n            assert state['equip'] == ui(page, 'Anlegen', locale)\n            ref_name, _ = expected_name(LEATHER, leather['name'], locale)\n            price, _ = expected_price(leather['costCp'], locale)\n            assert state['reference'] == ui(page, 'Regelwerk: {name} \u00b7 {price}', locale).replace('{name}', ref_name).replace('{price}', price)\n            assert state['stored'] == 'Omas Lederwams'\n        page.evaluate(\"() => document.getElementById('srdInvResults').focus()\")\n        for locale in ('de', 'en'):\n            switch(page, locale)\n            state = page.evaluate(SNAPSHOT, rows)\n            assert state['same'] and state['focus'] == 'results' and state['results'] == before['results'] and state['options'] == before['options']\n        assert all(method == 'GET' for method, _ in requests), requests\n>       assert all('/creator-display' in url or '/compendium' in url for _, url in requests), requests\nE       AssertionError: [('GET', 'http://127.0.0.1:37911/api/srd-creator/creator-display?locale=en&v=bda8334e8eed613357801a0302cf491537f7fb1fd4f36991fb463b453ffa43e1'), ('GET', 'http://127.0.0.1:37911/api/srd-creator/characters/1/roll-context')]\nE       assert False\nE        +  where False = all(<generator object test_live_switch_updates_bound_leaves_only_and_preserves_pending_state.<locals>.<genexpr> at 0x746594e46e90>)\n\ntests/test_sheet_inventory_rules_locale_browser.py:299: AssertionError"
+    },
+    {
+      "node": "tests.test_sheet_inventory_rules_locale_browser::test_live_switch_updates_bound_leaves_only_and_preserves_pending_state[firefox]",
+      "seconds": 69.959,
+      "outcome": "passed",
+      "failure": null
+    },
+    {
+      "node": "tests.test_sheet_inventory_rules_locale_browser::test_a_held_pre_switch_patch_completes_once_and_the_switch_initiates_no_write[chromium]",
+      "seconds": 22.313,
+      "outcome": "passed",
+      "failure": null
+    },
+    {
+      "node": "tests.test_sheet_inventory_rules_locale_browser::test_a_held_pre_switch_patch_completes_once_and_the_switch_initiates_no_write[firefox]",
+      "seconds": 27.233,
+      "outcome": "passed",
+      "failure": null
+    }
+  ],
+  "source_hashes": {
+    "vtt/static/js/display-preferences.js": "951463238315605725369ce35c65b15532d632ba3f274a8d29bca7163c81bfe9",
+    "vtt/static/js/auth.js": "338ed16333ee1ca0e1eb8549519dd4627d5377c0c06a1bde9322be4af1ec9d68",
+    "vtt/static/js/srd-rules-display.js": "65039b1ae810921edbb881b31c60dfd2887fdb20f0b0db14a97697b47377512d",
+    "vtt/static/js/sheet-feedback.js": "23581f48a348a98d2d5dabf5bdf9c17b4dfa7da13e4a4b280b7f5ea93c3ee32b",
+    "vtt/static/js/srd-inventory-ui.js": "92726c8d78fce114157587b18bd3f50cd282f32a07fb31f50a6f33b6eed3a1da",
+    "vtt/templates/character-sheet.html": "d33bc26a75e505e37c699b302204325e3eebebfb9f373a64f67f3fd9ef30d482",
+    "tools/i18n/tasks/fv01-sheet-core.json": "f5dd31ce86a3fde731743395b171279878a17878a9c106c568fec3036173ab69",
+    "tools/i18n/tasks/fv01-sheet-inventory.json": "1ea8e4b19528c97a2faf498a6276d7dce9fe41c94e3aaf0f6467ab8cfb3b53d5",
+    "tests/test_sheet_inventory_rules_locale_browser.py": "b32c040e1c08b3cdde7c797243ff9f390539eb0c44eaa818825c7b921da66971"
+  },
+  "failure_diagnosis": "Chromium state/focus/caret/IDs/options/details assertions passed through five locale switches; final global request allowlist also counted one existing roll-context GET. The pre-existing watcher is byte-identical to delivered5016: visible-sheet refresh on focus/visibility and setInterval60000. This longer142s case crosses that timer. Firefox state case and both held-PATCH cases passed. No runtime change or assertion change is justified to suppress normal polling. Keep original red visible; use focused functional prototype checks.",
+  "baseline_watch_function_identical": true
+}
