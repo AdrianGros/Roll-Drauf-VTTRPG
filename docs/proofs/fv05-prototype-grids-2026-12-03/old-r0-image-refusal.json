@@ -1,0 +1,13 @@
+{
+  "status": "pass",
+  "registry": {},
+  "reason": "capability_unsupported",
+  "tokens": [
+    "tile-transform"
+  ],
+  "decode_calls": 0,
+  "input_unchanged": true,
+  "image": "sha256:f1c5e4bed7a2ab50e79c8089d0f188e02cda4158c77fd174c3c3d48bee851929",
+  "source": "31da21ab02133a17547f1b4c6ad17595db7741a3",
+  "fixture_sha256": "e5f05cb4515c01096e46a7a1bbae57ebf6780d8ba3f3c54ecbfa77a6e7524e79"
+}

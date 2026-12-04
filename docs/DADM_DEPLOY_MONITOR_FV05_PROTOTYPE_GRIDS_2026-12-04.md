@@ -1,0 +1,26 @@
+# FV05 prototype grids and native tile transforms
+
+Status: implementation integrated; prototype gate GREEN. Committing for app-only delivery; live acceptance pending. Baseline `31da21ab02133a17547f1b4c6ad17595db7741a3`; accepted boundary in [Apply](DADM_APPLY_FV05_PROTOTYPE_GRIDS_2026-12-03.md). Permanent delivery record; source/image/live/cleanup evidence will be added after acceptance.
+
+The existing map chooser now offers pixel dimensions or exact columns × rows × pixels per field. Defaults remain2400×1600; field mode creates a standard tile layer at the chosen8–256px grid. Validation precedes allocation and rejects fractions, out-of-range sides/counts and the existing three-raster area cap. Existing maps retain their dimensions; the unsaved replacement/Cancel gate remains authoritative. The previously shipped numeric controls and explicit occupied-layer/new-layer offer remain.
+
+Native tile paint has transient rotation/reflection controls. Selected native cells can rotate or reflect in place, each as one Undo command. Cell movement, erasing, grouping, credits and image lookup preserve orientation and base asset identity. Rendering stretches an original image into its existing square cell, then applies the documented quarter-turn/reflection; no original image bytes are changed and no imagery is generated.
+
+The only enabled map-format capability is `tile-transform`, gated to tile-layer `transforms:[col,row,t,…]`, t1–7 on occupied, unique cells. Palette/cell asset IDs are unchanged. JS/Python validators agree; undeclared fields are refused before decoding. Writers emit minimal v2 only while a nonzero transform exists; untransformed documents retain v1. The actual prior app image was checked offline and refuses the new token without decoding or modifying its input. Rollback retains transformed files but requires the newer reader to open them.
+
+Implementation: `starter.js`, mapmaker app/UI/index, document validator/serializer in JS and Python, central tile renderer, asset preload/credit consumers,28 DE/EN messages and focused format/browser tests. No dependencies, schema, auth, quota or storage-provider behavior changed. The actual Claude subscription CLI prepared the isolated native candidate; coordinator ownership review found exactly13 permitted paths, applied reviewed hunks over the independent sizing changes, and owns verification/release. Candidate handoff is explicitly unverified historical input, not a delivery claim.
+
+## Verification and corrections
+
+- Sizing browser calls initially passed but cleanup failed because the new test ended Playwright before the shared fixture closed its contexts. Fixture dependency now retains that runtime until cleanup. Both desktop Chromium DE/night and phone Firefox EN/paper passed afterward. Unsaved replacement Cancel is also included in the final gate.
+- Native first run: shared server/client format cases, geometry and library API checks passed; the editor journey setup failed by starting a second synchronous Playwright runtime. The new journey now shares its module engine. Its initial corner click also targeted outside the visible map; the test uses interior cell centres and explicitly asserts the hit target is the canvas. No app fix, assertion weakening or deadline change was used for these harness corrections. Original outcomes are retained.
+- Both Chromium and Firefox editor journeys passed: paint, selected rotate/flip, Undo/Redo, deletion/Undo, movement/Undo, library save/reload, file save/reopen and PNG/ZIP crop equality with the editor composite. Original asset IDs and embedded credits survive.
+- An independent four-colour2×2 geometry fixture checks all eight orientations and world-axis composition. It contains no artist image.
+- Existing capability registry assertions now require exactly the newly implemented token/scope instead of an empty registry. Immutability, legacy v1 bytes, unknown-token rejection and decode guards are retained. The unrelated existing shared fixtures did not use this token as a fake unknown.
+- Catalog compiles/checks4197 UI sources; JS syntax and changed Python bug-finding lint pass. The55-entry known-failure file remains unchanged. Selected prototype stages passed:238 unit checks,12 PostgreSQL checks and17 focused browsers;13 existing known unit failures remain red. Final prototype verdict is GREEN with no new failures or missing critical checks; the current-source fingerprint is recorded in the proof directory. Broad suites remain deferred under the owner policy.
+
+## Acceptance and residual boundary
+
+Entry: normal dashboard → Maps / Kartenwerkstatt → New empty map size → Tiles; personal library/file/export stay at their established controls. Intended authenticated DM and Player roles will be checked on the established site with isolated QA projects, followed by project/provider-data and account cleanup. No real OAuth exchange is claimed.
+
+The unanswered snap-anchor/half-grid preference stays unchanged; existing tile cell and stamp-intersection behavior and visible controls remain usable. This is the owner-approved independent prototype boundary, not a newly invented13/25-point scheme. Exact pixel/scroll polish and broad browser/performance matrices follow v1. FV05 can close only after this integrated feature is committed/pushed/deployed/live verified; FV09 follows in packet order.

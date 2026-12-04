@@ -52,9 +52,10 @@ def decode_calls(monkeypatch):
     return calls
 
 
-def test_production_registry_is_empty_immutable_and_matches_the_snapshot():
+def test_production_registry_is_scoped_immutable_and_matches_the_snapshot():
     snapshot = json.loads((FIXTURES / "capabilities.json").read_text(encoding="utf-8"))
-    assert snapshot == {} and dict(md.CAPABILITIES) == snapshot
+    assert snapshot == {"tile-transform": [["tiles", "transforms"]]}
+    assert {token: [list(row) for row in rows] for token, rows in md.CAPABILITIES.items()} == snapshot
     assert isinstance(md.CAPABILITIES, MappingProxyType)
     with pytest.raises(TypeError):
         md.CAPABILITIES["x-probe"] = (("label", "probe"),)

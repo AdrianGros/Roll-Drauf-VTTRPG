@@ -3,10 +3,11 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
 // Panels, dialogs and status. All user-provided text is written via
 // textContent/value only.
 
-import { ASSET_PERSPECTIVES, ASSET_STYLES, LABEL_FAMILIES, LABEL_STYLES, LIMITS, PLACE_KINDS, cleanText, findItem, clamp, referencedAssetIds } from "./document.js";
+import { ASSET_PERSPECTIVES, ASSET_STYLES, LABEL_FAMILIES, LABEL_STYLES, LIMITS, PLACE_KINDS, cleanText, findItem, clamp, referencedAssetIds, tileAsset } from "./document.js";
 import { CUSTOM_PACK } from "./stamps.js";
 import { MATERIALS, PREVIEW_TIP_SEED, StrokeEngine, materialTile } from "./brush.js";
 import { itemBounds, labelBounds, pathBounds, replacedTitleLabel } from "./render.js";
+import { planEmptyMap } from "./starter.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -164,6 +165,7 @@ export class UI {
 
     bind() {
         const ed = this.ed;
+        this.bindEmptyMapSize();
         document.querySelectorAll(".mm-tool").forEach((button) => {
             button.addEventListener("click", () => ed.setTool(button.dataset.tool));
         });
@@ -265,8 +267,10 @@ export class UI {
             await ed.newMap("starter");
         });
         $("newEmpty").addEventListener("click", async () => {
+            const plan = this.emptyMapPlan();
+            if (!plan.ok) return;
             $("newDialog").close();
-            await ed.newMap("empty");
+            await ed.newMap("empty", plan);
         });
         $("newCancel").addEventListener("click", () => $("newDialog").close());
         $("exportCancel").addEventListener("click", () => $("exportDialog").close());
@@ -291,6 +295,49 @@ export class UI {
     }
 
     /** Tool-context layer choice, brush clip, object order, own images, style filters and help rows. */
+    emptyMapPlan() {
+        return planEmptyMap({ mode: $("newMapSizeMode").value, width: $("newMapWidth").value, height: $("newMapHeight").value,
+            columns: $("newMapColumns").value, rows: $("newMapRows").value, grid: $("newMapGrid").value });
+    }
+
+    bindEmptyMapSize() {
+        const labels = {
+            newMapSizeTitle: "Größe der leeren Karte", newMapSizeModeLabel: "Maße festlegen",
+            newMapWidthLabel: "Kartenbreite (px)", newMapHeightLabel: "Kartenhöhe (px)",
+            newMapColumnsLabel: "Spalten", newMapRowsLabel: "Zeilen", newMapGridLabel: "Pixel je Feld",
+            newMapSizeHint: "Diese Maße gelten für eine neue leere Karte.",
+        };
+        for (const [id, source] of Object.entries(labels)) $(id).textContent = globalThis.VTTUi(source);
+        $("newMapSizeMode").options[0].textContent = globalThis.VTTUi("Pixelabmessungen");
+        $("newMapSizeMode").options[1].textContent = globalThis.VTTUi("Spalten × Zeilen");
+        const update = () => {
+            const fields = $("newMapSizeMode").value === "fields", plan = this.emptyMapPlan();
+            $("newMapPixelFields").hidden = fields;
+            $("newMapFieldFields").hidden = !fields;
+            $("newEmpty").disabled = !plan.ok;
+            const status = $("newMapSizePreview");
+            status.classList.toggle("mm-error", !plan.ok);
+            if (plan.ok) {
+                status.textContent = fields
+                    ? globalThis.VTTUi("{columns} × {rows} Felder · {width} × {height} px", plan)
+                    : globalThis.VTTUi("{width} × {height} px", plan);
+            } else {
+                const errors = {
+                    mode: "Wähle Pixelabmessungen oder Feldanzahl.", integer: "Verwende ganze Zahlen.",
+                    grid: "Pixel je Feld müssen zwischen 8 und 256 liegen.", fields: "Spalten und Zeilen müssen zwischen 1 und 512 liegen.",
+                    side: "Kartenseiten müssen zwischen 256 und 4096 Pixel liegen.",
+                    area: "Die Kartenfläche ist zu groß. Wähle kleinere Maße.",
+                };
+                status.textContent = globalThis.VTTUi(errors[plan.reason]);
+            }
+        };
+        for (const id of ["newMapSizeMode", "newMapWidth", "newMapHeight", "newMapColumns", "newMapRows", "newMapGrid"]) {
+            $(id).addEventListener("input", update);
+            $(id).addEventListener("change", update);
+        }
+        update();
+    }
+
     bindReviewControls() {
         const ed = this.ed, t = globalThis.VTTUi;
         const labels = {
@@ -767,6 +814,13 @@ export class UI {
         $("exportActionBtn").addEventListener("click", () => this.openExport());
     }
 
+    /** Show the transient paint orientation: degrees clockwise, plus mirror state. */
+    syncTileTurn() {
+        const turn = this.ed.tileOpts.turn || 0;
+        const degrees = (turn & 3) * 90;
+        $("tileTurnOut").textContent = turn & 4 ? globalThis.VTTUi("{degrees}°, gespiegelt", { degrees }) : `${degrees}°`;
+    }
+
     bindTiles() {
         const ed = this.ed;
         this.tilePage = 0;
@@ -783,6 +837,25 @@ export class UI {
         $("tileVariantAdd").addEventListener("click", () => { ed.addTileVariant(ed.tileOpts.asset); this.renderTileVariants(); });
         $("tileVariantClear").addEventListener("click", () => { ed.tileOpts.variants = []; this.renderTileVariants(); });
         this.renderTileVariants();
+        // Transient paint orientation (not persisted; new paint stays untransformed until changed).
+        $("tileTurnLabel").textContent = globalThis.VTTUi("Kachelausrichtung");
+        const turnOps = { tileTurnCw: ["cw", globalThis.VTTUi("Im Uhrzeigersinn drehen")], tileTurnFlipH: ["flipH", globalThis.VTTUi("Waagerecht spiegeln")],
+            tileTurnFlipV: ["flipV", globalThis.VTTUi("Senkrecht spiegeln")], tileTurnReset: [null, globalThis.VTTUi("Ausrichtung zurücksetzen")] };
+        for (const [id, [op, label]] of Object.entries(turnOps)) {
+            $(id).setAttribute("aria-label", label);
+            $(id).title = label;
+            $(id).addEventListener("click", () => { ed.setTileTurn(op); this.syncTileTurn(); });
+        }
+        this.syncTileTurn();
+        // Explicit rotate/flip of the selected native cells (one undoable command, fixed coordinates).
+        $("groupTileTransformLabel").textContent = globalThis.VTTUi("Ausgewählte Kacheln drehen oder spiegeln");
+        for (const button of $("groupTileTransform").querySelectorAll("button[data-tile-op]")) {
+            const op = button.dataset.tileOp;
+            const label = turnOps[{ cw: "tileTurnCw", flipH: "tileTurnFlipH", flipV: "tileTurnFlipV" }[op]][1];
+            button.setAttribute("aria-label", label);
+            button.title = label;
+            button.addEventListener("click", () => ed.transformSelectedTiles(op));
+        }
         this.bindTileSizeEntry("tool");
         this.syncTileSizeControls();
         for (const id of ["tileSearch", "tilePack"]) {
@@ -1378,6 +1451,7 @@ export class UI {
             const canScale=!ed.selectionSet.tiles && ed.selectionSet.objects.every(({item})=>!('points' in item));
             $('groupScaleRow').hidden=!canScale;$('groupScaleApply').hidden=!canScale;
             $('groupInspector').querySelector('.mm-order-row').hidden=!!ed.selectionSet.tiles;
+            $('groupTileTransform').hidden=!ed.selectionSet.tiles;
             box.hidden=true;return;
         }
         if (!found) {
@@ -1594,7 +1668,7 @@ export class UI {
     layerMatchesSearch(layer, term) {
         if (!term || layer.name.toLowerCase().includes(term)) return true;
         const assetName = (id) => this.ed.palette.stamps.get(id)?.name || id || "";
-        if (layer.kind === "tiles") return [...layer.cells.values()].some((id) => assetName(id).toLowerCase().includes(term));
+        if (layer.kind === "tiles") return [...layer.cells.values()].some((value) => assetName(tileAsset(value)).toLowerCase().includes(term));
         return (layer.items || []).some((item) => [item.name, item.text, assetName(item.asset)].some((value) => value?.toLowerCase().includes(term)));
     }
 
@@ -1829,7 +1903,9 @@ export class UI {
         for (const layer of [...ed.doc.layers].reverse()) {
             if (layer.kind === "tiles") {
                 const groups = new Map();
-                for (const [key, asset] of layer.cells) {
+                for (const [key, value] of layer.cells) {
+                    // Rotated/flipped cells are the same tile: group by the base asset id.
+                    const asset = tileAsset(value);
                     if (!groups.has(asset)) groups.set(asset, []);
                     groups.get(asset).push(key);
                 }

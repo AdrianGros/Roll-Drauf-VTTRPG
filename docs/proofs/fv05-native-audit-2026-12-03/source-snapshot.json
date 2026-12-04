@@ -1,0 +1,29 @@
+{
+  "source": "31da21ab02133a17547f1b4c6ad17595db7741a3",
+  "evidence_head": "f8e45bb7e911d2648ebaa81dce11a0fc3120d75a",
+  "files": {
+    "AGENTS.md": "190b690cea3a85b9da87835a58d0b145b2892206fbd61b4ac9f47d110673996b",
+    "dadm/framework/runtime/AI_BIOS.md": "8f5a0126c7c6bda336f8e7a20c34a338608b0ccc5984b4bab5be4d8583c191ff",
+    "dadm/framework/runtime/file-registry.yaml": "d1851ab3923164d5633967a2cee4243e6aa96c5082bad98da8ccbd9a363a88d8",
+    "dadm/framework/runtime/cards/core-rules.md": "438fcc2677d90e54973c73fe327281f0d0aaffde3326231f3a8f8c1c6ed5cb8b",
+    "dadm/framework/runtime/cards/phase-map.md": "a5dbd041caf88530b808208de20789be00cc19120b6e3b234ad1ad9f4e505e55",
+    "dadm/framework/runtime/cards/deliverables-min.md": "802c10d9748229d0fcea8be2596490cc0c17f88903adfd376d0ddb37c87bb175",
+    "dadm/framework/runtime/cards/governance-min.md": "3248353b738d09b032d3afee751296d985685972cb39a6e920ae781ce5363a3e",
+    "dadm/framework/runtime/cards/discover-card.md": "9dc9ca2249fcecbfbb8f9744e1f30f74ad2cdf548c83c5c31c8e5ded44decbe9",
+    "docs/decisions/PROTOTYPE_FIRST_2026-12-02.md": "649a15d4305a7cfcb132d453c2d2e8d84957c3ea37259b4658782dcf4261c864",
+    "docs/DADM_DISCOVER_FV05_GRID_TILE_ROTATION_2026-11-29.md": "b8d048b07ccc3fdbb4b54cbba1650a4c5c8f76924569d0a48308faff59250993",
+    "docs/DADM_APPLY_MAP_FORMAT_FV05_FV09_FV10_DRAFT_2026-11-30.md": "50190b0df3217800d755adab2a5b8e7f206e67a8d4d0e2588ba5e54a9e51c673",
+    "vtt/mapmaker_document.py": "9a5df19cbe38a688b8d8214794b79e0bee8de931cdd1a1ac6173374d39c1176f",
+    "vtt/static/mapmaker/index.html": "a1d05f4a1e10d64ef6fb8256189b545aa3789fe74b43f2ac484dd7e68e808d53",
+    "vtt/static/mapmaker/js/document.js": "97985976f83def66cbe6dfdd64d261ada9e70e896ee2911fef3e9b107368f1d7",
+    "vtt/static/mapmaker/js/render.js": "35f297ba28ce434728330f6fa788a8897b21ffa2745e8699302ca14fd3b1d05d",
+    "vtt/static/mapmaker/js/app.js": "ba6bdb6be1dd245194e65988e1b8f07db59e2d9d8f227dd43168f0d9d475a4bb",
+    "vtt/static/mapmaker/js/ui.js": "3e0fb75b51b364a663ad709c067dbfbc2c2609d58aa4320b30bedf3e070280cc",
+    "vtt/static/mapmaker/js/stamps.js": "7131c487444b458027224a98e3a6c93430b0fadb3b8421af9db3eada0f3ea0c5",
+    "vtt/static/mapmaker/js/credits.js": "45210f6674caaa5cd466f283562261df93dfda54aca46f584c977b5fd5999e81",
+    "vtt/static/mapmaker/js/selection.js": "06d1cdff3bfb5477631cedee5f990c3bf61eb9dd1a09174403244f702ad42832",
+    "vtt/static/mapmaker/js/snapshot.js": "5d1c045bcc4c40762fa6adb4efe214c50d2996b61b961ddc7ea4a8919fbfd99e",
+    "vtt/static/mapmaker/js/atlas-bridge.js": "cfcbd8376a273c1837d6bdd74f4e3f9e6fe1ed5d56d222c4c8465449f8e62248",
+    "vtt/static/mapmaker/js/library.js": "b599ac8cd39a6264f2e3c2857624cd2d577a059f7ecb54c28b3919130547c73e"
+  }
+}

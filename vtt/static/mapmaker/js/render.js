@@ -6,7 +6,7 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
 // labels) → parchment/vignette/frame. The same routine renders the cached
 // map-resolution composite (region by region) and the PNG export.
 
-import { cellKey, cellOf, createCanvas } from "./document.js";
+import { cellKey, cellOf, createCanvas, tileRef } from "./document.js";
 import { stampExtent, drawStampImage } from "./stamps.js";
 import { rectClamp, rectUnion } from "./brush.js";
 
@@ -184,6 +184,29 @@ export function drawLabel(ctx, item, palette) {
     ctx.restore();
 }
 
+// Exact integer matrices (a, b, c, d) for t&3 clockwise quarter-turns (y down).
+const QUARTER_TURNS = [[1, 0, 0, 1], [0, 1, -1, 0], [-1, 0, 0, -1], [0, -1, 1, 0]];
+
+/**
+ * Shared cell draw for actual tiles and tool previews: stretch the image to the
+ * size×size cell, then mirror horizontally (t&4) and turn t&3 times clockwise
+ * about the cell centre. t=0 keeps the original untransformed draw call.
+ */
+export function drawTileImage(ctx, image, x, y, size, t = 0) {
+    const turn = t & 7;
+    if (!turn) {
+        ctx.drawImage(image, x, y, size, size);
+        return;
+    }
+    const [a, b, c, d] = QUARTER_TURNS[turn & 3];
+    const m = turn & 4 ? -1 : 1;
+    const half = size / 2;
+    ctx.save();
+    ctx.transform(a * m, b * m, c, d, x + half, y + half);
+    ctx.drawImage(image, -half, -half, size, size);
+    ctx.restore();
+}
+
 /** Tiles fill whole grid cells at integer positions, so neighbours meet without seams. */
 export function drawTiles(ctx, layer, region, palette) {
     const size = layer.grid.size;
@@ -192,7 +215,8 @@ export function drawTiles(ctx, layer, region, palette) {
     const c1 = Math.floor((region.x + region.w - 0.001) / size);
     const r1 = Math.floor((region.y + region.h - 0.001) / size);
     if (c1 < c0 || r1 < r0) return;
-    const draw = (col, row, asset) => {
+    const draw = (col, row, value) => {
+        const { asset, t } = tileRef(value);
         const stamp = palette.stamps.get(asset);
         if (!stamp) return;
         if (!stamp.image) {
@@ -200,7 +224,7 @@ export function drawTiles(ctx, layer, region, palette) {
             return;
         }
         ctx.imageSmoothingEnabled = !stamp.pixelArt;
-        ctx.drawImage(stamp.image, col * size, row * size, size, size);
+        drawTileImage(ctx, stamp.image, col * size, row * size, size, t);
     };
     ctx.save();
     ctx.globalAlpha = layer.opacity;

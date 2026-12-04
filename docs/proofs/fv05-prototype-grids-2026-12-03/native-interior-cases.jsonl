@@ -1,0 +1,6 @@
+{"nodeid": "tests/test_fv05_tile_transform_browser.py::test_native_paint_select_rotate_flip_undo_and_library_roundtrip[chromium]", "when": "setup", "outcome": "passed", "seconds": 24.108142263023183}
+{"nodeid": "tests/test_fv05_tile_transform_browser.py::test_native_paint_select_rotate_flip_undo_and_library_roundtrip[chromium]", "when": "call", "outcome": "passed", "seconds": 96.46914062998258}
+{"nodeid": "tests/test_fv05_tile_transform_browser.py::test_native_paint_select_rotate_flip_undo_and_library_roundtrip[chromium]", "when": "teardown", "outcome": "passed", "seconds": 4.2834707130678}
+{"nodeid": "tests/test_fv05_tile_transform_browser.py::test_native_paint_select_rotate_flip_undo_and_library_roundtrip[firefox]", "when": "setup", "outcome": "passed", "seconds": 22.364535621833056}
+{"nodeid": "tests/test_fv05_tile_transform_browser.py::test_native_paint_select_rotate_flip_undo_and_library_roundtrip[firefox]", "when": "call", "outcome": "passed", "seconds": 131.56472862698138}
+{"nodeid": "tests/test_fv05_tile_transform_browser.py::test_native_paint_select_rotate_flip_undo_and_library_roundtrip[firefox]", "when": "teardown", "outcome": "passed", "seconds": 5.788323152111843}

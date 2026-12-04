@@ -4,7 +4,7 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
 // plus a tiny built-in set (compass, pin; simple fallbacks if the pack is missing).
 // Own images embedded in a project are registered on demand (content-addressed
 // custom:<sha256> ids, so one palette can serve several documents safely).
-import { ValidationError } from "./document.js";
+import { ValidationError, tileAsset } from "./document.js";
 
 export const CUSTOM_PACK = "custom";
 const FILE_RE = /^[a-z0-9_]{1,40}\.png$/;
@@ -187,7 +187,7 @@ export async function loadPalette(onImageReady = () => {}, onImageError = () => 
                 if (item.asset) ids.add(item.asset);
                 if (item.symbol) ids.add(item.symbol.asset);
             }
-            for (const asset of layer.cells ? layer.cells.values() : []) ids.add(asset);
+            for (const value of layer.cells ? layer.cells.values() : []) ids.add(tileAsset(value));
         }
         return Promise.all([...ids].map(loadStamp));
     };

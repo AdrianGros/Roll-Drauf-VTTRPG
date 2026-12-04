@@ -42,15 +42,17 @@ LABEL_FAMILIES = ("cinzel", "badscript", "literata")
 MAX_CUSTOM_DATA_URL = len(PREFIX) + 4 * math.ceil(MAX_CUSTOM_ASSET_BYTES / 3)
 
 
-# R0 map-format capability gate (document.js CAPABILITIES). This reader supports
-# no feature token and writes only version 1. The production registry is empty
-# and immutable; it is never extended from a request, document or setting.
-CAPABILITIES = MappingProxyType({})
+# Map-format capability gate (document.js CAPABILITIES). The production registry
+# lists only fully implemented tokens with their gated (scope, key) rows and is
+# immutable; it is never extended from a request, document or setting. Output is
+# version 1 unless a token's field is actually emitted.
+TILE_TRANSFORM = "tile-transform"
+CAPABILITIES = MappingProxyType({TILE_TRANSFORM: (("tiles", "transforms"),)})
 GATE_MESSAGE = "Kein unterstütztes Roll-Drauf-Kartenprojekt (Version 1)."
 MAX_REQUIRES = 16
 TOKEN = re.compile(r"[a-z][a-z0-9-]{0,31}")
-# Internal probe rows may only name these containers (tests, never production).
-PROBE_SCOPES = ("label", "asset")
+# Gated rows (production or internal probe) may only name these containers.
+PROBE_SCOPES = ("label", "asset", "tiles")
 MAX_SCAN_LAYERS = 32
 MAX_SCAN_ITEMS = 2000
 NEWER_REASONS = ("version_unsupported", "capability_unsupported")
@@ -141,12 +143,20 @@ def _asset_probe_entries(raw):
                 yield entry
 
 
+def _tile_layers(layers):
+    if type(layers) is list:
+        for layer in layers[:MAX_SCAN_LAYERS]:
+            if type(layer) is dict and layer.get("kind") == "tiles":
+                yield layer
+
+
 def _scan_gated_keys(raw, declared, registry):
-    """Bounded internal label/asset probe only; production's empty registry never scans."""
+    """Bounded scan before any decode: an undeclared gated key is refused, never stripped."""
     rows = _undeclared_probe_rows(registry, declared)
     if not rows:
         return
-    containers = (("label", _label_probe_items(raw.get("layers"))), ("asset", _asset_probe_entries(raw)))
+    containers = (("label", _label_probe_items(raw.get("layers"))), ("asset", _asset_probe_entries(raw)),
+                  ("tiles", _tile_layers(raw.get("layers"))))
     for scope, entries in containers:
         for container in entries:
             if any(row_scope == scope and key in container for row_scope, key in rows):
@@ -252,6 +262,25 @@ def custom_assets(entries):
     return result, dims
 
 
+def _tile_transforms(value, occupied, declared):
+    """``transforms: [col, row, t, …]`` of one tile layer → row-major list of nonzero cells."""
+    # Defence in depth: the gated-key scan already refused undeclared keys before any decode.
+    if TILE_TRANSFORM not in declared:
+        _refuse_capability("capability_inconsistent")
+    message = "Ungültige Kacheldrehungen."
+    require(isinstance(value, list) and len(value) % 3 == 0 and len(value) <= 3 * len(occupied), message)
+    seen = {}
+    for i in range(0, len(value), 3):
+        col, row, turn = value[i:i + 3]
+        require(all(type(v) is int for v in (col, row, turn)) and 1 <= turn <= 7
+                and (col, row) in occupied and (col, row) not in seen, message)
+        seen[(col, row)] = turn
+    result = []
+    for (col, row), turn in sorted(seen.items(), key=lambda entry: (entry[0][1], entry[0][0])):
+        result.extend((col, row, turn))
+    return result
+
+
 def normalize_document(raw, *, registry=CAPABILITIES):
     # ``registry`` is an internal test seam only; endpoints never pass it.
     _, declared = check_capabilities(raw, registry)
@@ -351,6 +380,10 @@ def normalize_document(raw, *, registry=CAPABILITIES):
             tile_count += len(occupied)
             require(tile_count <= MAX_TILES, f"Höchstens {MAX_TILES} Kacheln pro Karte erlaubt.")
             layer.update(grid={"size": size}, palette=list(palette), cells=list(cells))
+            if "transforms" in incoming:
+                transforms = _tile_transforms(incoming["transforms"], occupied, declared)
+                if transforms:
+                    layer["transforms"] = transforms
         else:
             items = incoming.get("items")
             require(isinstance(items, list), "Elementliste fehlt.")
@@ -407,6 +440,10 @@ def normalize_document(raw, *, registry=CAPABILITIES):
         result["layers"].append(layer)
     if own_assets:
         result["assets"] = own_assets
+    if any("transforms" in layer for layer in result["layers"]):
+        # Minimal version: v2 + requires only when a gated field is emitted.
+        result = {"format": result.pop("format"), "version": 2, "requires": [TILE_TRANSFORM],
+                  **{key: value for key, value in result.items() if key != "version"}}
     data = json.dumps(result, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8")
     require(len(data) <= MAX_PROJECT_BYTES, "Das Kartenprojekt ist größer als 50 MiB.")
     return result, data

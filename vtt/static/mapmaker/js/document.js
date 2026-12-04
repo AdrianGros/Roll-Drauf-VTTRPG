@@ -62,10 +62,52 @@ export function referencedAssetIds(doc) {
             if (item.asset) ids.add(item.asset);
             if (item.symbol && item.symbol.asset) ids.add(item.symbol.asset);
         }
-        if (layer.cells instanceof Map) for (const asset of layer.cells.values()) ids.add(asset);
+        if (layer.cells instanceof Map) for (const value of layer.cells.values()) ids.add(tileAsset(value));
         else for (const asset of layer.palette || []) ids.add(asset);
     }
     return ids;
+}
+
+// ---- native tile transforms (token "tile-transform") ----------------------
+// Runtime cell value: the plain asset id for t=0, otherwise `asset#t`. `#` is
+// outside ASSET_RE, so the base id is unambiguous. t is 1..7: t&3 = clockwise
+// quarter-turns, t&4 = horizontal mirror applied before the rotation.
+export const TILE_TRANSFORM = "tile-transform";
+const TILE_SEP = "#";
+
+/** Runtime cell value → {asset, t}. Values without a valid suffix are untransformed. */
+export function tileRef(value) {
+    if (typeof value !== "string") return { asset: value, t: 0 };
+    const at = value.indexOf(TILE_SEP);
+    if (at < 0) return { asset: value, t: 0 };
+    const t = Number(value.slice(at + 1));
+    return { asset: value.slice(0, at), t: Number.isInteger(t) && t >= 1 && t <= 7 ? t : 0 };
+}
+
+/** Inverse of tileRef: legacy plain string for t=0. */
+export function tileValue(asset, t = 0) {
+    const turn = t & 7;
+    return turn ? `${asset}${TILE_SEP}${turn}` : asset;
+}
+
+/** Base asset id of a runtime cell value (grouping, credits, images, lookups). */
+export function tileAsset(value) {
+    return tileRef(value).asset;
+}
+
+/**
+ * Compose a world-axis operation onto t. "cw": r+1; "flipH": r=-r, f^=1;
+ * "flipV": r=2-r, f^=1 (all mod 4). Coordinates never change.
+ */
+export function composeTileTransform(t, op) {
+    let r = t & 3;
+    let f = (t >> 2) & 1;
+    if (op === "cw") r = (r + 1) & 3;
+    else if (op === "ccw") r = (r + 3) & 3;
+    else if (op === "flipH") { r = (4 - r) & 3; f ^= 1; }
+    else if (op === "flipV") { r = (6 - r) & 3; f ^= 1; }
+    else throw new Error("unknown tile transform");
+    return r | (f << 2);
 }
 export const TILE_GRID_DEFAULT = 32;
 export const LABEL_STYLES = {
@@ -105,14 +147,17 @@ export class ValidationError extends Error {
     }
 }
 
-// ---- R0 capability gate (vtt/mapmaker_document.py CAPABILITIES) ----------
-// This reader supports no feature token and writes only version 1. The
-// production registry is empty and immutable; nothing in a document, request
-// or storage can extend it. Tests may pass an internal probe registry only.
-export const CAPABILITIES = Object.freeze({});
+// ---- capability gate (vtt/mapmaker_document.py CAPABILITIES) -------------
+// The production registry lists only fully implemented tokens and is
+// immutable; nothing in a document, request or storage can extend it. Each
+// token maps to its gated [scope, key] rows. Writers emit version 1 unless a
+// token's field is actually used. Tests may pass an internal probe registry.
+export const CAPABILITIES = Object.freeze({
+    "tile-transform": Object.freeze([Object.freeze(["tiles", "transforms"])]),
+});
 const MAX_REQUIRES = 16;
 const TOKEN_RE = /^[a-z][a-z0-9-]{0,31}$/;
-const PROBE_SCOPES = ["label", "asset"];
+const PROBE_SCOPES = ["label", "asset", "tiles"];
 export const NEWER_REASONS = Object.freeze(["version_unsupported", "capability_unsupported"]);
 
 /** Display form of grammar-checked tokens: sorted, first three, then "+N". */
@@ -156,7 +201,7 @@ export function checkCapabilities(raw, registry = CAPABILITIES) {
     return { version: 2, requires: [...requires] };
 }
 
-/** Internal probe check (non-empty test registry only): undeclared gated key → inconsistent. */
+/** Gated-key check (before any decode): undeclared gated key → inconsistent, never stripped. */
 function scanGatedKeys(raw, declared, registry) {
     const rows = [];
     for (const [token, entries] of Object.entries(registry)) {
@@ -179,6 +224,9 @@ function scanGatedKeys(raw, declared, registry) {
             if (!isPlainObject(layer) || layer.kind !== "labels" || !Array.isArray(layer.items)) continue;
             for (const item of layer.items.slice(0, budget)) if (isPlainObject(item)) check(item, "label");
             budget -= Math.min(budget, layer.items.length);
+        }
+        for (const layer of raw.layers.slice(0, LIMITS.layers)) {
+            if (isPlainObject(layer) && layer.kind === "tiles") check(layer, "tiles");
         }
     }
     if (Array.isArray(raw.assets)) {
@@ -341,7 +389,7 @@ function id(value, ids) {
 export function validateDocument(raw, { knownAssets: catalog, rasterSource = "dataurl", registry = CAPABILITIES }) {
     // Gate first: a refusal here never decodes, hashes or walks layer content.
     const gate = checkCapabilities(raw, registry);
-    if (registry !== CAPABILITIES) scanGatedKeys(raw, gate.requires, registry);
+    scanGatedKeys(raw, gate.requires, registry);
 
     if (!isPlainObject(raw.size)) fail("Kartengröße fehlt.");
     const w = raw.size.w;
@@ -398,7 +446,7 @@ export function validateDocument(raw, { knownAssets: catalog, rasterSource = "da
             return layer;
         }
         if (layer.kind === "tiles") {
-            const tiles = validateTiles(layerIn, knownAssets, w, h, layer.name);
+            const tiles = validateTiles(layerIn, knownAssets, w, h, layer.name, gate.requires);
             tileCount += tiles.cells.size;
             if (tileCount > LIMITS.tiles) fail(`Höchstens ${LIMITS.tiles} Kacheln pro Karte erlaubt.`);
             return Object.assign(layer, tiles);
@@ -523,8 +571,11 @@ function rasterBytes(layerIn, source, w, h) {
     return bytes;
 }
 
-/** Tile layer: {grid: {size}, palette: [asset ids], cells: [col, row, paletteIndex, …]}. */
-function validateTiles(layerIn, knownAssets, w, h, name) {
+/**
+ * Tile layer: {grid: {size}, palette: [asset ids], cells: [col, row, paletteIndex, …],
+ * transforms?: [col, row, t, …]} (token "tile-transform"; occupied cells only, t 1..7).
+ */
+function validateTiles(layerIn, knownAssets, w, h, name, declared = []) {
     const size = isPlainObject(layerIn.grid) ? layerIn.grid.size : undefined;
     if (!Number.isInteger(size) || size < LIMITS.tileGrid[0] || size > LIMITS.tileGrid[1]) {
         fail(`Kachelebene „${name}“: Kachelgröße muss zwischen ${LIMITS.tileGrid[0]} und ${LIMITS.tileGrid[1]} Pixeln liegen.`);
@@ -549,6 +600,22 @@ function validateTiles(layerIn, knownAssets, w, h, name) {
         const key = cellKey(col, row);
         if (cells.has(key)) fail(`Kachelebene „${name}“: Zelle ${col},${row} ist doppelt belegt.`);
         cells.set(key, palette[index]);
+    }
+    if (Object.hasOwn(layerIn, "transforms")) {
+        // Defence in depth: the gated-key scan already refused undeclared keys before any decode.
+        if (!declared.includes(TILE_TRANSFORM)) failGate("capability_inconsistent", globalThis.VTTUi("Die Karte ist widersprüchlich: Angaben einer neueren Version fehlen oder passen nicht zur Versionsnummer."));
+        const list = layerIn.transforms;
+        const invalid = () => fail(globalThis.VTTUi("Kachelebene „{name}“: ungültige Kacheldrehungen.", { name }));
+        if (!Array.isArray(list) || list.length % 3 !== 0 || list.length > cells.size * 3) invalid();
+        const seen = new Set();
+        for (let i = 0; i < list.length; i += 3) {
+            const [col, row, t] = [list[i], list[i + 1], list[i + 2]];
+            if (![col, row, t].every(Number.isInteger) || col < 0 || row < 0 || col >= cols || row >= rows || t < 1 || t > 7) invalid();
+            const key = cellKey(col, row);
+            if (!cells.has(key) || seen.has(key)) invalid();
+            seen.add(key);
+            cells.set(key, tileValue(cells.get(key), t));
+        }
     }
     return { grid: { size }, cells };
 }
@@ -734,21 +801,26 @@ function plainItem(item) {
     };
 }
 
-/** Deterministic tile encoding: palette in first-use order of row-major cells. */
+/**
+ * Deterministic tile encoding: palette (base asset ids) in first-use order of
+ * row-major cells; `transforms` only for nonzero cells, row-major, else absent.
+ */
 function plainTiles(layer) {
     const palette = [];
     const index = new Map();
     const cells = [];
+    const transforms = [];
     for (const key of [...layer.cells.keys()].sort((a, b) => a - b)) {
-        const asset = layer.cells.get(key);
+        const { asset, t } = tileRef(layer.cells.get(key));
         if (!index.has(asset)) {
             index.set(asset, palette.length);
             palette.push(asset);
         }
         const { col, row } = cellOf(key);
         cells.push(col, row, index.get(asset));
+        if (t) transforms.push(col, row, t);
     }
-    return { grid: { size: layer.grid.size }, palette, cells };
+    return { grid: { size: layer.grid.size }, palette, cells, ...(transforms.length ? { transforms } : {}) };
 }
 
 function round(value) {
@@ -795,6 +867,9 @@ export function serialize(doc, mode = "file", { referencedOnly = false } = {}) {
             if (mode === "binary") out.pngBytes = bytes;
             else out.png = PNG_PREFIX + bytesToBase64(bytes);
         }
-        return { format: FORMAT, version: VERSION, meta, size, sea, layers, ...(assets.length ? { assets } : {}) };
+        // Minimal version: v2 + requires only for a token whose field is actually emitted.
+        const requires = layers.some((out) => out.transforms) ? [TILE_TRANSFORM] : [];
+        const header = requires.length ? { format: FORMAT, version: 2, requires } : { format: FORMAT, version: VERSION };
+        return { ...header, meta, size, sea, layers, ...(assets.length ? { assets } : {}) };
     })();
 }

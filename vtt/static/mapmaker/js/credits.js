@@ -2,7 +2,7 @@ globalThis.VTTUi ||= (source,parameters={}) => globalThis.VTTI18n?.literal(sourc
 globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Credits accompany the composed image. Text comes only from reviewed local manifests,
 // plus the author's own statements for own images embedded in this project.
-import { referencedAssetIds } from "./document.js";
+import { referencedAssetIds, tileAsset } from "./document.js";
 
 /** Own images the map shows; works for runtime and serialized documents. */
 export function customAssetCredits(doc) {
@@ -24,8 +24,8 @@ export function creditsForDocument(doc, palette) {
                 if (stamp) used.add(stamp.pack);
             }
         }
-        // Tile layers: runtime cells (Map) or the serialized palette of a saved project.
-        for (const id of layer.cells instanceof Map ? new Set(layer.cells.values()) : layer.palette || []) {
+        // Tile layers: runtime cells (Map, base asset of `asset#t`) or the serialized palette of a saved project.
+        for (const id of layer.cells instanceof Map ? new Set([...layer.cells.values()].map(tileAsset)) : layer.palette || []) {
             const stamp = palette.stamps.get(id);
             if (stamp) used.add(stamp.pack);
         }

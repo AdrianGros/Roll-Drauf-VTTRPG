@@ -1,0 +1,20 @@
+{
+  "baseline": "31da21ab02133a17547f1b4c6ad17595db7741a3",
+  "changed": {
+    "docs/DADM_DEPLOY_FV05_NATIVE_TILES_CANDIDATE_2026-12-03.md": "0e2be08dea079c7acbd33fa2baae07a4bd540b287b9e90eab103bb5c64349767",
+    "tests/fixtures/fv05-tile-transform-cases.json": "b52c29d54912c9fce0ef97bb81e0624c3343e866ad2b2d3df2fa97e055b1ca73",
+    "tests/test_fv05_tile_transform.py": "0e246d08462d90c91b9cbd8b99d340904fd7c392b5edc5d1837d5a052ed176ab",
+    "tests/test_fv05_tile_transform_browser.py": "940745c65b9c6793bac98e6413743e2165b884936cf0ceca9ff016f4b534413f",
+    "tools/i18n/tasks/fv05-native-tile-transform.json": "56544f686450b31194583ce27f6789baa70aaa83359ca57e9b67f6c9b8e5d2ab",
+    "vtt/mapmaker_document.py": "70f85fd491015ab94c0526544164f66e2766373f8df9d6b2c432d16e9870d2bf",
+    "vtt/static/mapmaker/index.html": "19a36955610203fb562455efb7551ef6da94fc4caf6592404e86332868dd274d",
+    "vtt/static/mapmaker/js/app.js": "79846a099ba715cff404d5b7a1540055e9aa7286ddd42896cf9fc5f54c090ab2",
+    "vtt/static/mapmaker/js/credits.js": "53c194a3a4deaee3be86b57df2600828551a6285fbe55d404267cb55c7f5b808",
+    "vtt/static/mapmaker/js/document.js": "59aa26472b596e43066035f1f4edb7e98926a5a64e42e60c1b4bbc77d68b261e",
+    "vtt/static/mapmaker/js/render.js": "22bddf4bfc08f8f9b043562254810ce81589cb9415fc7dbcc0be4017b53d7f44",
+    "vtt/static/mapmaker/js/stamps.js": "367cc7eec381252797a65da75fc40e55d9cd2fe9a6763e4fd3c3f7a34d420eb9",
+    "vtt/static/mapmaker/js/ui.js": "6662181348d8d6d4a1bfc6337f10f03a9d8d9887cb0129e3c2f538845216c3a0"
+  },
+  "deleted": [],
+  "status": "candidate reviewed; tests and integration pending"
+}

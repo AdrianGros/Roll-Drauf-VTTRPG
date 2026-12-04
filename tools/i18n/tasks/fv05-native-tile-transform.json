@@ -1,0 +1,12 @@
+{
+  "Kachelausrichtung": {"de": "Kachelausrichtung", "en": "Tile orientation"},
+  "Im Uhrzeigersinn drehen": {"de": "Im Uhrzeigersinn drehen", "en": "Rotate clockwise"},
+  "Waagerecht spiegeln": {"de": "Waagerecht spiegeln", "en": "Flip horizontally"},
+  "Senkrecht spiegeln": {"de": "Senkrecht spiegeln", "en": "Flip vertically"},
+  "Ausrichtung zurücksetzen": {"de": "Ausrichtung zurücksetzen", "en": "Reset orientation"},
+  "{degrees}°, gespiegelt": {"de": "{degrees}°, gespiegelt", "en": "{degrees}°, flipped"},
+  "Ausgewählte Kacheln drehen oder spiegeln": {"de": "Ausgewählte Kacheln drehen oder spiegeln", "en": "Rotate or flip selected tiles"},
+  "Kacheln drehen oder spiegeln": {"de": "Kacheln drehen oder spiegeln", "en": "Rotate or flip tiles"},
+  "Wähle zuerst Kacheln auf einer Kachelebene aus.": {"de": "Wähle zuerst Kacheln auf einer Kachelebene aus.", "en": "Select tiles on a tile layer first."},
+  "Kachelebene „{name}“: ungültige Kacheldrehungen.": {"de": "Kachelebene „{name}“: ungültige Kacheldrehungen.", "en": "Tile layer “{name}”: invalid tile transforms."}
+}

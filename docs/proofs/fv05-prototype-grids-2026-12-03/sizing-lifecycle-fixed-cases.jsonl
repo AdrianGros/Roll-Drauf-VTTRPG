@@ -1,0 +1,6 @@
+{"nodeid": "tests/test_fv05_empty_map_size_browser.py::test_field_count_chooser_refuses_bad_sizes_and_roundtrips_an_editable_map[chromium-1440-de-night]", "when": "setup", "outcome": "passed", "seconds": 4.799727073870599}
+{"nodeid": "tests/test_fv05_empty_map_size_browser.py::test_field_count_chooser_refuses_bad_sizes_and_roundtrips_an_editable_map[chromium-1440-de-night]", "when": "call", "outcome": "passed", "seconds": 15.693447527009994}
+{"nodeid": "tests/test_fv05_empty_map_size_browser.py::test_field_count_chooser_refuses_bad_sizes_and_roundtrips_an_editable_map[chromium-1440-de-night]", "when": "teardown", "outcome": "passed", "seconds": 1.176037454046309}
+{"nodeid": "tests/test_fv05_empty_map_size_browser.py::test_field_count_chooser_refuses_bad_sizes_and_roundtrips_an_editable_map[firefox-390-en-paper]", "when": "setup", "outcome": "passed", "seconds": 4.7663753589149565}
+{"nodeid": "tests/test_fv05_empty_map_size_browser.py::test_field_count_chooser_refuses_bad_sizes_and_roundtrips_an_editable_map[firefox-390-en-paper]", "when": "call", "outcome": "passed", "seconds": 26.619989047991112}
+{"nodeid": "tests/test_fv05_empty_map_size_browser.py::test_field_count_chooser_refuses_bad_sizes_and_roundtrips_an_editable_map[firefox-390-en-paper]", "when": "teardown", "outcome": "passed", "seconds": 1.231618591118604}

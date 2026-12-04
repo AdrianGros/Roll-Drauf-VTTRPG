@@ -268,7 +268,7 @@
         "Decide tile-grid transformation semantics, snap anchors and the versioned cell-rotation format before implementation."
       ],
       "apply": "docs/DADM_APPLY_FULL_VERSION_LAYERS_2026-11-23.md",
-      "remaining": "Field-count/map-size workflow, snap-anchor contract, native tile rotation and all affected format consumers remain required.",
+      "remaining": "Final integrated prototype gate, app-only deployment and normal DM/Player live acceptance for sizing and native transforms. Preserve existing snap defaults; unanswered anchor/half-grid preference remains a recorded limit.",
       "delivery": {
         "source": "207c8e9fc8a465168c23d5528836ae3c95f3a619",
         "image": "sha256:384ab8657919735f893eaa2dad1e249c5ead23ad03108494778103ec1851146c",
@@ -289,7 +289,9 @@
       "prototype_exit": "Calibrate → place/rotate/flip → Undo/Redo → save/reload/export; old maps retain their appearance.",
       "post_v1_or_recorded_limit": "Detailed precision/performance matrices. Snap-anchor/half-grid semantics still need the existing product choice; preserve current defaults until settled, and build independent transforms meanwhile.",
       "execution_position": 5,
-      "reassessed_state": "Build next"
+      "reassessed_state": "Build in progress; integrated locally, not yet delivered",
+      "current_apply": "docs/DADM_APPLY_FV05_PROTOTYPE_GRIDS_2026-12-03.md",
+      "current_record": "docs/DADM_DEPLOY_MONITOR_FV05_PROTOTYPE_GRIDS_2026-12-04.md"
     },
     {
       "id": "FV06",
@@ -1432,7 +1434,7 @@
     "A new billing system or automatic quota increases"
   ],
   "artifacts_retention": "permanent repository planning artifacts",
-  "next_step": "Finish FV01: integrate tested S5 diagnostics candidate, build S6 bounded anonymous shared-view language and remaining available canonical terms; ship with prototype/role/privacy checks, then close FV01 before FV03.",
+  "next_step": "Finish FV05 prototype gate, deploy and verify field-count sizing plus native tile transforms; retain existing snap defaults, then advance to FV09.",
   "current_delivery": {
     "source": "31da21ab02133a17547f1b4c6ad17595db7741a3",
     "image": "sha256:f1c5e4bed7a2ab50e79c8089d0f188e02cda4158c77fd174c3c3d48bee851929",
@@ -1644,11 +1646,12 @@
     "release_gate": "FV18 ongoing; packet counts do not estimate weighted engineering completion"
   },
   "independent_claude_current": {
-    "status": "no active Claude job; S5 integrated, deployed and verified",
-    "worker": "/home/admin/projects/roll-drauf-vtt-fv01-prototype-20261203",
-    "scope": "Actual subscription S5 candidate integrated in1a5e00e99; final reader correctionf78b866d5; FV01 prototype closed.",
-    "original_maxturn_result_retained": true,
-    "next": "FV05 is the next open packet; no active handoff"
+    "status": "no active Claude job; native tile candidate integrated locally and undergoing coordinator verification",
+    "worker": "/tmp/vtt-fv05-native-review-20261203",
+    "scope": "FV05 native tile-transform format, renderer and controls; actual subscription CLI, file tools only. Coordinator reviewed exact13-path ownership and merged hunks over independent sizing changes.",
+    "review": "docs/CLAUDE_FV05_NATIVE_TILES_CURRENT_2026-12-03.md",
+    "candidate": "docs/DADM_DEPLOY_FV05_NATIVE_TILES_CANDIDATE_2026-12-03.md",
+    "next": "Coordinator owns prototype gate, commit/push, app-only delivery and normal DM/Player live acceptance."
   },
   "shared_map_format": {
     "draft": "docs/DADM_APPLY_MAP_FORMAT_FV05_FV09_FV10_DRAFT_2026-11-30.md",

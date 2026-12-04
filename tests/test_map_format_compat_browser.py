@@ -87,7 +87,8 @@ def test_shared_capability_cases_in_the_client_validator(engine, preview_origin)
     page.goto(preview_origin + "/mapmaker/credits.html")
     data = page.evaluate(RUN_CASES, SHARED)
     page.close()
-    assert data["capabilities"] == CAPABILITIES == {} and data["keys"] == [] and data["frozen"] is True, name
+    assert data["capabilities"] == CAPABILITIES == {"tile-transform": [["tiles", "transforms"]]}, name
+    assert data["keys"] == ["tile-transform"] and data["frozen"] is True, name
     assert data["summary"] == "a, b, c +1"
     by_id = {row["id"]: row for row in data["results"]}
     assert set(by_id) == {case["id"] for case in SHARED["cases"]}

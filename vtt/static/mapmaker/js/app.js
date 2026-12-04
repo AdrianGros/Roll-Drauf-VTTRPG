@@ -8,12 +8,13 @@ import {
     LIMITS, LABEL_STYLES, TILE_GRID_DEFAULT, ValidationError, cellKey, cellOf, cleanText, clamp, collectIds, countItems,
     countLayers, countTiles, createLayer, customAssetId, findItem, isCustomAsset, materialize, newId, referencedAssetIds,
     serialize, tileGridSize, tokenSummary, validateAssets, validateDocument,
+    composeTileTransform, tileRef, tileValue,
 } from "./document.js";
 import { reorderItems } from "./selection.js";
 import { OwnImageDialogs } from "./asset-dialogs.js";
 import { History } from "./history.js";
 import { drawStampImage, stampExtent, loadPalette } from "./stamps.js";
-import { COAST_PAD, Renderer, drawLabel, drawPath, itemBounds, pathHit, replacedTitleLabel } from "./render.js";
+import { COAST_PAD, Renderer, drawLabel, drawPath, drawTileImage, itemBounds, pathHit, replacedTitleLabel } from "./render.js";
 import { StrokeEngine, imageBrush, rectClamp, rectUnion, registerMaterialTextures } from "./brush.js";
 import { createEmptyMap, createStarterMap } from "./starter.js";
 import {
@@ -67,7 +68,8 @@ class Editor {
         this.areaPreview = null;
         // mode: "freehand" drags a path, "nodes" adds one node per click (page-session tool option)
         this.pathOpts = { material: "road", width: 14, curve: true, mode: "freehand" };
-        this.tileOpts = { asset: null, erase: false, size: TILE_GRID_DEFAULT, radius: 0, variants: [] };
+        // turn: transient orientation (0..7) for newly painted cells; never persisted, default untransformed.
+        this.tileOpts = { asset: null, erase: false, size: TILE_GRID_DEFAULT, radius: 0, variants: [], turn: 0 };
         this.tileGesture = null;
         this.eraseScope = "active"; // "active" (default) or explicit "visible"
         this.eraseGesture = null;
@@ -652,7 +654,7 @@ class Editor {
         if (stamp && stamp.image && !this.tileGesture) {
             ctx.globalAlpha = 0.6;
             ctx.imageSmoothingEnabled = !stamp.pixelArt;
-            ctx.drawImage(stamp.image, col * size, row * size, size, size);
+            drawTileImage(ctx, stamp.image, col * size, row * size, size, this.tileOpts.turn);
             ctx.globalAlpha = 1;
         } else if (stamp && !stamp.image) this.palette.loadStamp(stamp.id).catch(() => {});
         ctx.lineWidth = 2 / zoom;
@@ -741,10 +743,52 @@ class Editor {
     chooseTile(gesture, key) {
         if (this.tileOpts.erase) return undefined;
         const pool = this.tileOpts.variants.length ? this.tileOpts.variants : [this.tileOpts.asset];
-        if (pool.length === 1) return pool[0];
+        // Base asset id plus the transient paint orientation (plain id when turn is 0).
+        if (pool.length === 1) return tileValue(pool[0], this.tileOpts.turn);
         gesture.choice ||= new Map();
         if (!gesture.choice.has(key)) gesture.choice.set(key, pool[Math.floor(Math.random() * pool.length)]);
-        return gesture.choice.get(key);
+        return tileValue(gesture.choice.get(key), this.tileOpts.turn);
+    }
+
+    /** Transient paint orientation: compose a world-axis op ("cw", "ccw", "flipH", "flipV") or reset with null. */
+    setTileTurn(op) {
+        this.tileOpts.turn = op === null ? 0 : composeTileTransform(this.tileOpts.turn, op);
+        this.requestFrame();
+        return this.tileOpts.turn;
+    }
+
+    /**
+     * Rotate/flip the selected native cells in place as one undoable command.
+     * Coordinates and base asset ids never change; only the `#t` suffix does.
+     */
+    transformSelectedTiles(op) {
+        const chosen = this.selectionSet.tiles;
+        const layer = chosen && this.doc.layers.find((entry) => entry.id === chosen.layerId && entry.kind === "tiles");
+        if (!layer || !chosen.keys.length) {
+            this.ui.toast(globalThis.VTTUi("Wähle zuerst Kacheln auf einer Kachelebene aus."));
+            return false;
+        }
+        this.commitEdit();
+        const keys = chosen.keys.filter((key) => layer.cells.has(key));
+        const before = new Map(keys.map((key) => [key, layer.cells.get(key)]));
+        const after = new Map(keys.map((key) => {
+            const { asset, t } = tileRef(before.get(key));
+            return [key, tileValue(asset, composeTileTransform(t, op))];
+        }));
+        const put = (values) => {
+            const size = layer.grid.size;
+            for (const [key, value] of values) {
+                layer.cells.set(key, value);
+                const { col, row } = cellOf(key);
+                this.invalidate({ x: col * size, y: row * size, w: size, h: size });
+            }
+            this.requestFrame();
+            this.afterItemChange();
+        };
+        put(after);
+        this.commit({ label: globalThis.VTTUi("Kacheln drehen oder spiegeln"), bytes: 512 + keys.length * 48,
+            undo: () => put(before), redo: () => put(after) }, [layer]);
+        return true;
     }
 
     /** Only tiles already present in the loaded catalog can become variants (max. 16). */
@@ -2164,10 +2208,12 @@ class Editor {
         if (generation > this.fileGeneration) this.fileGeneration = generation;
     }
 
-    async newMap(kind) {
+    async newMap(kind, options) {
         const initial = !this.mapOpened;
         if (!(await this.ui.confirmReplace())) return;
-        const doc = kind === "empty" ? createEmptyMap() : createStarterMap(this.palette, this.engineFor(2400, 1600));
+        const doc = kind === "empty" ? createEmptyMap(options) : createStarterMap(this.palette, this.engineFor(2400, 1600));
+        const tile = doc.layers.find((layer) => layer.kind === "tiles");
+        if (tile) this.tileOpts.size = tile.grid.size;
         this.loadDocument(doc);
         this.mapOpened = true;
         this.library.detach();
@@ -2236,7 +2282,11 @@ function exposeApi(editor, ready) {
                 unsavedFile: editor.hasUnsavedFileChanges(),
                 mutating: editor.isMutating(),
                 layers: doc.layers.map((l) => ({ id: l.id, name: l.name, kind: l.kind, visible: l.visible, opacity: l.opacity, items: l.items ? l.items.length : null,
-                    ...(l.kind === "tiles" ? { grid: l.grid.size, tiles: [...l.cells].map(([key, asset]) => ({ ...cellOf(key), asset })) } : {}) })),
+                    ...(l.kind === "tiles" ? { grid: l.grid.size, tiles: [...l.cells].map(([key, value]) => {
+                        // Base asset id; `turn` (1..7) only for transformed cells, so legacy rows stay identical.
+                        const { asset, t } = tileRef(value);
+                        return { ...cellOf(key), asset, ...(t ? { turn: t } : {}) };
+                    }) } : {}) })),
                 stamps: doc.layers.filter((l) => l.kind === "stamps").reduce((n, l) => n + l.items.length, 0),
                 labels: labels.length,
                 places: labels.filter((i) => i.place).map((i) => i.text),
@@ -2246,6 +2296,7 @@ function exposeApi(editor, ready) {
                 clip: editor.clipOpts.layerId,
                 clipNotice: editor.clipOpts.notice,
                 stampAsset: editor.stampOpts.asset,
+                tileTurn: editor.tileOpts.turn,
             };
         },
         catalogue() {

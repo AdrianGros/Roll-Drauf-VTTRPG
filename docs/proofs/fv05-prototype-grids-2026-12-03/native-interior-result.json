@@ -1,0 +1,1 @@
+{"exit_code": 0, "seconds": 299.53863722784445, "worker": "/home/admin/projects/roll-drauf-vtt-full-version-20261129", "selectors": ["tests/test_fv05_tile_transform_browser.py::test_native_paint_select_rotate_flip_undo_and_library_roundtrip"]}

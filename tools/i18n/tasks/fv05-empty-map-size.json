@@ -1,0 +1,74 @@
+{
+  "Größe der leeren Karte": {
+    "de": "Größe der leeren Karte",
+    "en": "Empty map size"
+  },
+  "Maße festlegen": {
+    "de": "Maße festlegen",
+    "en": "Set dimensions"
+  },
+  "Kartenbreite (px)": {
+    "de": "Kartenbreite (px)",
+    "en": "Map width (px)"
+  },
+  "Kartenhöhe (px)": {
+    "de": "Kartenhöhe (px)",
+    "en": "Map height (px)"
+  },
+  "Spalten": {
+    "de": "Spalten",
+    "en": "Columns"
+  },
+  "Zeilen": {
+    "de": "Zeilen",
+    "en": "Rows"
+  },
+  "Pixel je Feld": {
+    "de": "Pixel je Feld",
+    "en": "Pixels per cell"
+  },
+  "Diese Maße gelten für eine neue leere Karte.": {
+    "de": "Diese Maße gelten für eine neue leere Karte.",
+    "en": "These dimensions apply to a new empty map."
+  },
+  "Pixelabmessungen": {
+    "de": "Pixelabmessungen",
+    "en": "Pixel dimensions"
+  },
+  "Spalten × Zeilen": {
+    "de": "Spalten × Zeilen",
+    "en": "Columns × rows"
+  },
+  "{columns} × {rows} Felder · {width} × {height} px": {
+    "de": "{columns} × {rows} Felder · {width} × {height} px",
+    "en": "{columns} × {rows} cells · {width} × {height} px"
+  },
+  "{width} × {height} px": {
+    "de": "{width} × {height} px",
+    "en": "{width} × {height} px"
+  },
+  "Wähle Pixelabmessungen oder Feldanzahl.": {
+    "de": "Wähle Pixelabmessungen oder Feldanzahl.",
+    "en": "Choose pixel dimensions or a cell count."
+  },
+  "Verwende ganze Zahlen.": {
+    "de": "Verwende ganze Zahlen.",
+    "en": "Use whole numbers."
+  },
+  "Pixel je Feld müssen zwischen 8 und 256 liegen.": {
+    "de": "Pixel je Feld müssen zwischen 8 und 256 liegen.",
+    "en": "Pixels per cell must be between 8 and 256."
+  },
+  "Spalten und Zeilen müssen zwischen 1 und 512 liegen.": {
+    "de": "Spalten und Zeilen müssen zwischen 1 und 512 liegen.",
+    "en": "Columns and rows must be between 1 and 512."
+  },
+  "Kartenseiten müssen zwischen 256 und 4096 Pixel liegen.": {
+    "de": "Kartenseiten müssen zwischen 256 und 4096 Pixel liegen.",
+    "en": "Map sides must be between 256 and 4096 pixels."
+  },
+  "Die Kartenfläche ist zu groß. Wähle kleinere Maße.": {
+    "de": "Die Kartenfläche ist zu groß. Wähle kleinere Maße.",
+    "en": "The map area is too large. Choose smaller dimensions."
+  }
+}

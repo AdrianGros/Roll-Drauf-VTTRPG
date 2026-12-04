@@ -260,6 +260,9 @@
                     <div class="mm-field" id="tileVariantsField" role="group" aria-labelledby="tileVariantsLabel"><span id="tileVariantsLabel" data-ui-key="u_c13ac53f3723">Kachelvarianten</span>
                         <div class="mm-variant-row"><button id="tileVariantAdd" type="button" class="mm-btn mm-btn-small">+</button><button id="tileVariantClear" type="button" class="mm-btn mm-btn-small">×</button></div>
                         <ul id="tileVariantList" class="mm-variant-list"></ul></div>
+                    <div class="mm-field" id="tileTurnField" role="group" aria-labelledby="tileTurnLabel"><span id="tileTurnLabel">Kachelausrichtung</span>
+                        <div class="mm-variant-row"><button id="tileTurnCw" type="button" class="mm-btn mm-btn-small">↻</button><button id="tileTurnFlipH" type="button" class="mm-btn mm-btn-small">⇋</button><button id="tileTurnFlipV" type="button" class="mm-btn mm-btn-small">⇵</button><button id="tileTurnReset" type="button" class="mm-btn mm-btn-small">0°</button></div>
+                        <output id="tileTurnOut" class="mm-meta" aria-live="polite">0°</output></div>
                     <label class="mm-field"><span><span data-ui-key="u_0d609b774049">Kachelgröße</span></span><select id="tileSize"><option value="16" data-ui-key="u_d1a28f9461fd">16 px</option><option value="24" data-ui-key="u_d2eda2f9d68e">24 px</option><option value="32" data-ui-key="u_1c4fb1334e30">32 px</option><option value="48" data-ui-key="u_414bbf0cac0d">48 px</option><option value="64" data-ui-key="u_0fd548f3aac9">64 px</option></select></label>
                 </div>
                 <label class="mm-field" for="tileSizeNumber"><span id="tileSizeNumberLabel">Genaue Kachelgröße (px)</span><input id="tileSizeNumber" class="mm-number" type="number" min="8" max="256" step="1" inputmode="numeric" autocomplete="off"></label>
@@ -301,6 +304,7 @@
                 <label id="groupScaleRow" class="mm-field"><span id="groupScaleLabel">Gemeinsame Größe (%)</span><input id="groupScale" type="number" min="10" max="500" value="100" step="10"></label>
                 <button id="groupScaleApply" type="button" class="mm-btn">Größe anwenden</button>
                 <div class="mm-order-row" role="group" aria-label="Reihenfolge"><span class="mm-order-label">Reihenfolge</span><button type="button" class="mm-btn mm-btn-small" data-order="back">Ganz nach hinten</button><button type="button" class="mm-btn mm-btn-small" data-order="backward">Nach hinten</button><button type="button" class="mm-btn mm-btn-small" data-order="forward">Nach vorne</button><button type="button" class="mm-btn mm-btn-small" data-order="front">Ganz nach vorne</button></div>
+                <div id="groupTileTransform" class="mm-rot-presets" role="group" aria-labelledby="groupTileTransformLabel" hidden><span id="groupTileTransformLabel" class="mm-order-label">Ausgewählte Kacheln drehen oder spiegeln</span><button type="button" class="mm-btn mm-btn-small" data-tile-op="cw">↻</button><button type="button" class="mm-btn mm-btn-small" data-tile-op="flipH">⇋</button><button type="button" class="mm-btn mm-btn-small" data-tile-op="flipV">⇵</button></div>
                 <button id="groupDelete" type="button" class="mm-btn mm-btn-danger">Auswahl löschen</button><button id="groupClear" type="button" class="mm-btn">Auswahl aufheben</button>
             </div>
             <div id="inspector" class="mm-group mm-inspector" hidden>
@@ -433,6 +437,21 @@
 <dialog id="newDialog" class="mm-dialog mm-dialog-wide mm-library" aria-labelledby="newTitle">
     <h2 id="newTitle"><span data-ui-key="u_cb278edc5a8a">Deine Karten</span></h2>
     <p><span data-ui-key="u_6c1e55726c37">Woran möchtest du arbeiten? Öffne eine gespeicherte Karte oder beginne eine neue.</span></p>
+    <section class="mm-group" aria-labelledby="newMapSizeTitle">
+        <h3 id="newMapSizeTitle" class="mm-h3">Größe der leeren Karte</h3>
+        <label class="mm-field"><span id="newMapSizeModeLabel">Maße festlegen</span><select id="newMapSizeMode"><option value="pixels">Pixelabmessungen</option><option value="fields">Spalten × Zeilen</option></select></label>
+        <div class="mm-field-row" id="newMapPixelFields">
+            <label class="mm-field"><span id="newMapWidthLabel">Kartenbreite (px)</span><input id="newMapWidth" class="mm-number" type="number" min="256" max="4096" step="1" value="2400"></label>
+            <label class="mm-field"><span id="newMapHeightLabel">Kartenhöhe (px)</span><input id="newMapHeight" class="mm-number" type="number" min="256" max="4096" step="1" value="1600"></label>
+        </div>
+        <div class="mm-field-row" id="newMapFieldFields" hidden>
+            <label class="mm-field"><span id="newMapColumnsLabel">Spalten</span><input id="newMapColumns" class="mm-number" type="number" min="1" max="512" step="1" value="75"></label>
+            <label class="mm-field"><span id="newMapRowsLabel">Zeilen</span><input id="newMapRows" class="mm-number" type="number" min="1" max="512" step="1" value="50"></label>
+            <label class="mm-field"><span id="newMapGridLabel">Pixel je Feld</span><input id="newMapGrid" class="mm-number" type="number" min="8" max="256" step="1" value="32"></label>
+        </div>
+        <p id="newMapSizeHint" class="mm-hint">Diese Maße gelten für eine neue leere Karte.</p>
+        <p id="newMapSizePreview" class="mm-hint" role="status" aria-live="polite"></p>
+    </section>
     <div class="mm-dialog-choices">
         <button id="newLibrary" type="button" class="mm-choice"><strong><span data-ui-key="u_df59faa162bd">Bestehende Karte laden</span></strong><span><span data-ui-key="u_eacdeafa64c5">Deine persönliche Bibliothek mit bearbeitbaren Projekten</span></span></button>
         <button id="newEmpty" type="button" class="mm-choice"><strong><span data-ui-key="u_d3bb36426414">Leere Karte</span></strong><span><span data-ui-key="u_c139cef79312">Nur Meer und leere Ebenen – male dein eigenes Land</span></span></button>

@@ -1,7 +1,7 @@
 // Seeded starter map „Die Silbermark“ and the empty map. Everything produced
 // here is an ordinary editable document (raster layers + stamp/label items).
 
-import { createCanvas } from "./document.js";
+import { createCanvas, createLayer, LIMITS, TILE_GRID_DEFAULT } from "./document.js";
 import { materialTile, paintPath } from "./brush.js";
 
 export const STARTER_SEED = 1337;
@@ -99,15 +99,15 @@ function fillMaterial(target, materialId, mask, alpha = 1) {
     tctx.globalAlpha = 1;
 }
 
-function rasterLayer(id, name, coast) {
-    return { id, name, kind: "raster", visible: true, opacity: 1, effects: { coast }, canvas: createCanvas(W, H), rev: 0 };
+function rasterLayer(id, name, coast, width = W, height = H) {
+    return { id, name, kind: "raster", visible: true, opacity: 1, effects: { coast }, canvas: createCanvas(width, height), rev: 0 };
 }
 
-function baseLayers() {
+function baseLayers(width = W, height = H) {
     return [
-        rasterLayer("land", "Land", true),
-        rasterLayer("terrain", "Gelände", false),
-        rasterLayer("rivers", "Flüsse & Wege", false),
+        rasterLayer("land", "Land", true, width, height),
+        rasterLayer("terrain", "Gelände", false, width, height),
+        rasterLayer("rivers", "Flüsse & Wege", false, width, height),
         { id: "symbols", name: "Symbole", kind: "stamps", visible: true, opacity: 1, effects: { coast: false }, items: [], canvas: null, rev: 0 },
         { id: "labels", name: "Beschriftung", kind: "labels", visible: true, opacity: 1, effects: { coast: false }, items: [], canvas: null, rev: 0 },
     ];
@@ -118,8 +118,44 @@ function meta(title, seed) {
     return { title, seed, created: now, modified: now };
 }
 
-export function createEmptyMap() {
-    return { meta: meta("Neue Karte", 0), size: { w: W, h: H }, sea: { top: "#2f5d6e", bottom: "#7fa9a8" }, layers: baseLayers() };
+/** Validate before allocating any raster. Dimensions and grid use the existing document limits. */
+export function planEmptyMap(input = {}) {
+    const whole = (value) => {
+        if (typeof value !== "number" && (typeof value !== "string" || !/^\d+$/.test(value.trim()))) return null;
+        const number = Number(value);
+        return Number.isSafeInteger(number) ? number : null;
+    };
+    const mode = input.mode ?? "pixels";
+    if (!["pixels", "fields"].includes(mode)) return { ok: false, reason: "mode" };
+    let width, height, grid = null, columns = null, rows = null;
+    if (mode === "fields") {
+        columns = whole(input.columns ?? W / TILE_GRID_DEFAULT);
+        rows = whole(input.rows ?? H / TILE_GRID_DEFAULT);
+        grid = whole(input.grid ?? TILE_GRID_DEFAULT);
+        if ([columns, rows, grid].includes(null)) return { ok: false, reason: "integer" };
+        if (grid < LIMITS.tileGrid[0] || grid > LIMITS.tileGrid[1]) return { ok: false, reason: "grid" };
+        if (columns < 1 || rows < 1 || columns > 512 || rows > 512) return { ok: false, reason: "fields" };
+        width = columns * grid; height = rows * grid;
+    } else {
+        width = whole(input.width ?? W); height = whole(input.height ?? H);
+        if ([width, height].includes(null)) return { ok: false, reason: "integer" };
+    }
+    if ([width, height].some((side) => side < LIMITS.minSide || side > LIMITS.maxSide)) return { ok: false, reason: "side" };
+    // The existing empty map has three full-size raster layers; stay saveable at creation time.
+    if (3 * width * height > LIMITS.rasterArea) return { ok: false, reason: "area" };
+    return { ok: true, mode, width, height, columns, rows, grid };
+}
+
+export function createEmptyMap(input = {}) {
+    const plan = planEmptyMap(input);
+    if (!plan.ok) throw new RangeError(`Invalid empty map size: ${plan.reason}`);
+    const size = { w: plan.width, h: plan.height }, layers = baseLayers(size.w, size.h);
+    if (plan.grid !== null) {
+        const tile = createLayer("tiles", globalThis.VTTUi?.("Kacheln") || "Kacheln", size, new Set(layers.map((layer) => layer.id)));
+        tile.grid.size = plan.grid;
+        layers.push(tile);
+    }
+    return { meta: meta("Neue Karte", 0), size, sea: { top: "#2f5d6e", bottom: "#7fa9a8" }, layers };
 }
 
 /**
