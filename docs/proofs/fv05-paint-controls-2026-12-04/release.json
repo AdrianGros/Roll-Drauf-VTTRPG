@@ -1,0 +1,106 @@
+{
+  "commit": "9c8b39eaf3abb676df3195e2ec825b8b76ef083b",
+  "base_source": "99aaea116011273e057a0c30701d83f4117d2af2",
+  "running_revision_label": "99aaea116011273e057a0c30701d83f4117d2af2",
+  "image": "roll-drauf-vtt-app:fv05-paint-controls-20261204-9c8b39eaf",
+  "base_image_id": "sha256:f6a1c1216b4db5172822f9263d6bb3fd3b74fe262a30ea70cbf6de78a185abba",
+  "prior_image": "roll-drauf-vtt-app:fv05-paint-controls-rollback-f6a1c1216b4d",
+  "overlay_manifest": {
+    "vtt/static/mapmaker/index.html": "02433e1f8f19b116c7516ef2ce54295b5fbfb82f310a1211147c4795c3ffee9d"
+  },
+  "compose_project": "migration-production",
+  "compose_files": [
+    "/srv/migration/2026-10-07/setup/production.compose.json",
+    "/srv/migration/2026-10-07/setup/production.duck-species.override.yml"
+  ],
+  "other_services_before": {
+    "/roll-drauf-vtt-mailserver-1": {
+      "id": "d17377aeced889c1b8f7179bac736196c8985f3440036ea09568b8c7db088743",
+      "started_at": "2026-11-10T16:17:34.845940374Z"
+    },
+    "/roll-drauf-vtt-db-1": {
+      "id": "75d0b239cd1d6a8f2f791e78028aa6c42142a55f679cf663a49c0a731be62a49",
+      "started_at": "2026-11-10T16:17:34.827250527Z"
+    },
+    "/roll-drauf-vtt-redis-1": {
+      "id": "37ac298892f547099b3844172945475c17e206996b6596d68a3189fd240ead4c",
+      "started_at": "2026-11-10T16:17:34.8087529Z"
+    }
+  },
+  "prepared_at": "2026-12-04T16:02:59.792253+00:00",
+  "release_gate": {
+    "mode": "prototype",
+    "green": true,
+    "fingerprint": "930b0218d81ff9ea3c5c4d5ad4571ea7c4e0d5b3306f649d0e26100562aa3fd3",
+    "base": "99aaea116011273e057a0c30701d83f4117d2af2",
+    "new_failures": [],
+    "now_passing": [],
+    "known_red": 0,
+    "lint_green": true,
+    "at": "2026-12-04T16:01:27+0000",
+    "postgres_enabled": true,
+    "critical_failures": [],
+    "selection": {
+      "unit": [
+        "tests/test_auth_lifetime.py::test_logout_revokes_both_new_jtis",
+        "tests/test_auth_lifetime.py::test_token_types_are_not_interchangeable",
+        "tests/test_c04_mapmaker_browser.py",
+        "tests/test_feedback_b01_browser.py",
+        "tests/test_feedback_b03_browser.py",
+        "tests/test_fv05_tile_transform_browser.py",
+        "tests/test_mapmaker_browser.py",
+        "tests/test_mapmaker_library.py::test_foreign_projects_are_private_even_for_staff",
+        "tests/test_mapmaker_library.py::test_roundtrip_editable_content_delta_quota_and_delete",
+        "tests/test_mapmaker_library.py::test_stale_revision_does_not_overwrite",
+        "tests/test_mapmaker_library.py::test_storage_failure_cleans_partial_upload_and_keeps_previous_version",
+        "tests/test_mapmaker_library_browser.py",
+        "tests/test_mapmaker_static.py",
+        "tests/test_prototype_gauntlet.py",
+        "tests/test_table_contexts.py::test_invalid_context_never_falls_back_to_owner",
+        "tests/test_table_contexts.py::test_owner_player_bootstrap_and_dm_surface_are_separate",
+        "tests/test_table_contexts.py::test_player_cannot_issue_dm_context"
+      ],
+      "postgres": [
+        "tests/test_gauntlet.py"
+      ],
+      "browser": [
+        "tests/test_fv05_tile_transform_browser.py::test_native_paint_orientation_controls_are_reachable_in_the_tool_panel",
+        "tests/test_fv05_tile_transform_browser.py::test_native_transform_heading_is_not_rewritten_as_stacking_order"
+      ]
+    },
+    "full_suite_deferred": "Owner prototype-first decision 2026-12-02; prior full failures remain recorded"
+  },
+  "verification_scope": "all shipped Python/JS/CSS/HTML, app.py, requirements.txt, 64 pinned rules inputs and creator overlay; artwork inherited unchanged",
+  "baseline_source_verification": {
+    "checked": 407,
+    "mismatches": []
+  },
+  "built_source_verification": {
+    "checked": 407,
+    "mismatches": []
+  },
+  "image_id": "sha256:81ece6ddb8fe6f869a1137c90fd3e973ce54cb924cf1c6cce5f27a6e129c7d45",
+  "database_backup": {
+    "path": "/srv/migration/2026-12-04/fv05-paint-controls/9c8b39eaf/database-before.dump",
+    "bytes": 547363,
+    "archive_readable": true,
+    "restore_exercised": false
+  },
+  "schema_migration": {
+    "status": "pass",
+    "tables": [],
+    "previously_present": [],
+    "columns_verified": true
+  },
+  "deployed_at": "2026-12-04T16:04:24.466406231Z",
+  "health": {
+    "now": "2026-12-04T16:04:33.589144",
+    "service": "roll_drauf_vtt",
+    "started_at": "2026-12-04T16:04:30.579907",
+    "status": "ok"
+  },
+  "other_services_unchanged": true,
+  "rollback": "/srv/migration/2026-12-04/fv05-paint-controls/9c8b39eaf/rollback.sh",
+  "rollback_syntax_checked": true,
+  "rollback_executed": false
+}

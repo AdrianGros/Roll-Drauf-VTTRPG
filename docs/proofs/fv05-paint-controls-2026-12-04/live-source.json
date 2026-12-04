@@ -1,0 +1,26 @@
+{
+  "status": "pass",
+  "source": "9c8b39eaf3abb676df3195e2ec825b8b76ef083b",
+  "image_id": "sha256:81ece6ddb8fe6f869a1137c90fd3e973ce54cb924cf1c6cce5f27a6e129c7d45",
+  "running_source_files_checked": 407,
+  "source_mismatches": [],
+  "public_assets_checked": 5,
+  "public_asset_hashes": {
+    "vtt/static/js/auth.js": "338ed16333ee1ca0e1eb8549519dd4627d5377c0c06a1bde9322be4af1ec9d68",
+    "vtt/static/js/book-scene.js": "7034993add648b7a2397830079d1a9a77681db35384526004846192934ae609d",
+    "vtt/static/js/display-preferences.js": "951463238315605725369ce35c65b15532d632ba3f274a8d29bca7163c81bfe9",
+    "vtt/static/js/vtt-main-nav.js": "67d951b7d393697036bfb4b86ce2a05714a213f06e6a16828c6c3a6ff6c77d0a",
+    "vtt/static/mapmaker/index.html": "02433e1f8f19b116c7516ef2ce54295b5fbfb82f310a1211147c4795c3ffee9d"
+  },
+  "rules_source_pins_preserved": 64,
+  "pinned_overlay_names": 847,
+  "pinned_overlay_terms": 150,
+  "pinned_species_descriptions": 6,
+  "database_backup_bytes": 547363,
+  "database_backup_readable": true,
+  "restore_exercised": false,
+  "schema_tables_added": [],
+  "other_services_unchanged": true,
+  "rollback": "/srv/migration/2026-12-04/fv05-paint-controls/9c8b39eaf/rollback.sh",
+  "rollback_executed": false
+}

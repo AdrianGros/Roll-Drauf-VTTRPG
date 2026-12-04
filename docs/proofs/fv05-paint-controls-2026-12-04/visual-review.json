@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "reviewed": [
+    "chooser-chromium-1440-night.png",
+    "transform-chromium-1440-night.png",
+    "transform-firefox-390-paper.png",
+    "paint-controls-firefox-390-paper.png"
+  ],
+  "findings": "Tile orientation has its own full-width row; all four controls are clear of the size selector. Selected-cell heading is correct in DE/EN. No document overflow in the normal journeys.",
+  "scope": "changed controls on desktop night and phone paper; broad precision matrices deferred"
+}

@@ -244,7 +244,7 @@
       "id": "FV05",
       "title": "Reference grids snapping and tile transforms",
       "priority": "P1",
-      "status": "partial_delivered_verified",
+      "status": "delivered_verified_prototype",
       "source_refs": [
         "S2 reference grid",
         "S10",
@@ -268,17 +268,21 @@
         "Decide tile-grid transformation semantics, snap anchors and the versioned cell-rotation format before implementation."
       ],
       "apply": "docs/DADM_APPLY_FULL_VERSION_LAYERS_2026-11-23.md",
-      "remaining": "Final integrated prototype gate, app-only deployment and normal DM/Player live acceptance for sizing and native transforms. Preserve existing snap defaults; unanswered anchor/half-grid preference remains a recorded limit.",
+      "remaining": "No retained independent v1 build. The unanswered snap-anchor/half-grid preference stays recorded; preserve current defaults until settled.",
       "delivery": {
-        "source": "207c8e9fc8a465168c23d5528836ae3c95f3a619",
-        "image": "sha256:384ab8657919735f893eaa2dad1e249c5ead23ad03108494778103ec1851146c",
-        "monitor": "docs/DADM_MONITOR_FULL_VERSION_LAYERS_2026-11-23.md"
+        "source": "9c8b39eaf3abb676df3195e2ec825b8b76ef083b",
+        "image": "sha256:81ece6ddb8fe6f869a1137c90fd3e973ce54cb924cf1c6cce5f27a6e129c7d45",
+        "monitor": "docs/DADM_DEPLOY_MONITOR_FV05_PROTOTYPE_GRIDS_2026-12-04.md",
+        "release_gate": "prototype",
+        "status": "delivered_verified",
+        "packet": "FV05 prototype completion"
       },
       "completed_subscope": [
         "Occupied-grid movement refused with explicit new empty layer/Undo",
         "Reference grid retained across tools independently of snapping",
         "Numeric8–256px tool/layer controls, nonpreset40/70 display, strict refusal, synchronized defaults and explicit occupied-layer alternative delivered atafc9047b2;20modern browsers,quick/fullgreen,4normal live journeys and scoped cleanup verified.",
-        "Shared R0compatibility/recovery foundation is delivered as5016dacba; only the focused safeguards for the first new transform token remain part of this feature."
+        "Shared R0compatibility/recovery foundation is delivered as5016dacba; only the focused safeguards for the first new transform token remain part of this feature.",
+        "New empty-map pixel or field-count sizing and native per-cell quarter-turns/reflections delivered9c8b39eaf; focused format/geometry/Undo/file/library/PNG/ZIP checks, normal DM1440 DE/night and Player390 EN/paper journeys, natural four-button phone reachability and scoped provider/account cleanup pass. Original asset bytes/IDs and snap defaults preserved."
       ],
       "numeric_grid_delivery": {
         "source": "afc9047b2422ffd49c0e98c2e3f2c2da43b3b881",
@@ -289,9 +293,17 @@
       "prototype_exit": "Calibrate → place/rotate/flip → Undo/Redo → save/reload/export; old maps retain their appearance.",
       "post_v1_or_recorded_limit": "Detailed precision/performance matrices. Snap-anchor/half-grid semantics still need the existing product choice; preserve current defaults until settled, and build independent transforms meanwhile.",
       "execution_position": 5,
-      "reassessed_state": "Build in progress; integrated locally, not yet delivered",
+      "reassessed_state": "Delivered for prototype",
       "current_apply": "docs/DADM_APPLY_FV05_PROTOTYPE_GRIDS_2026-12-03.md",
-      "current_record": "docs/DADM_DEPLOY_MONITOR_FV05_PROTOTYPE_GRIDS_2026-12-04.md"
+      "current_record": "docs/DADM_DEPLOY_MONITOR_FV05_PROTOTYPE_GRIDS_2026-12-04.md",
+      "prototype_delivery": {
+        "source": "9c8b39eaf3abb676df3195e2ec825b8b76ef083b",
+        "image": "sha256:81ece6ddb8fe6f869a1137c90fd3e973ce54cb924cf1c6cce5f27a6e129c7d45",
+        "monitor": "docs/DADM_DEPLOY_MONITOR_FV05_PROTOTYPE_GRIDS_2026-12-04.md",
+        "release_gate": "prototype",
+        "status": "delivered_verified",
+        "packet": "FV05 prototype completion"
+      }
     },
     {
       "id": "FV06",
@@ -1307,7 +1319,7 @@
     {
       "position": 1,
       "packet": "FV01",
-      "action": "finish_and_ship"
+      "action": "skip_existing_delivery"
     },
     {
       "position": 2,
@@ -1317,7 +1329,7 @@
     {
       "position": 3,
       "packet": "FV03",
-      "action": "finish_and_ship"
+      "action": "skip_existing_delivery"
     },
     {
       "position": 4,
@@ -1327,7 +1339,7 @@
     {
       "position": 5,
       "packet": "FV05",
-      "action": "finish_and_ship"
+      "action": "skip_existing_delivery"
     },
     {
       "position": 6,
@@ -1434,16 +1446,16 @@
     "A new billing system or automatic quota increases"
   ],
   "artifacts_retention": "permanent repository planning artifacts",
-  "next_step": "Finish FV05 prototype gate, deploy and verify field-count sizing plus native tile transforms; retain existing snap defaults, then advance to FV09.",
+  "next_step": "FV09 is the next open packet: inspect existing path/label candidates, define the bounded retained prototype contract, then build and ship per-node curves/corners, path styles/relations and curved/spaced labels. Keep the prototype gate and relevant save/load/permission checks.",
   "current_delivery": {
-    "source": "31da21ab02133a17547f1b4c6ad17595db7741a3",
-    "image": "sha256:f1c5e4bed7a2ab50e79c8089d0f188e02cda4158c77fd174c3c3d48bee851929",
-    "monitor": "docs/DADM_APPLY_DEPLOY_FV03_PROTOTYPE_NAV_2026-12-03.md",
+    "source": "9c8b39eaf3abb676df3195e2ec825b8b76ef083b",
+    "image": "sha256:81ece6ddb8fe6f869a1137c90fd3e973ce54cb924cf1c6cce5f27a6e129c7d45",
+    "monitor": "docs/DADM_DEPLOY_MONITOR_FV05_PROTOTYPE_GRIDS_2026-12-04.md",
     "release_gate": "prototype",
     "status": "delivered_verified",
-    "packet": "FV03 prototype completion"
+    "packet": "FV05 prototype completion"
   },
-  "last_updated": "2026-12-03",
+  "last_updated": "2026-12-04",
   "delivery_history": [
     {
       "source": "207c8e9fc8a465168c23d5528836ae3c95f3a619",
@@ -1557,6 +1569,14 @@
       "image": "sha256:856e0016391a54af9ed957b2f3200f7c7cefbc80403a3b56e28b34cf1f76ed57",
       "monitor": "docs/DADM_APPLY_DEPLOY_FV03_PROTOTYPE_NAV_2026-12-03.md",
       "status": "main navigation/editor flow delivered; subsequent palette corrections retained"
+    },
+    {
+      "source": "31da21ab02133a17547f1b4c6ad17595db7741a3",
+      "image": "sha256:f1c5e4bed7a2ab50e79c8089d0f188e02cda4158c77fd174c3c3d48bee851929",
+      "monitor": "docs/DADM_APPLY_DEPLOY_FV03_PROTOTYPE_NAV_2026-12-03.md",
+      "release_gate": "prototype",
+      "status": "delivered_verified",
+      "packet": "FV03 prototype completion"
     }
   ],
   "owner_decisions": [
@@ -1623,6 +1643,7 @@
       "FV02",
       "FV03",
       "FV04",
+      "FV05",
       "FV06",
       "FV07",
       "FV08",
@@ -1632,7 +1653,6 @@
       "FV17"
     ],
     "partial_packets": [
-      "FV05",
       "FV09",
       "FV12"
     ],
@@ -1646,18 +1666,18 @@
     "release_gate": "FV18 ongoing; packet counts do not estimate weighted engineering completion"
   },
   "independent_claude_current": {
-    "status": "no active Claude job; native tile candidate integrated locally and undergoing coordinator verification",
+    "status": "no active Claude job; native tile candidate integrated, deployed and verified",
     "worker": "/tmp/vtt-fv05-native-review-20261203",
-    "scope": "FV05 native tile-transform format, renderer and controls; actual subscription CLI, file tools only. Coordinator reviewed exact13-path ownership and merged hunks over independent sizing changes.",
+    "scope": "Actual subscription file-only candidate integrated as f96211aeb; coordinator corrected heading99aaea116 and phone row9c8b39eaf. Final DM/Player live acceptance and cleanup pass.",
     "review": "docs/CLAUDE_FV05_NATIVE_TILES_CURRENT_2026-12-03.md",
     "candidate": "docs/DADM_DEPLOY_FV05_NATIVE_TILES_CANDIDATE_2026-12-03.md",
-    "next": "Coordinator owns prototype gate, commit/push, app-only delivery and normal DM/Player live acceptance."
+    "next": "FV09 follows; no active handoff."
   },
   "shared_map_format": {
     "draft": "docs/DADM_APPLY_MAP_FORMAT_FV05_FV09_FV10_DRAFT_2026-11-30.md",
     "actual_claude": "success/is_errorfalse44turns; one named document only",
     "review": "docs/DADM_APPLY_MAP_FORMAT_COORDINATOR_REVIEW_2026-12-01.md",
-    "status": "R0delivered and live verified5016dacba under prototype policy. No further R0release prerequisite. Future data-producing tokens need focused compatibility/stale-reader protection with their own feature.",
+    "status": "R0 recovery foundation remains delivered. FV05 now implements only tile-transform, gated to tiles/transforms, with JS/Python parity, minimal v1/v2 writing and actual prior-image refusal before decode. Further data-producing tokens need their own focused compatibility checks.",
     "r0_acceptance": "docs/DADM_APPLY_MAP_FORMAT_R0_ACCEPTANCE_2026-12-01.md",
     "r0_baseline": "docs/proofs/map-format-r0-2026-12-01/baseline-capture.json",
     "prototype_delivery": {
@@ -1676,6 +1696,14 @@
       "source_committed": false,
       "deployed": false,
       "cause": "unconfirmed"
+    },
+    "implemented_tokens": {
+      "tile-transform": [
+        [
+          "tiles",
+          "transforms"
+        ]
+      ]
     }
   },
   "status_rundown": "docs/plans/VTT_PROTOTYPE_BUILD_ORDER_2026-12-03.md",
@@ -1687,7 +1715,7 @@
     "blocking": "useful feature behavior, permissions/privacy, preserving saved work, applicable migrations",
     "compression": "inventory everything, consolidate duplicates/proven dead code and simplify after v1; no minification/code golf",
     "scope": "retained functional packets unchanged; unavailable rules and Ducky restrictions preserved",
-    "last_delivered_source": "5016dacbaaf6d1480d4116455d2d1ea5b5df29ac"
+    "last_delivered_source": "9c8b39eaf3abb676df3195e2ec825b8b76ef083b"
   },
   "previous_wave_sequence": [
     {

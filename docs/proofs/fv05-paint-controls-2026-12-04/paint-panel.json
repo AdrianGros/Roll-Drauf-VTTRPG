@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "role": "player",
+  "width": 390,
+  "theme": "paper",
+  "language": "en",
+  "four_native_controls_naturally_clickable": true,
+  "tool_turn_after_reset": 0,
+  "remote_map_writes": 0,
+  "browser_errors": []
+}
