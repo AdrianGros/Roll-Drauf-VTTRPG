@@ -11,6 +11,7 @@ import {
     composeTileTransform, tileRef, tileValue,
 } from "./document.js";
 import { reorderItems } from "./selection.js";
+import { pathName } from "./path-style.js";
 import { OwnImageDialogs } from "./asset-dialogs.js";
 import { History } from "./history.js";
 import { drawStampImage, stampExtent, loadPalette } from "./stamps.js";
@@ -1171,7 +1172,7 @@ class Editor {
                 this.ui.toast(globalThis.VTTUi("Die gewählte Wegeebene ist nicht mehr sichtbar oder vorhanden."));
                 return false;
             }
-            return this.addItems(layer, [item], item.material === "river" ? "Fluss zeichnen" : "Weg zeichnen");
+            return this.addItems(layer, [item], pathName(item.material, "draw"));
         }
         if (this.doc.layers.length >= LIMITS.layers || countItems(this.doc) >= LIMITS.items) {
             this.ui.toast(globalThis.VTTUi("Höchstgrenze an Ebenen oder Kartenelementen erreicht."));
@@ -1191,7 +1192,7 @@ class Editor {
             this.afterLayerChange();
         };
         apply();
-        this.commit({ label: item.material === "river" ? globalThis.VTTUi("Fluss zeichnen") : globalThis.VTTUi("Weg zeichnen"), bytes: 1024 + item.points.length * 24, undo: revert, redo: apply }, [layer]);
+        this.commit({ label: pathName(item.material, "draw"), bytes: 1024 + item.points.length * 24, undo: revert, redo: apply }, [layer]);
         return true;
     }
 
@@ -1555,6 +1556,18 @@ class Editor {
         this.ui.refreshInspector();
         this.ui.refreshPlaces();
         this.requestFrame();
+    }
+
+    /** A complete style change, including optional-field removal, is one undoable edit. */
+    changePathAppearance(patch) {
+        const found = this.selection && findItem(this.doc, this.selection);
+        if (!found || !("points" in found.item)) return false;
+        this.commitEdit();
+        this.liveEdit(patch);
+        for (const key of ["dash", "color"]) if (Object.hasOwn(patch, key) && patch[key] === null) delete found.item[key];
+        this.commitEdit();
+        this.ui.refreshInspector();
+        return true;
     }
 
     /** Inspector edits: live update, one undo step per committed change. */

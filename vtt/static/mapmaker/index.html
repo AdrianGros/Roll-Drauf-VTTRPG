@@ -197,6 +197,10 @@
                     <label class="mm-check"><input type="radio" name="pathMode" value="nodes"><span id="pathModeNodes">Punkte setzen</span></label>
                 </fieldset>
                 <label class="mm-field"><span><span data-ui-key="u_308e17d2200a">Art</span></span><select id="pathMaterial"><option value="road" data-ui-key="u_d5c00e9a2be3">Weg</option><option value="river" data-ui-key="u_200b8c04671b">Fluss</option></select></label>
+                <label class="mm-field"><span id="pathPresetLabel">Stilvorlage</span><select id="pathPreset"></select></label>
+                <label class="mm-field"><span id="pathDashLabel">Linienmuster</span><select id="pathDash"></select></label>
+                <label class="mm-check"><input id="pathOwnColor" type="checkbox"><span id="pathOwnColorLabel">Eigene Linienfarbe</span></label>
+                <label class="mm-field"><span id="pathColorLabel">Linienfarbe</span><input id="pathColor" type="color" value="#ab8759" disabled></label>
                 <label class="mm-check"><input id="pathCurve" type="checkbox" checked><span id="pathCurveLabel">Geglätteter Verlauf</span></label>
                 <div class="mm-range mm-range-edit"><label for="pathWidth"><span data-ui-key="u_861387c8ffe9">Breite</span></label><input id="pathWidth" type="range" min="2" max="80" step="1"><output id="pathWidthOut"></output><input id="pathWidthNumber" class="mm-number" type="number" min="2" max="80" step="1" aria-label="Wegbreite in Pixel" data-ui-aria-label="u_85804ab92648"></div>
                 <p id="pathFreehandHint" class="mm-hint"><span data-ui-key="u_42afd96dfc30">Ziehen zeichnet einen editierbaren Verlauf. Mit Auswählen (V) kannst du ihn oder einzelne Punkte verschieben.</span></p>
@@ -339,6 +343,9 @@
                 <div id="inspectPath" hidden>
                     <label class="mm-field"><span id="selPathNameLabel">Name des Wegs (optional)</span><input id="selPathName" type="text" maxlength="80" autocomplete="off"></label>
                     <label class="mm-field"><span><span data-ui-key="u_308e17d2200a">Art</span></span><select id="selPathMaterial"><option value="road" data-ui-key="u_d5c00e9a2be3">Weg</option><option value="river" data-ui-key="u_200b8c04671b">Fluss</option></select></label>
+                    <label class="mm-field"><span id="selPathDashLabel">Linienmuster</span><select id="selPathDash"></select></label>
+                    <label class="mm-check"><input id="selPathOwnColor" type="checkbox"><span id="selPathOwnColorLabel">Eigene Linienfarbe</span></label>
+                    <label class="mm-field"><span id="selPathColorLabel">Linienfarbe</span><input id="selPathColor" type="color" value="#ab8759" disabled></label>
                     <div class="mm-range mm-range-edit"><label for="selPathWidth"><span data-ui-key="u_861387c8ffe9">Breite</span></label><input id="selPathWidth" type="range" min="2" max="80" step="1"><output id="selPathWidthOut"></output><input id="selPathWidthNumber" class="mm-number" type="number" min="2" max="80" step="1" aria-label="Wegbreite in Pixel" data-ui-aria-label="u_85804ab92648"></div>
                     <label class="mm-check"><input id="selPathCurve" type="checkbox"><span id="selPathCurveLabel">Geglätteter Verlauf</span></label>
                     <label class="mm-check"><input id="pathNodeMode" type="checkbox"><span id="pathNodeModeLabel">Wegpunkte bearbeiten</span></label>

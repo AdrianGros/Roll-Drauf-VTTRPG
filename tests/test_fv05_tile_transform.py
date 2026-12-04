@@ -103,10 +103,11 @@ def test_transformed_output_is_a_fixed_point_and_refused_by_an_r0_reader(decode_
 
 
 def test_registry_lists_exactly_the_implemented_token_and_stays_immutable():
-    assert dict(md.CAPABILITIES) == {SHARED["token"]: (("tiles", "transforms"),)}
+    assert dict(md.CAPABILITIES) == {SHARED["token"]: (("tiles", "transforms"),),
+                                     "path-style": (("path", "dash"), ("path", "color"), ("path", "material", "trail"), ("path", "material", "border"))}
     with pytest.raises(TypeError):
         md.CAPABILITIES["x-probe"] = (("label", "probe"),)
-    for token in ("x-probe", "asset-sheet", "label-arc", "path-style"):
+    for token in ("x-probe", "asset-sheet", "label-arc", "zz-future"):
         with pytest.raises(md.InvalidDocument) as info:
             md.check_capabilities({"format": "rd-mapmaker", "version": 2, "requires": [token]})
         assert info.value.reason == "capability_unsupported"

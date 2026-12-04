@@ -1,0 +1,6 @@
+{"nodeid": "tests/test_fv09_path_style_browser.py::test_presets_style_undo_and_file_library_export_roundtrip[chromium]", "when": "setup", "outcome": "passed", "seconds": 15.27471030689776}
+{"nodeid": "tests/test_fv09_path_style_browser.py::test_presets_style_undo_and_file_library_export_roundtrip[chromium]", "when": "call", "outcome": "passed", "seconds": 39.51012667315081}
+{"nodeid": "tests/test_fv09_path_style_browser.py::test_presets_style_undo_and_file_library_export_roundtrip[chromium]", "when": "teardown", "outcome": "passed", "seconds": 2.544608243042603}
+{"nodeid": "tests/test_fv09_path_style_browser.py::test_presets_style_undo_and_file_library_export_roundtrip[firefox]", "when": "setup", "outcome": "passed", "seconds": 27.690207235049456}
+{"nodeid": "tests/test_fv09_path_style_browser.py::test_presets_style_undo_and_file_library_export_roundtrip[firefox]", "when": "call", "outcome": "passed", "seconds": 63.967661932110786}
+{"nodeid": "tests/test_fv09_path_style_browser.py::test_presets_style_undo_and_file_library_export_roundtrip[firefox]", "when": "teardown", "outcome": "passed", "seconds": 7.726169758010656}

@@ -8,6 +8,7 @@ import { CUSTOM_PACK } from "./stamps.js";
 import { MATERIALS, PREVIEW_TIP_SEED, StrokeEngine, materialTile } from "./brush.js";
 import { itemBounds, labelBounds, pathBounds, replacedTitleLabel } from "./render.js";
 import { planEmptyMap } from "./starter.js";
+import { PATH_MATERIALS, PATH_PRESETS, pathName } from "./path-style.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -947,11 +948,59 @@ export class UI {
         ed.palette.loadStamp(id).then(() => ed.requestFrame()).catch(() => this.toast(globalThis.VTTUi("Die Kachel konnte nicht geladen werden.")));
     }
 
+    syncPathAppearance(prefix, item) {
+        $(prefix + "Dash").value = item.dash || "";
+        const own = Object.hasOwn(item, "color");
+        $(prefix + "OwnColor").checked = own;
+        $(prefix + "Color").disabled = !own;
+        if (document.activeElement !== $(prefix + "Color")) $(prefix + "Color").value = item.color || PATH_MATERIALS[item.material].inner;
+    }
+
+    bindPathAppearance() {
+        const ed = this.ed, t = globalThis.VTTUi;
+        for (const prefix of ["path", "selPath"]) {
+            for (const material of ["trail", "border"]) $(prefix + "Material").appendChild(el("option", { value: material }, pathName(material)));
+            $(prefix + "DashLabel").textContent = t("Linienmuster");
+            $(prefix + "OwnColorLabel").textContent = t("Eigene Linienfarbe");
+            $(prefix + "ColorLabel").textContent = t("Linienfarbe");
+            for (const [value, label] of [["", "Durchgezogen"], ["dashed", "Gestrichelt"], ["dotted", "Gepunktet"]]) {
+                $(prefix + "Dash").appendChild(el("option", { value }, t(label)));
+            }
+        }
+        const tool = patch => {
+            Object.assign(ed.pathOpts, patch);
+            for (const key of ["dash", "color"]) if (Object.hasOwn(patch, key) && patch[key] === null) delete ed.pathOpts[key];
+            $("pathPreset").value = "";
+            this.syncPathAppearance("path", ed.pathOpts);
+            ed.requestFrame();
+        };
+        $("pathMaterial").addEventListener("change", event => tool({ material: event.target.value }));
+        $("pathDash").addEventListener("change", event => tool({ dash: event.target.value || null }));
+        $("pathOwnColor").addEventListener("change", event => tool({ color: event.target.checked ? $("pathColor").value : null }));
+        $("pathColor").addEventListener("input", event => tool({ color: event.target.value }));
+        $("selPathDash").addEventListener("change", event => ed.changePathAppearance({ dash: event.target.value || null }));
+        $("selPathOwnColor").addEventListener("change", event => ed.changePathAppearance({ color: event.target.checked ? $("selPathColor").value : null }));
+        $("selPathColor").addEventListener("input", event => ed.liveEdit({ color: event.target.value }));
+        $("selPathColor").addEventListener("change", () => { ed.commitEdit(); this.refreshInspector(); });
+        $("pathPresetLabel").textContent = t("Stilvorlage");
+        $("pathPreset").appendChild(el("option", { value: "" }, t("Stilvorlage wählen")));
+        for (const [value, preset] of Object.entries(PATH_PRESETS)) $("pathPreset").appendChild(el("option", { value }, t(preset.label)));
+        $("pathPreset").addEventListener("change", event => {
+            const key = event.target.value, preset = PATH_PRESETS[key];
+            if (!preset) return;
+            tool({ material: preset.material, width: preset.width, dash: preset.dash || null, color: preset.color || null });
+            $("pathMaterial").value = preset.material;
+            this.pathWidth.set(preset.width);
+            $("pathPreset").value = key;
+        });
+        this.syncPathAppearance("path", ed.pathOpts);
+    }
+
     bindPath() {
         const ed = this.ed;
         this.pathWidth = this.range("pathWidth", "pathWidthOut", (v) => `${v} px`, (v) => { ed.pathOpts.width = v; });
         this.pathWidth.set(ed.pathOpts.width);
-        $("pathMaterial").addEventListener("change", (event) => { ed.pathOpts.material = event.target.value; });
+        this.bindPathAppearance();
         const labels = { pathModeLegend: globalThis.VTTUi("Zeichnen"), pathModeFreehand: globalThis.VTTUi("Freihand ziehen"),
             pathModeNodes: globalThis.VTTUi("Punkte setzen"),
             pathNodesHint: globalThis.VTTUi("Klicken setzt Punkte. Enter oder Doppelklick schließt den Weg ab, Rücktaste entfernt den letzten Punkt, Esc bricht ab."),
@@ -1362,7 +1411,7 @@ export class UI {
         this.selPathWidth = this.range("selPathWidth", "selPathWidthOut", (v) => `${v} px`, (v) => ed.liveEdit({ width: v }));
         $("selPathWidth").addEventListener("change", commit);
         $("selPathWidthNumber").addEventListener("change", commit);
-        $("selPathMaterial").addEventListener("change", (event) => { ed.liveEdit({ material: event.target.value }); commit(); });
+        $("selPathMaterial").addEventListener("change", (event) => ed.changePathAppearance({ material: event.target.value }));
         for (const id of ["selStampSize", "selStampRot", "selSize", "selRot", "selSymbolSize", "selColor", "selText", "selLore"]) {
             $(id).addEventListener("change", commit);
         }
@@ -1475,10 +1524,11 @@ export class UI {
             if (!editing("selStampRot")) this.selStampRot.set(Math.round(item.rot));
             $("selStampFlip").checked = !!item.flip;
         } else if (isPath) {
-            const kind = item.material === "river" ? globalThis.VTTUi("Fluss") : globalThis.VTTUi("Weg");
+            const kind = pathName(item.material);
             $("inspectorTitle").textContent = item.name ? `${kind}: ${item.name}` : kind;
             if (!editing("selPathName")) $("selPathName").value = item.name || "";
             $("selPathMaterial").value = item.material;
+            this.syncPathAppearance("selPath", item);
             $("selPathCurve").checked=!!item.curve;$("pathNodeMode").checked=ed.editPathNodes;
             $("pathEditHint").textContent = ed.tool === "path"
                 ? globalThis.VTTUi("Im Wege-Werkzeug zeichnet Ziehen immer einen neuen Weg. „Wegpunkte bearbeiten“ wechselt zu Auswählen (V).")
@@ -1890,7 +1940,7 @@ export class UI {
     }
 
     objectName(item) {
-        if ("points" in item) return item.name || (item.material === "river" ? globalThis.VTTUi("Fluss ohne Namen") : globalThis.VTTUi("Weg ohne Namen"));
+        if ("points" in item) return item.name || pathName(item.material, "unnamed");
         if ("asset" in item) return this.ed.palette.stamps.get(item.asset)?.label || item.asset;
         return item.text || globalThis.VTTUi("Symbol ohne Namen");
     }
@@ -1916,7 +1966,7 @@ export class UI {
             } else if (layer.items) {
                 for (const item of [...layer.items].reverse()) {
                     if (item === title) continue;
-                    const chip = "points" in item ? (item.material === "river" ? globalThis.VTTUi("Fluss") : globalThis.VTTUi("Weg"))
+                    const chip = "points" in item ? pathName(item.material)
                         : "asset" in item ? globalThis.VTTUi("Symbol") : item.place ? globalThis.VTTUi("Ort") : globalThis.VTTUi("Beschriftung");
                     rows.push({ key: item.id, kind: layer.kind, layer, item, name: this.objectName(item), chip });
                 }

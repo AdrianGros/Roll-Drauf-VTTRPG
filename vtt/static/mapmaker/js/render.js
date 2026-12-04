@@ -9,6 +9,7 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
 import { cellKey, cellOf, createCanvas, tileRef } from "./document.js";
 import { stampExtent, drawStampImage } from "./stamps.js";
 import { rectClamp, rectUnion } from "./brush.js";
+import { PATH_MATERIALS, pathCasing } from "./path-style.js";
 
 // Coast glow uses shadowBlur 26 (σ≈13 px); 64 px ≈ 5σ keeps region re-renders exact.
 export const COAST_PAD = 64;
@@ -115,10 +116,14 @@ export function drawPath(ctx, item) {
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
     const path=pathShape(item);
-    ctx.strokeStyle = item.material === "river" ? "#294d5b" : "#4d3527";
-    ctx.lineWidth = item.width + (item.material === "river" ? 3 : 4);
-    ctx.stroke(path);
-    ctx.strokeStyle = item.material === "river" ? "#5d93a0" : "#ab8759";
+    const style = PATH_MATERIALS[item.material] || PATH_MATERIALS.road;
+    if (item.dash) ctx.setLineDash(item.dash === "dotted" ? [0, item.width * 2] : [item.width * 3, item.width * 2]);
+    if (style.casing) {
+        ctx.strokeStyle = item.color ? pathCasing(item.color) : style.casing;
+        ctx.lineWidth = item.width + style.extra;
+        ctx.stroke(path);
+    }
+    ctx.strokeStyle = item.color || style.inner;
     ctx.lineWidth = item.width;
     ctx.stroke(path);
     ctx.restore();

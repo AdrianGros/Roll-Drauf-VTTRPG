@@ -1,4 +1,24 @@
 {
+  "path-style": [
+    [
+      "path",
+      "dash"
+    ],
+    [
+      "path",
+      "color"
+    ],
+    [
+      "path",
+      "material",
+      "trail"
+    ],
+    [
+      "path",
+      "material",
+      "border"
+    ]
+  ],
   "tile-transform": [
     [
       "tiles",

@@ -1,5 +1,7 @@
 globalThis.VTTUi ||= (source,parameters={}) => globalThis.VTTI18n?.literal(source,parameters) ?? source.replace(/\{([a-zA-Z0-9_]+)\}/g,(m,k)=>Object.prototype.hasOwnProperty.call(parameters,k)?String(parameters[k]):m);
 globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+import { pathStyleFields } from "./path-style.js";
+
 // Pointer, wheel and keyboard input. One gesture at a time; a second touch
 // cancels the running gesture (reverting a partial stroke) and starts a pinch.
 
@@ -93,7 +95,7 @@ export function attachInput(ed) {
             ed.select(null);
             draft = { targetId: target?.id || null, cursor: at,
                 item: { id: null, x: at.x, y: at.y, material: ed.pathOpts.material, width: ed.pathOpts.width,
-                    curve: ed.pathOpts.curve, points: [{ x: 0, y: 0 }] } };
+                    curve: ed.pathOpts.curve, ...pathStyleFields(ed.pathOpts), points: [{ x: 0, y: 0 }] } };
             syncDraft();
             return;
         }
@@ -207,7 +209,7 @@ export function attachInput(ed) {
             ed.commitEdit();
             const at = ed.clampToMap(point.x, point.y);
             const item = { id: null, x: at.x, y: at.y, material: ed.pathOpts.material,
-                width: ed.pathOpts.width, curve: ed.pathOpts.curve, points: [{ x: 0, y: 0 }] };
+                width: ed.pathOpts.width, curve: ed.pathOpts.curve, ...pathStyleFields(ed.pathOpts), points: [{ x: 0, y: 0 }] };
             ed.previewPath = item;
             gesture = { type: "path", pointerId: event.pointerId, item, spacing: 28, targetId: target?.id || null };
         } else if (ed.tool === "stamp") {

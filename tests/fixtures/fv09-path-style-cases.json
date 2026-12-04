@@ -1,0 +1,544 @@
+{
+  "base": {
+    "format": "rd-mapmaker",
+    "version": 1,
+    "meta": {
+      "title": "FV09 styles"
+    },
+    "size": {
+      "w": 512,
+      "h": 512
+    },
+    "layers": [
+      {
+        "id": "p",
+        "kind": "paths",
+        "name": "Lines",
+        "items": [
+          {
+            "id": "line",
+            "x": 64,
+            "y": 64,
+            "material": "road",
+            "width": 10,
+            "curve": false,
+            "points": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 192,
+                "y": 0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "legacy-road",
+      "version": 1,
+      "patch": {},
+      "expect": {
+        "ok": true,
+        "version": 1,
+        "requires": []
+      }
+    },
+    {
+      "id": "legacy-river",
+      "version": 1,
+      "patch": {
+        "material": "river"
+      },
+      "expect": {
+        "ok": true,
+        "version": 1,
+        "requires": []
+      }
+    },
+    {
+      "id": "unused-token",
+      "version": 2,
+      "patch": {},
+      "expect": {
+        "ok": true,
+        "version": 1,
+        "requires": []
+      },
+      "requires": [
+        "path-style"
+      ]
+    },
+    {
+      "id": "labels-color-is-not-path-color",
+      "version": 1,
+      "patch": {},
+      "expect": {
+        "ok": true,
+        "version": 1,
+        "requires": []
+      },
+      "label": true
+    },
+    {
+      "id": "trail",
+      "version": 2,
+      "patch": {
+        "material": "trail"
+      },
+      "expect": {
+        "ok": true,
+        "version": 2,
+        "requires": [
+          "path-style"
+        ]
+      },
+      "requires": [
+        "path-style"
+      ]
+    },
+    {
+      "id": "v1-trail",
+      "version": 1,
+      "patch": {
+        "material": "trail"
+      },
+      "expect": {
+        "ok": false,
+        "reason": "capability_inconsistent"
+      },
+      "poison": true
+    },
+    {
+      "id": "border",
+      "version": 2,
+      "patch": {
+        "material": "border"
+      },
+      "expect": {
+        "ok": true,
+        "version": 2,
+        "requires": [
+          "path-style"
+        ]
+      },
+      "requires": [
+        "path-style"
+      ]
+    },
+    {
+      "id": "v1-border",
+      "version": 1,
+      "patch": {
+        "material": "border"
+      },
+      "expect": {
+        "ok": false,
+        "reason": "capability_inconsistent"
+      },
+      "poison": true
+    },
+    {
+      "id": "custom-road",
+      "version": 2,
+      "patch": {
+        "color": "#A0B1C2"
+      },
+      "expect": {
+        "ok": true,
+        "version": 2,
+        "requires": [
+          "path-style"
+        ]
+      },
+      "requires": [
+        "path-style"
+      ]
+    },
+    {
+      "id": "river-dashed",
+      "version": 2,
+      "patch": {
+        "material": "river",
+        "dash": "dashed"
+      },
+      "expect": {
+        "ok": true,
+        "version": 2,
+        "requires": [
+          "path-style"
+        ]
+      },
+      "requires": [
+        "path-style"
+      ]
+    },
+    {
+      "id": "border-dotted",
+      "version": 2,
+      "patch": {
+        "material": "border",
+        "dash": "dotted"
+      },
+      "expect": {
+        "ok": true,
+        "version": 2,
+        "requires": [
+          "path-style"
+        ]
+      },
+      "requires": [
+        "path-style"
+      ]
+    },
+    {
+      "id": "all-style-fields",
+      "version": 2,
+      "patch": {
+        "material": "trail",
+        "color": "#123456",
+        "dash": "dashed"
+      },
+      "expect": {
+        "ok": true,
+        "version": 2,
+        "requires": [
+          "path-style"
+        ]
+      },
+      "requires": [
+        "path-style"
+      ]
+    },
+    {
+      "id": "both-tokens",
+      "version": 2,
+      "patch": {
+        "material": "border",
+        "dash": "dashed"
+      },
+      "expect": {
+        "ok": true,
+        "version": 2,
+        "requires": [
+          "path-style",
+          "tile-transform"
+        ]
+      },
+      "tile": true,
+      "requires": [
+        "path-style",
+        "tile-transform"
+      ]
+    },
+    {
+      "id": "undeclared-dash-dashed",
+      "version": 1,
+      "patch": {
+        "dash": "dashed"
+      },
+      "expect": {
+        "ok": false,
+        "reason": "capability_inconsistent"
+      },
+      "poison": true
+    },
+    {
+      "id": "undeclared-dash-None",
+      "version": 1,
+      "patch": {
+        "dash": null
+      },
+      "expect": {
+        "ok": false,
+        "reason": "capability_inconsistent"
+      },
+      "poison": true
+    },
+    {
+      "id": "undeclared-color-#123456",
+      "version": 1,
+      "patch": {
+        "color": "#123456"
+      },
+      "expect": {
+        "ok": false,
+        "reason": "capability_inconsistent"
+      },
+      "poison": true
+    },
+    {
+      "id": "undeclared-color-None",
+      "version": 1,
+      "patch": {
+        "color": null
+      },
+      "expect": {
+        "ok": false,
+        "reason": "capability_inconsistent"
+      },
+      "poison": true
+    },
+    {
+      "id": "declared-other-token",
+      "version": 2,
+      "patch": {
+        "material": "trail"
+      },
+      "expect": {
+        "ok": false,
+        "reason": "capability_inconsistent"
+      },
+      "requires": [
+        "tile-transform"
+      ],
+      "poison": true
+    },
+    {
+      "id": "bad-dash-solid",
+      "version": 2,
+      "patch": {
+        "dash": "solid"
+      },
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      },
+      "requires": [
+        "path-style"
+      ]
+    },
+    {
+      "id": "bad-dash-None",
+      "version": 2,
+      "patch": {
+        "dash": null
+      },
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      },
+      "requires": [
+        "path-style"
+      ]
+    },
+    {
+      "id": "bad-dash-False",
+      "version": 2,
+      "patch": {
+        "dash": false
+      },
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      },
+      "requires": [
+        "path-style"
+      ]
+    },
+    {
+      "id": "bad-dash-1",
+      "version": 2,
+      "patch": {
+        "dash": 1
+      },
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      },
+      "requires": [
+        "path-style"
+      ]
+    },
+    {
+      "id": "bad-dash-[]",
+      "version": 2,
+      "patch": {
+        "dash": []
+      },
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      },
+      "requires": [
+        "path-style"
+      ]
+    },
+    {
+      "id": "bad-dash-{}",
+      "version": 2,
+      "patch": {
+        "dash": {}
+      },
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      },
+      "requires": [
+        "path-style"
+      ]
+    },
+    {
+      "id": "bad-color-red",
+      "version": 2,
+      "patch": {
+        "color": "red"
+      },
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      },
+      "requires": [
+        "path-style"
+      ]
+    },
+    {
+      "id": "bad-color-#fff",
+      "version": 2,
+      "patch": {
+        "color": "#fff"
+      },
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      },
+      "requires": [
+        "path-style"
+      ]
+    },
+    {
+      "id": "bad-color-#12345678",
+      "version": 2,
+      "patch": {
+        "color": "#12345678"
+      },
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      },
+      "requires": [
+        "path-style"
+      ]
+    },
+    {
+      "id": "bad-color-None",
+      "version": 2,
+      "patch": {
+        "color": null
+      },
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      },
+      "requires": [
+        "path-style"
+      ]
+    },
+    {
+      "id": "bad-color-1",
+      "version": 2,
+      "patch": {
+        "color": 1
+      },
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      },
+      "requires": [
+        "path-style"
+      ]
+    },
+    {
+      "id": "bad-color-False",
+      "version": 2,
+      "patch": {
+        "color": false
+      },
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      },
+      "requires": [
+        "path-style"
+      ]
+    },
+    {
+      "id": "bad-color-{}",
+      "version": 2,
+      "patch": {
+        "color": {}
+      },
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      },
+      "requires": [
+        "path-style"
+      ]
+    },
+    {
+      "id": "bad-color-url(javascript:bad)",
+      "version": 2,
+      "patch": {
+        "color": "url(javascript:bad)"
+      },
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      },
+      "requires": [
+        "path-style"
+      ]
+    },
+    {
+      "id": "unknown-material",
+      "version": 2,
+      "patch": {
+        "material": "track"
+      },
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      },
+      "requires": [
+        "path-style"
+      ]
+    },
+    {
+      "id": "future-token",
+      "version": 2,
+      "patch": {
+        "material": "trail"
+      },
+      "expect": {
+        "ok": false,
+        "reason": "capability_unsupported"
+      },
+      "requires": [
+        "path-style",
+        "zz-future"
+      ],
+      "poison": true
+    },
+    {
+      "id": "unsorted-tokens",
+      "version": 2,
+      "patch": {
+        "material": "trail"
+      },
+      "expect": {
+        "ok": false,
+        "reason": "requires_invalid"
+      },
+      "requires": [
+        "tile-transform",
+        "path-style"
+      ],
+      "poison": true
+    }
+  ]
+}

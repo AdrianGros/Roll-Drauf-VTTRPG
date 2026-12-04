@@ -2,6 +2,7 @@ globalThis.VTTUi ||= (source,parameters={}) => globalThis.VTTI18n?.literal(sourc
 globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Document model, limits and import validation for the rd-mapmaker v1 format.
 import { sha256Hex } from "./sha256.js";
+import { PATH_MATERIALS, PATH_STYLE, pathStyleFields, usesPathStyle } from "./path-style.js";
 import { encodeRasterPng } from "./raster-png.js";
 
 export const FORMAT = "rd-mapmaker";
@@ -154,10 +155,11 @@ export class ValidationError extends Error {
 // token's field is actually used. Tests may pass an internal probe registry.
 export const CAPABILITIES = Object.freeze({
     "tile-transform": Object.freeze([Object.freeze(["tiles", "transforms"])]),
+    "path-style": Object.freeze([["path", "dash"], ["path", "color"], ["path", "material", "trail"], ["path", "material", "border"]].map(Object.freeze)),
 });
 const MAX_REQUIRES = 16;
 const TOKEN_RE = /^[a-z][a-z0-9-]{0,31}$/;
-const PROBE_SCOPES = ["label", "asset", "tiles"];
+const PROBE_SCOPES = ["label", "asset", "tiles", "path"];
 export const NEWER_REASONS = Object.freeze(["version_unsupported", "capability_unsupported"]);
 
 /** Display form of grammar-checked tokens: sorted, first three, then "+N". */
@@ -205,25 +207,28 @@ export function checkCapabilities(raw, registry = CAPABILITIES) {
 function scanGatedKeys(raw, declared, registry) {
     const rows = [];
     for (const [token, entries] of Object.entries(registry)) {
-        for (const [scope, key] of entries) {
-            if (!PROBE_SCOPES.includes(scope)) throw new Error("unsupported probe scope");
-            if (!declared.includes(token)) rows.push([scope, key]);
+        for (const row of entries) {
+            if (![2, 3].includes(row.length) || !PROBE_SCOPES.includes(row[0])) throw new Error("unsupported probe scope or row");
+            if (!declared.includes(token)) rows.push(row);
         }
     }
     if (!rows.length) return;
     const check = (container, scope) => {
-        for (const [rowScope, key] of rows) {
-            if (rowScope === scope && Object.hasOwn(container, key)) {
+        for (const row of rows) {
+            const [rowScope, key, value] = row;
+            if (rowScope === scope && Object.hasOwn(container, key) && (row.length === 2 || container[key] === value)) {
                 failGate("capability_inconsistent", globalThis.VTTUi("Die Karte ist widersprüchlich: Angaben einer neueren Version fehlen oder passen nicht zur Versionsnummer."));
             }
         }
     };
     if (Array.isArray(raw.layers)) {
-        let budget = LIMITS.items;
-        for (const layer of raw.layers.slice(0, LIMITS.layers)) {
-            if (!isPlainObject(layer) || layer.kind !== "labels" || !Array.isArray(layer.items)) continue;
-            for (const item of layer.items.slice(0, budget)) if (isPlainObject(item)) check(item, "label");
-            budget -= Math.min(budget, layer.items.length);
+        for (const [kind, scope] of [["labels", "label"], ["paths", "path"]]) {
+            let budget = LIMITS.items;
+            for (const layer of raw.layers.slice(0, LIMITS.layers)) {
+                if (!isPlainObject(layer) || layer.kind !== kind || !Array.isArray(layer.items)) continue;
+                for (const item of layer.items.slice(0, budget)) if (isPlainObject(item)) check(item, scope);
+                budget -= Math.min(budget, layer.items.length);
+            }
         }
         for (const layer of raw.layers.slice(0, LIMITS.layers)) {
             if (isPlainObject(layer) && layer.kind === "tiles") check(layer, "tiles");
@@ -456,7 +461,7 @@ export function validateDocument(raw, { knownAssets: catalog, rasterSource = "da
         if (itemCount > LIMITS.items) fail(`Höchstens ${LIMITS.items} Kartenelemente erlaubt.`);
         layer.items = layerIn.items.map((itemIn) => (layer.kind === "stamps"
             ? validateStamp(itemIn, ids, knownAssets, w, h)
-            : layer.kind === "paths" ? validatePath(itemIn, ids, w, h)
+            : layer.kind === "paths" ? validatePath(itemIn, ids, w, h, gate.requires)
                 : validateLabel(itemIn, ids, knownAssets, w, h)));
         return layer;
     });
@@ -647,10 +652,17 @@ function validateStamp(itemIn, ids, knownAssets, w, h) {
     };
 }
 
-function validatePath(itemIn, ids, w, h) {
+function validatePath(itemIn, ids, w, h, declared) {
     if (!isPlainObject(itemIn) || !Array.isArray(itemIn.points)
         || itemIn.points.length < 2 || itemIn.points.length > LIMITS.pathPoints) fail("Ungültiger Weg oder Fluss.");
-    if (itemIn.material !== "road" && itemIn.material !== "river") fail("Unbekanntes Wegmaterial.");
+    if (!Object.hasOwn(PATH_MATERIALS, itemIn.material)) fail("Unbekanntes Wegmaterial.");
+    if (usesPathStyle(itemIn) && !declared.includes(PATH_STYLE)) failGate("capability_inconsistent", globalThis.VTTUi("Die Karte ist widersprüchlich: Angaben einer neueren Version fehlen oder passen nicht zur Versionsnummer."));
+    const style = {};
+    if (Object.hasOwn(itemIn, "dash")) {
+        if (!["dashed", "dotted"].includes(itemIn.dash)) fail("Ungültiges Wegmuster.");
+        style.dash = itemIn.dash;
+    }
+    if (Object.hasOwn(itemIn, "color")) style.color = color(itemIn.color, "Wegfarbe");
     const points = itemIn.points.map((point) => {
         if (!isPlainObject(point)) fail("Ungültiger Wegpunkt.");
         return { x: num(point.x, -2 * w, 2 * w, "Wegpunkt"), y: num(point.y, -2 * h, 2 * h, "Wegpunkt") };
@@ -662,6 +674,7 @@ function validatePath(itemIn, ids, w, h) {
         x: num(itemIn.x, -w, 2 * w, "Position"),
         y: num(itemIn.y, -h, 2 * h, "Position"),
         material: itemIn.material,
+        ...style,
         width: num(itemIn.width, 2, 80, "Wegbreite"),
         curve: bool(itemIn.curve,false),
         points,
@@ -788,7 +801,7 @@ function bytesToBase64(bytes) {
 
 function plainItem(item) {
     if ("points" in item) return { id: item.id, x: round(item.x), y: round(item.y), material: item.material,
-        width: round(item.width), curve: !!item.curve, points: item.points.map((p) => ({ x: round(p.x), y: round(p.y) })),
+        ...pathStyleFields(item), width: round(item.width), curve: !!item.curve, points: item.points.map((p) => ({ x: round(p.x), y: round(p.y) })),
         ...(item.name ? { name: item.name } : {}) };
     if ("asset" in item) {
         return { id: item.id, asset: item.asset, x: round(item.x), y: round(item.y), size: round(item.size), rot: round(item.rot), flip: item.flip, ...(item.crop ? { crop: { ...item.crop } } : {}) };
@@ -868,7 +881,10 @@ export function serialize(doc, mode = "file", { referencedOnly = false } = {}) {
             else out.png = PNG_PREFIX + bytesToBase64(bytes);
         }
         // Minimal version: v2 + requires only for a token whose field is actually emitted.
-        const requires = layers.some((out) => out.transforms) ? [TILE_TRANSFORM] : [];
+        const requires = [];
+        if (layers.some(out => out.transforms)) requires.push(TILE_TRANSFORM);
+        if (layers.some(out => out.kind === "paths" && out.items.some(usesPathStyle))) requires.push(PATH_STYLE);
+        requires.sort();
         const header = requires.length ? { format: FORMAT, version: 2, requires } : { format: FORMAT, version: VERSION };
         return { ...header, meta, size, sea, layers, ...(assets.length ? { assets } : {}) };
     })();

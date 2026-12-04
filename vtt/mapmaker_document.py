@@ -47,12 +47,16 @@ MAX_CUSTOM_DATA_URL = len(PREFIX) + 4 * math.ceil(MAX_CUSTOM_ASSET_BYTES / 3)
 # immutable; it is never extended from a request, document or setting. Output is
 # version 1 unless a token's field is actually emitted.
 TILE_TRANSFORM = "tile-transform"
-CAPABILITIES = MappingProxyType({TILE_TRANSFORM: (("tiles", "transforms"),)})
+PATH_STYLE = "path-style"
+CAPABILITIES = MappingProxyType({
+    TILE_TRANSFORM: (("tiles", "transforms"),),
+    PATH_STYLE: (("path", "dash"), ("path", "color"), ("path", "material", "trail"), ("path", "material", "border")),
+})
 GATE_MESSAGE = "Kein unterstütztes Roll-Drauf-Kartenprojekt (Version 1)."
 MAX_REQUIRES = 16
 TOKEN = re.compile(r"[a-z][a-z0-9-]{0,31}")
 # Gated rows (production or internal probe) may only name these containers.
-PROBE_SCOPES = ("label", "asset", "tiles")
+PROBE_SCOPES = ("label", "asset", "tiles", "path")
 MAX_SCAN_LAYERS = 32
 MAX_SCAN_ITEMS = 2000
 NEWER_REASONS = ("version_unsupported", "capability_unsupported")
@@ -114,20 +118,20 @@ def check_capabilities(raw, registry=CAPABILITIES):
 def _undeclared_probe_rows(registry, declared):
     rows = []
     for token, entries in registry.items():
-        for scope, key in entries:
-            if scope not in PROBE_SCOPES:
-                raise ValueError("unsupported probe scope")
+        for row in entries:
+            if len(row) not in (2, 3) or row[0] not in PROBE_SCOPES:
+                raise ValueError("unsupported probe scope or row")
             if token not in declared:
-                rows.append((scope, key))
+                rows.append(row)
     return rows
 
 
-def _label_probe_items(layers):
+def _item_probe_items(layers, kind):
     if type(layers) is not list:
         return
     budget = MAX_SCAN_ITEMS
     for layer in layers[:MAX_SCAN_LAYERS]:
-        if type(layer) is not dict or layer.get("kind") != "labels" or type(layer.get("items")) is not list:
+        if type(layer) is not dict or layer.get("kind") != kind or type(layer.get("items")) is not list:
             continue
         for item in layer["items"][:budget]:
             if type(item) is dict:
@@ -155,11 +159,11 @@ def _scan_gated_keys(raw, declared, registry):
     rows = _undeclared_probe_rows(registry, declared)
     if not rows:
         return
-    containers = (("label", _label_probe_items(raw.get("layers"))), ("asset", _asset_probe_entries(raw)),
-                  ("tiles", _tile_layers(raw.get("layers"))))
+    containers = (("label", _item_probe_items(raw.get("layers"), "labels")), ("asset", _asset_probe_entries(raw)),
+                  ("tiles", _tile_layers(raw.get("layers"))), ("path", _item_probe_items(raw.get("layers"), "paths")))
     for scope, entries in containers:
         for container in entries:
-            if any(row_scope == scope and key in container for row_scope, key in rows):
+            if any(row[0] == scope and row[1] in container and (len(row) == 2 or container[row[1]] == row[2]) for row in rows):
                 _refuse_capability("capability_inconsistent")
 
 
@@ -405,7 +409,15 @@ def normalize_document(raw, *, registry=CAPABILITIES):
                         require(c["x"]+c["w"] <= dims[0] and c["y"]+c["h"] <= dims[1], "Bildausschnitt liegt außerhalb des Symbols.")
                         item["crop"] = c
                 elif kind == "paths":
-                    require(entry.get("material") in ("road", "river"), "Ungültiges Wegmaterial.")
+                    require(entry.get("material") in ("road", "river", "trail", "border"), "Ungültiges Wegmaterial.")
+                    if entry["material"] in ("trail", "border") or "dash" in entry or "color" in entry:
+                        if PATH_STYLE not in declared:
+                            _refuse_capability("capability_inconsistent")
+                    if "dash" in entry:
+                        require(entry["dash"] in ("dashed", "dotted"), "Ungültiges Wegmuster.")
+                        item["dash"] = entry["dash"]
+                    if "color" in entry:
+                        item["color"] = color(entry["color"])
                     points = entry.get("points")
                     require(isinstance(points, list) and 2 <= len(points) <= 128, "Ungültige Wegpunkte.")
                     clean_points = []
@@ -440,9 +452,15 @@ def normalize_document(raw, *, registry=CAPABILITIES):
         result["layers"].append(layer)
     if own_assets:
         result["assets"] = own_assets
+    used = []
     if any("transforms" in layer for layer in result["layers"]):
-        # Minimal version: v2 + requires only when a gated field is emitted.
-        result = {"format": result.pop("format"), "version": 2, "requires": [TILE_TRANSFORM],
+        used.append(TILE_TRANSFORM)
+    if any(layer["kind"] == "paths" and any(item["material"] in ("trail", "border") or "dash" in item or "color" in item
+                                              for item in layer["items"]) for layer in result["layers"]):
+        used.append(PATH_STYLE)
+    if used:
+        # Minimal version: only features actually emitted, sorted for the header gate.
+        result = {"format": result.pop("format"), "version": 2, "requires": sorted(used),
                   **{key: value for key, value in result.items() if key != "version"}}
     data = json.dumps(result, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8")
     require(len(data) <= MAX_PROJECT_BYTES, "Das Kartenprojekt ist größer als 50 MiB.")

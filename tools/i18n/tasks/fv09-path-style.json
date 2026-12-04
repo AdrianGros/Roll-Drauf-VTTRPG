@@ -1,0 +1,70 @@
+{
+  "Pfad": {
+    "de": "Pfad",
+    "en": "Trail"
+  },
+  "Pfad ohne Namen": {
+    "de": "Pfad ohne Namen",
+    "en": "Unnamed trail"
+  },
+  "Pfad zeichnen": {
+    "de": "Pfad zeichnen",
+    "en": "Draw trail"
+  },
+  "Grenze ohne Namen": {
+    "de": "Grenze ohne Namen",
+    "en": "Unnamed border"
+  },
+  "Grenze zeichnen": {
+    "de": "Grenze zeichnen",
+    "en": "Draw border"
+  },
+  "Feldweg": {
+    "de": "Feldweg",
+    "en": "Field trail"
+  },
+  "Waldweg": {
+    "de": "Waldweg",
+    "en": "Forest trail"
+  },
+  "Linienmuster": {
+    "de": "Linienmuster",
+    "en": "Line pattern"
+  },
+  "Eigene Linienfarbe": {
+    "de": "Eigene Linienfarbe",
+    "en": "Custom line color"
+  },
+  "Linienfarbe": {
+    "de": "Linienfarbe",
+    "en": "Line color"
+  },
+  "Durchgezogen": {
+    "de": "Durchgezogen",
+    "en": "Solid"
+  },
+  "Gestrichelt": {
+    "de": "Gestrichelt",
+    "en": "Dashed"
+  },
+  "Gepunktet": {
+    "de": "Gepunktet",
+    "en": "Dotted"
+  },
+  "Stilvorlage": {
+    "de": "Stilvorlage",
+    "en": "Style preset"
+  },
+  "Stilvorlage wählen": {
+    "de": "Stilvorlage wählen",
+    "en": "Choose a style preset"
+  },
+  "Grenze": {
+    "de": "Grenze",
+    "en": "Border"
+  },
+  "Straße": {
+    "de": "Straße",
+    "en": "Road"
+  }
+}
