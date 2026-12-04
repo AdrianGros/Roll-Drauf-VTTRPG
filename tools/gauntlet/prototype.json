@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "active": true,
-  "base": "f96211aeb431bb718da7f39955fdb4f33c406e26",
+  "base": "99aaea116011273e057a0c30701d83f4117d2af2",
   "decision": "docs/decisions/PROTOTYPE_FIRST_2026-12-02.md",
   "critical": [
     "tests/test_auth_lifetime.py::test_token_types_are_not_interchangeable",

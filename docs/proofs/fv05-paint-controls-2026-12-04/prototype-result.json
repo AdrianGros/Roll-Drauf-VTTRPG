@@ -1,0 +1,1 @@
+{"exit_code": 0, "seconds": 194.32138579082675, "selectors": ["tests/test_fv05_tile_transform_browser.py::test_native_paint_orientation_controls_are_reachable_in_the_tool_panel", "tests/test_fv05_tile_transform_browser.py::test_native_transform_heading_is_not_rewritten_as_stacking_order"]}

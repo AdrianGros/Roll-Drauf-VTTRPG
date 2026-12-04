@@ -293,3 +293,16 @@ def test_native_transform_heading_is_not_rewritten_as_stacking_order(site, engin
     expect(page.locator('#groupTileTransformLabel')).to_have_text(
         'Ausgewählte Kacheln drehen oder spiegeln' if language == 'de' else 'Rotate or flip selected tiles')
     clean(page, errors)
+
+
+def test_native_paint_orientation_controls_are_reachable_in_the_tool_panel(site, engine):
+    name, browser = engine
+    narrow = name == 'firefox'
+    page, errors = site[3](browser, width=390 if narrow else 1440,
+                           preferences={'language': 'en' if narrow else 'de', 'theme': 'paper' if narrow else 'night'})
+    page.locator('#newEmpty').click(); page.locator('[data-tool="tile"]').click()
+    if narrow: page.locator('#tab-tool').click()
+    for selector, turn in [('#tileTurnCw', 1), ('#tileTurnFlipH', 7), ('#tileTurnFlipV', 3), ('#tileTurnReset', 0)]:
+        page.locator(selector).click()
+        assert summary(page)['tileTurn'] == turn
+    clean(page, errors)
