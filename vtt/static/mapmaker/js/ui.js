@@ -374,7 +374,7 @@ export class UI {
         }
         const orderNames = { back: t("Ganz nach hinten"), backward: t("Nach hinten"), forward: t("Nach vorne"), front: t("Ganz nach vorne") };
         document.querySelectorAll(".mm-order-row").forEach((row) => row.setAttribute("aria-label", t("Reihenfolge")));
-        document.querySelectorAll(".mm-order-label").forEach((node) => { node.textContent = t("Reihenfolge"); });
+        document.querySelectorAll(".mm-order-row .mm-order-label").forEach((node) => { node.textContent = t("Reihenfolge"); });
         document.querySelectorAll(".mm-order-hint").forEach((node) => { node.textContent = t("Bild↑/Bild↓ oder Alt+Mausrad ändern die Reihenfolge in der Ebene."); });
         document.querySelectorAll("[data-order]").forEach((button) => {
             button.textContent = orderNames[button.dataset.order];

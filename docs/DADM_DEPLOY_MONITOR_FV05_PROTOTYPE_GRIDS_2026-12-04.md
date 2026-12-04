@@ -1,6 +1,6 @@
 # FV05 prototype grids and native tile transforms
 
-Status: implementation integrated; prototype gate GREEN. Committing for app-only delivery; live acceptance pending. Baseline `31da21ab02133a17547f1b4c6ad17595db7741a3`; accepted boundary in [Apply](DADM_APPLY_FV05_PROTOTYPE_GRIDS_2026-12-03.md). Permanent delivery record; source/image/live/cleanup evidence will be added after acceptance.
+Status: main feature committed/pushed/deployed as `f96211aeb`; final live acceptance exposed a heading correction, now in verification. FV05 remains open until the corrected release is verified. Baseline `31da21ab02133a17547f1b4c6ad17595db7741a3`; accepted boundary in [Apply](DADM_APPLY_FV05_PROTOTYPE_GRIDS_2026-12-03.md). Permanent delivery record; source/image/live/cleanup evidence will be added after acceptance.
 
 The existing map chooser now offers pixel dimensions or exact columns × rows × pixels per field. Defaults remain2400×1600; field mode creates a standard tile layer at the chosen8–256px grid. Validation precedes allocation and rejects fractions, out-of-range sides/counts and the existing three-raster area cap. Existing maps retain their dimensions; the unsaved replacement/Cancel gate remains authoritative. The previously shipped numeric controls and explicit occupied-layer/new-layer offer remain.
 
@@ -24,3 +24,11 @@ Implementation: `starter.js`, mapmaker app/UI/index, document validator/serializ
 Entry: normal dashboard → Maps / Kartenwerkstatt → New empty map size → Tiles; personal library/file/export stay at their established controls. Intended authenticated DM and Player roles will be checked on the established site with isolated QA projects, followed by project/provider-data and account cleanup. No real OAuth exchange is claimed.
 
 The unanswered snap-anchor/half-grid preference stays unchanged; existing tile cell and stamp-intersection behavior and visible controls remain usable. This is the owner-approved independent prototype boundary, not a newly invented13/25-point scheme. Exact pixel/scroll polish and broad browser/performance matrices follow v1. FV05 can close only after this integrated feature is committed/pushed/deployed/live verified; FV09 follows in packet order.
+
+## Live finding and bounded correction
+
+The main release reached the normal DM UI and saved the correct field dimensions, base asset ids and v2 transforms. Its ZIP has the correct1600×2240 PNG, pixel data and embedded credits. The first live script asserted PNG metadata before Pillow loaded the final iTXt chunk; loading the image first proves exact equality with bundled CREDITS.txt. The assertion remains required. Initial red and the independent metadata proof are retained.
+
+Visual acceptance found a real control-heading defect: a generic `.mm-order-label` localization pass overwrote the new tile-transform heading with “Order”/“Reihenfolge.” Both DE/night desktop and EN/paper phone regression cases reproduced it. Scope the stacking-order translation to actual `.mm-order-row` children; retain the tile heading and screen-reader label. No save/load, rendering, format or artwork code changes. The focused heading prototype gate runs against the currently deployed main source; the full integrated17-browser result remains historical evidence for that source. Cleanup removes the failed run’s one QA project, verifies both QA provider prefixes/usage are empty, then removes accounts and credentials before the next app recreation.
+
+The heading correction prototype gate is GREEN:94 unit passes,9 PostgreSQL passes and2 focused browser passes;13 existing known failures remain visible. Initial QA provider/usage/account/credential cleanup passed. The one-line corrected release and final normal-role acceptance are next.

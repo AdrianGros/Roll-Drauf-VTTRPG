@@ -87,6 +87,7 @@ with sync_playwright() as runtime:
             page.locator('[data-tool="select"]').click(); click_cell(page, 688, 656)
             if width <= 760: page.locator('#tab-tool').click()
             expect(page.locator('#groupTileTransform')).to_be_visible()
+            expect(page.locator('#groupTileTransformLabel')).to_have_text('Ausgewählte Kacheln drehen oder spiegeln' if language == 'de' else 'Rotate or flip selected tiles')
             page.locator('#groupTileTransform [data-tile-op="flipH"]').click()
             page.locator('#groupTileTransform [data-tile-op="cw"]').click()
             page.locator('#undoBtn').click(); assert cells(page)[1]['turn'] == 4
@@ -116,6 +117,7 @@ with sync_playwright() as runtime:
                 bundled = json.loads(bundle.read(next(name for name in bundle.namelist() if name.endswith('.rdmap.json'))))
                 assert next(row for row in bundled['layers'] if row['kind'] == 'tiles') == layer
                 with Image.open(io.BytesIO(bundle.read(next(name for name in bundle.namelist() if name.endswith('.png'))))) as image:
+                    image.load()  # iTXt follows IDAT and is available after Pillow reads the image.
                     assert image.size == (1600, 2240) and 'Credits' in image.info
                     assert list(image.convert('RGBA').crop((640,640,704,672)).tobytes()) == pixels
                 assert bundle.read('CREDITS.txt')

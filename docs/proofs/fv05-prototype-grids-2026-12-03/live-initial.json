@@ -1,0 +1,11 @@
+{
+  "status": "failed",
+  "journeys": [],
+  "real_oauth_tested": false,
+  "created_project_ids": [
+    "96b540f1-6ce2-4ef0-9b89-826d7de7e2d6"
+  ],
+  "deleted_project_ids": [],
+  "phase": "editable file and PNG/ZIP",
+  "error_type": "AssertionError"
+}

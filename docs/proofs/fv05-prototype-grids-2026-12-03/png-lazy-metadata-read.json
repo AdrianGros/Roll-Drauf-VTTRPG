@@ -1,0 +1,14 @@
+{
+  "status": "pass",
+  "PNG_size": [
+    1600,
+    2240
+  ],
+  "metadata_keywords_before_Pillow_load": [],
+  "metadata_keywords_after_load": [
+    "Credits"
+  ],
+  "credits_match_bundle": true,
+  "credits_sha256": "e6f7a015b4df43bbbccadf05ef2fb1983c1cf600130c8f59bc4894f67f2bc2ca",
+  "application_change_needed": false
+}

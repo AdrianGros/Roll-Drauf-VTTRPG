@@ -283,3 +283,13 @@ def test_native_paint_select_rotate_flip_undo_and_library_roundtrip(site, engine
     clean(file_page, file_errors)
     clean(page, errors)
     clean(other, other_errors)
+
+
+def test_native_transform_heading_is_not_rewritten_as_stacking_order(site, engine):
+    name, browser = engine
+    language = 'de' if name == 'chromium' else 'en'
+    page, errors = site[3](browser, width=1440 if language == 'de' else 390,
+                           preferences={'language': language, 'theme': 'night' if language == 'de' else 'paper'})
+    expect(page.locator('#groupTileTransformLabel')).to_have_text(
+        'Ausgewählte Kacheln drehen oder spiegeln' if language == 'de' else 'Rotate or flip selected tiles')
+    clean(page, errors)
