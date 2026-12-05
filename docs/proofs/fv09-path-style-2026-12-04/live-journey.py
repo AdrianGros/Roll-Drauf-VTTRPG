@@ -2,11 +2,12 @@
 import io
 import json
 import os
-from pathlib import Path
 import zipfile
+from pathlib import Path
 
 from PIL import Image
 from playwright.sync_api import expect, sync_playwright
+
 from tests.test_fv03_prototype_navigation_browser import navigation
 
 ROOT=Path(os.environ['PROOF_ROOT']);ORIGIN='https://vtt.roll-drauf.de'
@@ -104,7 +105,12 @@ with sync_playwright() as runtime:
             imported.locator('#fileInput').set_input_files(project);expect(imported.locator('#newDialog')).to_be_hidden();expect(imported.locator('#mapTitle')).to_have_value(title)
             assert path_item(imported)==final and imported.evaluate('rdMapmaker.sampleRegion(96,144,128,32)')==pixels
             phase='scoped project cleanup'
-            other.locator('#libraryBtn').click();other.locator(f'#libraryList li[data-project-id="{project_id}"] .mm-btn-small').click()
+            with other.expect_response(lambda response:response.request.method=='GET' and '/api/assets/mapmaker/projects?' in response.url) as listing:
+                other.locator('#libraryBtn').click()
+            assert listing.value.status==200
+            listing.value.finished()
+            expect(other.locator('#libraryFeedback')).not_to_have_text('Bibliothek wird geladen …')
+            other.locator(f'#libraryList li[data-project-id="{project_id}"] .mm-btn-small').click()
             with other.expect_response(lambda response,project_id=project_id:response.request.method=='DELETE' and response.url.endswith('/api/assets/mapmaker/projects/'+str(project_id))) as deleted:other.locator('#deleteMapConfirm').click()
             assert deleted.value.status==200 and deleted.value.json()['storage']['usedBytes']==0
             expect(other.locator(f'#libraryList li[data-project-id="{project_id}"]')).to_have_count(0);proof['deleted_project_ids'].append(project_id)
@@ -114,7 +120,7 @@ with sync_playwright() as runtime:
                 'PNG_ZIP_pixels_and_credits_match':True,'own_QA_project_deleted':True,'storage_used_after_delete':0,'browser_errors':errors})
             record()
         except Exception as error:
-            proof.update(status='failed',phase=phase,error_type=type(error).__name__);record();page.screenshot(path=str(ROOT/f'failure-{engine}-{width}.png'));raise
+            proof.update(status='failed',phase=phase,error_type=type(error).__name__,browser_errors=errors);record();page.screenshot(path=str(ROOT/f'failure-{engine}-{width}.png'));raise
         finally:
             for context in contexts:context.close()
             browser.close()

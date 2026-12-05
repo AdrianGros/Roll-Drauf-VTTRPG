@@ -1,0 +1,321 @@
+{
+  "status": "not_reproduced_three_cycles",
+  "cycles": [
+    {
+      "index": 0,
+      "opened": true,
+      "events": [
+        {
+          "type": "pointerdown",
+          "t": 13029,
+          "id": "",
+          "tag": "BUTTON",
+          "text": "\u00d6ffnen",
+          "project": "30b73ac4-ed2c-4f44-bd44-8024959c89eb",
+          "x": 65,
+          "y": 843,
+          "feedback": "1 Karte in deiner Bibliothek."
+        },
+        {
+          "type": "pointerup",
+          "t": 13049,
+          "id": "",
+          "tag": "BUTTON",
+          "text": "\u00d6ffnen",
+          "project": "30b73ac4-ed2c-4f44-bd44-8024959c89eb",
+          "x": 65,
+          "y": 843,
+          "feedback": "1 Karte in deiner Bibliothek."
+        },
+        {
+          "type": "click",
+          "t": 13050,
+          "id": "",
+          "tag": "BUTTON",
+          "text": "\u00d6ffnen",
+          "project": "30b73ac4-ed2c-4f44-bd44-8024959c89eb",
+          "x": 65,
+          "y": 843,
+          "feedback": "1 Karte in deiner Bibliothek."
+        },
+        {
+          "type": "pointerdown",
+          "t": 14080,
+          "id": "",
+          "tag": "BUTTON",
+          "text": "L\u00f6schen",
+          "project": "30b73ac4-ed2c-4f44-bd44-8024959c89eb",
+          "x": 147,
+          "y": 843,
+          "feedback": "1 Karte in deiner Bibliothek."
+        },
+        {
+          "type": "pointerup",
+          "t": 14094,
+          "id": "",
+          "tag": "BUTTON",
+          "text": "L\u00f6schen",
+          "project": "30b73ac4-ed2c-4f44-bd44-8024959c89eb",
+          "x": 147,
+          "y": 843,
+          "feedback": "1 Karte in deiner Bibliothek."
+        },
+        {
+          "type": "click",
+          "t": 14095,
+          "id": "",
+          "tag": "BUTTON",
+          "text": "L\u00f6schen",
+          "project": "30b73ac4-ed2c-4f44-bd44-8024959c89eb",
+          "x": 147,
+          "y": 843,
+          "feedback": "1 Karte in deiner Bibliothek."
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "opened": true,
+      "events": [
+        {
+          "type": "pointerdown",
+          "t": 13029,
+          "id": "",
+          "tag": "BUTTON",
+          "text": "\u00d6ffnen",
+          "project": "30b73ac4-ed2c-4f44-bd44-8024959c89eb",
+          "x": 65,
+          "y": 843,
+          "feedback": "1 Karte in deiner Bibliothek."
+        },
+        {
+          "type": "pointerup",
+          "t": 13049,
+          "id": "",
+          "tag": "BUTTON",
+          "text": "\u00d6ffnen",
+          "project": "30b73ac4-ed2c-4f44-bd44-8024959c89eb",
+          "x": 65,
+          "y": 843,
+          "feedback": "1 Karte in deiner Bibliothek."
+        },
+        {
+          "type": "click",
+          "t": 13050,
+          "id": "",
+          "tag": "BUTTON",
+          "text": "\u00d6ffnen",
+          "project": "30b73ac4-ed2c-4f44-bd44-8024959c89eb",
+          "x": 65,
+          "y": 843,
+          "feedback": "1 Karte in deiner Bibliothek."
+        },
+        {
+          "type": "pointerdown",
+          "t": 14080,
+          "id": "",
+          "tag": "BUTTON",
+          "text": "L\u00f6schen",
+          "project": "30b73ac4-ed2c-4f44-bd44-8024959c89eb",
+          "x": 147,
+          "y": 843,
+          "feedback": "1 Karte in deiner Bibliothek."
+        },
+        {
+          "type": "pointerup",
+          "t": 14094,
+          "id": "",
+          "tag": "BUTTON",
+          "text": "L\u00f6schen",
+          "project": "30b73ac4-ed2c-4f44-bd44-8024959c89eb",
+          "x": 147,
+          "y": 843,
+          "feedback": "1 Karte in deiner Bibliothek."
+        },
+        {
+          "type": "click",
+          "t": 14095,
+          "id": "",
+          "tag": "BUTTON",
+          "text": "L\u00f6schen",
+          "project": "30b73ac4-ed2c-4f44-bd44-8024959c89eb",
+          "x": 147,
+          "y": 843,
+          "feedback": "1 Karte in deiner Bibliothek."
+        },
+        {
+          "type": "pointerdown",
+          "t": 15152,
+          "id": "",
+          "tag": "BUTTON",
+          "text": "L\u00f6schen",
+          "project": "30b73ac4-ed2c-4f44-bd44-8024959c89eb",
+          "x": 147,
+          "y": 843,
+          "feedback": "1 Karte in deiner Bibliothek."
+        },
+        {
+          "type": "pointerup",
+          "t": 15159,
+          "id": "",
+          "tag": "BUTTON",
+          "text": "L\u00f6schen",
+          "project": "30b73ac4-ed2c-4f44-bd44-8024959c89eb",
+          "x": 147,
+          "y": 843,
+          "feedback": "1 Karte in deiner Bibliothek."
+        },
+        {
+          "type": "click",
+          "t": 15159,
+          "id": "",
+          "tag": "BUTTON",
+          "text": "L\u00f6schen",
+          "project": "30b73ac4-ed2c-4f44-bd44-8024959c89eb",
+          "x": 147,
+          "y": 843,
+          "feedback": "1 Karte in deiner Bibliothek."
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "opened": true,
+      "events": [
+        {
+          "type": "pointerdown",
+          "t": 13029,
+          "id": "",
+          "tag": "BUTTON",
+          "text": "\u00d6ffnen",
+          "project": "30b73ac4-ed2c-4f44-bd44-8024959c89eb",
+          "x": 65,
+          "y": 843,
+          "feedback": "1 Karte in deiner Bibliothek."
+        },
+        {
+          "type": "pointerup",
+          "t": 13049,
+          "id": "",
+          "tag": "BUTTON",
+          "text": "\u00d6ffnen",
+          "project": "30b73ac4-ed2c-4f44-bd44-8024959c89eb",
+          "x": 65,
+          "y": 843,
+          "feedback": "1 Karte in deiner Bibliothek."
+        },
+        {
+          "type": "click",
+          "t": 13050,
+          "id": "",
+          "tag": "BUTTON",
+          "text": "\u00d6ffnen",
+          "project": "30b73ac4-ed2c-4f44-bd44-8024959c89eb",
+          "x": 65,
+          "y": 843,
+          "feedback": "1 Karte in deiner Bibliothek."
+        },
+        {
+          "type": "pointerdown",
+          "t": 14080,
+          "id": "",
+          "tag": "BUTTON",
+          "text": "L\u00f6schen",
+          "project": "30b73ac4-ed2c-4f44-bd44-8024959c89eb",
+          "x": 147,
+          "y": 843,
+          "feedback": "1 Karte in deiner Bibliothek."
+        },
+        {
+          "type": "pointerup",
+          "t": 14094,
+          "id": "",
+          "tag": "BUTTON",
+          "text": "L\u00f6schen",
+          "project": "30b73ac4-ed2c-4f44-bd44-8024959c89eb",
+          "x": 147,
+          "y": 843,
+          "feedback": "1 Karte in deiner Bibliothek."
+        },
+        {
+          "type": "click",
+          "t": 14095,
+          "id": "",
+          "tag": "BUTTON",
+          "text": "L\u00f6schen",
+          "project": "30b73ac4-ed2c-4f44-bd44-8024959c89eb",
+          "x": 147,
+          "y": 843,
+          "feedback": "1 Karte in deiner Bibliothek."
+        },
+        {
+          "type": "pointerdown",
+          "t": 15152,
+          "id": "",
+          "tag": "BUTTON",
+          "text": "L\u00f6schen",
+          "project": "30b73ac4-ed2c-4f44-bd44-8024959c89eb",
+          "x": 147,
+          "y": 843,
+          "feedback": "1 Karte in deiner Bibliothek."
+        },
+        {
+          "type": "pointerup",
+          "t": 15159,
+          "id": "",
+          "tag": "BUTTON",
+          "text": "L\u00f6schen",
+          "project": "30b73ac4-ed2c-4f44-bd44-8024959c89eb",
+          "x": 147,
+          "y": 843,
+          "feedback": "1 Karte in deiner Bibliothek."
+        },
+        {
+          "type": "click",
+          "t": 15159,
+          "id": "",
+          "tag": "BUTTON",
+          "text": "L\u00f6schen",
+          "project": "30b73ac4-ed2c-4f44-bd44-8024959c89eb",
+          "x": 147,
+          "y": 843,
+          "feedback": "1 Karte in deiner Bibliothek."
+        },
+        {
+          "type": "pointerdown",
+          "t": 15828,
+          "id": "",
+          "tag": "BUTTON",
+          "text": "L\u00f6schen",
+          "project": "30b73ac4-ed2c-4f44-bd44-8024959c89eb",
+          "x": 147,
+          "y": 843,
+          "feedback": "1 Karte in deiner Bibliothek."
+        },
+        {
+          "type": "pointerup",
+          "t": 15838,
+          "id": "",
+          "tag": "BUTTON",
+          "text": "L\u00f6schen",
+          "project": "30b73ac4-ed2c-4f44-bd44-8024959c89eb",
+          "x": 147,
+          "y": 843,
+          "feedback": "1 Karte in deiner Bibliothek."
+        },
+        {
+          "type": "click",
+          "t": 15839,
+          "id": "",
+          "tag": "BUTTON",
+          "text": "L\u00f6schen",
+          "project": "30b73ac4-ed2c-4f44-bd44-8024959c89eb",
+          "x": 147,
+          "y": 843,
+          "feedback": "1 Karte in deiner Bibliothek."
+        }
+      ]
+    }
+  ],
+  "deleted": false
+}

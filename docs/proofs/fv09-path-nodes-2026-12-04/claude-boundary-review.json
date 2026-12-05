@@ -1,0 +1,12 @@
+{
+  "status": "reviewed_with_corrections",
+  "source": "6186ea730a2c72bb1f085b4b9b31703d1ea7237f",
+  "input_count": 29,
+  "input_hashes_unchanged": true,
+  "canonical_inputs_match": true,
+  "output_count": 1,
+  "actual_claude_subscription": true,
+  "api_extra_usage_provider_fallback": false,
+  "runtime_implementation_by_worker": false,
+  "test_or_delivery_claim_by_worker": false
+}

@@ -449,7 +449,7 @@
         "apply": "docs/DADM_APPLY_FV09_OPTIONAL_UNDO_2026-11-30.md",
         "source_inventory": "docs/DADM_DISCOVER_FV09_LINE_TEXT_CONSUMERS_2026-11-30.md",
         "evidence": "docs/proofs/fv09-optional-undo-2026-11-30/full-first-result.json",
-        "remaining": "Every line/node/relation/curved-text format request remains separate and open."
+        "remaining": "Node controls, river treatment, place relations and curved/spaced labels remain open."
       },
       "optional_undo": {
         "source": "df807a4bf4a292f8de09644ce3f84afa564c4847",
@@ -459,11 +459,19 @@
         "proof": "docs/proofs/fv09-optional-undo-2026-11-30",
         "validation": "9modernbrowsers+22quick+freshdefaultfull2352pass/55approvedknown/3skip;2liveDMPlayerjourneys,405running+8publichashes,QAclean"
       },
-      "prototype_build": "Add per-node curves/corners; road/trail/river/border styles, dashes/dots and colors; river-to-sea treatment; explicit place relations; letter spacing and curved labels. Keep the delivered Undo fix.",
+      "prototype_build": "Styles/presets/dashes/colors delivered. Build node controls, river-to-sea treatment, explicit place relations and spaced/curved labels.",
       "prototype_exit": "Draw/edit a styled linked path and curved label → Undo → save/reload → PNG/ZIP/library/Atlas/table appearance agrees.",
       "post_v1_or_recorded_limit": "Complex typography edge cases and exhaustive pixel/performance matrices; never lose text or alter the appearance of untouched old maps.",
       "execution_position": 9,
-      "reassessed_state": "Build"
+      "reassessed_state": "Build",
+      "path_styles": {
+        "source": "6186ea730a2c72bb1f085b4b9b31703d1ea7237f",
+        "image": "sha256:ccc8ddbbc4697bc313c6f97ebe2b976b9cd0af1fa3fcc557473ec73e8f81c967",
+        "monitor": "docs/DADM_DEPLOY_MONITOR_FV09_PATH_STYLES_2026-12-04.md",
+        "release_gate": "prototype",
+        "status": "delivered_verified",
+        "packet": "FV09 S1 path styles; whole packet open"
+      }
     },
     {
       "id": "FV10",
@@ -1446,16 +1454,16 @@
     "A new billing system or automatic quota increases"
   ],
   "artifacts_retention": "permanent repository planning artifacts",
-  "next_step": "FV09 is the next open packet: inspect existing path/label candidates, define the bounded retained prototype contract, then build and ship per-node curves/corners, path styles/relations and curved/spaced labels. Keep the prototype gate and relevant save/load/permission checks.",
+  "next_step": "FV09 S1 styles are delivered. Implement reviewed S2 per-node corners/curves, then river-to-sea treatment, place relations and spaced/curved labels; finish FV09 before FV10.",
   "current_delivery": {
-    "source": "9c8b39eaf3abb676df3195e2ec825b8b76ef083b",
-    "image": "sha256:81ece6ddb8fe6f869a1137c90fd3e973ce54cb924cf1c6cce5f27a6e129c7d45",
-    "monitor": "docs/DADM_DEPLOY_MONITOR_FV05_PROTOTYPE_GRIDS_2026-12-04.md",
+    "source": "6186ea730a2c72bb1f085b4b9b31703d1ea7237f",
+    "image": "sha256:ccc8ddbbc4697bc313c6f97ebe2b976b9cd0af1fa3fcc557473ec73e8f81c967",
+    "monitor": "docs/DADM_DEPLOY_MONITOR_FV09_PATH_STYLES_2026-12-04.md",
     "release_gate": "prototype",
     "status": "delivered_verified",
-    "packet": "FV05 prototype completion"
+    "packet": "FV09 S1 path styles; whole packet open"
   },
-  "last_updated": "2026-12-04",
+  "last_updated": "2026-12-05",
   "delivery_history": [
     {
       "source": "207c8e9fc8a465168c23d5528836ae3c95f3a619",
@@ -1577,6 +1585,14 @@
       "release_gate": "prototype",
       "status": "delivered_verified",
       "packet": "FV03 prototype completion"
+    },
+    {
+      "source": "6186ea730a2c72bb1f085b4b9b31703d1ea7237f",
+      "image": "sha256:ccc8ddbbc4697bc313c6f97ebe2b976b9cd0af1fa3fcc557473ec73e8f81c967",
+      "monitor": "docs/DADM_DEPLOY_MONITOR_FV09_PATH_STYLES_2026-12-04.md",
+      "release_gate": "prototype",
+      "status": "delivered_verified",
+      "packet": "FV09 S1 path styles; whole packet open"
     }
   ],
   "owner_decisions": [
@@ -1666,18 +1682,17 @@
     "release_gate": "FV18 ongoing; packet counts do not estimate weighted engineering completion"
   },
   "independent_claude_current": {
-    "status": "no active Claude job; native tile candidate integrated, deployed and verified",
-    "worker": "/tmp/vtt-fv05-native-review-20261203",
-    "scope": "Actual subscription file-only candidate integrated as f96211aeb; coordinator corrected heading99aaea116 and phone row9c8b39eaf. Final DM/Player live acceptance and cleanup pass.",
-    "review": "docs/CLAUDE_FV05_NATIVE_TILES_CURRENT_2026-12-03.md",
-    "candidate": "docs/DADM_DEPLOY_FV05_NATIVE_TILES_CANDIDATE_2026-12-03.md",
-    "next": "FV09 follows; no active handoff."
+    "status": "no active job; actual Claude node Apply proposal reviewed with root corrections",
+    "worker": "/tmp/vtt-fv09-node-review-20261204",
+    "scope": "one proposal; 29 immutable canonical inputs verified; no runtime/test/deployment attribution",
+    "review": "docs/DADM_APPLY_FV09_PATH_NODES_2026-12-04.md",
+    "next": "root implements accepted S2 contract"
   },
   "shared_map_format": {
     "draft": "docs/DADM_APPLY_MAP_FORMAT_FV05_FV09_FV10_DRAFT_2026-11-30.md",
     "actual_claude": "success/is_errorfalse44turns; one named document only",
     "review": "docs/DADM_APPLY_MAP_FORMAT_COORDINATOR_REVIEW_2026-12-01.md",
-    "status": "R0 recovery foundation remains delivered. FV05 now implements only tile-transform, gated to tiles/transforms, with JS/Python parity, minimal v1/v2 writing and actual prior-image refusal before decode. Further data-producing tokens need their own focused compatibility checks.",
+    "status": "R0 recovery and complete tile-transform/path-style capabilities delivered with JS/Python parity, minimal v1/v2 output and actual prior-image pre-decode refusal. New tokens need focused compatibility acceptance.",
     "r0_acceptance": "docs/DADM_APPLY_MAP_FORMAT_R0_ACCEPTANCE_2026-12-01.md",
     "r0_baseline": "docs/proofs/map-format-r0-2026-12-01/baseline-capture.json",
     "prototype_delivery": {
@@ -1703,6 +1718,26 @@
           "tiles",
           "transforms"
         ]
+      ],
+      "path-style": [
+        [
+          "path",
+          "dash"
+        ],
+        [
+          "path",
+          "color"
+        ],
+        [
+          "path",
+          "material",
+          "trail"
+        ],
+        [
+          "path",
+          "material",
+          "border"
+        ]
       ]
     }
   },
@@ -1715,7 +1750,7 @@
     "blocking": "useful feature behavior, permissions/privacy, preserving saved work, applicable migrations",
     "compression": "inventory everything, consolidate duplicates/proven dead code and simplify after v1; no minification/code golf",
     "scope": "retained functional packets unchanged; unavailable rules and Ducky restrictions preserved",
-    "last_delivered_source": "9c8b39eaf3abb676df3195e2ec825b8b76ef083b"
+    "last_delivered_source": "6186ea730a2c72bb1f085b4b9b31703d1ea7237f"
   },
   "previous_wave_sequence": [
     {

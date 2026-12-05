@@ -1,0 +1,30 @@
+{
+  "status": "failed",
+  "journeys": [
+    {
+      "role": "dm",
+      "engine": "chromium",
+      "width": 1440,
+      "language": "de",
+      "theme": "night",
+      "normal_dashboard_navigation": true,
+      "forest_preset_and_independent_styles": true,
+      "complete_optional_field_undo": true,
+      "file_library_import_exact_style_and_IDs": true,
+      "PNG_ZIP_pixels_and_credits_match": true,
+      "own_QA_project_deleted": true,
+      "storage_used_after_delete": 0,
+      "browser_errors": []
+    }
+  ],
+  "created_project_ids": [
+    "c02a0888-db41-4a44-a9bd-777681dcfb6a",
+    "30b73ac4-ed2c-4f44-bd44-8024959c89eb"
+  ],
+  "deleted_project_ids": [
+    "c02a0888-db41-4a44-a9bd-777681dcfb6a"
+  ],
+  "real_oauth_tested": false,
+  "phase": "scoped project cleanup",
+  "error_type": "TimeoutError"
+}

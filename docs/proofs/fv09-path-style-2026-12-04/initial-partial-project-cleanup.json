@@ -1,0 +1,7 @@
+{
+  "status": "pass",
+  "scope": "one map created by the failed live acceptance only",
+  "deleted_project_ids": [
+    "30b73ac4-ed2c-4f44-bd44-8024959c89eb"
+  ]
+}
