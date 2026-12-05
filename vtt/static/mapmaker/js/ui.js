@@ -1387,6 +1387,13 @@ export class UI {
         $('groupClear').addEventListener('click',()=>ed.select(null));$('groupDelete').addEventListener('click',()=>ed.deleteSelection());
         $('groupScaleApply').addEventListener('click',()=>{const f=Number($('groupScale').value)/100;if(Number.isFinite(f)&&f>=.1&&f<=5)ed.selectionSet.scale(f);$('groupScale').value='100';});
         $('selPathCurve').addEventListener('change',e=>{ed.liveEdit({curve:e.target.checked});ed.commitEdit();});
+        for (const [id, source] of Object.entries({selPathNodeLabel:'Wegpunkt',selPathNodeShapeLabel:'Punktform',selPathNodeHardnessLabel:'Kurvenhärte',selPathNodeReset:'Wegpunkt zurücksetzen'})) $(id).textContent=globalThis.VTTUi(source);
+        for (const [value, source] of [['default','Wie Weg (Standard)'],['corner','Ecke'],['curve','Kurve']]) $('selPathNodeShape').append(el('option',{value},globalThis.VTTUi(source)));
+        $('selPathNode').addEventListener('change',e=>ed.selectPathNode(e.target.value === '' ? null : Number(e.target.value)));
+        $('selPathNodeShape').addEventListener('change',e=>{const value=e.target.value;ed.commitEdit();ed.editPathNode(value==='default'?null:value==='corner'?0:1);ed.commitEdit();});
+        $('selPathNodeHardness').addEventListener('input',e=>ed.editPathNode((100-Number(e.target.value))/100));
+        $('selPathNodeHardness').addEventListener('change',()=>ed.commitEdit());
+        $('selPathNodeReset').addEventListener('click',()=>{ed.commitEdit();ed.editPathNode(null);ed.commitEdit();});
         $('pathNodeMode').addEventListener('change',e=>{
             ed.editPathNodes=e.target.checked;
             // Node dragging lives in the select tool; the path tool always draws a new path.
@@ -1478,6 +1485,25 @@ export class UI {
         });
     }
 
+    syncPathNodeControls(item) {
+        const chosen = this.ed.selectedPathNode();
+        $("pathNodeControls").hidden = item.points.length < 3;
+        const select = $("selPathNode");
+        select.replaceChildren(el("option", { value: "" }, globalThis.VTTUi("Kein Wegpunkt gewählt")));
+        for (let i = 1; i < item.points.length - 1; i += 1) select.append(el("option", { value: String(i) }, globalThis.VTTUi("Wegpunkt {number}", { number: i + 1 })));
+        select.value = chosen ? String(chosen.index) : "";
+        const point = chosen && chosen.item.points[chosen.index];
+        const explicit = !!point && Object.hasOwn(point, "round");
+        $("selPathNodeShape").disabled = !point;
+        $("selPathNodeShape").value = !explicit ? "default" : point.round === 0 ? "corner" : "curve";
+        const hardness = Math.round(100 * (1 - (explicit ? point.round : item.curve ? 1 : 0)));
+        const slider = $("selPathNodeHardness");
+        slider.disabled = !explicit;
+        if (document.activeElement !== slider) slider.value = String(hardness);
+        $("selPathNodeHardnessOut").textContent = point ? `${hardness} %` : "";
+        $("selPathNodeReset").disabled = !explicit;
+    }
+
     focusLabelName() {
         this.openPane("tool");
         const input = $("selText");
@@ -1530,6 +1556,7 @@ export class UI {
             $("selPathMaterial").value = item.material;
             this.syncPathAppearance("selPath", item);
             $("selPathCurve").checked=!!item.curve;$("pathNodeMode").checked=ed.editPathNodes;
+            this.syncPathNodeControls(item);
             $("pathEditHint").textContent = ed.tool === "path"
                 ? globalThis.VTTUi("Im Wege-Werkzeug zeichnet Ziehen immer einen neuen Weg. „Wegpunkte bearbeiten“ wechselt zu Auswählen (V).")
                 : globalThis.VTTUi("Wegpunkte bearbeiten einschalten und einen sichtbaren Punkt ziehen. Umschalt + Ziehen funktioniert ebenfalls.");

@@ -47,7 +47,7 @@ function snapshot(item) {
 class Editor {
     get brush() { return this.tool === 'eraser' ? this.eraserBrush : this.paintBrush; }
     get selection() { return this._selection || null; }
-    set selection(id) { this._selection=id;this.selectionSet?.reset(id); }
+    set selection(id) { if (this._selection !== id) this.pathNodeSelection = null;this._selection=id;this.selectionSet?.reset(id); }
     constructor() {
         this.canvas = document.getElementById("mapCanvas");
         this.stage = document.getElementById("stage");
@@ -80,6 +80,7 @@ class Editor {
         this.selectionSet = new Selection(this);
         this.selection = null;
         this.editPathNodes = false;
+        this.pathNodeSelection = null;
         this.activeLayerId = null;
         this.cursor = null;
         this.strokeActive = false;
@@ -532,9 +533,11 @@ class Editor {
                     ctx.fillStyle = nodeMode ? "#f2c66d" : "#ffffff";
                     ctx.strokeStyle = "#17424b";
                     ctx.lineWidth = 2 / zoom;
-                    for (const point of found.item.points) {
+                    for (const [index, point] of found.item.points.entries()) {
+                        const chosen = this.selectedPathNode()?.index === index;
+                        ctx.fillStyle = chosen ? "#ffffff" : nodeMode ? "#f2c66d" : "#ffffff";
                         ctx.beginPath();
-                        ctx.arc(found.item.x + point.x, found.item.y + point.y, (nodeMode ? 6 : 5) / zoom, 0, Math.PI * 2);
+                        ctx.arc(found.item.x + point.x, found.item.y + point.y, (chosen ? 9 : nodeMode ? 6 : 5) / zoom, 0, Math.PI * 2);
                         ctx.fill();
                         ctx.stroke();
                     }
@@ -1328,7 +1331,7 @@ class Editor {
         const found = this.selection && findItem(this.doc, this.selection);
         if (!found || !("points" in found.item)) return false;
         const { layer, item } = found;
-        const absolute = (path) => path.points.map((p) => ({ x: path.x + p.x, y: path.y + p.y }));
+        const absolute = (path) => path.points.map((p) => ({ ...p, x: path.x + p.x, y: path.y + p.y }));
         const own = absolute(item);
         const ends = [{ at: "start", p: own[0] }, { at: "end", p: own[own.length - 1] }];
         let best = null;
@@ -1352,8 +1355,9 @@ class Editor {
             this.ui.toast(globalThis.VTTUi("Zusammen hätten die Wege mehr als {count} Punkte. Bitte einen Weg vereinfachen.", { count: LIMITS.pathPoints }));
             return false;
         }
+        this.pathNodeSelection = null;
         const before = snapshot(item), other = best.other, otherIndex = layer.items.indexOf(other);
-        const after = { ...before, x: merged[0].x, y: merged[0].y, points: merged.map((p) => ({ x: p.x - merged[0].x, y: p.y - merged[0].y })),
+        const after = { ...before, x: merged[0].x, y: merged[0].y, points: merged.map((p) => ({ ...p, x: p.x - merged[0].x, y: p.y - merged[0].y })),
             ...(item.name || other.name ? { name: item.name || other.name } : {}) };
         const apply = () => {
             this.invalidateItem(item);
@@ -1531,7 +1535,7 @@ class Editor {
             this.afterItemChange();
         };
         this.afterItemChange();
-        this.commit({ label, bytes: 512, undo: () => set(before), redo: () => set(after) }, [findItem(this.doc, item.id)?.layer].filter(Boolean));
+        this.commit({ label, bytes: "points" in item ? 1024 + 64 * (before.points.length + after.points.length) : 512, undo: () => set(before), redo: () => set(after) }, [findItem(this.doc, item.id)?.layer].filter(Boolean));
     }
 
     afterItemChange() {
@@ -1543,6 +1547,7 @@ class Editor {
 
     select(itemId,add=false) {
         if (this.selection !== itemId || add) this.commitEdit();
+        if (this.selection !== itemId || add) this.pathNodeSelection = null;
         this.selectionSet.choose(itemId,add);
         if (itemId) {
             const found = findItem(this.doc, itemId);
@@ -1556,6 +1561,38 @@ class Editor {
         this.ui.refreshInspector();
         this.ui.refreshPlaces();
         this.requestFrame();
+    }
+
+    /** Transient node choice, paired with its path so selection/history cannot target another item. */
+    selectedPathNode() {
+        const chosen = this.pathNodeSelection;
+        const found = chosen && this.selection === chosen.pathId && this.selectionSet.count === 1 && findItem(this.doc, chosen.pathId);
+        if (!found || !("points" in found.item) || chosen.index < 1 || chosen.index >= found.item.points.length - 1) {
+            this.pathNodeSelection = null;
+            return null;
+        }
+        return { item: found.item, index: chosen.index };
+    }
+
+    selectPathNode(index) {
+        this.commitEdit();
+        const found = this.selection && findItem(this.doc, this.selection);
+        this.pathNodeSelection = found && "points" in found.item && Number.isInteger(index) && index > 0 && index < found.item.points.length - 1
+            ? { pathId: found.item.id, index } : null;
+        if (this.pathNodeSelection) { this.editPathNodes = true; this.setTool("select"); }
+        this.ui.refreshInspector();
+        this.requestFrame();
+    }
+
+    editPathNode(round) {
+        const chosen = this.selectedPathNode();
+        if (!chosen || (round !== null && (!Number.isFinite(round) || round < 0 || round > 1))) return false;
+        const points = chosen.item.points.map(p => ({ ...p }));
+        if (round === null) delete points[chosen.index].round;
+        else points[chosen.index].round = round;
+        this.liveEdit({ points });
+        this.ui.refreshInspector();
+        return true;
     }
 
     /** A complete style change, including optional-field removal, is one undoable edit. */

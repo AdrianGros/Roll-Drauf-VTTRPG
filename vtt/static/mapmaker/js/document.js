@@ -154,12 +154,13 @@ export class ValidationError extends Error {
 // token maps to its gated [scope, key] rows. Writers emit version 1 unless a
 // token's field is actually used. Tests may pass an internal probe registry.
 export const CAPABILITIES = Object.freeze({
+    "path-nodes": Object.freeze([Object.freeze(["point", "round"])]),
     "tile-transform": Object.freeze([Object.freeze(["tiles", "transforms"])]),
     "path-style": Object.freeze([["path", "dash"], ["path", "color"], ["path", "material", "trail"], ["path", "material", "border"]].map(Object.freeze)),
 });
 const MAX_REQUIRES = 16;
 const TOKEN_RE = /^[a-z][a-z0-9-]{0,31}$/;
-const PROBE_SCOPES = ["label", "asset", "tiles", "path"];
+const PROBE_SCOPES = ["label", "asset", "tiles", "path", "point"];
 export const NEWER_REASONS = Object.freeze(["version_unsupported", "capability_unsupported"]);
 
 /** Display form of grammar-checked tokens: sorted, first three, then "+N". */
@@ -226,7 +227,13 @@ function scanGatedKeys(raw, declared, registry) {
             let budget = LIMITS.items;
             for (const layer of raw.layers.slice(0, LIMITS.layers)) {
                 if (!isPlainObject(layer) || layer.kind !== kind || !Array.isArray(layer.items)) continue;
-                for (const item of layer.items.slice(0, budget)) if (isPlainObject(item)) check(item, scope);
+                for (const item of layer.items.slice(0, budget)) {
+                    if (!isPlainObject(item)) continue;
+                    check(item, scope);
+                    if (kind === "paths" && Array.isArray(item.points)) {
+                        for (const point of item.points.slice(0, LIMITS.pathPoints)) if (isPlainObject(point)) check(point, "point");
+                    }
+                }
                 budget -= Math.min(budget, layer.items.length);
             }
         }
@@ -663,9 +670,15 @@ function validatePath(itemIn, ids, w, h, declared) {
         style.dash = itemIn.dash;
     }
     if (Object.hasOwn(itemIn, "color")) style.color = color(itemIn.color, "Wegfarbe");
-    const points = itemIn.points.map((point) => {
+    const points = itemIn.points.map((point, index) => {
         if (!isPlainObject(point)) fail("Ungültiger Wegpunkt.");
-        return { x: num(point.x, -2 * w, 2 * w, "Wegpunkt"), y: num(point.y, -2 * h, 2 * h, "Wegpunkt") };
+        const result = { x: num(point.x, -2 * w, 2 * w, "Wegpunkt"), y: num(point.y, -2 * h, 2 * h, "Wegpunkt") };
+        if (Object.hasOwn(point, "round")) {
+            if (!declared.includes("path-nodes")) failGate("capability_inconsistent", globalThis.VTTUi("Die Karte ist widersprüchlich: Angaben einer neueren Version fehlen oder passen nicht zur Versionsnummer."));
+            if (index === 0 || index === itemIn.points.length - 1) fail("Ungültiger Wegpunkt.");
+            result.round = num(point.round, 0, 1, "Wegpunkt");
+        }
+        return result;
     });
     if (points[0].x !== 0 || points[0].y !== 0) fail("Der erste Wegpunkt muss bei 0,0 liegen.");
     const name = optionalText(itemIn.name, LIMITS.pathName);
@@ -801,7 +814,7 @@ function bytesToBase64(bytes) {
 
 function plainItem(item) {
     if ("points" in item) return { id: item.id, x: round(item.x), y: round(item.y), material: item.material,
-        ...pathStyleFields(item), width: round(item.width), curve: !!item.curve, points: item.points.map((p) => ({ x: round(p.x), y: round(p.y) })),
+        ...pathStyleFields(item), width: round(item.width), curve: !!item.curve, points: item.points.map((p) => ({ x: round(p.x), y: round(p.y), ...(Object.hasOwn(p, "round") ? { round: p.round } : {}) })),
         ...(item.name ? { name: item.name } : {}) };
     if ("asset" in item) {
         return { id: item.id, asset: item.asset, x: round(item.x), y: round(item.y), size: round(item.size), rot: round(item.rot), flip: item.flip, ...(item.crop ? { crop: { ...item.crop } } : {}) };
@@ -884,6 +897,7 @@ export function serialize(doc, mode = "file", { referencedOnly = false } = {}) {
         const requires = [];
         if (layers.some(out => out.transforms)) requires.push(TILE_TRANSFORM);
         if (layers.some(out => out.kind === "paths" && out.items.some(usesPathStyle))) requires.push(PATH_STYLE);
+        if (layers.some(out => out.kind === "paths" && out.items.some(item => item.points.some(p => Object.hasOwn(p, "round"))))) requires.push("path-nodes");
         requires.sort();
         const header = requires.length ? { format: FORMAT, version: 2, requires } : { format: FORMAT, version: VERSION };
         return { ...header, meta, size, sea, layers, ...(assets.length ? { assets } : {}) };

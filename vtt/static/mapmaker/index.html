@@ -349,6 +349,12 @@
                     <div class="mm-range mm-range-edit"><label for="selPathWidth"><span data-ui-key="u_861387c8ffe9">Breite</span></label><input id="selPathWidth" type="range" min="2" max="80" step="1"><output id="selPathWidthOut"></output><input id="selPathWidthNumber" class="mm-number" type="number" min="2" max="80" step="1" aria-label="Wegbreite in Pixel" data-ui-aria-label="u_85804ab92648"></div>
                     <label class="mm-check"><input id="selPathCurve" type="checkbox"><span id="selPathCurveLabel">Geglätteter Verlauf</span></label>
                     <label class="mm-check"><input id="pathNodeMode" type="checkbox"><span id="pathNodeModeLabel">Wegpunkte bearbeiten</span></label>
+                    <div id="pathNodeControls" hidden>
+                        <label class="mm-field"><span id="selPathNodeLabel">Wegpunkt</span><select id="selPathNode"></select></label>
+                        <label class="mm-field"><span id="selPathNodeShapeLabel">Punktform</span><select id="selPathNodeShape" disabled></select></label>
+                        <label class="mm-range"><span id="selPathNodeHardnessLabel">Kurvenhärte</span><input id="selPathNodeHardness" type="range" min="0" max="100" step="1" disabled><output id="selPathNodeHardnessOut"></output></label>
+                        <button id="selPathNodeReset" type="button" class="mm-btn mm-btn-small" disabled>Wegpunkt zurücksetzen</button>
+                    </div>
                     <button id="selPathDraw" type="button" class="mm-btn mm-btn-small">Neuen Weg zeichnen (W)</button>
                     <p id="pathEditHint" class="mm-hint">Wegpunkte bearbeiten einschalten und einen sichtbaren Punkt ziehen. Umschalt + Ziehen funktioniert ebenfalls.</p>
                     <button id="selPathConnect" type="button" class="mm-btn mm-btn-small">Endpunkt mit Nachbarweg verbinden</button>

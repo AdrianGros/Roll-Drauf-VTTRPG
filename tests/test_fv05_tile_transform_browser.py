@@ -90,7 +90,7 @@ def test_shared_tile_transform_cases_in_the_client_validator(engine, preview_ori
     page.goto(preview_origin + "/mapmaker/credits.html")
     data = page.evaluate(RUN_CASES, SHARED)
     page.close()
-    assert data["registry"] == {"path-style": [["path", "dash"], ["path", "color"], ["path", "material", "trail"], ["path", "material", "border"]], "tile-transform": [["tiles", "transforms"]]} and data["frozen"] is True, name
+    assert data["registry"] == {"path-nodes": [["point", "round"]], "path-style": [["path", "dash"], ["path", "color"], ["path", "material", "trail"], ["path", "material", "border"]], "tile-transform": [["tiles", "transforms"]]} and data["frozen"] is True, name
     base = SHARED["base"]["layers"][0]
     by_id = {row["id"]: row for row in data["results"]}
     for case in SHARED["cases"]:

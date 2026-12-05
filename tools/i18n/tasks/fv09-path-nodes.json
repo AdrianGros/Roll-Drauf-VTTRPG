@@ -1,0 +1,38 @@
+{
+  "Wegpunkt": {
+    "de": "Wegpunkt",
+    "en": "Path point"
+  },
+  "Punktform": {
+    "de": "Punktform",
+    "en": "Point shape"
+  },
+  "Kurvenhärte": {
+    "de": "Kurvenhärte",
+    "en": "Curve hardness"
+  },
+  "Wegpunkt zurücksetzen": {
+    "de": "Wegpunkt zurücksetzen",
+    "en": "Reset path point"
+  },
+  "Wie Weg (Standard)": {
+    "de": "Wie Weg (Standard)",
+    "en": "Same as path (default)"
+  },
+  "Ecke": {
+    "de": "Ecke",
+    "en": "Corner"
+  },
+  "Kurve": {
+    "de": "Kurve",
+    "en": "Curve"
+  },
+  "Kein Wegpunkt gewählt": {
+    "de": "Kein Wegpunkt gewählt",
+    "en": "No path point selected"
+  },
+  "Wegpunkt {number}": {
+    "de": "Wegpunkt {number}",
+    "en": "Path point {number}"
+  }
+}

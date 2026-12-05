@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "reason": "capability_unsupported",
+  "tokens": [
+    "path-nodes"
+  ],
+  "decode_calls": 0,
+  "input_unchanged": true,
+  "source": "6186ea730a2c72bb1f085b4b9b31703d1ea7237f",
+  "image": "sha256:ccc8ddbbc4697bc313c6f97ebe2b976b9cd0af1fa3fcc557473ec73e8f81c967"
+}

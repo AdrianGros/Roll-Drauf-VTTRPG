@@ -254,6 +254,7 @@ export function attachInput(ed) {
             if (selected && (event.shiftKey || ed.editPathNodes) && !event.altKey) {
                 const node = nodeUnder(selected, point);
                 if (node >= 0) {
+                    ed.selectPathNode(node);
                     gesture = { type: "pathNode", pointerId: event.pointerId, item: selected, node,
                         orig: JSON.parse(JSON.stringify(selected)), startLocal: local(event), moved: false };
                     return;
@@ -361,9 +362,9 @@ export function attachInput(ed) {
                 const dy = at.y - gesture.orig.y;
                 gesture.item.x = at.x;
                 gesture.item.y = at.y;
-                gesture.item.points = gesture.orig.points.map((p, index) => index === 0 ? { x: 0, y: 0 } : { x: p.x - dx, y: p.y - dy });
+                gesture.item.points = gesture.orig.points.map((p, index) => index === 0 ? { x: 0, y: 0 } : { ...p, x: p.x - dx, y: p.y - dy });
             } else {
-                gesture.item.points[gesture.node] = { x: at.x - gesture.item.x, y: at.y - gesture.item.y };
+                gesture.item.points[gesture.node] = { ...gesture.orig.points[gesture.node], x: at.x - gesture.item.x, y: at.y - gesture.item.y };
             }
             ed.invalidateItem(gesture.item);
         } else if (gesture.type === "area") {

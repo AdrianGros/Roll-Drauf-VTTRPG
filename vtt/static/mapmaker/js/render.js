@@ -98,11 +98,32 @@ export function pathBounds(item) {
 export function pathShape(item) {
     const path = new Path2D();
     path.moveTo(item.x+item.points[0].x,item.y+item.points[0].y);
-    for(let i=1;i<item.points.length;i++){
-        const p=item.points[i],next=item.points[i+1];
-        if(item.curve)path.quadraticCurveTo(item.x+p.x,item.y+p.y,item.x+(next?(p.x+next.x)/2:p.x),item.y+(next?(p.y+next.y)/2:p.y));
-        else path.lineTo(item.x+p.x,item.y+p.y);
+    const interior = item.points.slice(1, -1);
+    const effective = interior.map(p => Object.hasOwn(p, "round") ? p.round : (item.curve ? 1 : 0));
+    const overrides = interior.some(p => Object.hasOwn(p, "round"));
+    // Keep the original command sequence, even the two-point degenerate quadratic.
+    if (!overrides || effective.every(r => r === 0) || effective.every(r => r === 1)) {
+        const curve = overrides ? effective.every(r => r === 1) : item.curve;
+        for(let i=1;i<item.points.length;i++){
+            const p=item.points[i],next=item.points[i+1];
+            if(curve)path.quadraticCurveTo(item.x+p.x,item.y+p.y,item.x+(next?(p.x+next.x)/2:p.x),item.y+(next?(p.y+next.y)/2:p.y));
+            else path.lineTo(item.x+p.x,item.y+p.y);
+        }
+        return path;
     }
+    let current = item.points[0];
+    for (let i = 1; i < item.points.length - 1; i += 1) {
+        const p = item.points[i], previous = item.points[i - 1], next = item.points[i + 1], r = effective[i - 1];
+        const entry = i === 1 ? previous : { x: (previous.x + p.x) / 2, y: (previous.y + p.y) / 2 };
+        const exit = { x: (p.x + next.x) / 2, y: (p.y + next.y) / 2 };
+        const a = { x: p.x + (entry.x - p.x) * r, y: p.y + (entry.y - p.y) * r };
+        const b = { x: p.x + (exit.x - p.x) * r, y: p.y + (exit.y - p.y) * r };
+        if (a.x !== current.x || a.y !== current.y) path.lineTo(item.x + a.x, item.y + a.y);
+        if (r > 0) path.quadraticCurveTo(item.x + p.x, item.y + p.y, item.x + b.x, item.y + b.y);
+        current = b;
+    }
+    const last = item.points[item.points.length - 1];
+    path.lineTo(item.x + last.x, item.y + last.y);
     return path;
 }
 export function pathHit(item, point, tolerance) {

@@ -48,7 +48,9 @@ MAX_CUSTOM_DATA_URL = len(PREFIX) + 4 * math.ceil(MAX_CUSTOM_ASSET_BYTES / 3)
 # version 1 unless a token's field is actually emitted.
 TILE_TRANSFORM = "tile-transform"
 PATH_STYLE = "path-style"
+PATH_NODES = "path-nodes"
 CAPABILITIES = MappingProxyType({
+    PATH_NODES: (("point", "round"),),
     TILE_TRANSFORM: (("tiles", "transforms"),),
     PATH_STYLE: (("path", "dash"), ("path", "color"), ("path", "material", "trail"), ("path", "material", "border")),
 })
@@ -56,7 +58,7 @@ GATE_MESSAGE = "Kein unterstütztes Roll-Drauf-Kartenprojekt (Version 1)."
 MAX_REQUIRES = 16
 TOKEN = re.compile(r"[a-z][a-z0-9-]{0,31}")
 # Gated rows (production or internal probe) may only name these containers.
-PROBE_SCOPES = ("label", "asset", "tiles", "path")
+PROBE_SCOPES = ("label", "asset", "tiles", "path", "point")
 MAX_SCAN_LAYERS = 32
 MAX_SCAN_ITEMS = 2000
 NEWER_REASONS = ("version_unsupported", "capability_unsupported")
@@ -139,6 +141,14 @@ def _item_probe_items(layers, kind):
         budget -= min(budget, len(layer["items"]))
 
 
+def _point_probe_entries(layers):
+    for item in _item_probe_items(layers, "paths"):
+        if type(item.get("points")) is list:
+            for point in item["points"][:128]:
+                if type(point) is dict:
+                    yield point
+
+
 def _asset_probe_entries(raw):
     assets = raw.get("assets")
     if type(assets) is list:
@@ -160,7 +170,8 @@ def _scan_gated_keys(raw, declared, registry):
     if not rows:
         return
     containers = (("label", _item_probe_items(raw.get("layers"), "labels")), ("asset", _asset_probe_entries(raw)),
-                  ("tiles", _tile_layers(raw.get("layers"))), ("path", _item_probe_items(raw.get("layers"), "paths")))
+                  ("tiles", _tile_layers(raw.get("layers"))), ("path", _item_probe_items(raw.get("layers"), "paths")),
+                  ("point", _point_probe_entries(raw.get("layers"))))
     for scope, entries in containers:
         for container in entries:
             if any(row[0] == scope and row[1] in container and (len(row) == 2 or container[row[1]] == row[2]) for row in rows):
@@ -421,9 +432,15 @@ def normalize_document(raw, *, registry=CAPABILITIES):
                     points = entry.get("points")
                     require(isinstance(points, list) and 2 <= len(points) <= 128, "Ungültige Wegpunkte.")
                     clean_points = []
-                    for point in points:
+                    for index, point in enumerate(points):
                         require(isinstance(point, dict), "Ungültiger Wegpunkt.")
-                        clean_points.append({"x": number(point.get("x"), -2*w, 2*w), "y": number(point.get("y"), -2*h, 2*h)})
+                        clean_point = {"x": number(point.get("x"), -2*w, 2*w), "y": number(point.get("y"), -2*h, 2*h)}
+                        if "round" in point:
+                            if PATH_NODES not in declared:
+                                _refuse_capability("capability_inconsistent")
+                            require(0 < index < len(points) - 1, "Ungültiger Wegpunkt.")
+                            clean_point["round"] = number(point["round"], 0, 1)
+                        clean_points.append(clean_point)
                     require(clean_points[0] == {"x": 0, "y": 0}, "Erster Wegpunkt muss 0,0 sein.")
                     item.update(material=entry["material"], width=number(entry.get("width"), 2, 80), points=clean_points, curve=boolean(entry.get("curve", False)))
                     name = text(entry.get("name"), 80)
@@ -458,6 +475,8 @@ def normalize_document(raw, *, registry=CAPABILITIES):
     if any(layer["kind"] == "paths" and any(item["material"] in ("trail", "border") or "dash" in item or "color" in item
                                               for item in layer["items"]) for layer in result["layers"]):
         used.append(PATH_STYLE)
+    if any(layer["kind"] == "paths" and any("round" in point for item in layer["items"] for point in item["points"]) for layer in result["layers"]):
+        used.append(PATH_NODES)
     if used:
         # Minimal version: only features actually emitted, sorted for the header gate.
         result = {"format": result.pop("format"), "version": 2, "requires": sorted(used),
