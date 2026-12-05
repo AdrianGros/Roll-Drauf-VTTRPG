@@ -1,0 +1,146 @@
+{
+  "commit": "30e5303a2738dede41428394e77346d8bbfbb117",
+  "base_source": "6f1ba8355d3c175d6acd4f3b54ba5ea605133771",
+  "running_revision_label": "6f1ba8355d3c175d6acd4f3b54ba5ea605133771",
+  "image": "roll-drauf-vtt-app:fv09-labels-20261205-30e5303a2",
+  "base_image_id": "sha256:4cb430075c63bbf098349820eee522fef6e2ecabfebf4763add9f01223839dcd",
+  "prior_image": "roll-drauf-vtt-app:fv09-labels-rollback-4cb430075c63",
+  "overlay_manifest": {
+    "vtt/mapmaker_document.py": "a5484e0eb5f45398e3a94b2ee127994a7730fec70290576f3b663143954284ea",
+    "vtt/static/i18n/ui.de.json": "c6cc4b063c802d92a103db65c279cd0a45438b9472474a95d3822f94078b7d4b",
+    "vtt/static/i18n/ui.en.json": "8db758613b500cd66969fd7533a1d12603316ef1c174f346c210705728525aa3",
+    "vtt/static/js/ui-catalog.js": "16e522f42a756f9d70a5aecb2bf4e8101d61410328b8dc03068d3fef4882bea4",
+    "vtt/static/mapmaker/index.html": "0f42ea8ba21b04b7d19a4669781a426cbd29a2142932fb3814b4bc87e48586c8",
+    "vtt/static/mapmaker/js/app.js": "3303e11e231bc70fca7ebde2b9201d18e150273dc853eef7e6043186cf1a340e",
+    "vtt/static/mapmaker/js/document.js": "e7b4d07c11068ff672fd3ab07ba2281177f8509df00a7a696ed126405efeed08",
+    "vtt/static/mapmaker/js/label-layout.js": "03641caf7067d4e2e08694a4e2d6058daac66369f71e31187bf22c602eef8830",
+    "vtt/static/mapmaker/js/render.js": "e72b07ebd2088073758f0cd747dc43e5eb13b312d371c9d3cb15a47d51cedf62",
+    "vtt/static/mapmaker/js/selection.js": "4c5b88aab92aed4def55216ed98b548c2d2b48e054e8f51825dde618309b2489",
+    "vtt/static/mapmaker/js/ui.js": "e7edac2af4b2a58c3316db979423a072619b74c95f3fac07352c7e117204ded8"
+  },
+  "compose_project": "migration-production",
+  "compose_files": [
+    "/srv/migration/2026-10-07/setup/production.compose.json",
+    "/srv/migration/2026-10-07/setup/production.duck-species.override.yml"
+  ],
+  "other_services_before": {
+    "/roll-drauf-vtt-mailserver-1": {
+      "id": "d17377aeced889c1b8f7179bac736196c8985f3440036ea09568b8c7db088743",
+      "started_at": "2026-11-10T16:17:34.845940374Z"
+    },
+    "/roll-drauf-vtt-db-1": {
+      "id": "75d0b239cd1d6a8f2f791e78028aa6c42142a55f679cf663a49c0a731be62a49",
+      "started_at": "2026-11-10T16:17:34.827250527Z"
+    },
+    "/roll-drauf-vtt-redis-1": {
+      "id": "37ac298892f547099b3844172945475c17e206996b6596d68a3189fd240ead4c",
+      "started_at": "2026-11-10T16:17:34.8087529Z"
+    }
+  },
+  "prepared_at": "2026-12-05T17:24:32.918931+00:00",
+  "release_gate": {
+    "mode": "prototype",
+    "green": true,
+    "fingerprint": "717b6c7a85a6963c637859344f474f77e91ddae65bb8d0e0418a29c7ef8bfa2e",
+    "base": "6f1ba8355d3c175d6acd4f3b54ba5ea605133771",
+    "new_failures": [],
+    "now_passing": [],
+    "known_red": 13,
+    "lint_green": true,
+    "at": "2026-12-05T17:22:19+0000",
+    "postgres_enabled": true,
+    "critical_failures": [],
+    "selection": {
+      "unit": [
+        "tests/test_auth_lifetime.py::test_logout_revokes_both_new_jtis",
+        "tests/test_auth_lifetime.py::test_token_types_are_not_interchangeable",
+        "tests/test_c04_mapmaker_browser.py",
+        "tests/test_feedback_b01_browser.py",
+        "tests/test_feedback_b03_browser.py",
+        "tests/test_feedback_b05_browser.py",
+        "tests/test_feedback_b05_schema.py",
+        "tests/test_feedback_b06_browser.py",
+        "tests/test_feedback_b06_schema.py",
+        "tests/test_fv05_empty_map_size_browser.py",
+        "tests/test_fv05_numeric_grid_browser.py",
+        "tests/test_fv05_tile_transform.py",
+        "tests/test_fv05_tile_transform_browser.py",
+        "tests/test_fv09_label_layout.py",
+        "tests/test_fv09_label_layout_browser.py",
+        "tests/test_fv09_optional_property_undo_browser.py",
+        "tests/test_fv09_path_nodes_browser.py",
+        "tests/test_fv09_path_style_browser.py",
+        "tests/test_fv12_brush_tips_browser.py",
+        "tests/test_hardening_closeout.py",
+        "tests/test_map_format_compat_browser.py",
+        "tests/test_map_format_compat_server.py",
+        "tests/test_mapmaker_browser.py",
+        "tests/test_mapmaker_library.py",
+        "tests/test_mapmaker_library_browser.py",
+        "tests/test_mapmaker_static.py",
+        "tests/test_play_boundary_preparation.py",
+        "tests/test_play_transition_choreography.py",
+        "tests/test_playtable_audit_fixes.py",
+        "tests/test_prototype_gauntlet.py",
+        "tests/test_public_surface_and_playtable_contract.py",
+        "tests/test_raster_png_browser.py",
+        "tests/test_return_seam_preparation.py",
+        "tests/test_reverse_transition_choreography.py",
+        "tests/test_review_maps_browser.py",
+        "tests/test_review_maps_server.py",
+        "tests/test_robot_strict.py",
+        "tests/test_sheet_core_rules_locale_browser.py",
+        "tests/test_sheet_inventory_rules_locale_browser.py",
+        "tests/test_sheet_rules_bindings_browser.py",
+        "tests/test_table_contexts.py::test_invalid_context_never_falls_back_to_owner",
+        "tests/test_table_contexts.py::test_owner_player_bootstrap_and_dm_surface_are_separate",
+        "tests/test_table_contexts.py::test_player_cannot_issue_dm_context"
+      ],
+      "postgres": [
+        "tests/test_gauntlet.py",
+        "tests/test_mapmaker_library_postgres.py"
+      ],
+      "browser": [
+        "tests/test_fv05_tile_transform_browser.py::test_shared_tile_transform_cases_in_the_client_validator",
+        "tests/test_fv09_label_layout_browser.py",
+        "tests/test_fv09_path_nodes_browser.py::test_node_values_match_server_and_refuse_before_decode",
+        "tests/test_map_format_compat_browser.py",
+        "tests/test_review_maps_browser.py::test_label_family_is_separate_from_style_and_roundtrips"
+      ]
+    },
+    "full_suite_deferred": "Owner prototype-first decision 2026-12-02; prior full failures remain recorded"
+  },
+  "verification_scope": "all shipped Python/JS/CSS/HTML, app.py, requirements.txt, 64 pinned rules inputs and creator overlay; artwork inherited unchanged",
+  "baseline_source_verification": {
+    "checked": 408,
+    "mismatches": []
+  },
+  "built_source_verification": {
+    "checked": 409,
+    "mismatches": []
+  },
+  "image_id": "sha256:903f49736fb31ef103dd35f743474a6a68e528be51eb5eb017d6854b76d2d6bc",
+  "database_backup": {
+    "path": "/srv/migration/2026-12-05/fv09-labels/30e5303a2/database-before.dump",
+    "bytes": 547363,
+    "archive_readable": true,
+    "restore_exercised": false
+  },
+  "schema_migration": {
+    "status": "pass",
+    "tables": [],
+    "previously_present": [],
+    "columns_verified": true
+  },
+  "deployed_at": "2026-12-05T17:25:23.270107542Z",
+  "health": {
+    "now": "2026-12-05T17:25:32.550990",
+    "service": "roll_drauf_vtt",
+    "started_at": "2026-12-05T17:25:28.990488",
+    "status": "ok"
+  },
+  "other_services_unchanged": true,
+  "rollback": "/srv/migration/2026-12-05/fv09-labels/30e5303a2/rollback.sh",
+  "rollback_syntax_checked": true,
+  "rollback_executed": false
+}

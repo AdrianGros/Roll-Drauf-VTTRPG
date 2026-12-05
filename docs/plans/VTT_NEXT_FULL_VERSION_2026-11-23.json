@@ -449,7 +449,7 @@
         "apply": "docs/DADM_APPLY_FV09_OPTIONAL_UNDO_2026-11-30.md",
         "source_inventory": "docs/DADM_DISCOVER_FV09_LINE_TEXT_CONSUMERS_2026-11-30.md",
         "evidence": "docs/proofs/fv09-optional-undo-2026-11-30/full-first-result.json",
-        "remaining": "Label spacing/arcs, river treatment and place relations remain open."
+        "remaining": "River-to-sea treatment and explicit place relations remain open."
       },
       "optional_undo": {
         "source": "df807a4bf4a292f8de09644ce3f84afa564c4847",
@@ -459,7 +459,7 @@
         "proof": "docs/proofs/fv09-optional-undo-2026-11-30",
         "validation": "9modernbrowsers+22quick+freshdefaultfull2352pass/55approvedknown/3skip;2liveDMPlayerjourneys,405running+8publichashes,QAclean"
       },
-      "prototype_build": "Styles/presets/dashes/colors and per-node controls delivered. Build label spacing/arcs, river-to-sea treatment and explicit place relations.",
+      "prototype_build": "Styles, nodes and label spacing/arcs delivered. Build river-to-sea treatment and explicit place relations.",
       "prototype_exit": "Draw/edit a styled linked path and curved label → Undo → save/reload → PNG/ZIP/library/Atlas/table appearance agrees.",
       "post_v1_or_recorded_limit": "Complex typography edge cases and exhaustive pixel/performance matrices; never lose text or alter the appearance of untouched old maps.",
       "execution_position": 9,
@@ -479,6 +479,14 @@
         "release_gate": "prototype",
         "status": "delivered_verified",
         "packet": "FV09 S2 per-node corners/curves; whole packet open"
+      },
+      "label_layout": {
+        "source": "30e5303a2738dede41428394e77346d8bbfbb117",
+        "image": "sha256:903f49736fb31ef103dd35f743474a6a68e528be51eb5eb017d6854b76d2d6bc",
+        "monitor": "docs/DADM_DEPLOY_MONITOR_FV09_LABELS_2026-12-05.md",
+        "release_gate": "prototype",
+        "status": "delivered_verified",
+        "packet": "FV09 S3 label spacing/arcs; whole packet open"
       }
     },
     {
@@ -1462,14 +1470,14 @@
     "A new billing system or automatic quota increases"
   ],
   "artifacts_retention": "permanent repository planning artifacts",
-  "next_step": "FV09 styles and per-node controls are delivered. Integrate and verify reviewed label spacing/arc helper, then river-to-sea treatment and explicit place relations; finish FV09 before FV10.",
+  "next_step": "FV09 styles, nodes and label spacing/arcs are delivered. Finish guarded manual river mouths and explicit document-local place relations, then close FV09 before FV10.",
   "current_delivery": {
-    "source": "6f1ba8355d3c175d6acd4f3b54ba5ea605133771",
-    "image": "sha256:4cb430075c63bbf098349820eee522fef6e2ecabfebf4763add9f01223839dcd",
-    "monitor": "docs/DADM_DEPLOY_MONITOR_FV09_PATH_NODES_2026-12-05.md",
+    "source": "30e5303a2738dede41428394e77346d8bbfbb117",
+    "image": "sha256:903f49736fb31ef103dd35f743474a6a68e528be51eb5eb017d6854b76d2d6bc",
+    "monitor": "docs/DADM_DEPLOY_MONITOR_FV09_LABELS_2026-12-05.md",
     "release_gate": "prototype",
     "status": "delivered_verified",
-    "packet": "FV09 S2 per-node corners/curves; whole packet open"
+    "packet": "FV09 S3 label spacing/arcs; whole packet open"
   },
   "last_updated": "2026-12-05",
   "delivery_history": [
@@ -1609,6 +1617,14 @@
       "release_gate": "prototype",
       "status": "delivered_verified",
       "packet": "FV09 S2 per-node corners/curves; whole packet open"
+    },
+    {
+      "source": "30e5303a2738dede41428394e77346d8bbfbb117",
+      "image": "sha256:903f49736fb31ef103dd35f743474a6a68e528be51eb5eb017d6854b76d2d6bc",
+      "monitor": "docs/DADM_DEPLOY_MONITOR_FV09_LABELS_2026-12-05.md",
+      "release_gate": "prototype",
+      "status": "delivered_verified",
+      "packet": "FV09 S3 label spacing/arcs; whole packet open"
     }
   ],
   "owner_decisions": [
@@ -1698,16 +1714,16 @@
     "release_gate": "FV18 ongoing; packet counts do not estimate weighted engineering completion"
   },
   "independent_claude_current": {
-    "status": "no active job; actual Claude label proposal and isolated helper completed; unshipped",
-    "worker": "/tmp/vtt-fv09-label-geometry-20261205",
-    "scope": "one helper and short report;29 immutable inputs verified; root owns integration/tests/delivery",
-    "next": "root integrates after node acceptance; broad tests remain post-v1"
+    "status": "no active job; actual Claude label helper integrated/delivered; river proposal/helper completed, unshipped",
+    "worker": "/tmp/vtt-fv09-river-helper-20261205",
+    "scope": "one isolated pure river helper and report; root owns review/integration/tests/delivery",
+    "next": "root finishes river treatment/place relations after label acceptance"
   },
   "shared_map_format": {
     "draft": "docs/DADM_APPLY_MAP_FORMAT_FV05_FV09_FV10_DRAFT_2026-11-30.md",
     "actual_claude": "success/is_errorfalse44turns; one named document only",
     "review": "docs/DADM_APPLY_MAP_FORMAT_COORDINATOR_REVIEW_2026-12-01.md",
-    "status": "R0 recovery and complete tile-transform/path-style/path-nodes capabilities delivered with JS/Python parity, minimal v1/v2 output and actual prior-image pre-decode refusal. New tokens need focused compatibility acceptance.",
+    "status": "R0 recovery and complete tile-transform/path-style/path-nodes/label-arc/label-tracking capabilities delivered with JS/Python parity, minimal v1/v2 output and actual prior-image pre-decode refusal. New tokens need focused compatibility acceptance.",
     "r0_acceptance": "docs/DADM_APPLY_MAP_FORMAT_R0_ACCEPTANCE_2026-12-01.md",
     "r0_baseline": "docs/proofs/map-format-r0-2026-12-01/baseline-capture.json",
     "prototype_delivery": {
@@ -1759,6 +1775,18 @@
           "point",
           "round"
         ]
+      ],
+      "label-arc": [
+        [
+          "label",
+          "arc"
+        ]
+      ],
+      "label-tracking": [
+        [
+          "label",
+          "tracking"
+        ]
       ]
     }
   },
@@ -1771,7 +1799,7 @@
     "blocking": "useful feature behavior, permissions/privacy, preserving saved work, applicable migrations",
     "compression": "inventory everything, consolidate duplicates/proven dead code and simplify after v1; no minification/code golf",
     "scope": "retained functional packets unchanged; unavailable rules and Ducky restrictions preserved",
-    "last_delivered_source": "6f1ba8355d3c175d6acd4f3b54ba5ea605133771"
+    "last_delivered_source": "30e5303a2738dede41428394e77346d8bbfbb117"
   },
   "previous_wave_sequence": [
     {
