@@ -1,6 +1,7 @@
 // Transient selection and atomic group commands. No document/schema ownership here.
 import {cellOf,cellKey,LIMITS} from './document.js';
 import {itemBounds,labelIntersects,replacedTitleLabel} from './render.js';
+import {applyPlaceChanges,placeChangeBytes,placeChangeLayers,planPlaceRemoval} from './path-places.js';
 const copy = value => JSON.parse(JSON.stringify(value));
 const intersects = (a,b) => a.x <= b.x+b.w && a.x+a.w >= b.x && a.y <= b.y+b.h && a.y+a.h >= b.y;
 
@@ -111,9 +112,10 @@ export class Selection {
             this.reset();ed._selection=null;apply();ed.commit({label:globalThis.VTTUi('Kachelauswahl löschen'),bytes:entries.length*64,undo,redo:apply}, [layer]);return;
         }
         const rows=this.objects.map(o=>({...o,index:o.layer.items.indexOf(o.item)}));if(!rows.length)return;
-        const apply=()=>{rows.forEach(({layer,item})=>{const i=layer.items.indexOf(item);if(i>=0)layer.items.splice(i,1);});ed.invalidate();ed.afterItemChange();};
-        const undo=()=>{rows.slice().sort((a,b)=>a.index-b.index).forEach(({layer,item,index})=>layer.items.splice(index,0,item));ed.invalidate();ed.afterItemChange();};
-        this.reset();ed._selection=null;apply();ed.commit({label:globalThis.VTTUi('Auswahl löschen'),bytes:rows.length*512,undo,redo:apply}, rows.map(o=>o.layer));
+        const cleanup=planPlaceRemoval(ed.doc,rows.filter(({item})=>item.place).map(({item})=>item.id));
+        const apply=()=>{rows.forEach(({layer,item})=>{const i=layer.items.indexOf(item);if(i>=0)layer.items.splice(i,1);});applyPlaceChanges(cleanup,"after");ed.invalidate();ed.afterItemChange();};
+        const undo=()=>{rows.slice().sort((a,b)=>a.index-b.index).forEach(({layer,item,index})=>layer.items.splice(index,0,item));applyPlaceChanges(cleanup,"before");ed.invalidate();ed.afterItemChange();};
+        this.reset();ed._selection=null;apply();ed.commit({label:globalThis.VTTUi('Auswahl löschen'),bytes:rows.length*512+placeChangeBytes(cleanup),undo,redo:apply}, [...rows.map(o=>o.layer),...placeChangeLayers(cleanup)]);
     }
     scale(factor) {
         const rows=this.objects;if(!rows.length || rows.some(({item})=>'points' in item))return;

@@ -1,0 +1,1 @@
+{"exit_code": 0, "seconds": 172.37771194195375, "worker": "/home/admin/projects/roll-drauf-vtt-full-version-20261129", "selectors": ["tests/test_fv09_path_links_mouth_browser.py::test_linked_places_mouth_atomic_cleanup_undo_and_saved_outputs"]}

@@ -11,6 +11,7 @@ import { stampExtent, drawStampImage } from "./stamps.js";
 import { rectClamp, rectUnion } from "./brush.js";
 import { PATH_MATERIALS, pathCasing } from "./path-style.js";
 import { labelLayoutMode, localLabelLayout } from "./label-layout.js";
+import { mouthFade } from "./river-mouth.js";
 
 // Coast glow uses shadowBlur 26 (σ≈13 px); 64 px ≈ 5σ keeps region re-renders exact.
 export const COAST_PAD = 64;
@@ -192,20 +193,26 @@ export function pathHit(item, point, tolerance) {
     const hit=measureCtx.isPointInStroke(pathShape(item),point.x,point.y);measureCtx.restore();return hit;
 }
 
-export function drawPath(ctx, item) {
+export function drawPath(ctx, item, doc = null) {
     if (item.points.length < 2) return;
     ctx.save();
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
     const path=pathShape(item);
     const style = PATH_MATERIALS[item.material] || PATH_MATERIALS.road;
+    const fade = item.mouth && doc ? mouthFade(item, doc, style.extra || 0) : null;
+    const paint = color => {
+        if (!fade) return color;
+        const gradient=ctx.createLinearGradient(fade.x0,fade.y0,fade.x1,fade.y1);
+        gradient.addColorStop(0,color);gradient.addColorStop(1,fade.sea);return gradient;
+    };
     if (item.dash) ctx.setLineDash(item.dash === "dotted" ? [0, item.width * 2] : [item.width * 3, item.width * 2]);
     if (style.casing) {
-        ctx.strokeStyle = item.color ? pathCasing(item.color) : style.casing;
+        ctx.strokeStyle = paint(item.color ? pathCasing(item.color) : style.casing);
         ctx.lineWidth = item.width + style.extra;
         ctx.stroke(path);
     }
-    ctx.strokeStyle = item.color || style.inner;
+    ctx.strokeStyle = paint(item.color || style.inner);
     ctx.lineWidth = item.width;
     ctx.stroke(path);
     ctx.restore();
@@ -448,7 +455,7 @@ export class Renderer {
                     if (item === replacedTitle) continue;
                     if (!intersects(itemBounds(item, this.palette), region)) continue;
                     if (layer.kind === "stamps") drawStamp(ctx, item, this.palette);
-                    else if (layer.kind === "paths") drawPath(ctx, item);
+                    else if (layer.kind === "paths") drawPath(ctx, item, doc);
                     else drawLabel(ctx, item, this.palette);
                 }
                 ctx.globalAlpha = 1;

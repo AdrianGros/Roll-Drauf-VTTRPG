@@ -9,6 +9,8 @@ import { MATERIALS, PREVIEW_TIP_SEED, StrokeEngine, materialTile } from "./brush
 import { itemBounds, labelBounds, labelLayoutInfo, pathBounds, replacedTitleLabel } from "./render.js";
 import { planEmptyMap } from "./starter.js";
 import { PATH_MATERIALS, PATH_PRESETS, pathName } from "./path-style.js";
+import { PLACE_RELATION_LIMIT, placeLabels } from "./path-places.js";
+import { mouthFade } from "./river-mouth.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -1420,6 +1422,11 @@ export class UI {
             const found = findItem(ed.doc, ed.selection);
             if (found && found.item.symbol) ed.liveEdit({ symbol: { ...found.item.symbol, size: v } });
         });
+        $('selPathMouthLabel').textContent=globalThis.VTTUi('Mündung ins Meer');
+        $('selPathPlacesLabel').textContent=globalThis.VTTUi('Verknüpfte Orte');
+        for(const [value,source] of [['','Keine Mündung'],['start','Am Anfang'],['end','Am Ende']]) $('selPathMouth').append(el('option',{value},globalThis.VTTUi(source)));
+        $('selPathMouth').addEventListener('change',e=>ed.changePathAppearance({mouth:e.target.value||null}));
+        $('selPathPlaces').addEventListener('change',e=>ed.changePathPlaces([...e.target.selectedOptions].map(option=>option.value)));
         this.selPathWidth = this.range("selPathWidth", "selPathWidthOut", (v) => `${v} px`, (v) => ed.liveEdit({ width: v }));
         $("selPathWidth").addEventListener("change", commit);
         $("selPathWidthNumber").addEventListener("change", commit);
@@ -1488,6 +1495,17 @@ export class UI {
                 } else ed.centerOn(item.x, item.y);
             }
         });
+    }
+
+    syncPathLinks(item) {
+        $('selMouthControls').hidden=item.material!=='river';$('selPathMouth').value=item.mouth||'';
+        const unavailable=!!item.mouth&&!mouthFade(item,this.ed.doc,PATH_MATERIALS.river.extra);
+        $('selPathMouthHint').hidden=!unavailable;
+        $('selPathMouthHint').textContent=unavailable?globalThis.VTTUi('Diese Mündung ist zu kurz oder läuft zurück. Die Flussfarbe bleibt erhalten.'):'';
+        const labels=placeLabels(this.ed.doc),chosen=new Set(item.places||[]),select=$('selPathPlaces');
+        select.replaceChildren(...labels.map(label=>el('option',{value:label.id,selected:chosen.has(label.id)},label.text||globalThis.VTTUi('Ort ohne Namen'))));
+        select.disabled=!labels.length;
+        $('selPathPlacesHint').textContent=labels.length?globalThis.VTTUi('{used}/{limit} Orte verknüpft',{used:chosen.size,limit:PLACE_RELATION_LIMIT}):globalThis.VTTUi('Lege zuerst einen Ort auf dieser Karte an.');
     }
 
     syncLabelLayoutControls(item) {
@@ -1577,6 +1595,7 @@ export class UI {
             this.syncPathAppearance("selPath", item);
             $("selPathCurve").checked=!!item.curve;$("pathNodeMode").checked=ed.editPathNodes;
             this.syncPathNodeControls(item);
+            this.syncPathLinks(item);
             $("pathEditHint").textContent = ed.tool === "path"
                 ? globalThis.VTTUi("Im Wege-Werkzeug zeichnet Ziehen immer einen neuen Weg. „Wegpunkte bearbeiten“ wechselt zu Auswählen (V).")
                 : globalThis.VTTUi("Wegpunkte bearbeiten einschalten und einen sichtbaren Punkt ziehen. Umschalt + Ziehen funktioniert ebenfalls.");
@@ -1997,6 +2016,7 @@ export class UI {
     objectRows() {
         const ed = this.ed;
         const title = replacedTitleLabel(ed.doc);
+        const placeNames=new Map(placeLabels(ed.doc).map(item=>[item.id,item.text||globalThis.VTTUi("Ort ohne Namen")]));
         const rows = [];
         for (const layer of [...ed.doc.layers].reverse()) {
             if (layer.kind === "tiles") {
@@ -2016,7 +2036,7 @@ export class UI {
                     if (item === title) continue;
                     const chip = "points" in item ? pathName(item.material)
                         : "asset" in item ? globalThis.VTTUi("Symbol") : item.place ? globalThis.VTTUi("Ort") : globalThis.VTTUi("Beschriftung");
-                    rows.push({ key: item.id, kind: layer.kind, layer, item, name: this.objectName(item), chip });
+                    rows.push({ key: item.id, kind: layer.kind, layer, item, name: this.objectName(item), chip, related:(item.places||[]).map(id=>placeNames.get(id)).filter(Boolean) });
                 }
             }
         }
@@ -2069,6 +2089,7 @@ export class UI {
             head.append(el("strong", { class: "mm-place-name" }, row.name), el("span", { class: "mm-place-kind" }, row.chip));
             button.append(head, el("span", { class: "mm-object-layer" }, row.layer.visible ? row.layer.name
                 : globalThis.VTTUi("{name} · Ebene ausgeblendet", { name: row.layer.name })));
+            if(row.related?.length)button.append(el('span',{class:'mm-object-layer'},globalThis.VTTUi('Orte: {names}',{names:row.related.slice(0,3).join(' · ')+(row.related.length>3?` +${row.related.length-3}`:'')})));
             button.addEventListener("click", (event) => this.chooseObject(row, event.shiftKey || event.ctrlKey || event.metaKey));
             const li = el("li");
             li.appendChild(button);

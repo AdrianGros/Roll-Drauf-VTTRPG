@@ -1,0 +1,6 @@
+{"nodeid": "tests/test_fv09_path_links_mouth_browser.py::test_join_carries_far_mouths_unions_places_and_refuses_loss[chromium]", "when": "setup", "outcome": "passed", "seconds": 17.318585930857807}
+{"nodeid": "tests/test_fv09_path_links_mouth_browser.py::test_join_carries_far_mouths_unions_places_and_refuses_loss[chromium]", "when": "call", "outcome": "passed", "seconds": 24.366011986043304}
+{"nodeid": "tests/test_fv09_path_links_mouth_browser.py::test_join_carries_far_mouths_unions_places_and_refuses_loss[chromium]", "when": "teardown", "outcome": "passed", "seconds": 4.493083279114217}
+{"nodeid": "tests/test_fv09_path_links_mouth_browser.py::test_join_carries_far_mouths_unions_places_and_refuses_loss[firefox]", "when": "setup", "outcome": "passed", "seconds": 13.113726184237748}
+{"nodeid": "tests/test_fv09_path_links_mouth_browser.py::test_join_carries_far_mouths_unions_places_and_refuses_loss[firefox]", "when": "call", "outcome": "passed", "seconds": 34.652634522877634}
+{"nodeid": "tests/test_fv09_path_links_mouth_browser.py::test_join_carries_far_mouths_unions_places_and_refuses_loss[firefox]", "when": "teardown", "outcome": "passed", "seconds": 2.6829413319937885}

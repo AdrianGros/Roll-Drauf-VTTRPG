@@ -1,0 +1,54 @@
+{
+  "Mündung ins Meer": {
+    "de": "Mündung ins Meer",
+    "en": "River mouth"
+  },
+  "Keine Mündung": {
+    "de": "Keine Mündung",
+    "en": "No mouth"
+  },
+  "Am Anfang": {
+    "de": "Am Anfang",
+    "en": "At start"
+  },
+  "Am Ende": {
+    "de": "Am Ende",
+    "en": "At end"
+  },
+  "Verknüpfte Orte": {
+    "de": "Verknüpfte Orte",
+    "en": "Linked places"
+  },
+  "Diese Mündung ist zu kurz oder läuft zurück. Die Flussfarbe bleibt erhalten.": {
+    "de": "Diese Mündung ist zu kurz oder läuft zurück. Die Flussfarbe bleibt erhalten.",
+    "en": "This mouth is too short or doubles back. The river keeps its color."
+  },
+  "Ort ohne Namen": {
+    "de": "Ort ohne Namen",
+    "en": "Unnamed place"
+  },
+  "{used}/{limit} Orte verknüpft": {
+    "de": "{used}/{limit} Orte verknüpft",
+    "en": "{used}/{limit} places linked"
+  },
+  "Lege zuerst einen Ort auf dieser Karte an.": {
+    "de": "Lege zuerst einen Ort auf dieser Karte an.",
+    "en": "Place a location on this map first."
+  },
+  "Orte: {names}": {
+    "de": "Orte: {names}",
+    "en": "Places: {names}"
+  },
+  "Wähle höchstens {count} Orte aus dieser Karte.": {
+    "de": "Wähle höchstens {count} Orte aus dieser Karte.",
+    "en": "Choose up to {count} places from this map."
+  },
+  "Mündung am Verbindungspunkt oder zwei Mündungen: zuerst eine Mündung entfernen.": {
+    "de": "Mündung am Verbindungspunkt oder zwei Mündungen: zuerst eine Mündung entfernen.",
+    "en": "A mouth is at the joining point, or both rivers have mouths. Remove one mouth first."
+  },
+  "Zusammen hätten die Wege mehr als {count} verknüpfte Orte.": {
+    "de": "Zusammen hätten die Wege mehr als {count} verknüpfte Orte.",
+    "en": "Together the paths would have more than {count} linked places."
+  }
+}

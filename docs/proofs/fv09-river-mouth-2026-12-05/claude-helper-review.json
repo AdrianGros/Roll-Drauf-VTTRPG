@@ -1,0 +1,11 @@
+{
+  "status": "boundary_verified_root_adopts_for_integration",
+  "actual_subscription": true,
+  "inputs": 25,
+  "input_hashes_unchanged": true,
+  "output_count": 2,
+  "runtime_scope": "one pure geometry/color helper",
+  "root_correction": "reject overflow in unsuitable raw sea projection inputs",
+  "worker_tests_or_delivery": false,
+  "root_tests_and_delivery_pending": true
+}

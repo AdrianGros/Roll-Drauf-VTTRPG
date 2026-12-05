@@ -12,6 +12,7 @@ import {
 } from "./document.js";
 import { reorderItems } from "./selection.js";
 import { pathName } from "./path-style.js";
+import { PLACE_RELATION_LIMIT, applyPlaceChanges, placeChangeBytes, placeChangeLayers, placeLabels, planPlaceRemoval } from "./path-places.js";
 import { OwnImageDialogs } from "./asset-dialogs.js";
 import { History } from "./history.js";
 import { drawStampImage, stampExtent, loadPalette } from "./stamps.js";
@@ -548,7 +549,7 @@ class Editor {
         if (this.previewPath) {
             ctx.save();
             ctx.globalAlpha = 0.78;
-            drawPath(ctx, this.previewPath);
+            drawPath(ctx, this.previewPath, this.doc);
             ctx.restore();
         }
         if (this.pathDraft) {
@@ -557,7 +558,7 @@ class Editor {
             const points = [...item.points, ...rubber];
             ctx.save();
             ctx.globalAlpha = 0.78;
-            if (points.length > 1) drawPath(ctx, { ...item, points });
+            if (points.length > 1) drawPath(ctx, { ...item, points }, this.doc);
             ctx.globalAlpha = 1;
             ctx.fillStyle = "#f2c66d";
             ctx.strokeStyle = "#17424b";
@@ -1064,11 +1065,12 @@ class Editor {
             return;
         }
         const index = this.doc.layers.indexOf(layer);
+        const cleanup=planPlaceRemoval(this.doc,layer.kind==="labels"?layer.items.filter(item=>item.place).map(item=>item.id):[]);
         const bytes = layer.kind === "raster" ? this.doc.size.w * this.doc.size.h * 4 : layer.kind === "tiles" ? 256 + layer.cells.size * 48 : 256;
         this.layerCommand(`Ebene „${layer.name}“ löschen`,
-            () => { this.doc.layers.splice(this.doc.layers.indexOf(layer), 1); },
-            () => { this.doc.layers.splice(index, 0, layer); this.activeLayerId = layer.id; },
-            bytes, [layer]);
+            () => { this.doc.layers.splice(this.doc.layers.indexOf(layer), 1); applyPlaceChanges(cleanup,"after"); },
+            () => { this.doc.layers.splice(index, 0, layer); applyPlaceChanges(cleanup,"before"); this.activeLayerId = layer.id; },
+            bytes+placeChangeBytes(cleanup), [layer,...placeChangeLayers(cleanup)]);
         this.ui.toast(globalThis.VTTUi("Ebene „{p0}“ gelöscht – Strg+Z holt sie zurück.",{p0:(layer.name)}));
     }
 
@@ -1349,6 +1351,13 @@ class Editor {
             this.ui.toast(globalThis.VTTUi("Kein passender Endpunkt in der Nähe (gleiche Ebene und Art, höchstens {px} px).", { px: PATH_SNAP }));
             return false;
         }
+        if (item.mouth===best.mine || best.other.mouth===best.theirs || (item.mouth&&best.other.mouth)) {
+            this.ui.toast(globalThis.VTTUi("Mündung am Verbindungspunkt oder zwei Mündungen: zuerst eine Mündung entfernen."));
+            return false;
+        }
+        const places=[...new Set([...(item.places||[]),...(best.other.places||[])])];
+        if(places.length>PLACE_RELATION_LIMIT){this.ui.toast(globalThis.VTTUi("Zusammen hätten die Wege mehr als {count} verknüpfte Orte.",{count:PLACE_RELATION_LIMIT}));return false;}
+        const mouth=item.mouth || (best.other.mouth?(best.mine==="end"?"end":"start"):null);
         const theirs = best.theirs === "start" ? best.points : best.points.slice().reverse(); // starts at the joined end
         const merged = best.mine === "end" ? [...own, ...theirs.slice(1)] : [...theirs.slice().reverse(), ...own.slice(1)];
         if (merged.length > LIMITS.pathPoints) {
@@ -1358,7 +1367,8 @@ class Editor {
         this.pathNodeSelection = null;
         const before = snapshot(item), other = best.other, otherIndex = layer.items.indexOf(other);
         const after = { ...before, x: merged[0].x, y: merged[0].y, points: merged.map((p) => ({ ...p, x: p.x - merged[0].x, y: p.y - merged[0].y })),
-            ...(item.name || other.name ? { name: item.name || other.name } : {}) };
+            ...(item.name || other.name ? { name: item.name || other.name } : {}), ...(places.length?{places}: {}) };
+        if(mouth)after.mouth=mouth;else delete after.mouth;
         const apply = () => {
             this.invalidateItem(item);
             Object.assign(item, snapshot(after));
@@ -1375,7 +1385,7 @@ class Editor {
             this.afterItemChange();
         };
         apply();
-        this.commit({ label: globalThis.VTTUi("Wege verbinden"), bytes: 1024 + merged.length * 32, undo: revert, redo: apply }, [layer]);
+        this.commit({ label: globalThis.VTTUi("Wege verbinden"), bytes: 1024 + 64 * (merged.length + places.length), undo: revert, redo: apply }, [layer]);
         this.ui.toast(globalThis.VTTUi("Wege verbunden."));
         return true;
     }
@@ -1524,18 +1534,19 @@ class Editor {
         this.ui.refreshCustomAssets();
     }
 
-    updateItem(item, before, after, label) {
-        const set = (state) => {
+    updateItem(item, before, after, label, placeChanges = []) {
+        const set = (state, side) => {
             // Restore the complete snapshot in place: optional keys absent from it (name, font, …) are removed.
             const next = snapshot(state);
             this.invalidateItem(item);
             for (const key of Object.keys(item)) if (!Object.hasOwn(next, key)) delete item[key];
             Object.assign(item, next);
+            applyPlaceChanges(placeChanges,side);
             this.invalidateItem(item);
             this.afterItemChange();
         };
         this.afterItemChange();
-        this.commit({ label, bytes: "points" in item ? 1024 + 64 * (before.points.length + after.points.length) : 512, undo: () => set(before), redo: () => set(after) }, [findItem(this.doc, item.id)?.layer].filter(Boolean));
+        this.commit({ label, bytes: ("points" in item ? 1024 + 64 * (before.points.length + after.points.length) : 512)+placeChangeBytes(placeChanges), undo: () => set(before,"before"), redo: () => set(after,"after") }, [...new Set([findItem(this.doc, item.id)?.layer,...placeChangeLayers(placeChanges)].filter(Boolean))]);
     }
 
     afterItemChange() {
@@ -1605,13 +1616,26 @@ class Editor {
         return true;
     }
 
+    changePathPlaces(values) {
+        const targets=new Set(placeLabels(this.doc).map(item=>item.id));
+        if(values.length>PLACE_RELATION_LIMIT || new Set(values).size!==values.length || values.some(id=>!targets.has(id))){
+            this.ui.toast(globalThis.VTTUi("Wähle höchstens {count} Orte aus dieser Karte.",{count:PLACE_RELATION_LIMIT}));this.ui.refreshInspector();return false;
+        }
+        const found=this.selection&&findItem(this.doc,this.selection);
+        if(!found || !("points" in found.item))return false;
+        this.commitEdit();this.liveEdit({places:values.slice()});
+        if(!values.length)delete found.item.places;
+        this.commitEdit();this.ui.refreshInspector();return true;
+    }
+
     /** A complete style change, including optional-field removal, is one undoable edit. */
     changePathAppearance(patch) {
         const found = this.selection && findItem(this.doc, this.selection);
         if (!found || !("points" in found.item)) return false;
         this.commitEdit();
         this.liveEdit(patch);
-        for (const key of ["dash", "color"]) if (Object.hasOwn(patch, key) && patch[key] === null) delete found.item[key];
+        for (const key of ["dash", "color", "mouth"]) if (Object.hasOwn(patch, key) && patch[key] === null) delete found.item[key];
+        if(found.item.material!=="river")delete found.item.mouth;
         this.commitEdit();
         this.ui.refreshInspector();
         return true;
@@ -1631,6 +1655,10 @@ class Editor {
             this.commitEdit();
             this.pendingEdit = { item: found.item, before: snapshot(found.item) };
         }
+        if(Object.hasOwn(patch,"place") && !patch.place && found.item.place){
+            this.pendingEdit.placeChanges ||= planPlaceRemoval(this.doc,[found.item.id]);
+            applyPlaceChanges(this.pendingEdit.placeChanges,"after");
+        }
         this.invalidateItem(found.item);
         Object.assign(found.item, patch);
         this.invalidateItem(found.item);
@@ -1645,8 +1673,8 @@ class Editor {
         this.pendingEdit = null;
         if (!edit) return;
         const after = snapshot(edit.item);
-        if (JSON.stringify(after) === JSON.stringify(edit.before)) return;
-        this.updateItem(edit.item, edit.before, after, "Eigenschaften ändern");
+        if (JSON.stringify(after) === JSON.stringify(edit.before) && !edit.placeChanges?.length) return;
+        this.updateItem(edit.item, edit.before, after, "Eigenschaften ändern",edit.placeChanges);
     }
 
     hitTestAll(point, kinds = ["stamps", "labels", "paths"]) {

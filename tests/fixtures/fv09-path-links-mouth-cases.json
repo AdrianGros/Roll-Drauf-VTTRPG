@@ -1,0 +1,764 @@
+{
+  "base": {
+    "format": "rd-mapmaker",
+    "version": 1,
+    "meta": {
+      "title": "FV09 path links"
+    },
+    "size": {
+      "w": 512,
+      "h": 512
+    },
+    "layers": [
+      {
+        "id": "p",
+        "kind": "paths",
+        "name": "Rivers",
+        "items": [
+          {
+            "id": "river",
+            "x": 64,
+            "y": 128,
+            "material": "river",
+            "width": 14,
+            "curve": true,
+            "points": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 160,
+                "y": 60
+              },
+              {
+                "x": 320,
+                "y": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "l",
+        "kind": "labels",
+        "name": "Places",
+        "items": [
+          {
+            "id": "a",
+            "x": 128,
+            "y": 350,
+            "text": "Auen",
+            "style": "town",
+            "size": 24,
+            "place": {
+              "kind": "town",
+              "lore": ""
+            }
+          },
+          {
+            "id": "b",
+            "x": 320,
+            "y": 350,
+            "text": "Wald",
+            "style": "town",
+            "size": 24,
+            "place": {
+              "kind": "town",
+              "lore": ""
+            }
+          },
+          {
+            "id": "c",
+            "x": 400,
+            "y": 350,
+            "text": "Plain label",
+            "style": "town",
+            "size": 24,
+            "place": null
+          }
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "legacy",
+      "version": 1,
+      "patch": {},
+      "expect": {
+        "ok": true,
+        "version": 1,
+        "requires": []
+      }
+    },
+    {
+      "id": "unused-declarations",
+      "version": 2,
+      "patch": {},
+      "requires": [
+        "path-mouth",
+        "path-places"
+      ],
+      "expect": {
+        "ok": true,
+        "version": 1,
+        "requires": []
+      }
+    },
+    {
+      "id": "mouth-start",
+      "version": 2,
+      "patch": {
+        "mouth": "start"
+      },
+      "requires": [
+        "path-mouth"
+      ],
+      "expect": {
+        "ok": true,
+        "version": 2,
+        "requires": [
+          "path-mouth"
+        ]
+      }
+    },
+    {
+      "id": "mouth-end",
+      "version": 2,
+      "patch": {
+        "mouth": "end"
+      },
+      "requires": [
+        "path-mouth"
+      ],
+      "expect": {
+        "ok": true,
+        "version": 2,
+        "requires": [
+          "path-mouth"
+        ]
+      }
+    },
+    {
+      "id": "mouth-invalid-0",
+      "version": 2,
+      "patch": {
+        "mouth": null
+      },
+      "requires": [
+        "path-mouth"
+      ],
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "mouth-invalid-1",
+      "version": 2,
+      "patch": {
+        "mouth": true
+      },
+      "requires": [
+        "path-mouth"
+      ],
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "mouth-invalid-2",
+      "version": 2,
+      "patch": {
+        "mouth": "middle"
+      },
+      "requires": [
+        "path-mouth"
+      ],
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "mouth-invalid-3",
+      "version": 2,
+      "patch": {
+        "mouth": []
+      },
+      "requires": [
+        "path-mouth"
+      ],
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "mouth-invalid-4",
+      "version": 2,
+      "patch": {
+        "mouth": {}
+      },
+      "requires": [
+        "path-mouth"
+      ],
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "mouth-road",
+      "version": 2,
+      "patch": {
+        "material": "road",
+        "mouth": "end"
+      },
+      "requires": [
+        "path-mouth"
+      ],
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "mouth-trail",
+      "version": 2,
+      "patch": {
+        "material": "trail",
+        "mouth": "end"
+      },
+      "requires": [
+        "path-mouth",
+        "path-style"
+      ],
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "mouth-border",
+      "version": 2,
+      "patch": {
+        "material": "border",
+        "mouth": "end"
+      },
+      "requires": [
+        "path-mouth",
+        "path-style"
+      ],
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "links-one-forward",
+      "version": 2,
+      "patch": {
+        "places": [
+          "a"
+        ]
+      },
+      "requires": [
+        "path-places"
+      ],
+      "expect": {
+        "ok": true,
+        "version": 2,
+        "requires": [
+          "path-places"
+        ]
+      }
+    },
+    {
+      "id": "links-order",
+      "version": 2,
+      "patch": {
+        "places": [
+          "b",
+          "a"
+        ]
+      },
+      "requires": [
+        "path-places"
+      ],
+      "expect": {
+        "ok": true,
+        "version": 2,
+        "requires": [
+          "path-places"
+        ]
+      }
+    },
+    {
+      "id": "links-hidden",
+      "version": 2,
+      "patch": {
+        "places": [
+          "a",
+          "b"
+        ]
+      },
+      "requires": [
+        "path-places"
+      ],
+      "hidden": true,
+      "expect": {
+        "ok": true,
+        "version": 2,
+        "requires": [
+          "path-places"
+        ]
+      }
+    },
+    {
+      "id": "links-empty",
+      "version": 2,
+      "patch": {
+        "places": []
+      },
+      "requires": [
+        "path-places"
+      ],
+      "expect": {
+        "ok": true,
+        "version": 1,
+        "requires": []
+      }
+    },
+    {
+      "id": "links-sixteen",
+      "version": 2,
+      "patch": {
+        "places": [
+          "x0",
+          "x1",
+          "x2",
+          "x3",
+          "x4",
+          "x5",
+          "x6",
+          "x7",
+          "x8",
+          "x9",
+          "x10",
+          "x11",
+          "x12",
+          "x13",
+          "x14",
+          "x15"
+        ]
+      },
+      "requires": [
+        "path-places"
+      ],
+      "more_targets": true,
+      "expect": {
+        "ok": true,
+        "version": 2,
+        "requires": [
+          "path-places"
+        ]
+      }
+    },
+    {
+      "id": "links-invalid-0",
+      "version": 2,
+      "patch": {
+        "places": null
+      },
+      "requires": [
+        "path-places"
+      ],
+      "more_targets": true,
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "links-invalid-1",
+      "version": 2,
+      "patch": {
+        "places": true
+      },
+      "requires": [
+        "path-places"
+      ],
+      "more_targets": true,
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "links-invalid-2",
+      "version": 2,
+      "patch": {
+        "places": "a"
+      },
+      "requires": [
+        "path-places"
+      ],
+      "more_targets": true,
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "links-invalid-3",
+      "version": 2,
+      "patch": {
+        "places": {}
+      },
+      "requires": [
+        "path-places"
+      ],
+      "more_targets": true,
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "links-invalid-4",
+      "version": 2,
+      "patch": {
+        "places": [
+          "a",
+          "a"
+        ]
+      },
+      "requires": [
+        "path-places"
+      ],
+      "more_targets": true,
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "links-invalid-5",
+      "version": 2,
+      "patch": {
+        "places": [
+          "missing"
+        ]
+      },
+      "requires": [
+        "path-places"
+      ],
+      "more_targets": true,
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "links-invalid-6",
+      "version": 2,
+      "patch": {
+        "places": [
+          "c"
+        ]
+      },
+      "requires": [
+        "path-places"
+      ],
+      "more_targets": true,
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "links-invalid-7",
+      "version": 2,
+      "patch": {
+        "places": [
+          "river"
+        ]
+      },
+      "requires": [
+        "path-places"
+      ],
+      "more_targets": true,
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "links-invalid-8",
+      "version": 2,
+      "patch": {
+        "places": [
+          "p"
+        ]
+      },
+      "requires": [
+        "path-places"
+      ],
+      "more_targets": true,
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "links-invalid-9",
+      "version": 2,
+      "patch": {
+        "places": [
+          7
+        ]
+      },
+      "requires": [
+        "path-places"
+      ],
+      "more_targets": true,
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "links-invalid-10",
+      "version": 2,
+      "patch": {
+        "places": [
+          "https://elsewhere"
+        ]
+      },
+      "requires": [
+        "path-places"
+      ],
+      "more_targets": true,
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "links-invalid-11",
+      "version": 2,
+      "patch": {
+        "places": [
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        ]
+      },
+      "requires": [
+        "path-places"
+      ],
+      "more_targets": true,
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "links-invalid-12",
+      "version": 2,
+      "patch": {
+        "places": [
+          "x0",
+          "x1",
+          "x2",
+          "x3",
+          "x4",
+          "x5",
+          "x6",
+          "x7",
+          "x8",
+          "x9",
+          "x10",
+          "x11",
+          "x12",
+          "x13",
+          "x14",
+          "x15",
+          "x16"
+        ]
+      },
+      "requires": [
+        "path-places"
+      ],
+      "more_targets": true,
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "v1-gated-mouth-30",
+      "version": 1,
+      "patch": {
+        "mouth": "end"
+      },
+      "poison": true,
+      "expect": {
+        "ok": false,
+        "reason": "capability_inconsistent"
+      }
+    },
+    {
+      "id": "v1-gated-mouth-31",
+      "version": 1,
+      "patch": {
+        "mouth": null
+      },
+      "poison": true,
+      "expect": {
+        "ok": false,
+        "reason": "capability_inconsistent"
+      }
+    },
+    {
+      "id": "v1-gated-places-32",
+      "version": 1,
+      "patch": {
+        "places": []
+      },
+      "poison": true,
+      "expect": {
+        "ok": false,
+        "reason": "capability_inconsistent"
+      }
+    },
+    {
+      "id": "v1-gated-places-33",
+      "version": 1,
+      "patch": {
+        "places": null
+      },
+      "poison": true,
+      "expect": {
+        "ok": false,
+        "reason": "capability_inconsistent"
+      }
+    },
+    {
+      "id": "v1-gated-places-34",
+      "version": 1,
+      "patch": {
+        "places": [
+          "a"
+        ]
+      },
+      "poison": true,
+      "expect": {
+        "ok": false,
+        "reason": "capability_inconsistent"
+      }
+    },
+    {
+      "id": "wrong-declaration",
+      "version": 2,
+      "patch": {
+        "places": [
+          "a"
+        ]
+      },
+      "requires": [
+        "path-mouth"
+      ],
+      "poison": true,
+      "expect": {
+        "ok": false,
+        "reason": "capability_inconsistent"
+      }
+    },
+    {
+      "id": "unknown-token",
+      "version": 2,
+      "patch": {
+        "mouth": "end"
+      },
+      "requires": [
+        "path-mouth",
+        "zz-future"
+      ],
+      "poison": true,
+      "expect": {
+        "ok": false,
+        "reason": "capability_unsupported"
+      }
+    },
+    {
+      "id": "both-new-tokens",
+      "version": 2,
+      "patch": {
+        "mouth": "end",
+        "places": [
+          "a",
+          "b"
+        ]
+      },
+      "requires": [
+        "path-mouth",
+        "path-places"
+      ],
+      "expect": {
+        "ok": true,
+        "version": 2,
+        "requires": [
+          "path-mouth",
+          "path-places"
+        ]
+      }
+    },
+    {
+      "id": "all-seven-tokens",
+      "version": 2,
+      "patch": {
+        "mouth": "end",
+        "places": [
+          "a",
+          "b"
+        ]
+      },
+      "requires": [
+        "label-arc",
+        "label-tracking",
+        "path-mouth",
+        "path-nodes",
+        "path-places",
+        "path-style",
+        "tile-transform"
+      ],
+      "all_tokens": true,
+      "expect": {
+        "ok": true,
+        "version": 2,
+        "requires": [
+          "label-arc",
+          "label-tracking",
+          "path-mouth",
+          "path-nodes",
+          "path-places",
+          "path-style",
+          "tile-transform"
+        ]
+      }
+    },
+    {
+      "id": "label-scope-not-gated",
+      "version": 1,
+      "patch": {},
+      "label_probe": true,
+      "expect": {
+        "ok": true,
+        "version": 1,
+        "requires": []
+      }
+    }
+  ]
+}

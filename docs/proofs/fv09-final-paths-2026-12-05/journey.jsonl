@@ -1,0 +1,6 @@
+{"nodeid": "tests/test_fv09_path_links_mouth_browser.py::test_linked_places_mouth_atomic_cleanup_undo_and_saved_outputs[chromium]", "when": "setup", "outcome": "passed", "seconds": 8.213432468939573}
+{"nodeid": "tests/test_fv09_path_links_mouth_browser.py::test_linked_places_mouth_atomic_cleanup_undo_and_saved_outputs[chromium]", "when": "call", "outcome": "passed", "seconds": 59.19278250122443}
+{"nodeid": "tests/test_fv09_path_links_mouth_browser.py::test_linked_places_mouth_atomic_cleanup_undo_and_saved_outputs[chromium]", "when": "teardown", "outcome": "passed", "seconds": 1.8285617851652205}
+{"nodeid": "tests/test_fv09_path_links_mouth_browser.py::test_linked_places_mouth_atomic_cleanup_undo_and_saved_outputs[firefox]", "when": "setup", "outcome": "passed", "seconds": 8.337143745739013}
+{"nodeid": "tests/test_fv09_path_links_mouth_browser.py::test_linked_places_mouth_atomic_cleanup_undo_and_saved_outputs[firefox]", "when": "call", "outcome": "passed", "seconds": 77.90207090880722}
+{"nodeid": "tests/test_fv09_path_links_mouth_browser.py::test_linked_places_mouth_atomic_cleanup_undo_and_saved_outputs[firefox]", "when": "teardown", "outcome": "passed", "seconds": 8.240245095919818}

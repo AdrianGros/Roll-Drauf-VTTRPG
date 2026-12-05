@@ -348,6 +348,12 @@
                 <div id="inspectPath" hidden>
                     <label class="mm-field"><span id="selPathNameLabel">Name des Wegs (optional)</span><input id="selPathName" type="text" maxlength="80" autocomplete="off"></label>
                     <label class="mm-field"><span><span data-ui-key="u_308e17d2200a">Art</span></span><select id="selPathMaterial"><option value="road" data-ui-key="u_d5c00e9a2be3">Weg</option><option value="river" data-ui-key="u_200b8c04671b">Fluss</option></select></label>
+                    <div id="selMouthControls" hidden>
+                        <label class="mm-field"><span id="selPathMouthLabel">Mündung ins Meer</span><select id="selPathMouth"></select></label>
+                        <p id="selPathMouthHint" class="mm-hint" role="status" hidden></p>
+                    </div>
+                    <label class="mm-field"><span id="selPathPlacesLabel">Verknüpfte Orte</span><select id="selPathPlaces" multiple size="4"></select></label>
+                    <p id="selPathPlacesHint" class="mm-hint"></p>
                     <label class="mm-field"><span id="selPathDashLabel">Linienmuster</span><select id="selPathDash"></select></label>
                     <label class="mm-check"><input id="selPathOwnColor" type="checkbox"><span id="selPathOwnColorLabel">Eigene Linienfarbe</span></label>
                     <label class="mm-field"><span id="selPathColorLabel">Linienfarbe</span><input id="selPathColor" type="color" value="#ab8759" disabled></label>

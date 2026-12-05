@@ -3,6 +3,7 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
 // Document model, limits and import validation for the rd-mapmaker v1 format.
 import { sha256Hex } from "./sha256.js";
 import { PATH_MATERIALS, PATH_STYLE, pathStyleFields, usesPathStyle } from "./path-style.js";
+import { PLACE_RELATION_LIMIT, placeLabels } from "./path-places.js";
 import { encodeRasterPng } from "./raster-png.js";
 
 export const FORMAT = "rd-mapmaker";
@@ -154,6 +155,8 @@ export class ValidationError extends Error {
 // token maps to its gated [scope, key] rows. Writers emit version 1 unless a
 // token's field is actually used. Tests may pass an internal probe registry.
 export const CAPABILITIES = Object.freeze({
+    "path-mouth": Object.freeze([Object.freeze(["path", "mouth"])]),
+    "path-places": Object.freeze([Object.freeze(["path", "places"])]),
     "label-arc": Object.freeze([Object.freeze(["label", "arc"])]),
     "label-tracking": Object.freeze([Object.freeze(["label", "tracking"])]),
     "path-nodes": Object.freeze([Object.freeze(["point", "round"])]),
@@ -475,6 +478,10 @@ export function validateDocument(raw, { knownAssets: catalog, rasterSource = "da
         return layer;
     });
 
+    const targets = new Set(placeLabels({layers}).map(item=>item.id));
+    for (const layer of layers) if (layer.kind === "paths") for (const item of layer.items) {
+        if (item.places?.some(id=>!targets.has(id))) fail("Ein verknüpfter Ort fehlt in dieser Karte.");
+    }
     return { meta, size: { w, h }, sea, layers, assets };
 }
 
@@ -667,6 +674,17 @@ function validatePath(itemIn, ids, w, h, declared) {
     if (!Object.hasOwn(PATH_MATERIALS, itemIn.material)) fail("Unbekanntes Wegmaterial.");
     if (usesPathStyle(itemIn) && !declared.includes(PATH_STYLE)) failGate("capability_inconsistent", globalThis.VTTUi("Die Karte ist widersprüchlich: Angaben einer neueren Version fehlen oder passen nicht zur Versionsnummer."));
     const style = {};
+    if (Object.hasOwn(itemIn, "mouth")) {
+        if (!declared.includes("path-mouth")) failGate("capability_inconsistent", globalThis.VTTUi("Die Karte ist widersprüchlich: Angaben einer neueren Version fehlen oder passen nicht zur Versionsnummer."));
+        if (itemIn.material !== "river" || !["start", "end"].includes(itemIn.mouth)) fail("Ungültige Flussmündung.");
+        style.mouth = itemIn.mouth;
+    }
+    if (Object.hasOwn(itemIn, "places")) {
+        if (!declared.includes("path-places")) failGate("capability_inconsistent", globalThis.VTTUi("Die Karte ist widersprüchlich: Angaben einer neueren Version fehlen oder passen nicht zur Versionsnummer."));
+        const values=itemIn.places;
+        if (!Array.isArray(values) || values.length>PLACE_RELATION_LIMIT || values.some(id=>typeof id!=="string"||!ID_RE.test(id)) || new Set(values).size!==values.length) fail("Ungültige verknüpfte Orte.");
+        if (values.length) style.places=values.slice();
+    }
     if (Object.hasOwn(itemIn, "dash")) {
         if (!["dashed", "dotted"].includes(itemIn.dash)) fail("Ungültiges Wegmuster.");
         style.dash = itemIn.dash;
@@ -824,7 +842,7 @@ function bytesToBase64(bytes) {
 
 function plainItem(item) {
     if ("points" in item) return { id: item.id, x: round(item.x), y: round(item.y), material: item.material,
-        ...pathStyleFields(item), width: round(item.width), curve: !!item.curve, points: item.points.map((p) => ({ x: round(p.x), y: round(p.y), ...(Object.hasOwn(p, "round") ? { round: p.round } : {}) })),
+        ...pathStyleFields(item), ...(item.mouth ? { mouth:item.mouth } : {}), ...(item.places?.length ? { places:item.places.slice() } : {}), width: round(item.width), curve: !!item.curve, points: item.points.map((p) => ({ x: round(p.x), y: round(p.y), ...(Object.hasOwn(p, "round") ? { round: p.round } : {}) })),
         ...(item.name ? { name: item.name } : {}) };
     if ("asset" in item) {
         return { id: item.id, asset: item.asset, x: round(item.x), y: round(item.y), size: round(item.size), rot: round(item.rot), flip: item.flip, ...(item.crop ? { crop: { ...item.crop } } : {}) };
@@ -912,6 +930,9 @@ export function serialize(doc, mode = "file", { referencedOnly = false } = {}) {
         if (layers.some(out => out.kind === "paths" && out.items.some(item => item.points.some(p => Object.hasOwn(p, "round"))))) requires.push("path-nodes");
         for (const [key, token] of [["tracking", "label-tracking"], ["arc", "label-arc"]]) {
             if (layers.some(out => out.kind === "labels" && out.items.some(item => Object.hasOwn(item, key)))) requires.push(token);
+        }
+        for (const [key, token] of [["mouth", "path-mouth"], ["places", "path-places"]]) {
+            if (layers.some(out=>out.kind==="paths"&&out.items.some(item=>Object.hasOwn(item,key)))) requires.push(token);
         }
         requires.sort();
         const header = requires.length ? { format: FORMAT, version: 2, requires } : { format: FORMAT, version: VERSION };

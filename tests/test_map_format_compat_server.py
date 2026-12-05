@@ -54,7 +54,7 @@ def decode_calls(monkeypatch):
 
 def test_production_registry_is_scoped_immutable_and_matches_the_snapshot():
     snapshot = json.loads((FIXTURES / "capabilities.json").read_text(encoding="utf-8"))
-    assert snapshot == {"label-arc": [["label", "arc"]], "label-tracking": [["label", "tracking"]], "path-nodes": [["point", "round"]], "path-style": [["path", "dash"], ["path", "color"], ["path", "material", "trail"], ["path", "material", "border"]], "tile-transform": [["tiles", "transforms"]]}
+    assert snapshot == {"label-arc": [["label", "arc"]], "label-tracking": [["label", "tracking"]], "path-mouth": [["path", "mouth"]], "path-nodes": [["point", "round"]], "path-places": [["path", "places"]], "path-style": [["path", "dash"], ["path", "color"], ["path", "material", "trail"], ["path", "material", "border"]], "tile-transform": [["tiles", "transforms"]]}
     assert {token: [list(row) for row in rows] for token, rows in md.CAPABILITIES.items()} == snapshot
     assert isinstance(md.CAPABILITIES, MappingProxyType)
     with pytest.raises(TypeError):

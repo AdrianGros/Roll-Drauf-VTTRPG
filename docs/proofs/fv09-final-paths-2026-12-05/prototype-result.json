@@ -1,0 +1,1 @@
+{"exit_code": 0, "seconds": 364.26926307193935, "selectors": ["tests/test_fv09_path_links_mouth_browser.py", "tests/test_fv09_path_style_browser.py::test_line_patterns_custom_colors_and_legacy_pixels", "tests/test_map_format_compat_browser.py", "tests/test_fv05_tile_transform_browser.py::test_shared_tile_transform_cases_in_the_client_validator"]}

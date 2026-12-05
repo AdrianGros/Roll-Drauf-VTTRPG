@@ -11,10 +11,22 @@
       "tracking"
     ]
   ],
+  "path-mouth": [
+    [
+      "path",
+      "mouth"
+    ]
+  ],
   "path-nodes": [
     [
       "point",
       "round"
+    ]
+  ],
+  "path-places": [
+    [
+      "path",
+      "places"
     ]
   ],
   "path-style": [

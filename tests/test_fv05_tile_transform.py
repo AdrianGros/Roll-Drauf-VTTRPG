@@ -103,7 +103,7 @@ def test_transformed_output_is_a_fixed_point_and_refused_by_an_r0_reader(decode_
 
 
 def test_registry_lists_exactly_the_implemented_token_and_stays_immutable():
-    assert dict(md.CAPABILITIES) == {"label-arc": (("label", "arc"),), "label-tracking": (("label", "tracking"),), "path-nodes": (("point", "round"),), SHARED["token"]: (("tiles", "transforms"),),
+    assert dict(md.CAPABILITIES) == {"label-arc": (("label", "arc"),), "label-tracking": (("label", "tracking"),), "path-mouth": (("path", "mouth"),), "path-nodes": (("point", "round"),), "path-places": (("path", "places"),), SHARED["token"]: (("tiles", "transforms"),),
                                      "path-style": (("path", "dash"), ("path", "color"), ("path", "material", "trail"), ("path", "material", "border"))}
     with pytest.raises(TypeError):
         md.CAPABILITIES["x-probe"] = (("label", "probe"),)

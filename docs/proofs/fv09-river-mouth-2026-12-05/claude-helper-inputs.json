@@ -1,0 +1,31 @@
+{
+  "base": "30e5303a2",
+  "runtime": "label source committed; root checks live roles; river helper not integrated",
+  "files": {
+    "AGENTS.md": "190b690cea3a85b9da87835a58d0b145b2892206fbd61b4ac9f47d110673996b",
+    "docs/decisions/PROTOTYPE_FIRST_2026-12-02.md": "649a15d4305a7cfcb132d453c2d2e8d84957c3ea37259b4658782dcf4261c864",
+    "docs/plans/VTT_PROTOTYPE_BUILD_ORDER_2026-12-03.md": "a6d2c0e8e37766235c2937e606a56f96afcf04643c13549e9c619d77faedbb59",
+    "docs/DADM_APPLY_MAP_FORMAT_FV05_FV09_FV10_DRAFT_2026-11-30.md": "50190b0df3217800d755adab2a5b8e7f206e67a8d4d0e2588ba5e54a9e51c673",
+    "docs/DADM_APPLY_MAP_FORMAT_COORDINATOR_REVIEW_2026-12-01.md": "8dd3b4fc2e86c4bd3d4c6eb5979db97648d497681108d602383b6442da96413b",
+    "docs/DADM_APPLY_FV09_PATH_STYLES_2026-12-04.md": "0479c388fa8b5b258614b505321e3444d1f85cee7c6f41a2dc8ba5aa3b4508c9",
+    "docs/DADM_APPLY_FV09_PATH_NODES_2026-12-04.md": "dd196e777ab3121897e8b91d41947871128612265e1be8839475f8bd45c9fcf5",
+    "vtt/mapmaker_document.py": "a5484e0eb5f45398e3a94b2ee127994a7730fec70290576f3b663143954284ea",
+    "vtt/static/mapmaker/js/render.js": "e72b07ebd2088073758f0cd747dc43e5eb13b312d371c9d3cb15a47d51cedf62",
+    "vtt/static/mapmaker/js/app.js": "3303e11e231bc70fca7ebde2b9201d18e150273dc853eef7e6043186cf1a340e",
+    "vtt/static/mapmaker/js/tools.js": "ab471cd80ad68759316fdb46af1809eb944feb8542a2d982f7e4b4c013c80918",
+    "vtt/static/mapmaker/js/document.js": "e7b4d07c11068ff672fd3ab07ba2281177f8509df00a7a696ed126405efeed08",
+    "vtt/static/mapmaker/js/path-style.js": "5d4a1604b1b2523f7168ccd7ec407326ef9222cf17c06d85748aac35cd4e962d",
+    "vtt/static/mapmaker/js/ui.js": "e7edac2af4b2a58c3316db979423a072619b74c95f3fac07352c7e117204ded8",
+    "vtt/static/mapmaker/js/selection.js": "4c5b88aab92aed4def55216ed98b548c2d2b48e054e8f51825dde618309b2489",
+    "vtt/static/mapmaker/js/snapshot.js": "5d1c045bcc4c40762fa6adb4efe214c50d2996b61b961ddc7ea4a8919fbfd99e",
+    "vtt/static/mapmaker/index.html": "0f42ea8ba21b04b7d19a4669781a426cbd29a2142932fb3814b4bc87e48586c8",
+    "tests/test_fv09_path_nodes_browser.py": "aa3ea695af3053f01971b776f8174b7ba47daffc8071cce7b93a64623c162943",
+    "tests/test_fv09_path_style_browser.py": "49f87bf339fcf841841e6f1fa6dd845dd6f47d7204ea91557d7128c24c0b91bb",
+    "dadm/framework/runtime/AI_BIOS.md": "8f5a0126c7c6bda336f8e7a20c34a338608b0ccc5984b4bab5be4d8583c191ff",
+    "dadm/framework/runtime/file-registry.yaml": "d1851ab3923164d5633967a2cee4243e6aa96c5082bad98da8ccbd9a363a88d8",
+    "dadm/framework/runtime/cards/apply-card.md": "ded3d1bf5507cde3d812665cc8f7a7860ab5f80bcddb67b8e4096cb6478bf45a",
+    "dadm/framework/runtime/cards/governance-min.md": "3248353b738d09b032d3afee751296d985685972cb39a6e920ae781ce5363a3e",
+    "docs/DADM_APPLY_FV09_RIVER_MOUTH_2026-12-05.md": "88c2ce530d56aa173a35c42a73163b7204f69aa7c440910c9b797372b39fb70a",
+    "docs/proofs/fv09-river-mouth-2026-12-05/claude-proposed-apply.md": "96a7f77f557656ffb652082d5fe6f6ebb7eb08c409cd29ef1d2e4573d7fac782"
+  }
+}

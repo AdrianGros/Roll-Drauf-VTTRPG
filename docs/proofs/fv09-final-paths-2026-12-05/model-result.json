@@ -1,0 +1,1 @@
+{"exit_code": 0, "seconds": 10.19630283396691, "worker": "/home/admin/projects/roll-drauf-vtt-full-version-20261129", "selectors": ["tests/test_fv09_path_links_mouth.py", "tests/test_fv09_label_layout.py", "tests/test_fv09_path_nodes.py", "tests/test_fv09_path_style.py", "tests/test_map_format_compat_server.py", "tests/test_fv05_tile_transform.py"]}

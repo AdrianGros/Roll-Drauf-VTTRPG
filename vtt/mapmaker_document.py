@@ -50,6 +50,8 @@ TILE_TRANSFORM = "tile-transform"
 PATH_STYLE = "path-style"
 PATH_NODES = "path-nodes"
 CAPABILITIES = MappingProxyType({
+    "path-mouth": (("path", "mouth"),),
+    "path-places": (("path", "places"),),
     "label-arc": (("label", "arc"),),
     "label-tracking": (("label", "tracking"),),
     PATH_NODES: (("point", "round"),),
@@ -426,6 +428,20 @@ def normalize_document(raw, *, registry=CAPABILITIES):
                     if entry["material"] in ("trail", "border") or "dash" in entry or "color" in entry:
                         if PATH_STYLE not in declared:
                             _refuse_capability("capability_inconsistent")
+                    if "mouth" in entry:
+                        if "path-mouth" not in declared:
+                            _refuse_capability("capability_inconsistent")
+                        require(entry["material"] == "river" and entry["mouth"] in ("start", "end"), "Ungültige Flussmündung.")
+                        item["mouth"] = entry["mouth"]
+                    if "places" in entry:
+                        if "path-places" not in declared:
+                            _refuse_capability("capability_inconsistent")
+                        links = entry["places"]
+                        require(type(links) is list and len(links) <= 16, "Ungültige verknüpfte Orte.")
+                        require(all(type(value) is str and re.fullmatch(r"[A-Za-z0-9_-]{1,40}", value) for value in links), "Ungültige verknüpfte Orte.")
+                        require(len(set(links)) == len(links), "Ungültige verknüpfte Orte.")
+                        if links:
+                            item["places"] = links[:]
                     if "dash" in entry:
                         require(entry["dash"] in ("dashed", "dotted"), "Ungültiges Wegmuster.")
                         item["dash"] = entry["dash"]
@@ -476,6 +492,11 @@ def normalize_document(raw, *, registry=CAPABILITIES):
                     require(label or item["pin"] or item["symbol"], "Leere Beschriftung braucht ein Symbol oder eine Ortsnadel.")
                 layer["items"].append(item)
         result["layers"].append(layer)
+    targets = {item["id"] for layer in result["layers"] if layer["kind"] == "labels" for item in layer["items"] if item["place"]}
+    for layer in result["layers"]:
+        if layer["kind"] == "paths":
+            for item in layer["items"]:
+                require(all(value in targets for value in item.get("places", [])), "Ein verknüpfter Ort fehlt in dieser Karte.")
     if own_assets:
         result["assets"] = own_assets
     used = []
@@ -488,6 +509,9 @@ def normalize_document(raw, *, registry=CAPABILITIES):
         used.append(PATH_NODES)
     for key, token in (("tracking", "label-tracking"), ("arc", "label-arc")):
         if any(layer["kind"] == "labels" and any(key in item for item in layer["items"]) for layer in result["layers"]):
+            used.append(token)
+    for key, token in (("mouth", "path-mouth"), ("places", "path-places")):
+        if any(layer["kind"] == "paths" and any(key in item for item in layer["items"]) for layer in result["layers"]):
             used.append(token)
     if used:
         # Minimal version: only features actually emitted, sorted for the header gate.

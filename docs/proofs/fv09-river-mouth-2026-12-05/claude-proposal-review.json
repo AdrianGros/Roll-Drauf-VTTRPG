@@ -1,0 +1,14 @@
+{
+  "status": "root_reviewed_with_corrections",
+  "actual_subscription": true,
+  "input_count": 23,
+  "input_hashes_unchanged": true,
+  "output_count": 1,
+  "corrections": [
+    "protect derived midpoint plus casing halfwidth",
+    "exclude only consecutive endpoint duplicates",
+    "preserve existing two-pass opacity semantics in reference",
+    "manual control is an authorized technical choice; no inferred approval gate",
+    "Python pre-decode scanner verified in current source"
+  ]
+}
