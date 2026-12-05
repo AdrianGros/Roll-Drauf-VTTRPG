@@ -449,7 +449,7 @@
         "apply": "docs/DADM_APPLY_FV09_OPTIONAL_UNDO_2026-11-30.md",
         "source_inventory": "docs/DADM_DISCOVER_FV09_LINE_TEXT_CONSUMERS_2026-11-30.md",
         "evidence": "docs/proofs/fv09-optional-undo-2026-11-30/full-first-result.json",
-        "remaining": "Node controls, river treatment, place relations and curved/spaced labels remain open."
+        "remaining": "Label spacing/arcs, river treatment and place relations remain open."
       },
       "optional_undo": {
         "source": "df807a4bf4a292f8de09644ce3f84afa564c4847",
@@ -459,7 +459,7 @@
         "proof": "docs/proofs/fv09-optional-undo-2026-11-30",
         "validation": "9modernbrowsers+22quick+freshdefaultfull2352pass/55approvedknown/3skip;2liveDMPlayerjourneys,405running+8publichashes,QAclean"
       },
-      "prototype_build": "Styles/presets/dashes/colors delivered. Build node controls, river-to-sea treatment, explicit place relations and spaced/curved labels.",
+      "prototype_build": "Styles/presets/dashes/colors and per-node controls delivered. Build label spacing/arcs, river-to-sea treatment and explicit place relations.",
       "prototype_exit": "Draw/edit a styled linked path and curved label → Undo → save/reload → PNG/ZIP/library/Atlas/table appearance agrees.",
       "post_v1_or_recorded_limit": "Complex typography edge cases and exhaustive pixel/performance matrices; never lose text or alter the appearance of untouched old maps.",
       "execution_position": 9,
@@ -471,6 +471,14 @@
         "release_gate": "prototype",
         "status": "delivered_verified",
         "packet": "FV09 S1 path styles; whole packet open"
+      },
+      "path_nodes": {
+        "source": "6f1ba8355d3c175d6acd4f3b54ba5ea605133771",
+        "image": "sha256:4cb430075c63bbf098349820eee522fef6e2ecabfebf4763add9f01223839dcd",
+        "monitor": "docs/DADM_DEPLOY_MONITOR_FV09_PATH_NODES_2026-12-05.md",
+        "release_gate": "prototype",
+        "status": "delivered_verified",
+        "packet": "FV09 S2 per-node corners/curves; whole packet open"
       }
     },
     {
@@ -1454,14 +1462,14 @@
     "A new billing system or automatic quota increases"
   ],
   "artifacts_retention": "permanent repository planning artifacts",
-  "next_step": "FV09 S1 styles are delivered. Implement reviewed S2 per-node corners/curves, then river-to-sea treatment, place relations and spaced/curved labels; finish FV09 before FV10.",
+  "next_step": "FV09 styles and per-node controls are delivered. Integrate and verify reviewed label spacing/arc helper, then river-to-sea treatment and explicit place relations; finish FV09 before FV10.",
   "current_delivery": {
-    "source": "6186ea730a2c72bb1f085b4b9b31703d1ea7237f",
-    "image": "sha256:ccc8ddbbc4697bc313c6f97ebe2b976b9cd0af1fa3fcc557473ec73e8f81c967",
-    "monitor": "docs/DADM_DEPLOY_MONITOR_FV09_PATH_STYLES_2026-12-04.md",
+    "source": "6f1ba8355d3c175d6acd4f3b54ba5ea605133771",
+    "image": "sha256:4cb430075c63bbf098349820eee522fef6e2ecabfebf4763add9f01223839dcd",
+    "monitor": "docs/DADM_DEPLOY_MONITOR_FV09_PATH_NODES_2026-12-05.md",
     "release_gate": "prototype",
     "status": "delivered_verified",
-    "packet": "FV09 S1 path styles; whole packet open"
+    "packet": "FV09 S2 per-node corners/curves; whole packet open"
   },
   "last_updated": "2026-12-05",
   "delivery_history": [
@@ -1593,6 +1601,14 @@
       "release_gate": "prototype",
       "status": "delivered_verified",
       "packet": "FV09 S1 path styles; whole packet open"
+    },
+    {
+      "source": "6f1ba8355d3c175d6acd4f3b54ba5ea605133771",
+      "image": "sha256:4cb430075c63bbf098349820eee522fef6e2ecabfebf4763add9f01223839dcd",
+      "monitor": "docs/DADM_DEPLOY_MONITOR_FV09_PATH_NODES_2026-12-05.md",
+      "release_gate": "prototype",
+      "status": "delivered_verified",
+      "packet": "FV09 S2 per-node corners/curves; whole packet open"
     }
   ],
   "owner_decisions": [
@@ -1682,17 +1698,16 @@
     "release_gate": "FV18 ongoing; packet counts do not estimate weighted engineering completion"
   },
   "independent_claude_current": {
-    "status": "no active job; actual Claude node Apply proposal reviewed with root corrections",
-    "worker": "/tmp/vtt-fv09-node-review-20261204",
-    "scope": "one proposal; 29 immutable canonical inputs verified; no runtime/test/deployment attribution",
-    "review": "docs/DADM_APPLY_FV09_PATH_NODES_2026-12-04.md",
-    "next": "root implements accepted S2 contract"
+    "status": "no active job; actual Claude label proposal and isolated helper completed; unshipped",
+    "worker": "/tmp/vtt-fv09-label-geometry-20261205",
+    "scope": "one helper and short report;29 immutable inputs verified; root owns integration/tests/delivery",
+    "next": "root integrates after node acceptance; broad tests remain post-v1"
   },
   "shared_map_format": {
     "draft": "docs/DADM_APPLY_MAP_FORMAT_FV05_FV09_FV10_DRAFT_2026-11-30.md",
     "actual_claude": "success/is_errorfalse44turns; one named document only",
     "review": "docs/DADM_APPLY_MAP_FORMAT_COORDINATOR_REVIEW_2026-12-01.md",
-    "status": "R0 recovery and complete tile-transform/path-style capabilities delivered with JS/Python parity, minimal v1/v2 output and actual prior-image pre-decode refusal. New tokens need focused compatibility acceptance.",
+    "status": "R0 recovery and complete tile-transform/path-style/path-nodes capabilities delivered with JS/Python parity, minimal v1/v2 output and actual prior-image pre-decode refusal. New tokens need focused compatibility acceptance.",
     "r0_acceptance": "docs/DADM_APPLY_MAP_FORMAT_R0_ACCEPTANCE_2026-12-01.md",
     "r0_baseline": "docs/proofs/map-format-r0-2026-12-01/baseline-capture.json",
     "prototype_delivery": {
@@ -1738,6 +1753,12 @@
           "material",
           "border"
         ]
+      ],
+      "path-nodes": [
+        [
+          "point",
+          "round"
+        ]
       ]
     }
   },
@@ -1750,7 +1771,7 @@
     "blocking": "useful feature behavior, permissions/privacy, preserving saved work, applicable migrations",
     "compression": "inventory everything, consolidate duplicates/proven dead code and simplify after v1; no minification/code golf",
     "scope": "retained functional packets unchanged; unavailable rules and Ducky restrictions preserved",
-    "last_delivered_source": "6186ea730a2c72bb1f085b4b9b31703d1ea7237f"
+    "last_delivered_source": "6f1ba8355d3c175d6acd4f3b54ba5ea605133771"
   },
   "previous_wave_sequence": [
     {

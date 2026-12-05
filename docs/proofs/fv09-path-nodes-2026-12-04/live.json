@@ -1,0 +1,54 @@
+{
+  "status": "pass",
+  "journeys": [
+    {
+      "role": "dm",
+      "engine": "chromium",
+      "width": 1440,
+      "language": "de",
+      "theme": "night",
+      "normal_dashboard_navigation": true,
+      "same_focused_node_acceptance": true,
+      "independent_nodes_default_toggle_reset_and_atomic_undo": true,
+      "native_interior_endpoint_rebase_preserves_metadata": true,
+      "draft_file_library_import_exact_points_and_IDs": true,
+      "PNG_ZIP_pixels_and_credits_match": true,
+      "own_QA_project_deleted": true,
+      "storage_used_after_delete": 0,
+      "browser_errors": [
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "role": "player",
+      "engine": "firefox",
+      "width": 390,
+      "language": "en",
+      "theme": "paper",
+      "normal_dashboard_navigation": true,
+      "same_focused_node_acceptance": true,
+      "independent_nodes_default_toggle_reset_and_atomic_undo": true,
+      "native_interior_endpoint_rebase_preserves_metadata": true,
+      "draft_file_library_import_exact_points_and_IDs": true,
+      "PNG_ZIP_pixels_and_credits_match": true,
+      "own_QA_project_deleted": true,
+      "storage_used_after_delete": 0,
+      "browser_errors": [
+        [],
+        [],
+        []
+      ]
+    }
+  ],
+  "created_project_ids": [
+    "b54c73d5-cd10-4754-b4bf-40466b191394",
+    "33247ab1-5ab9-4cab-847e-99b67c792840"
+  ],
+  "deleted_project_ids": [
+    "b54c73d5-cd10-4754-b4bf-40466b191394",
+    "33247ab1-5ab9-4cab-847e-99b67c792840"
+  ],
+  "real_oauth_tested": false
+}

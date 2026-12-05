@@ -25,7 +25,7 @@ record()
 with sync_playwright() as runtime:
     for engine,role,width,language,theme in [('chromium','dm',1440,'de','night'),('firefox','player',390,'en','paper')]:
         browser=getattr(runtime,engine).launch(headless=True,**({'args':['--no-sandbox']} if engine=='chromium' else {}))
-        auth=fixture['users'][role];contexts=[];pages=[];all_errors=[];phase='normal dashboard navigation'
+        auth=fixture['users'][role];contexts=[];pages=[];all_errors=[];saved=[];phase='normal dashboard navigation'
 
         def open_page(browser=browser,index=0,width=width,preferences=None,language=language,theme=theme,auth=auth,contexts=contexts,pages=pages,all_errors=all_errors):
             context=browser.new_context(viewport={'width':width,'height':1000},accept_downloads=True,reduced_motion='reduce');contexts.append(context)
@@ -49,9 +49,9 @@ with sync_playwright() as runtime:
                 return opener(browser,index=index,width=width,preferences=preferences)
 
             phase='node inspector, native drags, atomic Undo, draft/file/library/export'
-            with first.expect_response(lambda response:response.request.method=='POST' and response.url.endswith('/api/assets/mapmaker/projects')) as saved:
-                node_journey((None,None,ORIGIN,site_open),(engine,browser),ROOT)
-            assert saved.value.status==201;project_id=saved.value.json()['project']['id'];proof['created_project_ids'].append(project_id);record()
+            first.on('response',lambda response,saved=saved:saved.append(response) if response.request.method=='POST' and response.url.endswith('/api/assets/mapmaker/projects') else None)
+            node_journey((None,None,ORIGIN,site_open),(engine,browser),ROOT)
+            assert len(saved)==1 and saved[0].status==201;project_id=saved[0].json()['project']['id'];proof['created_project_ids'].append(project_id);record()
             other=pages[1];other.locator('#tab-tool').click()
             # Select the persisted path through its visible object list, then show its interior controls.
             other.locator('#tab-objects').click();other.locator('#objectList .mm-object[data-kind="paths"]').click();other.locator('#tab-tool').click()
@@ -68,6 +68,9 @@ with sync_playwright() as runtime:
                 'same_focused_node_acceptance':True,'independent_nodes_default_toggle_reset_and_atomic_undo':True,'native_interior_endpoint_rebase_preserves_metadata':True,
                 'draft_file_library_import_exact_points_and_IDs':True,'PNG_ZIP_pixels_and_credits_match':True,'own_QA_project_deleted':True,'storage_used_after_delete':0,'browser_errors':all_errors});record()
         except Exception as error:
+            if saved and saved[0].status==201:
+                project_id=saved[0].json()['project']['id']
+                if project_id not in proof['created_project_ids']:proof['created_project_ids'].append(project_id)
             proof.update(status='failed',phase=phase,error_type=type(error).__name__,browser_errors=all_errors);record()
             if pages:pages[-1].screenshot(path=str(ROOT/f'failure-{engine}-{width}.png'))
             raise
