@@ -134,6 +134,32 @@ export function labelBounds(item) {
     return rect;
 }
 
+/** Conservative painted coverage, independent of the legacy selection rectangle. */
+export function labelPaintBounds(item) {
+    const bounds=labelBounds(item);
+    const expand=(rect,n)=>({x:rect.x-n,y:rect.y-n,w:rect.w+2*n,h:rect.h+2*n});
+    if(labelLayout(item))return expand(bounds,1);
+    const {font,spacing}=labelFont(item);
+    let metrics;
+    measureCtx.save();
+    try {
+        measureCtx.font=font;measureCtx.textAlign="center";measureCtx.textBaseline="middle";
+        if(supportsLetterSpacing)measureCtx.letterSpacing=`${spacing}px`;
+        metrics=measureCtx.measureText(labelText(item));
+    } finally { measureCtx.restore(); }
+    const values=[metrics.actualBoundingBoxLeft,metrics.actualBoundingBoxRight,metrics.actualBoundingBoxAscent,metrics.actualBoundingBoxDescent];
+    if(!values.every(Number.isFinite))return expand(bounds,item.size*.5);
+    const halo=Math.max(3,item.size*.2)/2+1;
+    const local={x:-values[0]-halo,y:-values[2]-halo,w:Math.max(0,values[0]+values[1])+2*halo,h:Math.max(0,values[2]+values[3])+2*halo};
+    const angle=item.rot*Math.PI/180,cos=Math.cos(angle),sin=Math.sin(angle),cy=item.pin||item.symbol?item.y-item.size*.9:item.y;
+    const points=rectCorners(local).map(([x,y])=>[item.x+x*cos-y*sin,cy+x*sin+y*cos]),xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+    return rectUnion(bounds,{x:Math.min(...xs),y:Math.min(...ys),w:Math.max(...xs)-Math.min(...xs),h:Math.max(...ys)-Math.min(...ys)});
+}
+
+export function itemPaintBounds(item,palette) {
+    return "text" in item?labelPaintBounds(item):itemBounds(item,palette);
+}
+
 export function stampBounds(item, palette) {
     const stamp = palette.stamps.get(item.asset);
     const ext = stamp ? stampExtent(stamp, item.size, item.crop) : { w: item.size, h: item.size };
@@ -453,7 +479,7 @@ export class Renderer {
                 ctx.globalAlpha = layer.opacity;
                 for (const item of layer.items) {
                     if (item === replacedTitle) continue;
-                    if (!intersects(itemBounds(item, this.palette), region)) continue;
+                    if (!intersects(itemPaintBounds(item, this.palette), region)) continue;
                     if (layer.kind === "stamps") drawStamp(ctx, item, this.palette);
                     else if (layer.kind === "paths") drawPath(ctx, item, doc);
                     else drawLabel(ctx, item, this.palette);

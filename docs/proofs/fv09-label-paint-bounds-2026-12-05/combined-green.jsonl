@@ -1,0 +1,3 @@
+{"nodeid": "fv09_combined_probe_20261205.py::test_combined[chromium]", "when": "setup", "outcome": "passed", "seconds": 17.29158166097477}
+{"nodeid": "fv09_combined_probe_20261205.py::test_combined[chromium]", "when": "call", "outcome": "passed", "seconds": 98.26702960720286}
+{"nodeid": "fv09_combined_probe_20261205.py::test_combined[chromium]", "when": "teardown", "outcome": "passed", "seconds": 2.4262268329039216}

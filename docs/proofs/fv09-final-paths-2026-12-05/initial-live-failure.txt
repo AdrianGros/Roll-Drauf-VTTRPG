@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/admin/projects/roll-drauf-vtt-full-version-20261129/docs/proofs/fv09-final-paths-2026-12-05/live-journey.py", line 60, in <module>
+    combined_result=combined.combined_journey(other,open_page,browser,ROOT,engine,project_id)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/admin/projects/roll-drauf-vtt-full-version-20261129/docs/proofs/fv09-final-paths-2026-12-05/combined-journey.py", line 55, in combined_journey
+    image.load();assert image.info['Credits']==archive.read('CREDITS.txt').decode();assert list(image.convert('RGBA').crop((32,112,480,368)).tobytes())==pixels
+                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

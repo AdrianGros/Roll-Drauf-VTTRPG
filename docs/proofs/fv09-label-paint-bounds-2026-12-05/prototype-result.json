@@ -1,0 +1,1 @@
+{"exit_code": 0, "seconds": 194.7067857310176, "selectors": ["tests/test_fv09_label_paint_bounds_browser.py", "tests/test_fv09_label_layout_browser.py::test_untouched_label_commands_pixels_bounds_with_and_without_native_spacing", "tests/test_fv09_path_links_mouth_browser.py::test_river_mouth_partial_renderer_and_shared_snapshot"]}

@@ -16,7 +16,7 @@ import { PLACE_RELATION_LIMIT, applyPlaceChanges, placeChangeBytes, placeChangeL
 import { OwnImageDialogs } from "./asset-dialogs.js";
 import { History } from "./history.js";
 import { drawStampImage, stampExtent, loadPalette } from "./stamps.js";
-import { COAST_PAD, Renderer, drawLabel, drawPath, drawTileImage, itemBounds, labelHit, pathHit, replacedTitleLabel } from "./render.js";
+import { COAST_PAD, Renderer, drawLabel, drawPath, drawTileImage, itemBounds, itemPaintBounds, labelHit, pathHit, replacedTitleLabel } from "./render.js";
 import { StrokeEngine, imageBrush, rectClamp, rectUnion, registerMaterialTextures } from "./brush.js";
 import { createEmptyMap, createStarterMap } from "./starter.js";
 import {
@@ -474,7 +474,7 @@ class Editor {
     }
 
     invalidateItem(item) {
-        this.invalidate(pad(itemBounds(item, this.palette), 6));
+        this.invalidate(pad(itemPaintBounds(item, this.palette), 6));
     }
 
     requestFrame() {

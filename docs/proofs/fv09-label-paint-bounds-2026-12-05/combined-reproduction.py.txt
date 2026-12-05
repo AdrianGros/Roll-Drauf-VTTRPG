@@ -1,0 +1,18 @@
+import importlib.util
+import sys
+from pathlib import Path
+repo=Path('/home/admin/projects/roll-drauf-vtt-full-version-20261129');sys.path.insert(0,str(repo/'tests'))
+from tests.test_fv09_path_links_mouth_browser import engine,site,test_linked_places_mouth_atomic_cleanup_undo_and_saved_outputs as journey
+spec=importlib.util.spec_from_file_location('fv09_combined_probe',repo/'docs/proofs/fv09-final-paths-2026-12-05/combined-journey.py');combined=importlib.util.module_from_spec(spec);spec.loader.exec_module(combined)
+
+
+def test_combined(site,engine,tmp_path):
+ name,browser=engine;pages=[];saved=[]
+ first,errors=site[3](browser,index=0,width=1440,preferences={'language':'de','theme':'night'});first.on('response',lambda r:saved.append(r) if r.request.method=='POST' and r.url.endswith('/api/assets/mapmaker/projects') else None)
+ opened=[False]
+ def opener(browser,**kwargs):
+  if not opened[0]:opened[0]=True;pages.append(first);return first,errors
+  page,issues=site[3](browser,**kwargs);pages.append(page);return page,issues
+ journey((site[0],site[1],site[2],opener),(name,browser),tmp_path)
+ assert len(saved)==1
+ combined.combined_journey(pages[1],opener,browser,tmp_path,name,saved[0].json()['project']['id'])

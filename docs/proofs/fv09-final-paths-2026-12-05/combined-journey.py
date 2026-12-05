@@ -52,7 +52,15 @@ def combined_journey(page,open_page,browser,root,engine,project_id):
     with zipfile.ZipFile(bundle) as archive:
         bundled=json.loads(archive.read(next(n for n in archive.namelist() if n.endswith('.rdmap.json'))));assert normalize_document(bundled)[0]['layers']==normalized['layers']
         with Image.open(io.BytesIO(archive.read(next(n for n in archive.namelist() if n.endswith('.png'))))) as image:
-            image.load();assert image.info['Credits']==archive.read('CREDITS.txt').decode();assert list(image.convert('RGBA').crop((32,112,480,368)).tobytes())==pixels
+            image.load();assert image.info['Credits']==archive.read('CREDITS.txt').decode()
+            actual=list(image.convert('RGBA').crop((32,112,480,368)).tobytes())
+            if actual!=pixels:
+                differences=[i for i in range(0,len(pixels),4) if pixels[i:i+4]!=actual[i:i+4]]
+                coords=[(32+(i//4)%448,112+(i//4)//448) for i in differences]
+                diagnostic={'pixels':len(differences),'bounds':[min(x for x,y in coords),min(y for x,y in coords),max(x for x,y in coords),max(y for x,y in coords)],
+                    'samples':[{'x':32+(i//4)%448,'y':112+(i//4)//448,'preview':pixels[i:i+4],'export':actual[i:i+4]} for i in differences[:30]],'items':final}
+                (root/f'combined-mismatch-{engine}.json').write_text(json.dumps(diagnostic,indent=2)+'\n')
+            assert actual==pixels
     reopened,errors=open_page(browser,index=1 if narrow else 0,width=390 if narrow else 1440)
     reopened.locator(f'#libraryList li[data-project-id="{project_id}"] .mm-btn-primary').click();expect(reopened.locator('#mapTitle')).to_have_value('FV09 final paths '+engine)
     assert {i['id']:i for i in reopened.evaluate('rdMapmaker.summary().items')}==final and reopened.evaluate('rdMapmaker.sampleRegion(32,112,448,256)')==pixels

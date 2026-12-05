@@ -1,0 +1,12 @@
+{"nodeid": "tests/test_fv09_label_paint_bounds_browser.py::test_legacy_glyph_overhang_survives_partial_redraw[chromium]", "when": "setup", "outcome": "passed", "seconds": 2.968512216117233}
+{"nodeid": "tests/test_fv09_label_paint_bounds_browser.py::test_legacy_glyph_overhang_survives_partial_redraw[chromium]", "when": "call", "outcome": "passed", "seconds": 1.3993605002760887}
+{"nodeid": "tests/test_fv09_label_paint_bounds_browser.py::test_legacy_glyph_overhang_survives_partial_redraw[chromium]", "when": "teardown", "outcome": "passed", "seconds": 0.00044918712228536606}
+{"nodeid": "tests/test_fv09_label_paint_bounds_browser.py::test_legacy_glyph_overhang_survives_partial_redraw[firefox]", "when": "setup", "outcome": "passed", "seconds": 3.0384789989329875}
+{"nodeid": "tests/test_fv09_label_paint_bounds_browser.py::test_legacy_glyph_overhang_survives_partial_redraw[firefox]", "when": "call", "outcome": "passed", "seconds": 7.161103441845626}
+{"nodeid": "tests/test_fv09_label_paint_bounds_browser.py::test_legacy_glyph_overhang_survives_partial_redraw[firefox]", "when": "teardown", "outcome": "passed", "seconds": 1.8485910766758025}
+{"nodeid": "tests/test_fv09_label_layout_browser.py::test_untouched_label_commands_pixels_bounds_with_and_without_native_spacing[chromium]", "when": "setup", "outcome": "passed", "seconds": 1.074232195969671}
+{"nodeid": "tests/test_fv09_label_layout_browser.py::test_untouched_label_commands_pixels_bounds_with_and_without_native_spacing[chromium]", "when": "call", "outcome": "passed", "seconds": 1.510598307941109}
+{"nodeid": "tests/test_fv09_label_layout_browser.py::test_untouched_label_commands_pixels_bounds_with_and_without_native_spacing[chromium]", "when": "teardown", "outcome": "passed", "seconds": 0.008708829060196877}
+{"nodeid": "tests/test_fv09_label_layout_browser.py::test_untouched_label_commands_pixels_bounds_with_and_without_native_spacing[firefox]", "when": "setup", "outcome": "passed", "seconds": 2.9986094483174384}
+{"nodeid": "tests/test_fv09_label_layout_browser.py::test_untouched_label_commands_pixels_bounds_with_and_without_native_spacing[firefox]", "when": "call", "outcome": "passed", "seconds": 7.445689138025045}
+{"nodeid": "tests/test_fv09_label_layout_browser.py::test_untouched_label_commands_pixels_bounds_with_and_without_native_spacing[firefox]", "when": "teardown", "outcome": "passed", "seconds": 3.3015117081813514}

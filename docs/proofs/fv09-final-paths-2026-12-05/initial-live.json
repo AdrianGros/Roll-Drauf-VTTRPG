@@ -1,0 +1,16 @@
+{
+  "status": "failed",
+  "journeys": [],
+  "created_project_ids": [
+    "e8c80b3f-abb2-4c1a-8811-2b0a4f247892"
+  ],
+  "deleted_project_ids": [],
+  "real_oauth_tested": false,
+  "phase": "combined styled node path, linked mouth and curved label",
+  "error_type": "AssertionError",
+  "browser_errors": [
+    [],
+    [],
+    []
+  ]
+}
