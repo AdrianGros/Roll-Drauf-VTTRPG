@@ -6,7 +6,7 @@ globalThis.VTTUiHTML ||= source => globalThis.VTTUi(source).replace(/[&<>"']/g,c
 import { ASSET_PERSPECTIVES, ASSET_STYLES, LABEL_FAMILIES, LABEL_STYLES, LIMITS, PLACE_KINDS, cleanText, findItem, clamp, referencedAssetIds, tileAsset } from "./document.js";
 import { CUSTOM_PACK } from "./stamps.js";
 import { MATERIALS, PREVIEW_TIP_SEED, StrokeEngine, materialTile } from "./brush.js";
-import { itemBounds, labelBounds, pathBounds, replacedTitleLabel } from "./render.js";
+import { itemBounds, labelBounds, labelLayoutInfo, pathBounds, replacedTitleLabel } from "./render.js";
 import { planEmptyMap } from "./starter.js";
 import { PATH_MATERIALS, PATH_PRESETS, pathName } from "./path-style.js";
 
@@ -1409,6 +1409,11 @@ export class UI {
         const commit = () => ed.commitEdit();
         this.selStampSize = this.range("selStampSize", "selStampSizeOut", (v) => `${v} px`, (v) => ed.liveEdit({ size: v }));
         this.selStampRot = this.range("selStampRot", "selStampRotOut", (v) => `${v}°`, (v) => ed.liveEdit({ rot: v }));
+        for (const [id,source] of Object.entries({selTrackingLabel:'Laufweite',selArcLabel:'Textbogen',selTrackingReset:'Laufweite auf Stilstandard',selArcReset:'Textbogen zurücksetzen'})) $(id).textContent=globalThis.VTTUi(source);
+        this.selTracking=this.range('selTracking','selTrackingOut',v=>`${v} %`,v=>ed.liveLabelLayout({tracking:v/100}));
+        this.selArc=this.range('selArc','selArcOut',v=>`${v}°`,v=>ed.liveLabelLayout({arc:v===0?null:v}));
+        for (const id of ['selTracking','selArc']) $(id).addEventListener('change',commit);
+        for (const [id,key] of [['selTrackingReset','tracking'],['selArcReset','arc']]) $(id).addEventListener('click',()=>{ed.commitEdit();ed.liveLabelLayout({[key]:null});ed.commitEdit();});
         this.selSize = this.range("selSize", "selSizeOut", (v) => `${v} px`, (v) => ed.liveEdit({ size: v }));
         this.selRot = this.range("selRot", "selRotOut", (v) => `${v}°`, (v) => ed.liveEdit({ rot: v }));
         this.selSymbolSize = this.range("selSymbolSize", "selSymbolSizeOut", (v) => `${v} px`, (v) => {
@@ -1427,7 +1432,7 @@ export class UI {
         $("selText").addEventListener("input", (event) => {
             const text = event.target.value.slice(0, LIMITS.labelText);
             const found=ed.selection && findItem(ed.doc,ed.selection);
-            if(text.trim() || found?.item.pin || found?.item.symbol)ed.liveEdit({text});
+            if(text.trim() || found?.item.pin || found?.item.symbol){ed.liveEdit({text});if(found&&"text" in found.item)this.syncLabelLayoutControls(found.item);}
         });
         $("selText").addEventListener("blur", (event) => {
             if (!event.target.value.trim()) this.refreshInspector();
@@ -1483,6 +1488,21 @@ export class UI {
                 } else ed.centerOn(item.x, item.y);
             }
         });
+    }
+
+    syncLabelLayoutControls(item) {
+        const info=labelLayoutInfo(item),ownTracking=Object.hasOwn(item,'tracking'),ownArc=Object.hasOwn(item,'arc');
+        const tracking=100*(ownTracking?item.tracking:info.defaultTracking);
+        if(document.activeElement!==$('selTracking'))this.selTracking.set(Math.round(tracking));
+        if(document.activeElement!==$('selArc'))this.selArc.set(item.arc||0);
+        $('selTrackingOut').textContent=ownTracking?`${Math.round(tracking)} %`:globalThis.VTTUi('{value} % (Stil)',{value:Math.round(tracking)});
+        $('selTracking').disabled=info.mode!=='glyph';$('selArc').disabled=info.mode==='run';
+        $('selTrackingReset').disabled=!ownTracking;$('selArcReset').disabled=!ownArc;
+        const reasons={cursive:globalThis.VTTUi('Bei Schreibschrift bleibt jedes Wort zusammen. Die Laufweite ist hier nicht verfügbar.'),
+            rtl:globalThis.VTTUi('Bogen und Laufweite sind für Text mit Rechts-nach-links-Schrift nicht verfügbar.'),
+            'unsupported-script':globalThis.VTTUi('Bogen und Laufweite sind für dieses Schriftsystem nicht verfügbar.'),
+            'segmenter-unavailable':globalThis.VTTUi('Dieser Browser unterstützt Bogen und Laufweite nicht.')};
+        $('selLayoutHint').textContent=reasons[info.reason]||'';$('selLayoutHint').hidden=!info.reason;
     }
 
     syncPathNodeControls(item) {
@@ -1567,6 +1587,7 @@ export class UI {
             if (!editing("selText")) $("selText").value = item.text;
             $("selStyle").value = item.style;
             $("selFont").value = item.font || "";
+            this.syncLabelLayoutControls(item);
             if (!editing("selColor")) $("selColor").value = item.color;
             if (!editing("selSize")) this.selSize.set(Math.round(item.size));
             if (!editing("selRot")) this.selRot.set(Math.round(item.rot));

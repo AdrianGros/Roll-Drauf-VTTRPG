@@ -10,6 +10,7 @@ import { cellKey, cellOf, createCanvas, tileRef } from "./document.js";
 import { stampExtent, drawStampImage } from "./stamps.js";
 import { rectClamp, rectUnion } from "./brush.js";
 import { PATH_MATERIALS, pathCasing } from "./path-style.js";
+import { labelLayoutMode, localLabelLayout } from "./label-layout.js";
 
 // Coast glow uses shadowBlur 26 (σ≈13 px); 64 px ≈ 5σ keeps region re-renders exact.
 export const COAST_PAD = 64;
@@ -51,8 +52,68 @@ const measureCanvas = createCanvas(4, 4);
 const measureCtx = measureCanvas.getContext("2d");
 const supportsLetterSpacing = "letterSpacing" in measureCtx;
 
+/** Shared classification for inspector and opt-in geometry; the font table stays here. */
+export function labelLayoutInfo(item) {
+    const f = labelFont(item);
+    return { ...labelLayoutMode({ text: labelText(item), cursive: f.font.includes("BadScript") }), defaultTracking: f.spacing / item.size };
+}
+
+export function labelLayout(item) {
+    if (!item.text || (!Object.hasOwn(item, "tracking") && !item.arc)) return null;
+    const f = labelFont(item);
+    const layout = localLabelLayout({ text: labelText(item), font: f.font, size: item.size, spacing: f.spacing,
+        cursive: f.font.includes("BadScript"), tracking: item.tracking, arc: item.arc }, measureCtx);
+    return layout.mode === "run" ? null : layout;
+}
+
+const rectCorners = r => [[r.x,r.y],[r.x+r.w,r.y],[r.x+r.w,r.y+r.h],[r.x,r.y+r.h]];
+function labelPolygons(item, layout) {
+    const angle = item.rot * Math.PI / 180, cos = Math.cos(angle), sin = Math.sin(angle);
+    const cy = item.pin || item.symbol ? item.y - item.size * .9 : item.y;
+    const polygons = layout.units.map(unit => {
+        const a = angle + unit.angle, c = Math.cos(a), s = Math.sin(a);
+        const x = item.x + unit.x * cos - unit.y * sin, y = cy + unit.x * sin + unit.y * cos;
+        return rectCorners(unit.box).map(([px,py]) => [x+px*c-py*s,y+px*s+py*c]);
+    });
+    if (item.pin) polygons.push(rectCorners({x:item.x-12,y:item.y-12,w:24,h:24}));
+    if (item.symbol) polygons.push(rectCorners({x:item.x-item.symbol.size/2,y:item.y-item.symbol.size/2,w:item.symbol.size,h:item.symbol.size}));
+    return polygons;
+}
+
+function polygonsIntersect(a,b) {
+    const axes = [[1,0],[0,1],...a.map((p,i) => {const q=a[(i+1)%a.length];return [q[1]-p[1],p[0]-q[0]];})];
+    return axes.every(([x,y]) => {
+        const first=a.map(p=>p[0]*x+p[1]*y),second=b.map(p=>p[0]*x+p[1]*y);
+        return Math.max(...first)>=Math.min(...second) && Math.max(...second)>=Math.min(...first);
+    });
+}
+
+export function labelIntersects(item, rect) {
+    const layout=labelLayout(item);
+    return layout ? labelPolygons(item,layout).some(polygon=>polygonsIntersect(polygon,rectCorners(rect))) : intersects(labelBounds(item),rect);
+}
+
+export function labelHit(item, point, tolerance=0) {
+    const layout=labelLayout(item);
+    const inside=(p,b)=>p.x>=b.x-tolerance&&p.x<=b.x+b.w+tolerance&&p.y>=b.y-tolerance&&p.y<=b.y+b.h+tolerance;
+    if (!layout) return inside(point,labelBounds(item));
+    const a=-item.rot*Math.PI/180,c=Math.cos(a),s=Math.sin(a),cy=item.pin||item.symbol?item.y-item.size*.9:item.y;
+    const dx=point.x-item.x,dy=point.y-cy,local={x:dx*c-dy*s,y:dx*s+dy*c};
+    for (const unit of layout.units) {
+        const x=local.x-unit.x,y=local.y-unit.y,cos=Math.cos(unit.angle),sin=Math.sin(unit.angle);
+        if (inside({x:x*cos+y*sin,y:-x*sin+y*cos},unit.box)) return true;
+    }
+    return !!((item.pin&&inside(point,{x:item.x-12,y:item.y-12,w:24,h:24})) ||
+        (item.symbol&&inside(point,{x:item.x-item.symbol.size/2,y:item.y-item.symbol.size/2,w:item.symbol.size,h:item.symbol.size})));
+}
+
 /** Axis-aligned bounds of a label in map coordinates (incl. halo and pin). */
 export function labelBounds(item) {
+    const layout=labelLayout(item);
+    if (layout) {
+        const points=labelPolygons(item,layout).flat(),xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+        return {x:Math.min(...xs),y:Math.min(...ys),w:Math.max(...xs)-Math.min(...xs),h:Math.max(...ys)-Math.min(...ys)};
+    }
     const { font, spacing } = labelFont(item);
     measureCtx.font = font;
     const text = labelText(item);
@@ -181,6 +242,7 @@ function drawStamp(ctx, item, palette) {
 }
 
 export function drawLabel(ctx, item, palette) {
+    const layout=labelLayout(item);
     const { font, spacing } = labelFont(item);
     const text = labelText(item);
     ctx.save();
@@ -198,6 +260,16 @@ export function drawLabel(ctx, item, palette) {
     ctx.translate(item.x, cy);
     if (item.rot) ctx.rotate((item.rot * Math.PI) / 180);
     ctx.font = font;
+    if (layout) {
+        if (supportsLetterSpacing) ctx.letterSpacing="0px";
+        ctx.textAlign="center";ctx.textBaseline="middle";ctx.lineJoin="round";
+        ctx.strokeStyle="rgba(239,226,192,0.82)";ctx.lineWidth=Math.max(3,item.size*.2);ctx.fillStyle=item.color;
+        for (const method of ["strokeText","fillText"]) for (const unit of layout.units) {
+            ctx.save();ctx.translate(unit.x,unit.y);if(unit.angle)ctx.rotate(unit.angle);ctx[method](unit.text,0,0);ctx.restore();
+        }
+        ctx.restore();
+        return;
+    }
     if (supportsLetterSpacing) ctx.letterSpacing = `${spacing}px`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";

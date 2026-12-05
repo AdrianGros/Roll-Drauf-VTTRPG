@@ -1,0 +1,6 @@
+{"nodeid": "tests/test_fv09_label_layout_browser.py::test_independent_label_controls_shaping_undo_and_saved_outputs[chromium]", "when": "setup", "outcome": "passed", "seconds": 7.848298082128167}
+{"nodeid": "tests/test_fv09_label_layout_browser.py::test_independent_label_controls_shaping_undo_and_saved_outputs[chromium]", "when": "call", "outcome": "passed", "seconds": 36.608557377010584}
+{"nodeid": "tests/test_fv09_label_layout_browser.py::test_independent_label_controls_shaping_undo_and_saved_outputs[chromium]", "when": "teardown", "outcome": "passed", "seconds": 1.0691608586348593}
+{"nodeid": "tests/test_fv09_label_layout_browser.py::test_independent_label_controls_shaping_undo_and_saved_outputs[firefox]", "when": "setup", "outcome": "passed", "seconds": 5.832059582695365}
+{"nodeid": "tests/test_fv09_label_layout_browser.py::test_independent_label_controls_shaping_undo_and_saved_outputs[firefox]", "when": "call", "outcome": "passed", "seconds": 48.15903046121821}
+{"nodeid": "tests/test_fv09_label_layout_browser.py::test_independent_label_controls_shaping_undo_and_saved_outputs[firefox]", "when": "teardown", "outcome": "passed", "seconds": 2.0479152887128294}

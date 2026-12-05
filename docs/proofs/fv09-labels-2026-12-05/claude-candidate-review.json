@@ -1,0 +1,18 @@
+{
+  "status": "boundary_verified_geometry_reviewed_pending_integration_and_tests",
+  "actual_subscription": true,
+  "api_extra_usage_provider_fallback": false,
+  "inputs": 29,
+  "input_hashes_unchanged": true,
+  "output_count": 2,
+  "source_implementation_delegated": "one isolated geometry helper only",
+  "root_corrections": [
+    "use Script_Extensions property as accepted contract",
+    "escape intentional bidirectional controls in source for reviewability"
+  ],
+  "acceptance_pending": [
+    "real-font ink bounds and zero-spacing ligatures",
+    "shared renderer/hit/marquee integration",
+    "format/Undo/persistence/live intended roles"
+  ]
+}

@@ -1,0 +1,3 @@
+{"nodeid": "tests/test_fv05_tile_transform.py::test_registry_lists_exactly_the_implemented_token_and_stays_immutable", "when": "setup", "outcome": "passed", "seconds": 0.0009921146556735039}
+{"nodeid": "tests/test_fv05_tile_transform.py::test_registry_lists_exactly_the_implemented_token_and_stays_immutable", "when": "call", "outcome": "passed", "seconds": 0.0005396278575062752}
+{"nodeid": "tests/test_fv05_tile_transform.py::test_registry_lists_exactly_the_implemented_token_and_stays_immutable", "when": "teardown", "outcome": "passed", "seconds": 0.0004451950080692768}

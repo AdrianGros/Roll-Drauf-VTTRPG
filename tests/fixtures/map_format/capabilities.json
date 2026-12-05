@@ -1,4 +1,16 @@
 {
+  "label-arc": [
+    [
+      "label",
+      "arc"
+    ]
+  ],
+  "label-tracking": [
+    [
+      "label",
+      "tracking"
+    ]
+  ],
   "path-nodes": [
     [
       "point",

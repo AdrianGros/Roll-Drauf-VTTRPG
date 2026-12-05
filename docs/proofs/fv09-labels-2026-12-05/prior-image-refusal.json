@@ -1,0 +1,12 @@
+{
+  "status": "pass",
+  "reason": "capability_unsupported",
+  "tokens": [
+    "label-arc",
+    "label-tracking"
+  ],
+  "decode_calls": 0,
+  "input_unchanged": true,
+  "source": "6f1ba8355d3c175d6acd4f3b54ba5ea605133771",
+  "image": "sha256:4cb430075c63bbf098349820eee522fef6e2ecabfebf4763add9f01223839dcd"
+}

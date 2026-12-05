@@ -1,6 +1,6 @@
 // Transient selection and atomic group commands. No document/schema ownership here.
 import {cellOf,cellKey,LIMITS} from './document.js';
-import {itemBounds,replacedTitleLabel} from './render.js';
+import {itemBounds,labelIntersects,replacedTitleLabel} from './render.js';
 const copy = value => JSON.parse(JSON.stringify(value));
 const intersects = (a,b) => a.x <= b.x+b.w && a.x+a.w >= b.x && a.y <= b.y+b.h && a.y+a.h >= b.y;
 
@@ -56,7 +56,7 @@ export class Selection {
             const keys=[...layer.cells.keys()].filter(k=>{const p=cellOf(k);return intersects(rect,{x:p.col*layer.grid.size,y:p.row*layer.grid.size,w:layer.grid.size,h:layer.grid.size});});
             this.ids=[];this.tiles={layerId:layer.id,keys:[...new Set([...(add && this.tiles?.layerId===layer.id?this.tiles.keys:[]),...keys])]};
         }else{
-            const ids=this.ed.doc.layers.filter(l=>l.visible && ['stamps','labels','paths'].includes(l.kind)).flatMap(l=>l.items.filter(i=>i!==replacedTitleLabel(this.ed.doc) && intersects(rect,itemBounds(i,this.ed.palette))).map(i=>i.id));
+            const ids=this.ed.doc.layers.filter(l=>l.visible && ['stamps','labels','paths'].includes(l.kind)).flatMap(l=>l.items.filter(i=>i!==replacedTitleLabel(this.ed.doc) && ("text" in i ? labelIntersects(i,rect) : intersects(rect,itemBounds(i,this.ed.palette)))).map(i=>i.id));
             this.tiles=null;this.ids=[...new Set([...(add?this.ids:[]),...ids])];
         }
         this.sync();

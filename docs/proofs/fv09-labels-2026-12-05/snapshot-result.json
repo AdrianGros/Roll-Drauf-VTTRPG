@@ -1,0 +1,1 @@
+{"exit_code": 0, "seconds": 14.431274136994034, "worker": "/home/admin/projects/roll-drauf-vtt-full-version-20261129", "selectors": ["tests/test_fv09_label_layout_browser.py::test_stored_atlas_table_snapshot_uses_the_same_label_layout"]}

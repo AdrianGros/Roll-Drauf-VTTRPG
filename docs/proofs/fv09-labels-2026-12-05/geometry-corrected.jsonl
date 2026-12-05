@@ -1,0 +1,12 @@
+{"nodeid": "tests/test_fv09_label_layout_browser.py::test_label_contract_matches_server_and_gate_precedes_decode[chromium]", "when": "setup", "outcome": "passed", "seconds": 1.2904902920126915}
+{"nodeid": "tests/test_fv09_label_layout_browser.py::test_label_contract_matches_server_and_gate_precedes_decode[chromium]", "when": "call", "outcome": "passed", "seconds": 1.3176075220108032}
+{"nodeid": "tests/test_fv09_label_layout_browser.py::test_label_contract_matches_server_and_gate_precedes_decode[chromium]", "when": "teardown", "outcome": "passed", "seconds": 0.0004943371750414371}
+{"nodeid": "tests/test_fv09_label_layout_browser.py::test_real_font_graphemes_ligatures_arc_ink_hit_and_marquee[chromium]", "when": "setup", "outcome": "passed", "seconds": 0.0008256081491708755}
+{"nodeid": "tests/test_fv09_label_layout_browser.py::test_real_font_graphemes_ligatures_arc_ink_hit_and_marquee[chromium]", "when": "call", "outcome": "passed", "seconds": 0.589531946927309}
+{"nodeid": "tests/test_fv09_label_layout_browser.py::test_real_font_graphemes_ligatures_arc_ink_hit_and_marquee[chromium]", "when": "teardown", "outcome": "passed", "seconds": 0.00040275370702147484}
+{"nodeid": "tests/test_fv09_label_layout_browser.py::test_label_contract_matches_server_and_gate_precedes_decode[firefox]", "when": "setup", "outcome": "passed", "seconds": 1.8010481367819011}
+{"nodeid": "tests/test_fv09_label_layout_browser.py::test_label_contract_matches_server_and_gate_precedes_decode[firefox]", "when": "call", "outcome": "passed", "seconds": 2.8175640706904233}
+{"nodeid": "tests/test_fv09_label_layout_browser.py::test_label_contract_matches_server_and_gate_precedes_decode[firefox]", "when": "teardown", "outcome": "passed", "seconds": 0.00082729896530509}
+{"nodeid": "tests/test_fv09_label_layout_browser.py::test_real_font_graphemes_ligatures_arc_ink_hit_and_marquee[firefox]", "when": "setup", "outcome": "passed", "seconds": 0.0008454187773168087}
+{"nodeid": "tests/test_fv09_label_layout_browser.py::test_real_font_graphemes_ligatures_arc_ink_hit_and_marquee[firefox]", "when": "call", "outcome": "passed", "seconds": 1.2506034900434315}
+{"nodeid": "tests/test_fv09_label_layout_browser.py::test_real_font_graphemes_ligatures_arc_ink_hit_and_marquee[firefox]", "when": "teardown", "outcome": "passed", "seconds": 1.1711465306580067}

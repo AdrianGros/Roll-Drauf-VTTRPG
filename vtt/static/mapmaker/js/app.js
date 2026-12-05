@@ -15,7 +15,7 @@ import { pathName } from "./path-style.js";
 import { OwnImageDialogs } from "./asset-dialogs.js";
 import { History } from "./history.js";
 import { drawStampImage, stampExtent, loadPalette } from "./stamps.js";
-import { COAST_PAD, Renderer, drawLabel, drawPath, drawTileImage, itemBounds, pathHit, replacedTitleLabel } from "./render.js";
+import { COAST_PAD, Renderer, drawLabel, drawPath, drawTileImage, itemBounds, labelHit, pathHit, replacedTitleLabel } from "./render.js";
 import { StrokeEngine, imageBrush, rectClamp, rectUnion, registerMaterialTextures } from "./brush.js";
 import { createEmptyMap, createStarterMap } from "./starter.js";
 import {
@@ -1595,6 +1595,16 @@ class Editor {
         return true;
     }
 
+    liveLabelLayout(patch) {
+        const found=this.selection&&findItem(this.doc,this.selection);
+        if (!found || !("text" in found.item)) return false;
+        this.liveEdit(patch);
+        for (const key of ["tracking","arc"]) if (Object.hasOwn(patch,key)&&patch[key]===null) delete found.item[key];
+        this.invalidateItem(found.item); // Removing the final override restores the legacy bounds too.
+        this.ui.refreshInspector();
+        return true;
+    }
+
     /** A complete style change, including optional-field removal, is one undoable edit. */
     changePathAppearance(patch) {
         const found = this.selection && findItem(this.doc, this.selection);
@@ -1651,7 +1661,7 @@ class Editor {
                 if (item === replacedTitle) continue;
                 const b = itemBounds(item, this.palette);
                 if (point.x >= b.x - tolerance && point.x <= b.x + b.w + tolerance && point.y >= b.y - tolerance && point.y <= b.y + b.h + tolerance
-                    && (layer.kind !== "paths" || pathHit(item, point, tolerance))) {
+                    && (layer.kind === "paths" ? pathHit(item, point, tolerance) : layer.kind === "labels" ? labelHit(item, point, tolerance) : true)) {
                     hits.push({ layer, item });
                 }
             }

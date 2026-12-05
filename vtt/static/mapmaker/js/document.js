@@ -154,6 +154,8 @@ export class ValidationError extends Error {
 // token maps to its gated [scope, key] rows. Writers emit version 1 unless a
 // token's field is actually used. Tests may pass an internal probe registry.
 export const CAPABILITIES = Object.freeze({
+    "label-arc": Object.freeze([Object.freeze(["label", "arc"])]),
+    "label-tracking": Object.freeze([Object.freeze(["label", "tracking"])]),
     "path-nodes": Object.freeze([Object.freeze(["point", "round"])]),
     "tile-transform": Object.freeze([Object.freeze(["tiles", "transforms"])]),
     "path-style": Object.freeze([["path", "dash"], ["path", "color"], ["path", "material", "trail"], ["path", "material", "border"]].map(Object.freeze)),
@@ -469,7 +471,7 @@ export function validateDocument(raw, { knownAssets: catalog, rasterSource = "da
         layer.items = layerIn.items.map((itemIn) => (layer.kind === "stamps"
             ? validateStamp(itemIn, ids, knownAssets, w, h)
             : layer.kind === "paths" ? validatePath(itemIn, ids, w, h, gate.requires)
-                : validateLabel(itemIn, ids, knownAssets, w, h)));
+                : validateLabel(itemIn, ids, knownAssets, w, h, gate.requires)));
         return layer;
     });
 
@@ -695,7 +697,7 @@ function validatePath(itemIn, ids, w, h, declared) {
     };
 }
 
-function validateLabel(itemIn, ids, knownAssets, w, h) {
+function validateLabel(itemIn, ids, knownAssets, w, h, declared) {
     if (!isPlainObject(itemIn)) fail("Ungültige Beschriftung.");
     const text = cleanText(itemIn.text, LIMITS.labelText);
     if (!Object.hasOwn(LABEL_STYLES, itemIn.style)) fail("Unbekannter Beschriftungsstil.");
@@ -715,6 +717,13 @@ function validateLabel(itemIn, ids, knownAssets, w, h) {
     }
     if(!text && !symbol && !bool(itemIn.pin,false))fail("Leere Beschriftung braucht ein Symbol oder eine Ortsnadel.");
     const font = choice(itemIn.font, LABEL_FAMILIES, null, "Schriftfamilie");
+    const layout = {};
+    for (const [key, token, min, max] of [["tracking", "label-tracking", 0, .5], ["arc", "label-arc", -180, 180]]) {
+        if (!Object.hasOwn(itemIn, key)) continue;
+        if (!declared.includes(token)) failGate("capability_inconsistent", globalThis.VTTUi("Die Karte ist widersprüchlich: Angaben einer neueren Version fehlen oder passen nicht zur Versionsnummer."));
+        layout[key] = num(itemIn[key], min, max, "Beschriftung");
+        if (key === "arc" && !Number.isInteger(layout[key])) fail("Ungültiger Beschriftungsbogen.");
+    }
     return {
         id: id(itemIn.id, ids),
         x: num(itemIn.x, -w, 2 * w, "Position"),
@@ -728,6 +737,7 @@ function validateLabel(itemIn, ids, knownAssets, w, h) {
         place,
         symbol,
         ...(font ? { font } : {}),
+        ...layout,
     };
 }
 
@@ -824,6 +834,8 @@ function plainItem(item) {
         rot: round(item.rot), color: item.color, pin: item.pin, place: item.place ? { ...item.place } : null,
         ...(item.symbol ? { symbol: { ...item.symbol } } : {}),
         ...(item.font ? { font: item.font } : {}),
+        ...(Object.hasOwn(item, "tracking") ? { tracking: item.tracking } : {}),
+        ...(Object.hasOwn(item, "arc") ? { arc: item.arc } : {}),
     };
 }
 
@@ -898,6 +910,9 @@ export function serialize(doc, mode = "file", { referencedOnly = false } = {}) {
         if (layers.some(out => out.transforms)) requires.push(TILE_TRANSFORM);
         if (layers.some(out => out.kind === "paths" && out.items.some(usesPathStyle))) requires.push(PATH_STYLE);
         if (layers.some(out => out.kind === "paths" && out.items.some(item => item.points.some(p => Object.hasOwn(p, "round"))))) requires.push("path-nodes");
+        for (const [key, token] of [["tracking", "label-tracking"], ["arc", "label-arc"]]) {
+            if (layers.some(out => out.kind === "labels" && out.items.some(item => Object.hasOwn(item, key)))) requires.push(token);
+        }
         requires.sort();
         const header = requires.length ? { format: FORMAT, version: 2, requires } : { format: FORMAT, version: VERSION };
         return { ...header, meta, size, sea, layers, ...(assets.length ? { assets } : {}) };

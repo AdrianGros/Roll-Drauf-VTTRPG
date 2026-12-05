@@ -1,0 +1,14 @@
+{
+  "status": "proposal_received_not_accepted",
+  "input_count": 24,
+  "input_hashes_unchanged": true,
+  "output_count": 1,
+  "actual_claude_subscription": true,
+  "api_extra_usage_provider_fallback": false,
+  "runtime_implementation_by_worker": false,
+  "open_root_review": [
+    "ligature/shaping contract for explicit controls",
+    "verify Atlas/table render consumers",
+    "actual grapheme/font support in both browsers"
+  ]
+}

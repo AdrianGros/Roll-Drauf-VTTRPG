@@ -1,0 +1,106 @@
+{
+  "status": "pass",
+  "scope": "read-only public fonts and browser text APIs; no app feature acceptance or artwork processing",
+  "engines": [
+    {
+      "engine": "chromium",
+      "graphemes": [
+        {
+          "text": "é",
+          "segments": [
+            "é"
+          ]
+        },
+        {
+          "text": "👨‍👩‍👧",
+          "segments": [
+            "👨‍👩‍👧"
+          ]
+        },
+        {
+          "text": "🇩🇪",
+          "segments": [
+            "🇩🇪"
+          ]
+        },
+        {
+          "text": "1️⃣",
+          "segments": [
+            "1️⃣"
+          ]
+        }
+      ],
+      "letterSpacing": true,
+      "fonts": [
+        {
+          "family": "Literata",
+          "loaded": true,
+          "fullRun": 15,
+          "separate": 17
+        },
+        {
+          "family": "Cinzel",
+          "loaded": true,
+          "fullRun": 21,
+          "separate": 21
+        },
+        {
+          "family": "BadScript",
+          "loaded": true,
+          "fullRun": 13,
+          "separate": 13
+        }
+      ]
+    },
+    {
+      "engine": "firefox",
+      "graphemes": [
+        {
+          "text": "é",
+          "segments": [
+            "é"
+          ]
+        },
+        {
+          "text": "👨‍👩‍👧",
+          "segments": [
+            "👨‍👩‍👧"
+          ]
+        },
+        {
+          "text": "🇩🇪",
+          "segments": [
+            "🇩🇪"
+          ]
+        },
+        {
+          "text": "1️⃣",
+          "segments": [
+            "1️⃣"
+          ]
+        }
+      ],
+      "letterSpacing": true,
+      "fonts": [
+        {
+          "family": "Literata",
+          "loaded": true,
+          "fullRun": 15.399999618530273,
+          "separate": 17.149999618530273
+        },
+        {
+          "family": "Cinzel",
+          "loaded": true,
+          "fullRun": 20.616666793823242,
+          "separate": 20.616666793823242
+        },
+        {
+          "family": "BadScript",
+          "loaded": true,
+          "fullRun": 12.616666793823242,
+          "separate": 13.333333015441895
+        }
+      ]
+    }
+  ]
+}

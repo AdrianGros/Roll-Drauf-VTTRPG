@@ -1,0 +1,1 @@
+{"exit_code": 0, "seconds": 3.4675540500320494, "worker": "/home/admin/projects/roll-drauf-vtt-full-version-20261129", "selectors": ["tests/test_fv05_tile_transform.py::test_registry_lists_exactly_the_implemented_token_and_stays_immutable"]}

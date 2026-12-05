@@ -50,6 +50,8 @@ TILE_TRANSFORM = "tile-transform"
 PATH_STYLE = "path-style"
 PATH_NODES = "path-nodes"
 CAPABILITIES = MappingProxyType({
+    "label-arc": (("label", "arc"),),
+    "label-tracking": (("label", "tracking"),),
     PATH_NODES: (("point", "round"),),
     TILE_TRANSFORM: (("tiles", "transforms"),),
     PATH_STYLE: (("path", "dash"), ("path", "color"), ("path", "material", "trail"), ("path", "material", "border")),
@@ -452,6 +454,13 @@ def normalize_document(raw, *, registry=CAPABILITIES):
                     item.update(text=label, style=entry["style"], size=number(entry.get("size"), 8, 200),
                                 rot=number(entry.get("rot", 0), -360, 360), color=color(entry.get("color", "#3b2a1a")),
                                 pin=boolean(entry.get("pin", False)), place=None, symbol=None)
+                    for key, token, low, high in (("tracking", "label-tracking", 0, .5), ("arc", "label-arc", -180, 180)):
+                        if key in entry:
+                            if token not in declared:
+                                _refuse_capability("capability_inconsistent")
+                            item[key] = number(entry[key], low, high)
+                            if key == "arc":
+                                require(int(item[key]) == item[key], "Ungültiger Beschriftungsbogen.")
                     if entry.get("font") is not None:
                         # Family only; size/spacing/case stay with the style.
                         require(entry["font"] in LABEL_FAMILIES, "Unbekannte Schriftfamilie.")
@@ -477,6 +486,9 @@ def normalize_document(raw, *, registry=CAPABILITIES):
         used.append(PATH_STYLE)
     if any(layer["kind"] == "paths" and any("round" in point for item in layer["items"] for point in item["points"]) for layer in result["layers"]):
         used.append(PATH_NODES)
+    for key, token in (("tracking", "label-tracking"), ("arc", "label-arc")):
+        if any(layer["kind"] == "labels" and any(key in item for item in layer["items"]) for layer in result["layers"]):
+            used.append(token)
     if used:
         # Minimal version: only features actually emitted, sorted for the header gate.
         result = {"format": result.pop("format"), "version": 2, "requires": sorted(used),

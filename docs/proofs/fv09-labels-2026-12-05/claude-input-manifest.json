@@ -1,0 +1,30 @@
+{
+  "base": "a201fa696",
+  "snapshot": "working tree with pending S2 node implementation; not yet committed/deployed",
+  "files": {
+    "AGENTS.md": "190b690cea3a85b9da87835a58d0b145b2892206fbd61b4ac9f47d110673996b",
+    "docs/decisions/PROTOTYPE_FIRST_2026-12-02.md": "649a15d4305a7cfcb132d453c2d2e8d84957c3ea37259b4658782dcf4261c864",
+    "docs/DADM_APPLY_MAP_FORMAT_FV05_FV09_FV10_DRAFT_2026-11-30.md": "50190b0df3217800d755adab2a5b8e7f206e67a8d4d0e2588ba5e54a9e51c673",
+    "docs/DADM_APPLY_MAP_FORMAT_COORDINATOR_REVIEW_2026-12-01.md": "8dd3b4fc2e86c4bd3d4c6eb5979db97648d497681108d602383b6442da96413b",
+    "docs/DADM_DISCOVER_FV09_LINE_TEXT_CONSUMERS_2026-11-30.md": "d5f53cb8c63a851ece3e383fafde078d2f063106ce5e95ea6ee88d331e2bf6da",
+    "docs/DADM_APPLY_FV09_PATH_NODES_2026-12-04.md": "dd196e777ab3121897e8b91d41947871128612265e1be8839475f8bd45c9fcf5",
+    "vtt/mapmaker_document.py": "4c63a4d8102a7c282dd6ae9c3caba2d801492d882d69c1780fa6543218e1c47c",
+    "vtt/static/mapmaker/js/render.js": "433436b5b9acc16e31d702f38c8ccb3244493da4ea22b800f0bbbe0ca4e1c1cb",
+    "vtt/static/mapmaker/js/document.js": "4538e12a44ab46b966dc4e7d3dd43b6c2f0a2d40aedec9e8386e6bdbc4ced39a",
+    "vtt/static/mapmaker/js/ui.js": "4bb2f570f25c60ba9a86b3cebabd80df58c5e5ce693266792be228bb3d3e3f44",
+    "vtt/static/mapmaker/js/app.js": "a506cdd575bf80d1fa9b8f249f2e41f456c47dc231e63c6cfaf9d8dc4daa630f",
+    "vtt/static/mapmaker/js/tools.js": "ab471cd80ad68759316fdb46af1809eb944feb8542a2d982f7e4b4c013c80918",
+    "vtt/static/mapmaker/js/selection.js": "06d1cdff3bfb5477631cedee5f990c3bf61eb9dd1a09174403244f702ad42832",
+    "vtt/static/mapmaker/index.html": "c65a81ff91350eddf8075a3a7875b218e2fdbe75f416d71da5ac17f80680209e",
+    "vtt/static/mapmaker/mapmaker.css": "2fd970d83a1f9f2e6fb04980ec6359a125a05d7122195fbf170261af01ef87c7",
+    "tests/test_review_maps_browser.py": "9554d034990b5ff407576d4918dea88fac699bca57ad52fc5a21b473cdafd50a",
+    "tests/test_mapmaker_static.py": "095ce0b70fad561272996d7549844dd093b4cb23d5aec4e9305b59ecd1047105",
+    "tests/test_map_format_compat_browser.py": "a305b1bf1a4c0add23f213854570e2a2fee482214602780bb00b2041a9fbd0d0",
+    "tests/test_map_format_compat_server.py": "b34f19292026ce52f5555dba6d611d56af7ce63c49dde8ea2af4b6370b7c1e8f",
+    "tests/fixtures/map_format/capabilities.json": "15e74e5ac12f530bb0f9cd43b75a0d5f7a6d3e4dc17e72a9b459b9f937616cad",
+    "dadm/framework/runtime/AI_BIOS.md": "8f5a0126c7c6bda336f8e7a20c34a338608b0ccc5984b4bab5be4d8583c191ff",
+    "dadm/framework/runtime/file-registry.yaml": "d1851ab3923164d5633967a2cee4243e6aa96c5082bad98da8ccbd9a363a88d8",
+    "dadm/framework/runtime/cards/apply-card.md": "ded3d1bf5507cde3d812665cc8f7a7860ab5f80bcddb67b8e4096cb6478bf45a",
+    "dadm/framework/runtime/cards/governance-min.md": "3248353b738d09b032d3afee751296d985685972cb39a6e920ae781ce5363a3e"
+  }
+}

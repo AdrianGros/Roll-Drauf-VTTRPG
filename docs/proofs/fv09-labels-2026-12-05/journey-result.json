@@ -1,0 +1,1 @@
+{"exit_code": 0, "seconds": 108.8514346270822, "worker": "/home/admin/projects/roll-drauf-vtt-full-version-20261129", "selectors": ["tests/test_fv09_label_layout_browser.py::test_independent_label_controls_shaping_undo_and_saved_outputs"]}

@@ -1,0 +1,38 @@
+{
+  "Laufweite": {
+    "de": "Laufweite",
+    "en": "Letter spacing"
+  },
+  "Textbogen": {
+    "de": "Textbogen",
+    "en": "Text arc"
+  },
+  "Laufweite auf Stilstandard": {
+    "de": "Laufweite auf Stilstandard",
+    "en": "Use style spacing"
+  },
+  "Textbogen zurücksetzen": {
+    "de": "Textbogen zurücksetzen",
+    "en": "Reset text arc"
+  },
+  "{value} % (Stil)": {
+    "de": "{value} % (Stil)",
+    "en": "{value}% (style)"
+  },
+  "Bei Schreibschrift bleibt jedes Wort zusammen. Die Laufweite ist hier nicht verfügbar.": {
+    "de": "Bei Schreibschrift bleibt jedes Wort zusammen. Die Laufweite ist hier nicht verfügbar.",
+    "en": "Cursive words stay joined. Letter spacing is unavailable for this font."
+  },
+  "Bogen und Laufweite sind für Text mit Rechts-nach-links-Schrift nicht verfügbar.": {
+    "de": "Bogen und Laufweite sind für Text mit Rechts-nach-links-Schrift nicht verfügbar.",
+    "en": "Arc and letter spacing are unavailable for right-to-left text."
+  },
+  "Bogen und Laufweite sind für dieses Schriftsystem nicht verfügbar.": {
+    "de": "Bogen und Laufweite sind für dieses Schriftsystem nicht verfügbar.",
+    "en": "Arc and letter spacing are unavailable for this writing system."
+  },
+  "Dieser Browser unterstützt Bogen und Laufweite nicht.": {
+    "de": "Dieser Browser unterstützt Bogen und Laufweite nicht.",
+    "en": "This browser does not support arc and letter spacing."
+  }
+}

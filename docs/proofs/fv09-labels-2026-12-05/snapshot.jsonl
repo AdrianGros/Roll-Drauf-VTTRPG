@@ -1,0 +1,6 @@
+{"nodeid": "tests/test_fv09_label_layout_browser.py::test_stored_atlas_table_snapshot_uses_the_same_label_layout[chromium]", "when": "setup", "outcome": "passed", "seconds": 1.0452413861639798}
+{"nodeid": "tests/test_fv09_label_layout_browser.py::test_stored_atlas_table_snapshot_uses_the_same_label_layout[chromium]", "when": "call", "outcome": "passed", "seconds": 0.8554847920313478}
+{"nodeid": "tests/test_fv09_label_layout_browser.py::test_stored_atlas_table_snapshot_uses_the_same_label_layout[chromium]", "when": "teardown", "outcome": "passed", "seconds": 0.0005103969015181065}
+{"nodeid": "tests/test_fv09_label_layout_browser.py::test_stored_atlas_table_snapshot_uses_the_same_label_layout[firefox]", "when": "setup", "outcome": "passed", "seconds": 1.7296391460113227}
+{"nodeid": "tests/test_fv09_label_layout_browser.py::test_stored_atlas_table_snapshot_uses_the_same_label_layout[firefox]", "when": "call", "outcome": "passed", "seconds": 3.958413345273584}
+{"nodeid": "tests/test_fv09_label_layout_browser.py::test_stored_atlas_table_snapshot_uses_the_same_label_layout[firefox]", "when": "teardown", "outcome": "passed", "seconds": 1.2549500009045005}

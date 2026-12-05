@@ -1,0 +1,512 @@
+{
+  "base": {
+    "format": "rd-mapmaker",
+    "version": 1,
+    "meta": {
+      "title": "FV09 labels"
+    },
+    "size": {
+      "w": 512,
+      "h": 512
+    },
+    "layers": [
+      {
+        "id": "l",
+        "kind": "labels",
+        "name": "Labels",
+        "items": [
+          {
+            "id": "label",
+            "x": 256,
+            "y": 256,
+            "text": "Fiori é 👨‍👩‍👧",
+            "style": "feature",
+            "size": 36,
+            "rot": 0,
+            "color": "#3b2a1a",
+            "pin": false
+          }
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "legacy",
+      "version": 1,
+      "patch": {},
+      "expect": {
+        "ok": true,
+        "version": 1,
+        "requires": []
+      }
+    },
+    {
+      "id": "unused-declarations",
+      "version": 2,
+      "patch": {},
+      "requires": [
+        "label-arc",
+        "label-tracking"
+      ],
+      "expect": {
+        "ok": true,
+        "version": 1,
+        "requires": []
+      }
+    },
+    {
+      "id": "tracking-zero",
+      "version": 2,
+      "patch": {
+        "tracking": 0
+      },
+      "requires": [
+        "label-tracking"
+      ],
+      "expect": {
+        "ok": true,
+        "version": 2,
+        "requires": [
+          "label-tracking"
+        ]
+      }
+    },
+    {
+      "id": "tracking-max",
+      "version": 2,
+      "patch": {
+        "tracking": 0.5
+      },
+      "requires": [
+        "label-tracking"
+      ],
+      "expect": {
+        "ok": true,
+        "version": 2,
+        "requires": [
+          "label-tracking"
+        ]
+      }
+    },
+    {
+      "id": "tracking-precision",
+      "version": 2,
+      "patch": {
+        "tracking": 0.123456789
+      },
+      "requires": [
+        "label-tracking"
+      ],
+      "expect": {
+        "ok": true,
+        "version": 2,
+        "requires": [
+          "label-tracking"
+        ]
+      }
+    },
+    {
+      "id": "arc-zero",
+      "version": 2,
+      "patch": {
+        "arc": 0
+      },
+      "requires": [
+        "label-arc"
+      ],
+      "expect": {
+        "ok": true,
+        "version": 2,
+        "requires": [
+          "label-arc"
+        ]
+      }
+    },
+    {
+      "id": "arc-up",
+      "version": 2,
+      "patch": {
+        "arc": 180
+      },
+      "requires": [
+        "label-arc"
+      ],
+      "expect": {
+        "ok": true,
+        "version": 2,
+        "requires": [
+          "label-arc"
+        ]
+      }
+    },
+    {
+      "id": "arc-down",
+      "version": 2,
+      "patch": {
+        "arc": -180
+      },
+      "requires": [
+        "label-arc"
+      ],
+      "expect": {
+        "ok": true,
+        "version": 2,
+        "requires": [
+          "label-arc"
+        ]
+      }
+    },
+    {
+      "id": "independent-combined",
+      "version": 2,
+      "patch": {
+        "tracking": 0.2,
+        "arc": 90
+      },
+      "requires": [
+        "label-arc",
+        "label-tracking"
+      ],
+      "expect": {
+        "ok": true,
+        "version": 2,
+        "requires": [
+          "label-arc",
+          "label-tracking"
+        ]
+      }
+    },
+    {
+      "id": "all-five-tokens",
+      "version": 2,
+      "patch": {
+        "tracking": 0.2,
+        "arc": -90
+      },
+      "requires": [
+        "label-arc",
+        "label-tracking",
+        "path-nodes",
+        "path-style",
+        "tile-transform"
+      ],
+      "all_tokens": true,
+      "expect": {
+        "ok": true,
+        "version": 2,
+        "requires": [
+          "label-arc",
+          "label-tracking",
+          "path-nodes",
+          "path-style",
+          "tile-transform"
+        ]
+      }
+    },
+    {
+      "id": "arc-invalid-0",
+      "version": 2,
+      "patch": {
+        "arc": null
+      },
+      "requires": [
+        "label-arc"
+      ],
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "arc-invalid-1",
+      "version": 2,
+      "patch": {
+        "arc": true
+      },
+      "requires": [
+        "label-arc"
+      ],
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "arc-invalid-2",
+      "version": 2,
+      "patch": {
+        "arc": "0"
+      },
+      "requires": [
+        "label-arc"
+      ],
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "arc-invalid-3",
+      "version": 2,
+      "patch": {
+        "arc": -181
+      },
+      "requires": [
+        "label-arc"
+      ],
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "arc-invalid-4",
+      "version": 2,
+      "patch": {
+        "arc": 181
+      },
+      "requires": [
+        "label-arc"
+      ],
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "arc-invalid-5",
+      "version": 2,
+      "patch": {
+        "arc": 1.5
+      },
+      "requires": [
+        "label-arc"
+      ],
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "arc-v1-undeclared-0",
+      "version": 1,
+      "patch": {
+        "arc": 0
+      },
+      "poison": true,
+      "expect": {
+        "ok": false,
+        "reason": "capability_inconsistent"
+      }
+    },
+    {
+      "id": "arc-v1-undeclared-1",
+      "version": 1,
+      "patch": {
+        "arc": null
+      },
+      "poison": true,
+      "expect": {
+        "ok": false,
+        "reason": "capability_inconsistent"
+      }
+    },
+    {
+      "id": "arc-wrong-token",
+      "version": 2,
+      "patch": {
+        "arc": 0
+      },
+      "requires": [
+        "path-nodes"
+      ],
+      "poison": true,
+      "expect": {
+        "ok": false,
+        "reason": "capability_inconsistent"
+      }
+    },
+    {
+      "id": "tracking-invalid-0",
+      "version": 2,
+      "patch": {
+        "tracking": null
+      },
+      "requires": [
+        "label-tracking"
+      ],
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "tracking-invalid-1",
+      "version": 2,
+      "patch": {
+        "tracking": true
+      },
+      "requires": [
+        "label-tracking"
+      ],
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "tracking-invalid-2",
+      "version": 2,
+      "patch": {
+        "tracking": "0"
+      },
+      "requires": [
+        "label-tracking"
+      ],
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "tracking-invalid-3",
+      "version": 2,
+      "patch": {
+        "tracking": -0.001
+      },
+      "requires": [
+        "label-tracking"
+      ],
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "tracking-invalid-4",
+      "version": 2,
+      "patch": {
+        "tracking": 0.501
+      },
+      "requires": [
+        "label-tracking"
+      ],
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "tracking-invalid-5",
+      "version": 2,
+      "patch": {
+        "tracking": []
+      },
+      "requires": [
+        "label-tracking"
+      ],
+      "expect": {
+        "ok": false,
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "tracking-v1-undeclared-0",
+      "version": 1,
+      "patch": {
+        "tracking": 0
+      },
+      "poison": true,
+      "expect": {
+        "ok": false,
+        "reason": "capability_inconsistent"
+      }
+    },
+    {
+      "id": "tracking-v1-undeclared-1",
+      "version": 1,
+      "patch": {
+        "tracking": null
+      },
+      "poison": true,
+      "expect": {
+        "ok": false,
+        "reason": "capability_inconsistent"
+      }
+    },
+    {
+      "id": "tracking-wrong-token",
+      "version": 2,
+      "patch": {
+        "tracking": 0
+      },
+      "requires": [
+        "path-nodes"
+      ],
+      "poison": true,
+      "expect": {
+        "ok": false,
+        "reason": "capability_inconsistent"
+      }
+    },
+    {
+      "id": "unknown-token",
+      "version": 2,
+      "patch": {
+        "arc": 0
+      },
+      "requires": [
+        "label-arc",
+        "zz-future"
+      ],
+      "poison": true,
+      "expect": {
+        "ok": false,
+        "reason": "capability_unsupported"
+      }
+    },
+    {
+      "id": "stored-unsupported-text",
+      "version": 2,
+      "patch": {
+        "tracking": 0,
+        "arc": 45,
+        "text": "مرحبا"
+      },
+      "requires": [
+        "label-arc",
+        "label-tracking"
+      ],
+      "expect": {
+        "ok": true,
+        "version": 2,
+        "requires": [
+          "label-arc",
+          "label-tracking"
+        ]
+      }
+    },
+    {
+      "id": "stored-cursive-font",
+      "version": 2,
+      "patch": {
+        "tracking": 0.2,
+        "arc": 90,
+        "font": "badscript"
+      },
+      "requires": [
+        "label-arc",
+        "label-tracking"
+      ],
+      "expect": {
+        "ok": true,
+        "version": 2,
+        "requires": [
+          "label-arc",
+          "label-tracking"
+        ]
+      }
+    }
+  ]
+}
